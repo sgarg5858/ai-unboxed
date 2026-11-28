@@ -85,6 +85,11 @@ export const SECTIONS: readonly SectionContent[] = [
         load: () => json(import('./chapters/02-big-picture.json')),
       },
       {
+        id: 'serving',
+        name: 'Serving LLMs in production',
+        load: () => json(import('./chapters/24-serving.json')),
+      },
+      {
         id: 'training',
         name: 'Training',
         load: () => json(import('./chapters/08-training.json')),

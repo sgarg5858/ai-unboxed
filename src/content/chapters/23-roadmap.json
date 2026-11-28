@@ -5,7 +5,7 @@
   "slides": [
     {
       "title": "The roadmap: what this course will cover",
-      "summary": "Every topic the course aims to cover, in six areas, and how far along each area is.",
+      "summary": "Every topic the course aims to cover, in seven areas, and how far along each area is.",
       "body": [
         "This is the checklist for the whole course: the topics you need to understand how modern AI systems are built, from the model itself to the products around it.",
         {
@@ -15,13 +15,19 @@
             "<b>AI system design</b>: serving models quickly and cheaply.",
             "<b>AI agents</b>: models that use tools and act in steps.",
             "<b>Evals</b>: measuring whether it actually works.",
-            "<b>AI security</b>: attacks, and how to defend against them."
+            "<b>AI security</b>: attacks, and how to defend against them.",
+            "<b>GPUs and serving</b>: the hardware models run on, and how to serve them fast and cheaply."
           ]
         },
         "<mark class=\"info\">A ticked topic links to the slide that teaches it; the rest are marked coming soon.</mark>",
         "Pick an area on the right to see its topics."
       ],
-      "viz": [{ "type": "widget", "name": "topic-checklist" }]
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist"
+        }
+      ]
     },
     {
       "title": "LLM concepts",
@@ -31,7 +37,15 @@
         "Most of it is already in the LLM architecture section. Still to come are the prompting topics (few-shot prompting, structured outputs), images and audio as input, and the ways to make models smaller or adapt them: LoRA, QLoRA and distillation.",
         "Tap a ticked topic to jump to the slide that teaches it."
       ],
-      "viz": [{ "type": "widget", "name": "topic-checklist", "props": { "group": "llm" } }]
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "llm"
+          }
+        }
+      ]
     },
     {
       "title": "RAG",
@@ -40,7 +54,15 @@
         "This area covers every step of a RAG system: cutting documents into chunks, turning them into vectors, searching, reranking, and checking the results.",
         "The Retrieval-augmented generation chapter covers most of it. Still to come: getting clean text out of PDFs and web pages (document parsing), and parent-child chunking, which searches small chunks but hands the model the bigger section around them."
       ],
-      "viz": [{ "type": "widget", "name": "topic-checklist", "props": { "group": "rag" } }]
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "rag"
+          }
+        }
+      ]
     },
     {
       "title": "AI system design",
@@ -53,7 +75,9 @@
         {
           "type": "widget",
           "name": "topic-checklist",
-          "props": { "group": "system-design" }
+          "props": {
+            "group": "system-design"
+          }
         }
       ]
     },
@@ -64,7 +88,15 @@
         "An agent is a model that calls tools, reads the results and decides what to do next, again and again, until the task is done.",
         "Tool calling is introduced in Assistant architecture, and skills in the AI-assisted engineering section. The rest, from the agent loop to MCP and multi-agent systems, is coming in the AI agents and Tools & MCP sections."
       ],
-      "viz": [{ "type": "widget", "name": "topic-checklist", "props": { "group": "agents" } }]
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "agents"
+          }
+        }
+      ]
     },
     {
       "title": "Evals",
@@ -73,7 +105,15 @@
         "You can't improve what you can't measure. Evals are tests for AI systems: a set of questions, a way to score the answers, and monitoring once real users arrive.",
         "The RAG testing slide already covers test sets, faithfulness, answer relevance and LLM judges. Most of this area is coming in the Evals section."
       ],
-      "viz": [{ "type": "widget", "name": "topic-checklist", "props": { "group": "evals" } }]
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "evals"
+          }
+        }
+      ]
     },
     {
       "title": "AI security",
@@ -82,7 +122,32 @@
         "Once a model reads untrusted text and can use tools, attackers can talk to it too.",
         "Prompt injection, jailbreaks, safety classifiers and red-teaming are covered in Assistant architecture, and RAG permissions and poisoning in Retrieval-augmented generation. The engineering side (secrets, sandboxes, audit logs) is coming in the AI security section."
       ],
-      "viz": [{ "type": "widget", "name": "topic-checklist", "props": { "group": "security" } }]
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "security"
+          }
+        }
+      ]
+    },
+    {
+      "title": "GPUs and serving",
+      "summary": "The hardware LLMs run on, and the engineering that makes serving them fast, reliable and affordable.",
+      "body": [
+        "This area covers what an AI engineer needs to know about GPUs and inference servers: where the weights and caches live, why decode is memory-bound, and how real deployments are sized, split, sped up, measured and paid for.",
+        "It's spread over <i>How an LLM runs</i>, <i>Serving LLMs in production</i> and the GPU slides in <i>Training</i>. Tap a topic to jump to its slide."
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "serving"
+          }
+        }
+      ]
     }
   ]
 }

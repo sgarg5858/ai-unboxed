@@ -1,0 +1,232 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "serving",
+  "name": "Serving LLMs in production",
+  "slides": [
+    {
+      "title": "Will it fit? Sizing a deployment",
+      "summary": "GPU memory must hold the weights, everyone's KV cache and some working space.",
+      "body": [
+        "Add up three things: the <b>weights</b>, the <b>KV cache</b> for everyone being served, and 10–20% <b>working space</b>.",
+        {
+          "ul": [
+            "Each weight is a number. In the usual format (BF16) it takes 2 bytes. Storing it less precisely, called <b>quantization</b>, cuts that to 1 byte (FP8) or about half a byte (4-bit).",
+            "Llama 3 8B has 8 billion weights: 16 GB, one GPU. Llama 3 70B (140 GB) needs 2 to 4 GPUs. Llama 3.1 405B in FP8 (405 GB) fits one server of 8 GPUs.",
+            "The KV cache comes on top: about 320 KB per token for 70B (<i>How an LLM runs</i> shows how it's counted)."
+          ]
+        },
+        "<mark>Decode spends most of its time reading weights, so fewer bytes per weight means faster tokens, not just a smaller model.</mark>",
+        {
+          "more": "Does quantization hurt quality?",
+          "text": "FP8 is close to lossless and a common default. 4-bit loses a little more, especially on small models and hard reasoning, so test it on your own tasks."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "GPU",
+              "cells": [
+                {
+                  "text": "Memory"
+                },
+                {
+                  "text": "Read speed"
+                }
+              ]
+            },
+            {
+              "head": "NVIDIA L4",
+              "cells": [
+                {
+                  "text": "24 GB"
+                },
+                {
+                  "text": "0.3 TB/s"
+                }
+              ]
+            },
+            {
+              "head": "NVIDIA H100",
+              "cells": [
+                {
+                  "text": "80 GB"
+                },
+                {
+                  "text": "3.35 TB/s",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "NVIDIA H200",
+              "cells": [
+                {
+                  "text": "141 GB"
+                },
+                {
+                  "text": "4.8 TB/s",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "AMD MI300X",
+              "cells": [
+                {
+                  "text": "192 GB"
+                },
+                {
+                  "text": "5.3 TB/s",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "NVIDIA B200",
+              "cells": [
+                {
+                  "text": "≈ 180–192 GB"
+                },
+                {
+                  "text": "≈ 8 TB/s",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Read speed is how fast a GPU can read its own memory, and it sets decode speed. Google TPUs and AWS chips are the other main options."
+        }
+      ],
+      "figure": {
+        "src": "images/serving-sizing-light.svg",
+        "darkSrc": "images/serving-sizing-dark.svg",
+        "alt": "Memory needed for model weights at three precisions, compared with GPU memory. Llama 3 8B: 16 GB in BF16, 8 GB in FP8, about 5 GB in 4-bit, all well under one 80 GB H100. Llama 3 70B: 140 GB in BF16, beyond one H100; 70 GB in FP8, which fits but leaves no room for the cache; about 40 GB in 4-bit. Llama 3.1 405B: 810 GB in BF16, 405 GB in FP8, which fits one server of 8 H100s with 640 GB, and about 220 GB in 4-bit. Below: the KV cache comes on top, about 128 KB per token for 8B, 320 KB for 70B and 500 KB for 405B; 100 people with 4,000 tokens each on the 70B model need about 128 GB. Plan memory as weights plus KV cache for everyone at once plus 10 to 20 percent working space.",
+        "width": 1200,
+        "height": 520,
+        "caption": "Weights at three precisions, against one GPU and one 8-GPU server."
+      }
+    },
+    {
+      "title": "When one GPU isn't enough",
+      "summary": "Big models are split across the GPUs in a server, which share very fast links.",
+      "body": [
+        "When a model doesn't fit one GPU, each GPU holds a slice of every weight table: <b>tensor parallelism</b>. They work on every token together and swap results after each layer.",
+        {
+          "ul": [
+            "Inside a server, <b>NVLink</b>, NVIDIA's direct GPU-to-GPU connection, moves about 900 GB/s per GPU: fast enough for all that swapping.",
+            "Between servers the network is about 18× slower. So there, big models are split by layers instead: one server runs the first layers, the next runs the rest.",
+            "A bonus: 4 GPUs each read a quarter of the weights at the same time, so decode gets faster too."
+          ]
+        },
+        "<mark>Split by tables where the links are fast, and by layers where they're slow.</mark>",
+        "<b>Mixture of experts</b> (see <i>Parameters, depth and experts</i>): only a few experts run per token, but all of them must be in memory. Mixtral 8x7B holds 47 billion weights and uses about 13 billion per token.",
+        {
+          "more": "Bigger than a server: racks",
+          "text": "A rack is a tall cabinet of servers. NVIDIA's NVL72 rack joins 72 GPUs with NVLink, draws about 120 kW and is cooled with liquid. Power and cooling now limit how many GPUs a data centre can hold."
+        }
+      ],
+      "figure": {
+        "src": "images/serving-multigpu-light.svg",
+        "darkSrc": "images/serving-multigpu-dark.svg",
+        "alt": "Splitting a model across GPUs. Inside one server, tensor parallel: four GPUs each hold a quarter of every weight table, joined by NVLink at about 900 GB per second per GPU; Llama 3 70B in BF16 takes 35 GB on each, and they swap results about twice per layer. Between servers, the network, InfiniBand or Ethernet, gives about 50 GB per second per GPU, about 18 times slower, so across servers models are split by layers, pipeline parallel, not by table. Bottom left, more GPUs means more bandwidth: for 70B in BF16, each decode step takes about 21 ms on 2 GPUs, 10.5 ms on 4 and 5.2 ms on 8, before the time spent swapping. Bottom right, mixture of experts: all 8 experts sit in memory but only 2 are used per token; Mixtral 8x7B holds 47 billion parameters and uses about 13 billion per token.",
+        "width": 1200,
+        "height": 520,
+        "caption": "Fast links inside a server, slower ones between servers: the split follows the speed."
+      }
+    },
+    {
+      "title": "Making decode faster",
+      "summary": "Three common tricks for the same problem: during decode, the cores mostly wait for memory.",
+      "body": [
+        {
+          "ul": [
+            "<b>Speculative decoding</b>: a small model guesses the next few tokens, and the big model checks them all in one run. Same answer, typically 2–3× faster.",
+            "<b>FlashAttention</b>: attention builds a table of scores, every token against every other. FlashAttention works through it in small tiles that stay on the chip, instead of writing the whole table to GPU memory and reading it back. Same result, much less memory traffic.",
+            "<b>Chunked prefill</b>: a long prompt is processed in pieces between other people's decode steps, so nobody's typing freezes."
+          ]
+        },
+        "<mark>Checking several tokens per trip costs about the same as one, which is why speculative decoding works.</mark>",
+        {
+          "more": "Disaggregation",
+          "text": "Some large deployments run prefill and decode on separate GPUs, since one is compute-bound and the other memory-bound, and pass the KV cache between them."
+        }
+      ],
+      "figure": {
+        "src": "images/serving-speedups-light.svg",
+        "darkSrc": "images/serving-speedups-dark.svg",
+        "alt": "Three ways to make decode faster. Speculative decoding: normal decode needs 4 trips of the weights for 4 tokens; with speculation, a small draft model quickly guesses 4 tokens, the big model checks all 4 in one trip, keeps 3, rejects 1 and adds 1 of its own, so one trip gives 4 tokens; the answer is the same as the big model alone, typically 2 to 3 times faster. FlashAttention: naively, the whole n by n score table is written to GPU memory and read back; FlashAttention works in tiles that stay in on-chip memory and writes out only the result, giving an identical result with far less memory traffic. Scheduling, chunked prefill: a long prompt is cut into chunks mixed in with decode steps, so nobody's typing freezes.",
+        "width": 1200,
+        "height": 520,
+        "caption": "One trip of the weights, several tokens checked; attention worked through in on-chip tiles."
+      }
+    },
+    {
+      "title": "Measuring and paying for inference",
+      "summary": "Users feel the wait and the typing speed; the bill depends on how busy each GPU is.",
+      "body": [
+        {
+          "h": "What to measure"
+        },
+        {
+          "ul": [
+            "<b>Time to first token</b>: the wait before text appears.",
+            "<b>Time per output token</b>: the typing speed. Above about 20 tokens a second feels instant.",
+            "<b>Throughput</b>: tokens per second for everyone on a GPU.",
+            "Report <b>P50</b> (the typical request) and <b>P95</b> (the slowest 1 in 20), not the average: the slow ones are what people notice."
+          ]
+        },
+        {
+          "h": "What it costs"
+        },
+        "Cost per million tokens = GPU price per hour ÷ millions of tokens per hour. In the illustrative example below, the same GPU costs about $8 per million tokens serving one person, and about $0.33 when batching many.",
+        "<mark>An idle GPU costs as much as a busy one, so keeping GPUs full is what makes tokens cheap.</mark> That's why APIs, which batch many customers, are often cheaper than self-hosting at low traffic."
+      ],
+      "figure": {
+        "src": "images/serving-cost-light.svg",
+        "darkSrc": "images/serving-cost-dark.svg",
+        "alt": "What users feel and what it costs. Top, one request on a timeline: time in the queue, then prefill, together the time to first token; then tokens arrive one by one, and the gap between them is the time per output token, where more than 20 tokens a second reads as instant; the whole span is the total latency. Bottom left, a histogram of the latency of many requests with a long tail, marked at the median, P50, and at P95: report percentiles, not averages. Bottom right, illustrative cost on an H100 at 3 dollars an hour serving Llama 3 8B: one person at a time at 100 tokens a second costs about 8 dollars per million tokens; batched at 2,500 tokens a second in total it costs about 33 cents per million. Same GPU, same price: busy GPUs make cheap tokens.",
+        "width": 1200,
+        "height": 520,
+        "caption": "What users feel, and what the bill depends on."
+      }
+    },
+    {
+      "title": "Inference engines and operations",
+      "summary": "An inference engine turns a model into a fast, shared service; operations keep it running.",
+      "body": [
+        "You rarely write serving code yourself. An <b>inference engine</b> does the batching, the KV cache, fast GPU code and splitting across GPUs for you.",
+        {
+          "ul": [
+            "<b>vLLM</b>: the popular open-source default.",
+            "<b>SGLang</b>: open source; strong when many requests share a prompt.",
+            "<b>TensorRT-LLM</b>: NVIDIA's, tuned for top speed on NVIDIA GPUs.",
+            "<b>llama.cpp</b> and <b>Ollama</b>: run models on a laptop, for one user."
+          ]
+        },
+        {
+          "h": "Operations"
+        },
+        {
+          "ul": [
+            "<b>Cold starts</b>: a new server must load the weights before it can answer, so keep some ready.",
+            "<b>Autoscaling</b>: add or remove servers as traffic changes, based on the queue and the time to first token.",
+            "<b>Many fine-tunes</b>: one base model can serve hundreds of small fine-tuned add-ons (LoRA adapters), switching per request."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/serving-stack-light.svg",
+        "darkSrc": "images/serving-stack-dark.svg",
+        "alt": "The pieces of an inference service. Apps and users send requests to an API gateway, which handles sign-in, rate limits and routing, and passes them to one of many inference servers. Each server runs an inference engine such as vLLM, SGLang or TensorRT-LLM, with a scheduler for continuous batching and chunked prefill, a KV cache manager for PagedAttention and shared prefixes, and kernels such as FlashAttention and quantized maths, on top of 8 GPUs. On the right, an autoscaler watches the queue and time to first token and adds servers, which must load their weights first, a cold start; and a library of LoRA adapters lets one base model serve many fine-tuned versions. An engine makes one GPU server fast; the gateway, autoscaler and adapters keep a fleet available, full and affordable. On a laptop or one machine, llama.cpp or Ollama plays the engine's role for a single user.",
+        "width": 1200,
+        "height": 520,
+        "caption": "From an API call to the GPUs: the pieces of an inference service."
+      }
+    }
+  ]
+}
