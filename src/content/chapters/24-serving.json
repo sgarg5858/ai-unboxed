@@ -114,7 +114,7 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Serving 3 · Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [4, 6],
+      "slides": [4, 4],
       "at": {
         "4": 0,
         "6": 139
@@ -158,6 +158,45 @@
         },
         {
           "at": 222,
+          "label": "Summary"
+        }
+      ]
+    },
+    {
+      "src": "videos/serving/output_tokens_cost.mp4",
+      "title": "Serving 4 · Why output tokens cost more",
+      "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
+      "slides": [5, 5],
+      "at": {
+        "5": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Two prices"
+        },
+        {
+          "at": 20,
+          "label": "Input: the whole prompt at once"
+        },
+        {
+          "at": 48,
+          "label": "Output: one token at a time, on the GPU"
+        },
+        {
+          "at": 118,
+          "label": "Batching narrows the gap"
+        },
+        {
+          "at": 147,
+          "label": "The price follows the cost"
+        },
+        {
+          "at": 168,
+          "label": "What it means for you"
+        },
+        {
+          "at": 185,
           "label": "Summary"
         }
       ]
