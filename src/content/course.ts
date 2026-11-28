@@ -7,10 +7,23 @@
  * course.spec.ts checks that every entry matches its JSON. To add a topic, add a new section. A chapter marked
  * `soon: true` is a placeholder: its tab and outline entry say so. Slides refer to other chapters by id, not number, so reordering is safe.
  */
-import type { ChapterContent, ChapterRef, SectionContent } from '../app/course/content.model';
+import type {
+  ChapterContent,
+  ChapterGroup,
+  ChapterRef,
+  SectionContent,
+} from '../app/course/content.model';
 
 // JSON imports are typed structurally with widened strings, so they're cast here.
 const json = (file: Promise<{ default: unknown }>) => file.then((m) => m.default as ChapterContent);
+
+/** A section whose chapters are nested in groups: `chapters` is the groups joined in order. */
+const grouped = (id: string, name: string, groups: ChapterGroup[]): SectionContent => ({
+  id,
+  name,
+  groups,
+  chapters: groups.flatMap((g) => g.chapters),
+});
 
 export const SECTIONS: readonly SectionContent[] = [
   {
@@ -35,87 +48,98 @@ export const SECTIONS: readonly SectionContent[] = [
       },
     ],
   },
-  {
-    id: 'llm',
-    name: 'LLM architecture',
-    chapters: [
-      {
-        id: 'tokens',
-        name: 'Tokens',
-        load: () => json(import('./chapters/03-tokens.json')),
-      },
-      {
-        id: 'embeddings',
-        name: 'Embeddings',
-        load: () => json(import('./chapters/04-embeddings.json')),
-      },
-      {
-        id: 'transformer',
-        name: 'Transformer architecture',
-        load: () => json(import('./chapters/12-transformer-architecture.json')),
-      },
-      {
-        id: 'attention',
-        name: 'Attention',
-        load: () => json(import('./chapters/05-attention.json')),
-      },
-      {
-        id: 'mlp',
-        name: 'The MLP layer',
-        load: () => json(import('./chapters/22-mlp.json')),
-      },
-      {
-        id: 'block',
-        name: 'Parameters, depth and experts',
-        load: () => json(import('./chapters/06-transformer-block.json')),
-      },
-      {
-        id: 'output',
-        name: 'Output & inference',
-        load: () => json(import('./chapters/07-output-inference.json')),
-      },
-      {
-        id: 'walkthrough',
-        name: 'End to end: one sentence',
-        load: () => json(import('./chapters/14-end-to-end.json')),
-      },
-      {
-        id: 'map',
-        name: 'How an LLM runs',
-        load: () => json(import('./chapters/02-big-picture.json')),
-      },
-      {
-        id: 'serving',
-        name: 'Serving LLMs in production',
-        load: () => json(import('./chapters/24-serving.json')),
-      },
-      {
-        id: 'prompt-caching',
-        name: 'Prompt caching in Claude Code',
-        load: () => json(import('./chapters/25-prompt-caching.json')),
-      },
-      {
-        id: 'context-window',
-        name: 'Context windows for AI engineers',
-        load: () => json(import('./chapters/26-context-window.json')),
-      },
-      {
-        id: 'training',
-        name: 'Training',
-        load: () => json(import('./chapters/08-training.json')),
-      },
-      {
-        id: 'reasoning',
-        name: 'Reasoning models',
-        load: () => json(import('./chapters/09-reasoning-models.json')),
-      },
-      {
-        id: 'hallucination',
-        name: 'Why LLMs hallucinate',
-        load: () => json(import('./chapters/10-why-llms-hallucinate.json')),
-      },
-    ],
-  },
+  grouped('llm', 'LLM architecture', [
+    {
+      name: 'Building blocks',
+      chapters: [
+        {
+          id: 'tokens',
+          name: 'Tokens',
+          load: () => json(import('./chapters/03-tokens.json')),
+        },
+        {
+          id: 'embeddings',
+          name: 'Embeddings',
+          load: () => json(import('./chapters/04-embeddings.json')),
+        },
+        {
+          id: 'transformer',
+          name: 'Transformer architecture',
+          load: () => json(import('./chapters/12-transformer-architecture.json')),
+        },
+        {
+          id: 'attention',
+          name: 'Attention',
+          load: () => json(import('./chapters/05-attention.json')),
+        },
+        {
+          id: 'mlp',
+          name: 'The MLP layer',
+          load: () => json(import('./chapters/22-mlp.json')),
+        },
+        {
+          id: 'block',
+          name: 'Parameters, depth and experts',
+          load: () => json(import('./chapters/06-transformer-block.json')),
+        },
+      ],
+    },
+    {
+      name: 'Inference: running the model',
+      chapters: [
+        {
+          id: 'output',
+          name: 'Output & inference',
+          load: () => json(import('./chapters/07-output-inference.json')),
+        },
+        {
+          id: 'walkthrough',
+          name: 'End to end: one sentence',
+          load: () => json(import('./chapters/14-end-to-end.json')),
+        },
+        {
+          id: 'map',
+          name: 'How an LLM runs',
+          load: () => json(import('./chapters/02-big-picture.json')),
+        },
+        {
+          id: 'serving',
+          name: 'Serving LLMs in production',
+          load: () => json(import('./chapters/24-serving.json')),
+        },
+        {
+          id: 'prompt-caching',
+          name: 'Prompt caching in Claude Code',
+          load: () => json(import('./chapters/25-prompt-caching.json')),
+        },
+        {
+          id: 'context-window',
+          name: 'Context windows for AI engineers',
+          load: () => json(import('./chapters/26-context-window.json')),
+        },
+      ],
+    },
+    {
+      name: 'Training and behaviour',
+      chapters: [
+        {
+          id: 'training',
+          name: 'Training',
+          load: () => json(import('./chapters/08-training.json')),
+        },
+        {
+          id: 'reasoning',
+          name: 'Reasoning models',
+          load: () => json(import('./chapters/09-reasoning-models.json')),
+        },
+        {
+          id: 'hallucination',
+          name: 'Why LLMs hallucinate',
+          load: () => json(import('./chapters/10-why-llms-hallucinate.json')),
+        },
+      ],
+    },
+  ]),
   {
     id: 'rag',
     name: 'RAG',

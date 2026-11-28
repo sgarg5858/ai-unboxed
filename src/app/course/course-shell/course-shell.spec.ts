@@ -55,8 +55,20 @@ describe('CourseShell', () => {
     const attention = COURSE.find((c) => c.id === 'attention')!;
     const section = SECTIONS.find((s) => s.chapters.some((c) => c.id === 'attention'))!;
     const outline = el.querySelector('aside app-course-outline')!;
-    const names = Array.from(outline.querySelectorAll('.ch .name')).map((n) => n.textContent);
-    expect(names).toEqual(section.chapters.map((c) => c.name));
+    const names = () => Array.from(outline.querySelectorAll('.ch .name')).map((n) => n.textContent);
+    // A grouped section opens only the group holding the current chapter.
+    const group = section.groups?.find((g) => g.chapters.some((c) => c.id === 'attention'));
+    expect(names()).toEqual((group ?? section).chapters.map((c) => c.name));
+    if (section.groups) {
+      const heads = Array.from(outline.querySelectorAll<HTMLButtonElement>('.grp'));
+      expect(heads.length).toBe(section.groups.length);
+      const other = heads.findIndex((h) => h.getAttribute('aria-expanded') === 'false');
+      heads[other].click();
+      await settle();
+      expect(names()).toEqual(
+        expect.arrayContaining(section.groups[other].chapters.map((c) => c.name)),
+      );
+    }
     expect(outline.querySelector('.ch[aria-current="page"]')?.textContent).toContain('Attention');
     expect(outline.querySelectorAll('.slides .sbtn').length).toBe(attention.slides.length);
     expect(outline.querySelector('.slides [aria-current="step"]')?.textContent).toContain(

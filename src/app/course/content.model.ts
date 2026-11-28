@@ -136,10 +136,19 @@ export interface ChapterRef {
 }
 
 /** A top-level group of chapters, shown as a heading in the outline. */
+/** A named group of chapters inside a section, shown as a collapsible block in the outline. */
+export interface ChapterGroup {
+  name: string;
+  chapters: ChapterRef[];
+}
+
 export interface SectionContent {
   id: string;
   name: string;
+  /** Every chapter, in reading order. With `groups`, this is the groups' chapters joined up. */
   chapters: ChapterRef[];
+  /** Optional nesting for the outline; navigation and numbering still use `chapters`. */
+  groups?: ChapterGroup[];
 }
 
 /**

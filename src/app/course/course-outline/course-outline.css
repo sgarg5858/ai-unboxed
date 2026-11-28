@@ -220,3 +220,32 @@ button:focus-visible {
     transition: none;
   }
 }
+/* Chapter groups: a collapsible heading, with its chapters indented under a rule. */
+.grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.grp:hover {
+  background: var(--sunk);
+}
+.grp .count {
+  margin-left: auto;
+}
+.gchev {
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.gchev.up {
+  transform: rotate(90deg);
+}
+.nested {
+  margin-left: 14px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}

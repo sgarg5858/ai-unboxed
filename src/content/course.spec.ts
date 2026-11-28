@@ -27,6 +27,14 @@ describe('course content', () => {
     expect(CHAPTERS.map((c) => c.id)).toContain(START_CHAPTER);
   });
 
+  it('lists the same chapters, in the same order, in a section and its groups', () => {
+    for (const sec of SECTIONS)
+      if (sec.groups)
+        expect(sec.groups.flatMap((g) => g.chapters.map((c) => c.id))).toEqual(
+          sec.chapters.map((c) => c.id),
+        );
+  });
+
   it('groups every chapter into exactly one section, in reading order', () => {
     expect(SECTIONS.flatMap((x) => x.chapters.map((c) => c.id))).toEqual(CHAPTERS.map((c) => c.id));
     expect(SECTIONS.every((x) => x.chapters.length > 0)).toBe(true);
