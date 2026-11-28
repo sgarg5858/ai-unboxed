@@ -78,8 +78,8 @@
         {
           "name": "Prompt caching",
           "goto": {
-            "chapter": "output",
-            "slide": 5
+            "chapter": "prompt-caching",
+            "slide": 1
           }
         },
         {

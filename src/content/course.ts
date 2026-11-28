@@ -90,6 +90,11 @@ export const SECTIONS: readonly SectionContent[] = [
         load: () => json(import('./chapters/24-serving.json')),
       },
       {
+        id: 'prompt-caching',
+        name: 'Prompt caching in Claude Code',
+        load: () => json(import('./chapters/25-prompt-caching.json')),
+      },
+      {
         id: 'training',
         name: 'Training',
         load: () => json(import('./chapters/08-training.json')),
