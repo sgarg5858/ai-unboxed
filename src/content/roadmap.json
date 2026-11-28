@@ -56,6 +56,13 @@
           }
         },
         {
+          "name": "Chat templates and special tokens",
+          "goto": {
+            "chapter": "training",
+            "slide": 14
+          }
+        },
+        {
           "name": "Few-shot prompting"
         },
         {
@@ -560,6 +567,13 @@
           "goto": {
             "chapter": "assistant",
             "slide": 8
+          }
+        },
+        {
+          "name": "Instruction hierarchy",
+          "goto": {
+            "chapter": "assistant",
+            "slide": 6
           }
         },
         {
