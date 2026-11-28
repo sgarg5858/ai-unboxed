@@ -18,10 +18,10 @@ describe('course roadmap', () => {
     expect(broken).toEqual([]);
   });
 
-  it('has no duplicate areas or topics', () => {
+  it('has no duplicate areas, and lists each topic only once across all areas', () => {
     expect(new Set(ROADMAP.map((g) => g.id)).size).toBe(ROADMAP.length);
-    for (const g of ROADMAP)
-      expect(new Set(g.topics.map((t) => t.name)).size).toBe(g.topics.length);
+    const names = ROADMAP.flatMap((g) => g.topics.map((t) => t.name.toLowerCase()));
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
   });
 
   it('points each area at the Roadmap slide that lists it', () => {

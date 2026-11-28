@@ -37,6 +37,8 @@ Before calling a task done:
   - A new topic that fits no existing entry: add it to the right group. An area that fits no group: add a group and a matching slide to `chapters/23-roadmap.json` (the group's `slide` must point at it).
   - Moved slides: inserting, deleting or reordering slides shifts slide numbers, so fix every `goto` in `roadmap.json` that points into that chapter. A test checks each link resolves, not that it lands on the right topic.
   - Tick a topic only when a slide really explains it, not when one sentence mentions it.
+  - List each topic once across the whole roadmap: before adding one, check no other area already has it (a test checks names).
+- **Writing slides:** keep them simple and concise, for beginners. Explain every technical term in plain words where it first appears on that slide (or link to the slide that does). Don't repeat what another slide already explains; refer to it by chapter name instead.
   - Keep the prose in `23-roadmap.json` in step (it names what is still to come); never hard-code counts there, the widget computes them.
 
 ## Angular 21 conventions (follow strictly)
