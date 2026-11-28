@@ -95,6 +95,11 @@ export const SECTIONS: readonly SectionContent[] = [
         load: () => json(import('./chapters/25-prompt-caching.json')),
       },
       {
+        id: 'context-window',
+        name: 'Context windows for AI engineers',
+        load: () => json(import('./chapters/26-context-window.json')),
+      },
+      {
         id: 'training',
         name: 'Training',
         load: () => json(import('./chapters/08-training.json')),

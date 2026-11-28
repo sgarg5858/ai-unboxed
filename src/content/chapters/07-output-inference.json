@@ -466,6 +466,15 @@
         {
           "note": "A big window doesn't mean the model uses all of it well. Details buried in the middle of a very long context are often remembered less reliably than those near the start or end.",
           "kind": "warn"
+        },
+        {
+          "more": "What limits it, and how to work within it",
+          "text": "Why windows have the size they do, how to budget one, why bigger isn't always better, and how to manage long conversations.",
+          "goto": {
+            "chapter": "context-window",
+            "slide": 1
+          },
+          "link": "Context windows for AI engineers"
         }
       ],
       "viz": [

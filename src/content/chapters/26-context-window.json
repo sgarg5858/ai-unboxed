@@ -1,0 +1,185 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "context-window",
+  "name": "Context windows for AI engineers",
+  "videos": [
+    {
+      "src": "videos/context-window/context_window_engineers.mp4",
+      "title": "Context windows for AI engineers",
+      "description": "What limits the window (training, attention, KV cache), how labs and providers set it, budgeting what fills it, why bigger isn't always better, and how to manage long conversations.",
+      "slides": [1, 4],
+      "at": {
+        "1": 0,
+        "2": 100,
+        "3": 160,
+        "4": 211
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Three things to know"
+        },
+        {
+          "at": 16,
+          "label": "Training sets how far it reads"
+        },
+        {
+          "at": 45,
+          "label": "What each extra token costs"
+        },
+        {
+          "at": 78,
+          "label": "Shrinking the cache, and who decides"
+        },
+        {
+          "at": 100,
+          "label": "Budgeting the window"
+        },
+        {
+          "at": 139,
+          "label": "Count before you send"
+        },
+        {
+          "at": 160,
+          "label": "Bigger isn't always better"
+        },
+        {
+          "at": 192,
+          "label": "Placing things well"
+        },
+        {
+          "at": 211,
+          "label": "Managing a long conversation"
+        },
+        {
+          "at": 246,
+          "label": "Summary"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "What limits the context window",
+      "summary": "The model's makers choose the window, but training, attention and KV cache memory decide how big it can be, and providers decide what you can use.",
+      "body": [
+        {
+          "h": "How far a model can read: training"
+        },
+        {
+          "ul": [
+            "A model only handles positions it has practised on. Past its longest training texts, its position signals (RoPE) look unfamiliar, and quality falls apart.",
+            "To extend a window, labs stretch the position encoding and keep training on long documents. That's how Llama 3 went from 8,000 tokens to 128,000 in Llama 3.1."
+          ]
+        },
+        {
+          "h": "What each extra token costs"
+        },
+        {
+          "ul": [
+            "<b>Attention</b>: every token is compared with every earlier one, so doubling the length quadruples the prefill work. At 128,000 tokens that's about 17 billion scores, per head, per layer.",
+            "<b>KV cache</b>: grows with every token. Llama 3 70B needs about 320 KB per token, so one 128,000-token conversation needs about 40 GB: half an H100.",
+            "<b>Decode</b>: each new token reads the whole cache as well as the weights, so long chats type more slowly."
+          ]
+        },
+        "<mark>Training decides how far a model can read; attention and the KV cache decide what every extra token costs.</mark>",
+        {
+          "more": "How labs shrink the cache",
+          "text": "Sharing keys and values across heads (grouped-query attention: Llama 3 70B keeps 8 sets instead of 64), storing the cache in FP8, letting some layers look only at recent tokens (sliding windows), or compressing keys and values (DeepSeek's latent attention)."
+        },
+        "Providers then choose what to offer. Longer windows mean fewer people per GPU, so some cap the window or charge more for long contexts."
+      ],
+      "figure": {
+        "src": "images/context-limits-light.svg",
+        "darkSrc": "images/context-limits-dark.svg",
+        "alt": "What limits the context window, in three panels. Training: a model practises positions up to its training length, for example 8K tokens, and beyond that positions are unfamiliar; after stretching the position encoding (RoPE scaling) and training on long documents, it handles 128K, as Llama 3 went from 8K to 128K in Llama 3.1; past the trained length, quality falls apart. Attention: each token is compared with every earlier one, a triangle of scores, so doubling the length gives four times the work; 128K tokens means about 17 billion scores per head per layer, which is why long prompts wait before the first word. KV cache: it grows with each token, about 320 KB per token for Llama 3 70B, so 8K tokens need about 2.6 GB, 32K about 10 GB and 128K about 40 GB, half an H100 for one conversation, and decode reads it all for every token. Below: ways to shrink the cache are shared key-value heads, 8 instead of 64, FP8, sliding windows and compression; then providers pick what to offer.",
+        "width": 1200,
+        "height": 480,
+        "caption": "How far a model can read comes from training; what each token costs comes from attention and the KV cache."
+      }
+    },
+    {
+      "title": "Budgeting the window",
+      "summary": "Everything in a request shares one window, including the reply. Know what fills it before you hit the limit.",
+      "body": [
+        "The window has to hold the <b>whole request and the reply</b>:",
+        {
+          "ul": [
+            "<b>System prompt and tool definitions</b>: sent every turn. Each tool's description and parameters cost tokens, so dozens of tools can take thousands.",
+            "<b>Conversation history</b>: every earlier message and reply.",
+            "<b>Documents and tool results</b>: files, search results, command output. Often the biggest part, and the easiest to let grow.",
+            "<b>Images</b>: for Claude, roughly width × height ÷ 750 tokens, so a 1,000 × 1,000 screenshot is about 1,300 tokens.",
+            "<b>The reply</b>: it comes out of the same window. Set a maximum output length (<code>max_tokens</code>) and leave room for it."
+          ]
+        },
+        "<mark>Count before you send: tokenizers and token-counting APIs tell you how big a request is, so you can trim it before it fails.</mark>",
+        "At the limit, the API rejects the request, or the app has to cut something. Give each part a budget, such as a cap on tool output length, so one huge result can't crowd out everything else."
+      ],
+      "figure": {
+        "src": "images/context-budget-light.svg",
+        "darkSrc": "images/context-budget-dark.svg",
+        "alt": "A 200,000-token context window, illustrative, split into what fills it: system prompt and tool definitions, about 12K tokens; conversation history, about 60K; documents and tool results, about 90K, the biggest part; images, about 8K; and about 16K reserved for the reply, with the rest free. Three tips: count before you send, using tokenizers and token-counting APIs; reserve room for the reply by setting max_tokens, since output shares the window; and budget each part, for example capping tool output so one result cannot crowd out the rest. At the limit, the API rejects the request, or the app must cut something.",
+        "width": 1200,
+        "height": 440,
+        "caption": "One window, shared by everything, including the reply."
+      }
+    },
+    {
+      "title": "Bigger isn't always better",
+      "summary": "A longer context costs more, answers more slowly, and is often used less well. Put in what the task needs, not everything you have.",
+      "body": [
+        {
+          "ul": [
+            "<b>Cost</b>: every turn pays for all of its input again. Prompt caching makes the repeated part cheaper (see <i>Prompt caching in Claude Code</i>), but it still takes up room.",
+            "<b>Speed</b>: prefill grows with the prompt, so the time to first token rises, and a long context slows every decode step.",
+            "<b>Quality</b>: models use the start and end of a long context best (lost in the middle), and accuracy tends to drop as the window fills with loosely related text, sometimes called context rot."
+          ]
+        },
+        "<mark>More context is not more understanding: irrelevant text competes for the model's attention.</mark>",
+        {
+          "h": "Placing things well"
+        },
+        {
+          "ul": [
+            "Put long documents near the top and your question or instructions at the end; Anthropic reports this can noticeably improve answers on long, multi-document inputs.",
+            "Label documents clearly, for example with tags and titles, so the model can tell them apart and refer to them.",
+            "Simple needle-in-a-haystack tests, finding one planted sentence, are easy for modern models. Tasks that combine facts spread across a long text are much harder, so test with your own."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/context-bigger-light.svg",
+        "darkSrc": "images/context-bigger-dark.svg",
+        "alt": "Bigger is not always better, in three illustrative panels. Cost: the input is re-sent every turn and grows, with the cached part cheaper but still there. Speed: a longer prompt means a longer wait for the first token. Quality: accuracy tends to drop as the context fills with loosely related text.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Cost, speed and quality all get worse as the context grows. The curves are illustrative."
+      }
+    },
+    {
+      "title": "Managing a long conversation",
+      "summary": "When a conversation outgrows the window, something has to go. Each strategy trades memory for space in a different way.",
+      "body": [
+        {
+          "ul": [
+            "<b>Trim</b>: drop the oldest turns (a sliding window). Simple, but the model forgets them completely.",
+            "<b>Summarise</b>: replace old turns with a short summary (compaction). Keeps the gist, loses detail, and changes the start of the conversation, so the prompt cache is rebuilt.",
+            "<b>Clear old tool results</b>: keep the note that a tool ran, but drop its bulky output once it's been used.",
+            "<b>Retrieve</b>: keep facts outside the window, in files, notes or a search index, and bring back only what's relevant (see <i>Retrieval-augmented generation</i>).",
+            "<b>Split the work</b>: hand a subtask to a subagent with its own fresh window, and keep only its short answer."
+          ]
+        },
+        "<mark>Treat the context as a budget: keep what the next step needs, and store or summarise the rest.</mark>",
+        "Choosing what goes into the window, and when, is called context engineering. It gets its own chapter in the AI agents section."
+      ],
+      "figure": {
+        "src": "images/context-manage-light.svg",
+        "darkSrc": "images/context-manage-dark.svg",
+        "alt": "Five ways to manage a long conversation, each with a cost. Trim: drop the oldest turns, which the model then forgets fully. Summarise: replace old turns with a summary, which loses detail and rebuilds the prompt cache. Clear tool results: keep the note that a tool ran but empty its output, which is cheap and safe. Retrieve: store facts outside the window and bring back what is relevant, only as good as the search. Split the work: give a subtask to a subagent with its own window, at the cost of extra calls. Treat the context as a budget: keep what the next step needs; store or summarise the rest.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Five ways to make room, each giving up something different."
+      }
+    }
+  ]
+}

@@ -281,7 +281,11 @@
           }
         },
         {
-          "name": "Token budgets"
+          "name": "Token budgets",
+          "goto": {
+            "chapter": "context-window",
+            "slide": 2
+          }
         },
         {
           "name": "Streaming responses"
@@ -355,7 +359,11 @@
           }
         },
         {
-          "name": "Context window management"
+          "name": "Context window management",
+          "goto": {
+            "chapter": "context-window",
+            "slide": 4
+          }
         },
         {
           "name": "Cost optimization"
@@ -427,7 +435,11 @@
           "name": "Context engineering"
         },
         {
-          "name": "Context compaction"
+          "name": "Context compaction",
+          "goto": {
+            "chapter": "context-window",
+            "slide": 4
+          }
         },
         {
           "name": "Stop conditions"
