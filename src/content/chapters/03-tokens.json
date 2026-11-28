@@ -849,6 +849,15 @@
         {
           "note": "English averages about 0.75 words per token. Many other languages need more tokens to say the same thing, so the same message can cost more.",
           "kind": "dev"
+        },
+        {
+          "more": "Why are output tokens dearer?",
+          "text": "Because the GPU reads the whole input at once, but writes output one token at a time.",
+          "goto": {
+            "chapter": "serving",
+            "slide": 5
+          },
+          "link": "Why output tokens cost more"
         }
       ],
       "viz": [

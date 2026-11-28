@@ -308,7 +308,7 @@
           "name": "Inference serving with vLLM",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 6
           }
         },
         {
@@ -751,17 +751,24 @@
           }
         },
         {
-          "name": "Cold starts and autoscaling",
+          "name": "Input vs output token cost",
           "goto": {
             "chapter": "serving",
             "slide": 5
           }
         },
         {
+          "name": "Cold starts and autoscaling",
+          "goto": {
+            "chapter": "serving",
+            "slide": 6
+          }
+        },
+        {
           "name": "Serving many LoRA adapters",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 6
           }
         },
         {

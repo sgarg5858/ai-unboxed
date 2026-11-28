@@ -1086,6 +1086,36 @@
         "height": 440,
         "caption": "A base model completes the pattern it sees. An assistant answers the person."
       }
+    },
+    {
+      "title": "How a model learns the chat format",
+      "summary": "Chat markers start as blank tokens. Post-training gives them meaning, by training on example chats where only the assistant's words count.",
+      "body": [
+        "A chat reaches the model as one line of tokens, with special markers around each speaker (see <i>Tokens</i>). The model isn't born knowing what they mean. Open models like Meta's Llama 3 publish how they teach it; closed labs don't publish theirs, but are believed to work in a similar way.",
+        {
+          "ul": [
+            "<b>New tokens</b>: each marker is a token of its own. Llama 3 uses <code>&lt;|begin_of_text|&gt;</code>, <code>&lt;|start_header_id|&gt;</code> and <code>&lt;|end_header_id|&gt;</code> around the speaker's name, and <code>&lt;|eot_id|&gt;</code> to end a turn. Each gets an embedding row that starts out meaningless.",
+            "<b>Pretraining barely uses them</b>: it's mostly plain text, so the base model can continue text but doesn't know who is speaking.",
+            "<b>Post-training teaches them</b>: example chats are laid out in the exact template, and trained with the usual next-token loss, counted <b>only on the assistant's tokens</b>. The system prompt and user's words are there to read, never to write."
+          ]
+        },
+        "<mark>Because only the assistant's tokens are trained, the model learns to write after the assistant marker, and to stop with the end-of-turn token.</mark>",
+        {
+          "ul": [
+            "<b>Order of authority</b>: labs build chats where instructions clash, such as a system prompt against a user or a web page inside a tool result, and train the model to follow the higher-ranked role (see <i>Assistant architecture</i>). OpenAI's Instruction Hierarchy paper trained exactly this.",
+            "<b>Same format everywhere</b>: preference tuning, reinforcement learning and tool use all use the same template, with markers for tool calls and results too. That's why the wrong template makes a model noticeably worse.",
+            "<b>A guard outside the model</b>: only the serving code creates special tokens. If a user types a marker's text, it becomes ordinary characters, so nobody can pose as the system."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/chat-format-training-light.svg",
+        "darkSrc": "images/chat-format-training-dark.svg",
+        "alt": "How a model learns the chat format. One training example in Llama 3 style: start-header, system, end-header, the system text \"Be brief.\", end of turn; then the user header and \"Hi!\", end of turn; then the assistant header and \"Hello!\", end of turn. Under the assistant line, the loss row shows that only the assistant's tokens, including the final end-of-turn token, are trained, so the model learns when to speak and when to stop. Below, the stages: pretraining on plain text, where markers are rarely seen; supervised fine-tuning on example chats with the loss on the assistant only; training on clashing instructions to follow the higher-ranked role; and preference tuning, reinforcement learning and tool use with the same template throughout. A serving guard turns markers that users type into plain characters.",
+        "width": 1200,
+        "height": 400,
+        "caption": "The loss counts only the assistant's tokens, including the end-of-turn marker."
+      }
     }
   ]
 }

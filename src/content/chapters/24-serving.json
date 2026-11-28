@@ -114,10 +114,10 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Serving 3 · Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [4, 5],
+      "slides": [4, 6],
       "at": {
         "4": 0,
-        "5": 139
+        "6": 139
       },
       "marks": [
         {
@@ -354,6 +354,41 @@
         "width": 1200,
         "height": 520,
         "caption": "What users feel, and what the bill depends on."
+      }
+    },
+    {
+      "title": "Why output tokens cost more",
+      "summary": "Providers charge several times more per output token than per input token, because the GPU produces output far more slowly.",
+      "body": [
+        "API prices usually charge <b>several times more</b> for each output token than for each input token, often 3 to 5 times. The reason is how fast a GPU can produce each kind.",
+        {
+          "ul": [
+            "<b>Input runs in parallel.</b> Prefill handles the whole prompt in one pass: each tile of weights does work for every prompt token at once, so the cores stay busy. For Llama 3 8B on an H100, the upper limit is about 60,000 input tokens a second.",
+            "<b>Output runs one at a time.</b> Each new token needs its own pass, which reads all the weights and the KV cache. For one person, that's at most about 200 tokens a second.",
+            "<b>Batching narrows the gap.</b> 64 people decoding together get about 64 tokens per ~5 ms step, roughly 11,000 tokens a second. Still several times slower than prefill, and batches can't grow forever, because every person's KV cache needs memory.",
+            "<b>Output also holds memory longer.</b> A reply keeps its place in the batch, and its cache, for every token it writes."
+          ]
+        },
+        "<mark>Input is cheap because the GPU reads it all at once; output is expensive because it's written one token at a time.</mark>",
+        "<b>Cached input</b> is cheaper still: with prompt caching, even the prefill work is skipped (see <i>Prompt caching in Claude Code</i>).",
+        {
+          "h": "What this means for you"
+        },
+        {
+          "ul": [
+            "Put context, documents and examples in the input; it's the cheap side.",
+            "Ask for concise output when you can.",
+            "Thinking tokens from reasoning models are billed as output (see <i>Tokens</i>)."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/serving-io-cost-light.svg",
+        "darkSrc": "images/serving-io-cost-dark.svg",
+        "alt": "Why output tokens cost more. Left, rough upper limits for Llama 3 8B on one H100: reading input in prefill reaches about 60,000 tokens a second; writing output for 64 people batched together reaches about 11,000 tokens a second; writing output for one person reaches about 200 tokens a second. Real numbers are lower; the gap is the point. Right, so the price differs: per token, output is often 3 to 5 times the price of input, and cached input is cheaper still, because input is read all at once while output is written one token at a time.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Rough upper limits for Llama 3 8B on one H100; real numbers are lower, but the gap is the point."
       }
     },
     {
