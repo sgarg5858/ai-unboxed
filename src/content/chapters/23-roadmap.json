@@ -12,7 +12,7 @@
           "ul": [
             "<b>LLM concepts</b>: how the model reads, thinks and writes.",
             "<b>RAG</b>: letting a model look things up.",
-            "<b>AI system design</b>: serving models quickly and cheaply.",
+            "<b>AI system design</b>: the product engineering around the model: routing, caching, fallbacks, limits and cost.",
             "<b>AI agents</b>: models that use tools and act in steps.",
             "<b>Evals</b>: measuring whether it actually works.",
             "<b>AI security</b>: attacks, and how to defend against them.",
@@ -69,7 +69,7 @@
       "summary": "Running models in production: speed, cost, reliability and serving many users at once.",
       "body": [
         "A model on its own is not a product. This area covers the engineering around it: which model handles each request, what happens when one fails, how answers stream back quickly, and how to keep the bill under control.",
-        "Caching and the KV cache are covered in Output & inference. Most of this area is still to come."
+        "The serving side is covered in <i>How an LLM runs</i> and <i>Serving LLMs in production</i>: time to first token, batching, speculative decoding, inference engines and GPU vs API cost. Still to come is the product side: routing between models, fallbacks, semantic caching, streaming, rate limits and multi-tenant design."
       ],
       "viz": [
         {
@@ -103,7 +103,7 @@
       "summary": "How to measure whether an AI system gives good answers, and catch it when it gets worse.",
       "body": [
         "You can't improve what you can't measure. Evals are tests for AI systems: a set of questions, a way to score the answers, and monitoring once real users arrive.",
-        "The RAG testing slide already covers test sets, faithfulness, answer relevance and LLM judges. Most of this area is coming in the Evals section."
+        "The RAG testing slide covers test sets, faithfulness, answer relevance and LLM judges, and <i>Serving LLMs in production</i> covers P95 latency. Most of this area is coming in the Evals section."
       ],
       "viz": [
         {

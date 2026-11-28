@@ -510,7 +510,11 @@
           "name": "OpenTelemetry for LLMs"
         },
         {
-          "name": "P95 latency"
+          "name": "P95 latency",
+          "goto": {
+            "chapter": "serving",
+            "slide": 4
+          }
         },
         {
           "name": "Cost per request"

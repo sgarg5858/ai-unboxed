@@ -2,6 +2,167 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "serving",
   "name": "Serving LLMs in production",
+  "videos": [
+    {
+      "src": "videos/serving/fit_and_split.mp4",
+      "title": "Serving 1 · Will it fit, and when one GPU isn't enough",
+      "description": "Adding up weights, KV cache and working space; quantization; choosing a GPU; tensor parallelism over NVLink, splitting by layers between servers, mixture of experts and racks.",
+      "slides": [1, 2],
+      "at": {
+        "1": 0,
+        "2": 144
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Two questions"
+        },
+        {
+          "at": 15,
+          "label": "The memory budget"
+        },
+        {
+          "at": 30,
+          "label": "The weights"
+        },
+        {
+          "at": 64,
+          "label": "Add the KV cache"
+        },
+        {
+          "at": 83,
+          "label": "Quantization"
+        },
+        {
+          "at": 118,
+          "label": "Choosing a GPU"
+        },
+        {
+          "at": 144,
+          "label": "Tensor parallelism"
+        },
+        {
+          "at": 180,
+          "label": "More GPUs, faster decode"
+        },
+        {
+          "at": 199,
+          "label": "Between servers"
+        },
+        {
+          "at": 226,
+          "label": "Mixture of experts"
+        },
+        {
+          "at": 252,
+          "label": "Racks"
+        },
+        {
+          "at": 277,
+          "label": "Summary"
+        }
+      ]
+    },
+    {
+      "src": "videos/serving/decode_faster.mp4",
+      "title": "Serving 2 · Making decode faster",
+      "description": "Speculative decoding (guess, then check), FlashAttention working in on-chip tiles, chunked prefill, and running prefill and decode on separate GPUs.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Three tricks"
+        },
+        {
+          "at": 17,
+          "label": "Speculative decoding: the key fact"
+        },
+        {
+          "at": 36,
+          "label": "Guess, then check"
+        },
+        {
+          "at": 62,
+          "label": "Same answer, faster"
+        },
+        {
+          "at": 81,
+          "label": "FlashAttention: the problem"
+        },
+        {
+          "at": 110,
+          "label": "FlashAttention: tiles"
+        },
+        {
+          "at": 142,
+          "label": "Chunked prefill"
+        },
+        {
+          "at": 170,
+          "label": "Separate prefill and decode GPUs"
+        },
+        {
+          "at": 189,
+          "label": "Summary"
+        }
+      ]
+    },
+    {
+      "src": "videos/serving/measure_and_run.mp4",
+      "title": "Serving 3 · Measuring, paying and running it",
+      "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
+      "slides": [4, 5],
+      "at": {
+        "4": 0,
+        "5": 139
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Three questions"
+        },
+        {
+          "at": 13,
+          "label": "What users feel"
+        },
+        {
+          "at": 45,
+          "label": "Throughput"
+        },
+        {
+          "at": 59,
+          "label": "Percentiles, not averages"
+        },
+        {
+          "at": 83,
+          "label": "What it costs"
+        },
+        {
+          "at": 120,
+          "label": "Idle GPUs cost the same"
+        },
+        {
+          "at": 139,
+          "label": "Inference engines"
+        },
+        {
+          "at": 168,
+          "label": "How a request travels"
+        },
+        {
+          "at": 188,
+          "label": "Everyday operations"
+        },
+        {
+          "at": 222,
+          "label": "Summary"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
       "title": "Will it fit? Sizing a deployment",
