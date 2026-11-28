@@ -273,6 +273,53 @@
           "label": "Same loop, whole data centre"
         }
       ]
+    },
+    {
+      "src": "videos/training/chat_format_training.mp4",
+      "title": "Training 6 · How a model learns the chat format",
+      "description": "How chat markers become tokens, why pretraining leaves them blank, how masked example chats teach them, how roles get an order of authority, and the serving guard.",
+      "slides": [14, 14],
+      "at": {
+        "14": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Markers in a chat"
+        },
+        {
+          "at": 22,
+          "label": "The markers become tokens"
+        },
+        {
+          "at": 51,
+          "label": "Pretraining barely uses them"
+        },
+        {
+          "at": 67,
+          "label": "Masked example chats"
+        },
+        {
+          "at": 103,
+          "label": "What the model learns"
+        },
+        {
+          "at": 121,
+          "label": "An order of authority"
+        },
+        {
+          "at": 147,
+          "label": "The same format everywhere"
+        },
+        {
+          "at": 167,
+          "label": "A guard outside the model"
+        },
+        {
+          "at": 186,
+          "label": "Summary"
+        }
+      ]
     }
   ],
   "slides": [
