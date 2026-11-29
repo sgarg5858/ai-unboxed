@@ -607,7 +607,11 @@
           }
         },
         {
-          "name": "Tool sandboxing"
+          "name": "Tool sandboxing",
+          "goto": {
+            "chapter": "security",
+            "slide": 1
+          }
         },
         {
           "name": "Secrets management"
@@ -616,7 +620,11 @@
           "name": "API key rotation"
         },
         {
-          "name": "Authorization for agents"
+          "name": "Authorization for agents",
+          "goto": {
+            "chapter": "security",
+            "slide": 1
+          }
         },
         {
           "name": "Human approval for actions",
@@ -657,6 +665,13 @@
           "goto": {
             "chapter": "assistant",
             "slide": 12
+          }
+        },
+        {
+          "name": "Agent security platforms",
+          "goto": {
+            "chapter": "security",
+            "slide": 1
           }
         }
       ]

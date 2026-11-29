@@ -207,7 +207,6 @@ export const SECTIONS: readonly SectionContent[] = [
         id: 'security',
         name: 'AI security: attacks and defences',
         load: () => json(import('./chapters/19-ai-security.json')),
-        soon: true,
       },
     ],
   },

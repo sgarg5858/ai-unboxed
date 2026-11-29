@@ -120,7 +120,7 @@
       "summary": "How AI systems that read untrusted text and use tools get attacked, and how to defend them.",
       "body": [
         "Once a model reads untrusted text and can use tools, attackers can talk to it too.",
-        "Prompt injection, jailbreaks, safety classifiers and red-teaming are covered in Assistant architecture, and RAG permissions and poisoning in Retrieval-augmented generation. The engineering side (secrets, sandboxes, audit logs) is coming in the AI security section."
+        "Prompt injection, jailbreaks, safety classifiers and red-teaming are covered in Assistant architecture, and RAG permissions and poisoning in Retrieval-augmented generation. The AI security section's video covers how agents go rogue and the layers of agent security, from identity to sandboxes. Still to come: OWASP, PII, secrets, key rotation, MCP server trust and audit logging."
       ],
       "viz": [
         {

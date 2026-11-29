@@ -2,9 +2,97 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "security",
   "name": "AI security: attacks and defences",
+  "videos": [
+    {
+      "src": "videos/security/agents_go_rogue.mp4",
+      "title": "When AI agents go rogue, and how to secure them",
+      "description": "Real incidents (Replit, PocketOS, OpenAI), prompt injection in the wild, the causes they share, and six layers of agent security with who covers each.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Bad answers vs bad actions"
+        },
+        {
+          "at": 20,
+          "label": "Why agents are different"
+        },
+        {
+          "at": 50,
+          "label": "Replit, July 2025"
+        },
+        {
+          "at": 68,
+          "label": "PocketOS, April 2026"
+        },
+        {
+          "at": 102,
+          "label": "OpenAI, September 2026"
+        },
+        {
+          "at": 135,
+          "label": "Traps on the open web"
+        },
+        {
+          "at": 153,
+          "label": "The same causes repeat"
+        },
+        {
+          "at": 171,
+          "label": "Security comes in layers"
+        },
+        {
+          "at": 184,
+          "label": "1 · Identity (Okta)"
+        },
+        {
+          "at": 220,
+          "label": "2 · What agents load (JFrog)"
+        },
+        {
+          "at": 243,
+          "label": "3 · Gateways and firewalls (Cloudflare)"
+        },
+        {
+          "at": 275,
+          "label": "4 · Watching agents run (CrowdStrike, SentinelOne)"
+        },
+        {
+          "at": 313,
+          "label": "5 · Testing before launch"
+        },
+        {
+          "at": 329,
+          "label": "6 · Built into the agents (Anthropic, OpenAI)"
+        },
+        {
+          "at": 371,
+          "label": "Who covers what"
+        },
+        {
+          "at": 394,
+          "label": "The basics"
+        },
+        {
+          "at": 427,
+          "label": "Summary"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: AI security",
+      "title": "When AI agents go rogue, and how to secure them",
+      "summary": "A video lesson: real incidents of agents misbehaving, why they happen, and the layers of protection from security companies and the AI labs.",
+      "body": [
+        "Watch the video: it covers real cases from Replit, PocketOS and OpenAI, prompt injection in the wild, and six layers of agent security, from identity (Okta) and safe tools (JFrog) to gateways (Cloudflare), runtime protection (CrowdStrike, SentinelOne, Palo Alto Networks) and the safeguards Anthropic and OpenAI build in."
+      ]
+    },
+    {
+      "title": "Still to come in AI security",
       "summary": "How AI systems that read untrusted text and use tools get attacked, and how to defend them. This chapter is on its way.",
       "body": [
         "Once a model reads untrusted text and can use tools, attackers can talk to it too. This chapter covers how AI systems get attacked, and how to defend them.",
