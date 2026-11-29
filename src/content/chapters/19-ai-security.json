@@ -85,11 +85,82 @@
   ],
   "slides": [
     {
-      "title": "When AI agents go rogue, and how to secure them",
-      "summary": "A video lesson: real incidents of agents misbehaving, why they happen, and the layers of protection from security companies and the AI labs.",
+      "title": "Agent security, layer by layer",
+      "summary": "No single product secures an agent. Six layers each stop a different kind of failure, and different companies specialise in each.",
       "body": [
-        "Watch the video: it covers real cases from Replit, PocketOS and OpenAI, prompt injection in the wild, and six layers of agent security, from identity (Okta) and safe tools (JFrog) to gateways (Cloudflare), runtime protection (CrowdStrike, SentinelOne, Palo Alto Networks) and the safeguards Anthropic and OpenAI build in."
-      ]
+        "The failures in the video share a few causes: credentials with too much access, untrusted tools or text, no checkpoint on traffic, nobody watching at run time, no testing, and agents with no limits of their own. Each layer below closes one of those gaps.",
+        {
+          "h": "1 · Identity: who the agent is, and what it may touch"
+        },
+        "Each agent gets its <b>own identity</b>, not a human's login or a shared token, with short-lived credentials limited to the current task, which can be revoked at once.",
+        {
+          "ul": [
+            "<b>Okta</b>: registers each agent; its <b>Agent Gateway</b> checks what the agent may connect to and do on every action; <b>Cross App Access</b> is an open OAuth extension for agents signing in across apps.",
+            "<b>CrowdStrike</b>: its <b>Agentic Identity Provider</b> issues tokens scoped to a task and a time window, and revokes access when an agent misuses it.",
+            "<b>Palo Alto Networks</b>: <b>Agent Identity Security</b> gives each agent a unique ID and OAuth 2.1 credentials, with privileged access from Idira (formerly CyberArk)."
+          ]
+        },
+        {
+          "h": "2 · What agents load: tools and skills"
+        },
+        "Agents pick up tools from MCP servers and skills from the internet; a malicious one is a way in.",
+        {
+          "ul": [
+            "<b>JFrog</b>: its <b>MCP Registry</b> keeps a vetted list of MCP servers, blocks malicious or non-compliant ones, and sets permissions per tool; its <b>skills registry</b> scans, verifies and signs skills before agents use them."
+          ]
+        },
+        {
+          "h": "3 · Gateways and firewalls: one checkpoint for traffic"
+        },
+        "All traffic between agents, models and tools passes one point where rules are applied.",
+        {
+          "ul": [
+            "<b>Cloudflare</b>: <b>Gateway</b> recognises MCP traffic and can allow, block or isolate it; <b>MCP Server Portals</b> give agents one approved front door to tools; <b>Firewall for AI</b> inspects prompts and blocks injection attempts and sensitive data.",
+            "<b>Palo Alto Networks</b> runs an AI gateway (from its Portkey acquisition); <b>Okta</b>'s Agent Gateway does the same for identity checks."
+          ]
+        },
+        {
+          "h": "4 · Watching agents run"
+        },
+        "Monitoring on the device or in the cloud, where the agent actually acts, that can stop it mid-task.",
+        {
+          "ul": [
+            "<b>CrowdStrike</b>: <b>Falcon Guardian</b> runs on the endpoint, blocks unapproved agents and cuts off an agent's access when it misuses it; it's built into Anthropic's Claude Cowork.",
+            "<b>SentinelOne</b>: <b>agentic detection and response</b> (built on Prompt Security) finds the agents in a company, enforces what they may do, and stops harmful actions as they happen.",
+            "<b>Palo Alto Networks</b>: Prisma AIRS runtime protection for coding agents on laptops."
+          ]
+        },
+        {
+          "h": "5 · Testing before launch"
+        },
+        {
+          "ul": [
+            "<b>Palo Alto Networks</b> and <b>SentinelOne</b> red-team agents: injection attempts, multi-turn tricks, and checks for whether harmless tools can be chained into harmful actions. Palo Alto also scans an agent's design for weak spots."
+          ]
+        },
+        {
+          "h": "6 · Built into the agents"
+        },
+        {
+          "ul": [
+            "<b>Anthropic</b>: Claude Code runs in a <b>sandbox</b>; its auto mode adds a classifier that checks tool results for injected instructions and checks each action against what you asked. A layer, not a replacement for the sandbox.",
+            "<b>OpenAI</b>: Codex runs commands in a sandbox by default, keeps network access off unless allowed, only edits your project, and asks before risky actions. <b>Aardvark</b> is an agent that hunts for security holes in code."
+          ]
+        },
+        "<mark>A strong setup uses several layers: identity limits what an agent can reach, gateways and runtime tools catch what slips through, and a human approves anything destructive.</mark>",
+        {
+          "more": "A note on sources",
+          "text": "Product details come from the companies' own 2026 announcements and documentation, and some features are in preview or early access. Check current availability before you rely on one."
+        }
+      ],
+      "figure": {
+        "src": "images/agent-security-layers-light.svg",
+        "darkSrc": "images/agent-security-layers-dark.svg",
+        "alt": "Agent security in six layers. 1, identity: each agent gets its own short-lived, task-scoped credentials, stopping over-privileged tokens; covered by Okta, CrowdStrike and Palo Alto Networks. 2, what agents load: vetted, signed tools and skills, stopping malicious MCP servers and skills; covered by JFrog. 3, gateways and firewalls: one checkpoint for all agent traffic, stopping unapproved tools and injected prompts; covered by Cloudflare, Palo Alto Networks and Okta. 4, watching agents run: monitoring that can stop an agent mid-task, stopping harmful actions as they happen; covered by CrowdStrike, SentinelOne and Palo Alto Networks. 5, testing before launch: attacking the agent on purpose to find weak spots before release; covered by Palo Alto Networks and SentinelOne. 6, built into the agents: sandboxes, approvals and injection checks, stopping escapes and unasked-for actions; covered by Anthropic and OpenAI. A strong setup uses several layers, plus a human approving anything destructive.",
+        "width": 1200,
+        "height": 560,
+        "caption": "Six layers, what each one stops, and who covers it."
+      }
     },
     {
       "title": "Still to come in AI security",
