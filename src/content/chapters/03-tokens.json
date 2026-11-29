@@ -790,7 +790,7 @@
         "<mark>Every model has a <b>context window</b>: the most tokens it can handle in one request. Everything has to fit inside it: the system prompt, the whole chat so far, any documents you attach, and the reply it's writing.</mark>",
         {
           "ul": [
-            "<b>Sizes have grown fast.</b> GPT-2 (2019) could handle 1,024 tokens. Many models today take 128,000, and some over 1,000,000.",
+            "<b>Sizes have grown fast.</b> GPT-2 (2019) could handle 1,024 tokens. Many models today take 128,000, and some over 1M (a million).",
             "<b>Roughly:</b> 1,000 tokens is about 750 English words, so 128,000 tokens is about a 300-page book.",
             "<b>The reply counts too.</b> The tokens the model writes come out of the same window, and there's usually a separate cap on how long one reply can be."
           ]
