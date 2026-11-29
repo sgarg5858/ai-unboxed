@@ -208,15 +208,6 @@
           "kind": "key"
         }
       ],
-      "code": [
-        "def train_bpe(words, vocab_size):",
-        "    merges = []",
-        "    while len(vocab) < vocab_size:",
-        "        pair = most_frequent_pair(words)   # e.g. ('e','s')",
-        "        words = merge(words, pair)         # 'e','s' -> 'es'",
-        "        merges.append(pair)",
-        "    return merges"
-      ],
       "viz": [
         {
           "type": "stepper",

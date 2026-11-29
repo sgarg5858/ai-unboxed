@@ -255,9 +255,9 @@
           "label": "How long is the cache kept?"
         }
       ],
-      "slides": [9, 9],
+      "slides": [10, 10],
       "at": {
-        "9": 0
+        "10": 0
       }
     }
   ],
@@ -621,6 +621,89 @@
           "name": "attention-cost"
         }
       ]
+    },
+    {
+      "title": "More tokens, slower answers",
+      "summary": "Reading a prompt takes attention work that grows with the square of its length. Writing each new token takes work that grows with the length so far.",
+      "body": [
+        "Call the number of tokens <b>n</b>. The previous slide showed that every token checks every token before it. Here is what that means for speed.",
+        {
+          "h": "Reading your prompt: grows with n²"
+        },
+        "The model reads the whole prompt in one go. Each of the n tokens checks the tokens before it, so the work is about n × n, written <b>n²</b>. <mark>10 times more tokens means about 100 times more attention work.</mark> You feel this as a longer wait before the first word appears.",
+        {
+          "h": "Writing each new token: grows with n"
+        },
+        "The answer is written one token at a time. The model doesn't redo the whole grid: it keeps every earlier token's name tag and backpack in the <b>KV cache</b> (see <i>Output & inference</i>), so only the new token asks its question, once against each of the n tokens before it.",
+        "So each new token costs a bit more than the last. It also has to read the whole KV cache from GPU memory every step, and that grows with n too. <mark>At 100,000 tokens, each new token does about 100 times the attention work it did at 1,000.</mark>",
+        {
+          "more": "Is attention always the slow part?",
+          "text": "No. The rest of the model (the weight tables and the MLP) does the same work for every token, so it grows only in step with n. For short texts that is most of the work. Attention's n² overtakes it once texts get long: for a model whose vectors have 4,096 numbers, at roughly 25,000 to 50,000 tokens."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "Tokens (n)",
+              "cells": [
+                {
+                  "text": "Reading the prompt (n²)"
+                },
+                {
+                  "text": "Each new token (n)"
+                }
+              ]
+            },
+            {
+              "head": "1,000",
+              "cells": [
+                {
+                  "text": "1×"
+                },
+                {
+                  "text": "1×"
+                }
+              ]
+            },
+            {
+              "head": "10,000",
+              "cells": [
+                {
+                  "text": "100×"
+                },
+                {
+                  "text": "10×"
+                }
+              ]
+            },
+            {
+              "head": "100,000",
+              "cells": [
+                {
+                  "text": "10,000×"
+                },
+                {
+                  "text": "100×"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Attention work compared with a 1,000-token text."
+        }
+      ],
+      "figure": {
+        "src": "images/attention-cost-tokens-light.svg",
+        "darkSrc": "images/attention-cost-tokens-dark.svg",
+        "alt": "More tokens, slower answers. Left, reading the prompt grows with n squared: every token checks every token before it, so 4 tokens need 10 checks, 8 tokens need 36 and 16 tokens need 136, shown as triangles of squares that grow much faster than the token count; double the tokens gives about 4 times the work, 10 times the tokens about 100 times. Right, writing each new token grows with n: thanks to the KV cache only the new token checks the earlier ones, once, so 4 earlier tokens means 4 checks and 12 earlier tokens means 12 checks, 3 times the work; it also reads n tokens of KV cache from memory every step. Bottom: a long prompt slows you twice, a longer wait for the first word, then slower words after it.",
+        "width": 1200,
+        "height": 530,
+        "caption": "Reading grows with n²; each new token grows with n."
+      }
     },
     {
       "title": "Many layers, many heads, one KV cache each",

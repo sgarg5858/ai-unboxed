@@ -28,6 +28,13 @@
           }
         },
         {
+          "name": "Why attention slows with more tokens",
+          "goto": {
+            "chapter": "attention",
+            "slide": 9
+          }
+        },
+        {
           "name": "Context windows",
           "goto": {
             "chapter": "tokens",
