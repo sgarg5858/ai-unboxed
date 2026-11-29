@@ -87,6 +87,41 @@
           }
         },
         {
+          "name": "How reasoning models learn to think (reinforcement learning)",
+          "goto": {
+            "chapter": "reasoning",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Thinking budgets",
+          "goto": {
+            "chapter": "reasoning",
+            "slide": 4
+          }
+        },
+        {
+          "name": "When to use a reasoning model",
+          "goto": {
+            "chapter": "reasoning",
+            "slide": 5
+          }
+        },
+        {
+          "name": "Test-time compute",
+          "goto": {
+            "chapter": "reasoning",
+            "slide": 2
+          }
+        },
+        {
+          "name": "Prompting reasoning models",
+          "goto": {
+            "chapter": "reasoning",
+            "slide": 5
+          }
+        },
+        {
           "name": "Structured outputs"
         },
         {

@@ -125,6 +125,15 @@
         {
           "note": "This is called <b>reinforcement learning with verifiable rewards</b>. It works best where answers can be checked, which is why reasoning models got good at maths and code first.",
           "kind": "key"
+        },
+        {
+          "more": "GRPO, cold starts, reward hacking and distillation",
+          "text": [
+            "<b>GRPO</b> (group relative policy optimisation) scores each attempt against the other attempts at the same problem. One right answer among many wrong ones gets a big push; if every attempt is right, there's little to learn.",
+            "<b>Cold start:</b> DeepSeek's RL-only model, R1-Zero, thought in ways that were hard to read and mixed languages. For R1, they first trained it on a few thousand examples of clear, long thinking, then ran RL.",
+            "<b>No checkable answer?</b> For writing or advice, labs score answers with reward models or model-graded rubrics, which are easier to fool. Even test-based rewards can be gamed: a model may special-case the tests instead of fixing the code (<b>reward hacking</b>).",
+            "<b>Distillation:</b> a small model trained to copy a big reasoning model's thinking. For a 32-billion-parameter model, DeepSeek found this beat running RL on the small model directly."
+          ]
         }
       ],
       "viz": [
@@ -184,16 +193,17 @@
       "title": "Thinking budgets: more thought, more cost",
       "summary": "You can usually choose how much a reasoning model thinks. More thinking helps on hard problems, but costs time and money.",
       "body": [
-        "On hard problems, accuracy keeps improving as the model is allowed to think longer, though each extra step helps less than the one before. On easy questions, extra thinking adds almost nothing.",
+        "On hard problems, accuracy keeps improving as the model is allowed to think longer, though each extra step helps less than the one before. On easy questions, extra thinking adds almost nothing, and thinking far too long can even hurt.",
+        "Another way to spend more is in <b>parallel</b>: make several attempts and take the most common answer (a majority vote), or let a checker pick the best.",
         "Most APIs let you set how much it thinks:",
         {
           "ul": [
-            "<b>OpenAI:</b> a <code>reasoning_effort</code> setting (for example low, medium or high).",
-            "<b>Anthropic:</b> extended thinking with a <code>budget_tokens</code> limit.",
-            "<b>Google Gemini:</b> a thinking budget setting."
+            "<b>OpenAI:</b> a reasoning <code>effort</code> setting, from <code>none</code> or <code>minimal</code> up to <code>high</code> and beyond, depending on the model.",
+            "<b>Anthropic:</b> <b>adaptive thinking</b> with an <code>effort</code> level from <code>low</code> to <code>max</code>. The model decides per request whether to think, and how much. Older models used a fixed <code>budget_tokens</code> limit.",
+            "<b>Google Gemini:</b> a <code>thinking_level</code> from <code>minimal</code> to <code>high</code> (older models used a token budget)."
           ]
         },
-        "Thinking tokens are billed like output tokens, and the answer can't start until the thinking ends. <mark>A hard maths problem may deserve thousands of thinking tokens; \"What's the capital of France?\" deserves none.</mark> Try both on the right."
+        "Thinking tokens are billed like output tokens, even when you only see a summary, and they count towards the response's token limit: set it too low and the model can run out before it answers. The answer can't start until the thinking ends. <mark>A hard maths problem may deserve thousands of thinking tokens; \"What's the capital of France?\" deserves none.</mark> Try both on the right."
       ],
       "viz": [
         {
@@ -211,6 +221,15 @@
       "summary": "Use reasoning for problems with several steps. For simple questions it's slower and costs more, and it doesn't stop mistakes.",
       "body": [
         "Reasoning pays off when a problem needs several steps that build on each other, where one slip ruins the answer.",
+        {
+          "h": "Using them well"
+        },
+        {
+          "ul": [
+            "<b>Give goals, not steps.</b> State the goal, the constraints, the output format and how to check the result. You don't need \"think step by step\", and scripting every step can make results worse.",
+            "<b>In agents,</b> they think between tool calls. Send the thinking blocks back to the API unchanged with the tool results, or the model loses its reasoning."
+          ]
+        },
         {
           "h": "Limits"
         },
