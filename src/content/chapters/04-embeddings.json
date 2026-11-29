@@ -6,7 +6,7 @@
     {
       "src": "videos/embeddings/token_embeddings.mp4",
       "title": "Token embeddings",
-      "description": "How a token ID becomes a list of numbers: the embedding table, what the numbers represent, how they're learned, and why the width d is a design choice.",
+      "description": "How a token ID becomes a list of numbers: the embedding table, what the numbers represent, how they're learned, and why the width d is a design choice while the meaning of each number is learned.",
       "slides": [1, 4],
       "at": {
         "1": 0,
@@ -36,12 +36,61 @@
           "label": "Width d: chosen before training"
         },
         {
-          "at": 167,
+          "at": 168,
+          "label": "Size is chosen, meaning is learned"
+        },
+        {
+          "at": 194,
           "label": "The width of the whole model"
         },
         {
-          "at": 202,
+          "at": 228,
           "label": "Rounded for the hardware"
+        }
+      ]
+    },
+    {
+      "src": "videos/embeddings/comparing_meaning.mp4",
+      "title": "Comparing meaning",
+      "description": "Token vs sentence embeddings, cosine similarity with a worked example, what a high score doesn't tell you, and what embeddings are used for.",
+      "slides": [5, 7],
+      "at": {
+        "5": 21,
+        "6": 105,
+        "7": 229
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Comparing whole texts"
+        },
+        {
+          "at": 21,
+          "label": "Token vs sentence embeddings"
+        },
+        {
+          "at": 80,
+          "label": "Why not average the table's vectors?"
+        },
+        {
+          "at": 105,
+          "label": "Cosine similarity"
+        },
+        {
+          "at": 147,
+          "label": "The calculation"
+        },
+        {
+          "at": 184,
+          "label": "What a high score doesn't tell you"
+        },
+        {
+          "at": 229,
+          "label": "What embeddings are used for"
+        },
+        {
+          "at": 293,
+          "label": "In short"
         }
       ]
     },
@@ -92,6 +141,50 @@
         {
           "at": 245,
           "label": "Fast and slow pairs"
+        }
+      ]
+    },
+    {
+      "src": "videos/embeddings/bias_and_recap.mp4",
+      "title": "Bias in embeddings, and recap",
+      "description": "Where bias in embeddings comes from, where it shows up, how to test for it with a swap test, and a recap of the whole chapter.",
+      "slides": [12, 13],
+      "at": {
+        "12": 0,
+        "13": 159
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Learned from human text"
+        },
+        {
+          "at": 18,
+          "label": "Where bias comes from"
+        },
+        {
+          "at": 47,
+          "label": "A well-known example (2016)"
+        },
+        {
+          "at": 79,
+          "label": "Where it shows up"
+        },
+        {
+          "at": 94,
+          "label": "Test it: a swap test"
+        },
+        {
+          "at": 126,
+          "label": "How labs reduce it"
+        },
+        {
+          "at": 159,
+          "label": "Recap: embeddings in one picture"
+        },
+        {
+          "at": 205,
+          "label": "Next: Transformer architecture"
         }
       ]
     }
