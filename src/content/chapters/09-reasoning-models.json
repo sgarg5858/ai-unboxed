@@ -2,6 +2,151 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "reasoning",
   "name": "Reasoning models",
+  "videos": [
+    {
+      "src": "videos/reasoning/reasoning_thinking_before_answering.mp4",
+      "title": "Reasoning models 1 · Thinking before answering",
+      "description": "What a reasoning model is, the bat-and-ball puzzle, hidden and billed thinking, and three reasons thinking helps: more computing, a scratchpad, and a chance to check.",
+      "slides": [1, 2],
+      "at": {
+        "1": 0,
+        "2": 120
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Thinking before answering"
+        },
+        {
+          "at": 21,
+          "label": "A tricky question"
+        },
+        {
+          "at": 60,
+          "label": "What a reasoning model is"
+        },
+        {
+          "at": 106,
+          "label": "Hidden, but billed"
+        },
+        {
+          "at": 120,
+          "label": "More computing"
+        },
+        {
+          "at": 155,
+          "label": "A scratchpad"
+        },
+        {
+          "at": 180,
+          "label": "A chance to check"
+        },
+        {
+          "at": 196,
+          "label": "Where the idea came from"
+        },
+        {
+          "at": 224,
+          "label": "Summary"
+        }
+      ]
+    },
+    {
+      "src": "videos/reasoning/reasoning_how_they_learn.mp4",
+      "title": "Reasoning models 2 · How they learn to think",
+      "description": "Reinforcement learning with verifiable rewards, GRPO, what emerged in DeepSeek-R1, reward models and reward hacking, and distillation.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "No thinking to copy"
+        },
+        {
+          "at": 17,
+          "label": "The starting point"
+        },
+        {
+          "at": 35,
+          "label": "The RL loop"
+        },
+        {
+          "at": 82,
+          "label": "Verifiable rewards"
+        },
+        {
+          "at": 97,
+          "label": "GRPO"
+        },
+        {
+          "at": 126,
+          "label": "What emerges: DeepSeek-R1"
+        },
+        {
+          "at": 169,
+          "label": "Beyond checkable answers"
+        },
+        {
+          "at": 199,
+          "label": "Distillation"
+        },
+        {
+          "at": 226,
+          "label": "Summary"
+        }
+      ]
+    },
+    {
+      "src": "videos/reasoning/reasoning_using_them_well.mp4",
+      "title": "Reasoning models 3 · Using them well",
+      "description": "Thinking longer vs parallel attempts, effort settings at OpenAI, Anthropic and Google, what thinking costs, thinking between tool calls, prompting, when to use them, and their limits.",
+      "slides": [4, 5],
+      "at": {
+        "4": 0,
+        "5": 123
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The new dial"
+        },
+        {
+          "at": 17,
+          "label": "Two ways to spend more"
+        },
+        {
+          "at": 53,
+          "label": "Setting the effort"
+        },
+        {
+          "at": 90,
+          "label": "What thinking costs"
+        },
+        {
+          "at": 123,
+          "label": "Thinking between tool calls"
+        },
+        {
+          "at": 147,
+          "label": "Prompting them"
+        },
+        {
+          "at": 167,
+          "label": "When it's worth it"
+        },
+        {
+          "at": 193,
+          "label": "Limits"
+        },
+        {
+          "at": 231,
+          "label": "Summary"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
       "title": "Thinking before answering",
