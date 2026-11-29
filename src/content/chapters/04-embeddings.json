@@ -231,6 +231,7 @@
             "<b>Almost free to run.</b> It's a plain lookup, with no maths."
           ]
         },
+        "<mark>Every number in the table is a <b>parameter</b> (also called a <b>weight</b>): a value the model learns during training, not one anyone types in. The table is <code>V × d</code> of them: 50,257 × 768 ≈ 38.6 million in GPT-2 small.</mark>",
         {
           "note": "<code>\"I love Apple\"</code> → token IDs <code>[40, 3021, 8325]</code> → one row each:<br><code>40 → [0.12, 0.25, …]</code><br><code>3021 → [0.65, 0.10, …]</code><br><code>8325 → [−0.10, 0.90, …]</code><br>Real GPT-4 IDs; the numbers are illustrative.",
           "kind": "example"
@@ -308,14 +309,24 @@
           ]
         }
       ],
-      "figure": {
-        "src": "images/embedding-lookup-light.svg",
-        "darkSrc": "images/embedding-lookup-dark.svg",
-        "alt": "The token space-cat has ID 8415. The ID picks row 8415 of the embedding table, which has one row per vocabulary entry. That row is a list of numbers, the token's vector: 768 numbers in GPT-2 small, 12,288 in GPT-3. After training, similar words have similar rows: cat and kitten have nearly the same pattern of numbers, while carpet looks completely different. The numbers shown are illustrative.",
-        "width": 1200,
-        "height": 640,
-        "caption": "The ID picks a row; the row is the vector. After training, \"cat\" and \"kitten\" have nearly the same row, while \"carpet\" looks nothing like them."
-      }
+      "figure": [
+        {
+          "src": "images/embedding-lookup-light.svg",
+          "darkSrc": "images/embedding-lookup-dark.svg",
+          "alt": "The token space-cat has ID 8415. The ID picks row 8415 of the embedding table, which has one row per vocabulary entry. That row is a list of numbers, the token's vector: 768 numbers in GPT-2 small, 12,288 in GPT-3. After training, similar words have similar rows: cat and kitten have nearly the same pattern of numbers, while carpet looks completely different. The numbers shown are illustrative.",
+          "width": 1200,
+          "height": 640,
+          "caption": "The ID picks a row; the row is the vector. After training, \"cat\" and \"kitten\" have nearly the same row, while \"carpet\" looks nothing like them."
+        },
+        {
+          "src": "images/embedding-table-size-light.svg",
+          "darkSrc": "images/embedding-table-size-dark.svg",
+          "alt": "The embedding table drawn as a grid with rows 0 to 50,256. A brace across the top marks the d columns, the embedding dimension: 768 in GPT-2 small, chosen by the researchers. A brace down the side marks the V rows, the vocabulary size: one row per token, 50,257 in GPT-2, set by the tokenizer. One outlined row is one token's vector. A side table lists other models: GPT-2 small V 50,257 and d 768; GPT-3 V 50,257 and d 12,288; Llama 3 8B V 128,256 and d 4,096. At the bottom: table size is V times d, about 38.6 million parameters (weights) in GPT-2 small, all learned in training.",
+          "width": 1200,
+          "height": 580,
+          "caption": "Rows come from the tokenizer, columns are the researchers' choice. Every cell is a parameter learned in training."
+        }
+      ]
     },
     {
       "title": "Who picks the size of a vector?",
