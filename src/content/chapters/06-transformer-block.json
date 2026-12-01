@@ -237,7 +237,6 @@
           "h": "From parameters to memory"
         },
         "Each parameter is stored as a fixed-size number: 2 bytes in bf16 (the usual format), 1 byte at 8 bits, or half a byte in 4-bit <b>quantised</b> formats. <mark>A 7B model needs about 14 GB in bf16 but only about 3.5 GB at 4 bits.</mark> That's how quantisation lets big models run on a laptop.",
-        "Try the presets, then move the sliders.",
         {
           "note": "That's only the weights. Running the model also needs memory for the KV cache (see <i>Output & inference</i>), and training needs several times more for the extra numbers it keeps track of.",
           "kind": "warn"
@@ -247,12 +246,14 @@
         "params = sum(p.numel() for p in model.parameters())",
         "# 7B params * 2 bytes = ~14 GB just to load in bf16"
       ],
-      "viz": [
-        {
-          "type": "widget",
-          "name": "param-counter"
-        }
-      ]
+      "figure": {
+        "src": "images/layer-shapes-light.svg",
+        "darkSrc": "images/layer-shapes-dark.svg",
+        "alt": "One GPT-2 small layer from top to bottom, with the shape at every step; n is the number of tokens. Input x is n by 768. LayerNorm 1 (ln_1) has gamma and beta of 768 each and gives n by 768. Then, per head, 12 times: Q equals X times W_Q, K equals X times W_K and V equals X times W_V, each 768 by 64, giving n by 64. Scores equal Q times K transposed divided by the square root of 64: n by 64 times 64 by n gives n by n. Softmax of the scores times V: n by n times n by 64 gives n by 64. The 12 heads are concatenated: 12 times n by 64 gives n by 768. The output projection (c_proj), W_O, 768 by 768, gives n by 768. Residual add 1 adds the input x back: x plus attention, n by 768. LayerNorm 2 (ln_2), gamma and beta of 768 each, gives n by 768. Then, per token: MLP up (c_fc), W 768 by 3072 plus a bias, gives n by 3072; GELU has no weights and keeps n by 3072; MLP down (c_proj), W 3072 by 768 plus a bias, gives n by 768. Residual add 2 adds the stream back: x plus MLP, n by 768, passed to the next layer. Dashed lines show the two skip connections into the residual adds.",
+        "width": 1297,
+        "height": 2578,
+        "caption": "One GPT-2 small layer, step by step, with the shape at each step. The blue boxes hold the weights: attention's four 768 × 768 matrices (Q, K and V are 12 heads of 768 × 64 each) and the MLP's two 768 × 3072 matrices, which give the 12d² above."
+      }
     },
     {
       "title": "How 4-bit quantization works",
