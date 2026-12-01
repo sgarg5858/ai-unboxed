@@ -27,7 +27,7 @@
           "type": "widget",
           "name": "coming-soon",
           "props": {
-            "num": "04",
+            "num": "05",
             "title": "Tool calling",
             "orbit": ["Schema", "Call", "Run", "Result", "Answer"],
             "status": ["Calling the draft tool", "Parsing the JSON", "Drafting slides"],

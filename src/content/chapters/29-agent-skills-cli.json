@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "agent-skills-cli",
+  "name": "Agent skills and the CLI",
+  "slides": [
+    {
+      "title": "Coming soon: Agent skills and the CLI",
+      "summary": "Skills package a workflow as instructions and scripts the agent loads only when it needs them. This chapter is on its way.",
+      "body": [
+        "A <b>skill</b> is a folder with a SKILL.md file of instructions, and often scripts, that teaches the agent a workflow. Only its short description sits in the context until it's used.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "What a skill is: SKILL.md plus scripts",
+            "Why skills cost almost no context until they're used",
+            "Web skills: letting the agent work in a browser",
+            "Skills, MCP or a plain command-line tool: which to use",
+            "Working effectively from the terminal"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Agent skills and the CLI",
+            "orbit": ["SKILL.md", "Scripts", "Web skills", "CLI", "MCP"],
+            "status": ["Writing a SKILL.md", "Drafting slides", "Testing a web skill"],
+            "progress": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}

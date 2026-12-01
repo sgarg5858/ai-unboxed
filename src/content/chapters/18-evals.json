@@ -27,7 +27,7 @@
           "type": "widget",
           "name": "coming-soon",
           "props": {
-            "num": "06",
+            "num": "07",
             "title": "Evals",
             "orbit": ["Test sets", "Graders", "LLM judge", "Agents", "Benchmarks", "CI"],
             "status": ["Grading the graders", "Writing test cases", "Drafting slides"],

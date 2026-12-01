@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "ai-native-team",
+  "name": "The AI-native team and the future",
+  "slides": [
+    {
+      "title": "Coming soon: The AI-native team and the future",
+      "summary": "Rolling agents out across a company: shared tools, gateways, cost control, and what stays human. This chapter is on its way.",
+      "body": [
+        "Once a whole team uses agents, new questions come up: which tools agents may use, which models they call, what it costs, and which decisions need a person's judgment.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "MCP portals: one approved, permissioned set of tools",
+            "LLM gateways: routing, limits and cost across a company",
+            "Rolling out coding agents across a team",
+            "Software taste: what stays human"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "The AI-native team and the future",
+            "orbit": ["Portals", "Gateways", "Routing", "Cost", "Taste"],
+            "status": ["Asking the team", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "slides": [
     {
       "title": "The roadmap: what this course will cover",
-      "summary": "Every topic the course aims to cover, in seven areas, and how far along each area is.",
+      "summary": "Every topic the course aims to cover, grouped by area, and how far along each area is.",
       "body": [
         "This is the checklist for the whole course: the topics you need to understand how modern AI systems are built, from the model itself to the products around it.",
         {
@@ -16,7 +16,8 @@
             "<b>AI agents</b>: models that use tools and act in steps.",
             "<b>Evals</b>: measuring whether it actually works.",
             "<b>AI security</b>: attacks, and how to defend against them.",
-            "<b>GPUs and serving</b>: the hardware models run on, and how to serve them fast and cheaply."
+            "<b>GPUs and serving</b>: the hardware models run on, and how to serve them fast and cheaply.",
+            "<b>Modern software dev</b>: building software with coding agents, from how they work inside to running them across a team."
           ]
         },
         "<mark class=\"info\">A ticked topic links to the slide that teaches it; the rest are marked coming soon.</mark>",
@@ -86,7 +87,7 @@
       "summary": "Models that use tools in a loop: planning, acting, checking their work and remembering.",
       "body": [
         "An agent is a model that calls tools, reads the results and decides what to do next, again and again, until the task is done.",
-        "Tool calling is introduced in Assistant architecture, skills in the AI-assisted engineering section, and context compaction in <i>Context windows for AI engineers</i>. The rest, from the agent loop to MCP and multi-agent systems, is coming in the AI agents and Tools & MCP sections."
+        "Tool calling is introduced in Assistant architecture, the agent loop, ReAct and stop conditions in <i>The internals of coding agents</i>, skills in the AI-assisted engineering section, and context compaction in <i>Context windows for AI engineers</i>. The rest, from memory to MCP and multi-agent systems, is coming in the AI agents and Tools & MCP sections."
       ],
       "viz": [
         {
@@ -145,6 +146,23 @@
           "name": "topic-checklist",
           "props": {
             "group": "serving"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Modern software dev",
+      "summary": "Building software with coding agents: how they work inside, how to set them up, and how teams run them at scale.",
+      "body": [
+        "This area follows Stanford's <i>The Modern Software Developer</i> course, one chapter per week: from the loop and harness inside a coding agent, through skills, instruction files, reviews and security, to background agents and AI-native teams.",
+        "It starts in <i>The internals of coding agents</i>; the later chapters are on their way. Tap a topic to jump to its slide."
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "modern-dev"
           }
         }
       ]

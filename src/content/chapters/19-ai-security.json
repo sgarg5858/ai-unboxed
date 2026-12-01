@@ -186,7 +186,7 @@
           "type": "widget",
           "name": "coming-soon",
           "props": {
-            "num": "07",
+            "num": "08",
             "title": "AI security",
             "orbit": [
               "Injection",

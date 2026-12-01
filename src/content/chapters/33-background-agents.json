@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "background-agents",
+  "name": "Background agents",
+  "slides": [
+    {
+      "title": "Coming soon: Background agents",
+      "summary": "Agents that work in the cloud while you do something else, from a Slack message to a review-ready pull request. This chapter is on its way.",
+      "body": [
+        "A <b>background agent</b> runs on a remote machine instead of your laptop. You hand it a task, carry on with your day, and come back to a pull request.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Running agents in the cloud, and why",
+            "From an issue or Slack message to a review-ready pull request",
+            "Running many agents in parallel, and keeping track of them",
+            "How agents prove their work: tests, screenshots and logs",
+            "Case studies: Spotify, Stripe and Ramp"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Background agents",
+            "orbit": ["Cloud", "Fleets", "Issues", "Pull requests", "Proof"],
+            "status": ["Starting agents in the background", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

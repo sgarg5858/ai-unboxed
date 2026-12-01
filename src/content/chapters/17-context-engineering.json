@@ -27,7 +27,7 @@
           "type": "widget",
           "name": "coming-soon",
           "props": {
-            "num": "05",
+            "num": "06",
             "title": "Context engineering",
             "orbit": ["Window", "Compaction", "Retrieval", "Memory", "Sub-agents"],
             "status": ["Compacting the drafts", "Drafting slides", "Measuring context rot"],

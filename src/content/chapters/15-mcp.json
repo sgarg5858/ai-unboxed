@@ -27,7 +27,7 @@
           "type": "widget",
           "name": "coming-soon",
           "props": {
-            "num": "04",
+            "num": "05",
             "title": "MCP",
             "orbit": ["Hosts", "Clients", "Servers", "Tools", "Resources", "Prompts"],
             "status": [

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Harness features: text and tools</title>
+  <desc id="d">Harness features, what each adds to a request, and its context cost. Hooks: scripts run by the harness at set moments; zero context unless they add some. Compaction: a summary replaces the old conversation; frees space. Skills: one line per skill until used, then its SKILL.md instructions; low until used. Sub-agents: the Agent tool starts a new loop with a fresh context and returns only its answer; small for the main context. Plan mode: tools to enter and leave it, plus a block of planning instructions; a block while planning. MCP servers, for comparison: every tool's full definition, on every request unless tool search defers them; high.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="480" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Just text and tools</text>
+  <text x="40" y="78" class="muted" font-size="15">Each feature adds text to the context, a tool the model can call, or both, at a different context cost.</text>
+
+  <g class="muted head">
+    <text x="60" y="114">FEATURE</text>
+    <text x="250" y="114">WHAT IT ADDS TO THE REQUEST</text>
+    <text x="850" y="114">CONTEXT COST</text>
+  </g>
+
+  <g font-size="14">
+    <!-- hooks -->
+    <rect class="card" x="40" y="124" width="1120" height="50" rx="10"/>
+    <text x="60" y="154" class="ink" font-weight="700">Hooks</text>
+    <text x="250" y="154" class="ink">Nothing: scripts the harness runs at set moments, in code.</text>
+    <rect class="sunk" x="850" y="140" width="150" height="18" rx="5"/>
+    <text x="1026" y="154" class="posink" font-weight="700">zero</text>
+    <!-- compaction -->
+    <rect class="card" x="40" y="180" width="1120" height="50" rx="10"/>
+    <text x="60" y="210" class="ink" font-weight="700">Compaction</text>
+    <text x="250" y="210" class="ink">A summary that replaces the old conversation.</text>
+    <rect class="sunk" x="850" y="196" width="150" height="18" rx="5"/>
+    <text x="1026" y="210" class="posink" font-weight="700">frees space</text>
+    <!-- skills -->
+    <rect class="card" x="40" y="236" width="1120" height="50" rx="10"/>
+    <text x="60" y="266" class="ink" font-weight="700">Skills</text>
+    <text x="250" y="266" class="ink">One line per skill; its SKILL.md instructions only when used.</text>
+    <rect class="sunk" x="850" y="252" width="150" height="18" rx="5"/>
+    <rect class="acc" x="850" y="252" width="24" height="18" rx="5"/>
+    <text x="1026" y="266" class="accink" font-weight="700">low until used</text>
+    <!-- sub-agents -->
+    <rect class="card" x="40" y="292" width="1120" height="50" rx="10"/>
+    <text x="60" y="322" class="ink" font-weight="700">Sub-agents</text>
+    <text x="250" y="322" class="ink">The Agent tool; a new loop, fresh context, only its answer comes back.</text>
+    <rect class="sunk" x="850" y="308" width="150" height="18" rx="5"/>
+    <rect class="acc" x="850" y="308" width="30" height="18" rx="5"/>
+    <text x="1026" y="322" class="accink" font-weight="700">small</text>
+    <!-- plan mode -->
+    <rect class="card" x="40" y="348" width="1120" height="50" rx="10"/>
+    <text x="60" y="378" class="ink" font-weight="700">Plan mode</text>
+    <text x="250" y="378" class="ink">Tools to enter and leave it, plus a block of planning instructions.</text>
+    <rect class="sunk" x="850" y="364" width="150" height="18" rx="5"/>
+    <rect class="acc" x="850" y="364" width="64" height="18" rx="5"/>
+    <text x="1026" y="378" class="accink" font-weight="700">while planning</text>
+    <!-- mcp -->
+    <rect class="heat" x="40" y="404" width="1120" height="50" rx="10"/>
+    <text x="60" y="434" class="ink" font-weight="700">MCP servers</text>
+    <text x="250" y="434" class="ink">Every tool's full definition, on every request (unless tool search defers it).</text>
+    <rect class="sunk" x="850" y="420" width="150" height="18" rx="5"/>
+    <rect class="heatfill" x="850" y="420" width="140" height="18" rx="5"/>
+    <text x="1026" y="434" class="heatink" font-weight="700">high</text>
+  </g>
+</svg>

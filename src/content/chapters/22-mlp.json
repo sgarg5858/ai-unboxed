@@ -440,7 +440,7 @@
           "text": "Adding keeps every earlier layer's work in the vector, and gives training an easy path back to the early layers.",
           "goto": {
             "chapter": "transformer",
-            "slide": 8
+            "slide": 9
           },
           "link": "Residual connections, in Transformer architecture"
         }

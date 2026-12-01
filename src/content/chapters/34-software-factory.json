@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "software-factory",
+  "name": "The software factory",
+  "slides": [
+    {
+      "title": "Coming soon: The software factory",
+      "summary": "Agents as a production line: issues go in, tested pull requests come out, and the system improves itself. This chapter is on its way.",
+      "body": [
+        "The <b>software factory</b> is a way of working where agents do most of the routine building, testing and fixing, and people decide what to build and check the results.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "The software factory as a way of working",
+            "From issue to pull request with no one typing code",
+            "Self-improving systems: agents that fix and tune themselves",
+            "Measuring coding agents with benchmarks",
+            "Running and securing agents after deployment"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "The software factory",
+            "orbit": ["Issues", "Agents", "Tests", "Benchmarks", "Feedback"],
+            "status": ["Building the factory", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

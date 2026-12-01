@@ -140,6 +140,89 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
   ]),
+  // Follows the syllabus of Stanford's CS146S, "The Modern Software Developer" (Fall 2026): one
+  // chapter per week.
+  grouped('modern-dev', 'Modern software dev', [
+    {
+      name: 'How coding agents work',
+      chapters: [
+        {
+          id: 'coding-agents',
+          name: 'The internals of coding agents',
+          load: () => json(import('./chapters/27-coding-agents.json')),
+        },
+        {
+          id: 'advanced-context',
+          name: 'Advanced context engineering',
+          load: () => json(import('./chapters/28-advanced-context.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Setting up your agent',
+      chapters: [
+        {
+          id: 'agent-skills-cli',
+          name: 'Agent skills and the CLI',
+          load: () => json(import('./chapters/29-agent-skills-cli.json')),
+          soon: true,
+        },
+        {
+          id: 'customising-agents',
+          name: 'Customising your agent and repository',
+          load: () => json(import('./chapters/30-customising-agents.json')),
+          soon: true,
+        },
+        {
+          id: 'agent-ready',
+          name: 'Agent-ready codebases',
+          load: () => json(import('./chapters/20-agent-ready.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Reviewing and securing',
+      chapters: [
+        {
+          id: 'agentic-review',
+          name: 'Agentic code review',
+          load: () => json(import('./chapters/31-agentic-review.json')),
+          soon: true,
+        },
+        {
+          id: 'agent-security',
+          name: 'Security for coding agents',
+          load: () => json(import('./chapters/32-agent-security.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Scaling up',
+      chapters: [
+        {
+          id: 'background-agents',
+          name: 'Background agents',
+          load: () => json(import('./chapters/33-background-agents.json')),
+          soon: true,
+        },
+        {
+          id: 'software-factory',
+          name: 'The software factory',
+          load: () => json(import('./chapters/34-software-factory.json')),
+          soon: true,
+        },
+        {
+          id: 'ai-native-team',
+          name: 'The AI-native team and the future',
+          load: () => json(import('./chapters/35-ai-native-team.json')),
+          soon: true,
+        },
+      ],
+    },
+  ]),
   {
     id: 'rag',
     name: 'RAG',
@@ -218,12 +301,6 @@ export const SECTIONS: readonly SectionContent[] = [
         id: 'skills',
         name: 'Skills: from idea to shipped code',
         load: () => json(import('./chapters/13-ai-skills.json')),
-        soon: true,
-      },
-      {
-        id: 'agent-ready',
-        name: 'Agent-ready codebases',
-        load: () => json(import('./chapters/20-agent-ready.json')),
         soon: true,
       },
     ],

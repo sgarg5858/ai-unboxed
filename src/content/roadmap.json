@@ -17,6 +17,13 @@
           "name": "Transformer architecture",
           "goto": {
             "chapter": "transformer",
+            "slide": 4
+          }
+        },
+        {
+          "name": "Why transformers train in parallel",
+          "goto": {
+            "chapter": "transformer",
             "slide": 3
           }
         },
@@ -439,10 +446,18 @@
           }
         },
         {
-          "name": "The agent loop"
+          "name": "The agent loop",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 1
+          }
         },
         {
-          "name": "ReAct pattern"
+          "name": "ReAct pattern",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 1
+          }
         },
         {
           "name": "Planning"
@@ -498,7 +513,11 @@
           }
         },
         {
-          "name": "Stop conditions"
+          "name": "Stop conditions",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 4
+          }
         },
         {
           "name": "A2A protocol"
@@ -862,6 +881,156 @@
             "chapter": "training",
             "slide": 12
           }
+        }
+      ]
+    },
+    {
+      "id": "modern-dev",
+      "name": "Modern software dev",
+      "slide": 9,
+      "topics": [
+        {
+          "name": "Building a coding agent from scratch",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 2
+          }
+        },
+        {
+          "name": "Core coding tools: read, write, edit, bash",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Coding agent harnesses",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 5
+          }
+        },
+        {
+          "name": "Anatomy of an agent request",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 6
+          }
+        },
+        {
+          "name": "Writing tool definitions",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 7
+          }
+        },
+        {
+          "name": "Coding agent system prompts",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 8
+          }
+        },
+        {
+          "name": "Plan mode",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 9
+          }
+        },
+        {
+          "name": "Sub-agents",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 9
+          }
+        },
+        {
+          "name": "Spec-driven development"
+        },
+        {
+          "name": "RePPIT workflow"
+        },
+        {
+          "name": "MCP transports"
+        },
+        {
+          "name": "Web skills"
+        },
+        {
+          "name": "Skills vs MCP vs CLI tools"
+        },
+        {
+          "name": "Working from the CLI"
+        },
+        {
+          "name": "CLAUDE.md and AGENTS.md"
+        },
+        {
+          "name": "Hooks"
+        },
+        {
+          "name": "Permission modes"
+        },
+        {
+          "name": "Custom sub-agents"
+        },
+        {
+          "name": "Plugins"
+        },
+        {
+          "name": "Agent-ready codebases"
+        },
+        {
+          "name": "Agent readiness audits"
+        },
+        {
+          "name": "Agentic code review"
+        },
+        {
+          "name": "Custom review rules"
+        },
+        {
+          "name": "Risk-based human review"
+        },
+        {
+          "name": "SAST and SCA scanning"
+        },
+        {
+          "name": "Secret leak detection"
+        },
+        {
+          "name": "Agent-assisted vulnerability triage"
+        },
+        {
+          "name": "Background agents"
+        },
+        {
+          "name": "Parallel agent fleets"
+        },
+        {
+          "name": "Issue-to-PR pipelines"
+        },
+        {
+          "name": "The software factory"
+        },
+        {
+          "name": "Self-improving software"
+        },
+        {
+          "name": "Coding agent benchmarks"
+        },
+        {
+          "name": "MCP portals"
+        },
+        {
+          "name": "LLM gateways"
+        },
+        {
+          "name": "Rolling out agents across a team"
+        },
+        {
+          "name": "Software taste"
         }
       ]
     }

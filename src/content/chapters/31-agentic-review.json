@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "agentic-review",
+  "name": "Agentic code review",
+  "slides": [
+    {
+      "title": "Coming soon: Agentic code review",
+      "summary": "Using agents to review pull requests: what they catch, what they miss, and where people still look. This chapter is on its way.",
+      "body": [
+        "Agents now write much of the code, so review is the bottleneck. AI reviewers read every change, but they need the right rules and context, and a person still owns what ships.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "What AI review catches well, and what it misses",
+            "One reviewer, or many specialist review agents",
+            "Custom rules for your team",
+            "Risk-based review: which changes still need a person",
+            "Fitting AI review into the pull-request flow"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Agentic code review",
+            "orbit": ["Bugs", "Rules", "Specialists", "Risk", "Pull requests"],
+            "status": ["Reviewing the reviewer", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

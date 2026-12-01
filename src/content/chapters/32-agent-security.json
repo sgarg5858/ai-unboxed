@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "agent-security",
+  "name": "Security for coding agents",
+  "slides": [
+    {
+      "title": "Coming soon: Security for coding agents",
+      "summary": "Finding vulnerabilities in agent-written code, and protecting the agent itself from attack. This chapter is on its way.",
+      "body": [
+        "Coding agents write code fast, run commands and read untrusted text. That makes them both a source of vulnerabilities and a target for attacks.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Scanning code: SAST, and SCA for dependencies",
+            "Leaked secrets, and how to catch them",
+            "Prompt injection aimed at coding agents",
+            "Sandboxes, permissions and what an agent can reach",
+            "Using agents to triage and fix vulnerabilities"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Security for coding agents",
+            "orbit": ["SAST", "SCA", "Secrets", "Injection", "Sandbox"],
+            "status": ["Scanning the scanner", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

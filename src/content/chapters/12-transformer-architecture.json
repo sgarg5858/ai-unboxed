@@ -7,11 +7,12 @@
       "src": "videos/transformer/transformer_big_picture.mp4",
       "title": "Part 1 · The big picture",
       "description": "How a model writes one token at a time, what GPT stands for and why transformers replaced older models, then a step-by-step walk through the whole-transformer picture for “The cat sat”.",
-      "slides": [1, 2],
+      "slides": [1, 3],
       "at": {
         "1": 11,
         "2": 55,
-        "3": 116
+        "3": 116,
+        "4": 214
       },
       "marks": [
         {
@@ -36,26 +37,34 @@
         },
         {
           "at": 116,
+          "label": "Relay race vs classroom"
+        },
+        {
+          "at": 175,
+          "label": "Training: every guess in one pass"
+        },
+        {
+          "at": 214,
           "label": "The whole transformer, step by step"
         },
         {
-          "at": 124,
+          "at": 222,
           "label": "Tokenizer, embedding and position"
         },
         {
-          "at": 149,
+          "at": 247,
           "label": "The block: attention and the skip line"
         },
         {
-          "at": 167,
+          "at": 265,
           "label": "Norm, MLP, add · × N blocks"
         },
         {
-          "at": 189,
+          "at": 287,
           "label": "Final norm, linear, softmax"
         },
         {
-          "at": 206,
+          "at": 304,
           "label": "The loop closes"
         }
       ]
@@ -64,9 +73,9 @@
       "src": "videos/transformer/layer_normalization.mp4",
       "title": "Part 2 · Layer normalization",
       "description": "Why the numbers drift through many layers, the three steps of layer norm on a real token, why the pattern (and the meaning) is kept, and where it sits in the block.",
-      "slides": [4, 4],
+      "slides": [5, 5],
       "at": {
-        "4": 0
+        "5": 0
       },
       "marks": [
         {
@@ -99,10 +108,10 @@
       "src": "videos/transformer/self_attention.mp4",
       "title": "Part 3 · Multi-head causal self-attention",
       "description": "Why words need attention, how a token scores the others with queries, keys and values, why the model may only look back (and why models that peek can't write), when “it” actually gets resolved, and why it uses many heads.",
-      "slides": [6, 6],
+      "slides": [7, 7],
       "at": {
-        "5": 8,
-        "6": 32
+        "6": 8,
+        "7": 32
       },
       "marks": [
         {
@@ -147,9 +156,9 @@
       "src": "videos/transformer/mlp_layer.mp4",
       "title": "Part 4 · The MLP (feed-forward)",
       "description": "After attention, each token thinks it over on its own: expand, keep the strong signals, shrink back and add. The two learned detector tables in GPT-2 (768 × 3,072 and 3,072 × 768), what real detectors respond to, where the parameters are, SwiGLU, and mixture of experts explained simply.",
-      "slides": [7, 7],
+      "slides": [8, 8],
       "at": {
-        "7": 0
+        "8": 0
       },
       "marks": [
         {
@@ -202,9 +211,9 @@
       "src": "videos/transformer/residual_connections.mp4",
       "title": "Part 5 · Residual connections",
       "description": "Why every step adds its result to the token's vector instead of replacing it, with real numbers through both plus signs, and why this lets deep models train: the residual stream.",
-      "slides": [8, 8],
+      "slides": [9, 9],
       "at": {
-        "8": 0
+        "9": 0
       },
       "marks": [
         {
@@ -237,10 +246,10 @@
       "src": "videos/transformer/linear_softmax.mp4",
       "title": "Part 6 · Linear & softmax",
       "description": "How the last token's vector becomes a score for every word in the vocabulary, how softmax turns scores into probabilities, how one token is picked, and what a word's score actually looks for.",
-      "slides": [10, 11],
+      "slides": [11, 12],
       "at": {
-        "10": 0,
-        "11": 111
+        "11": 0,
+        "12": 111
       },
       "marks": [
         {
@@ -352,7 +361,7 @@
           "h": "The transformer: all at once"
         },
         "In 2017, “Attention Is All You Need” introduced the transformer. It reads every word at the same time, and <b>attention</b> links any two words directly, however far apart they are.",
-        "<mark>In training, a transformer processes every word of a text in one pass instead of waiting word by word. GPUs are built for exactly that kind of work, which is what made huge GPT models possible.</mark> Writing an answer still happens one token at a time, as on the previous slide."
+        "Reading every word at once is what lets GPUs train transformers so fast; the next slide shows how, very simply. Writing an answer still happens one token at a time, as on the previous slide."
       ],
       "viz": [
         {
@@ -445,6 +454,101 @@
       ]
     },
     {
+      "title": "Why transformers read everything at once",
+      "summary": "RNNs read word by word, like a relay race. Transformers read the whole text at once, so GPUs can train them on every next-word guess in one pass.",
+      "body": [
+        {
+          "h": "Before: a relay race"
+        },
+        "An RNN reads one word, writes a small memory note, and passes it to the next word. It can't read “cat” until the note from “The” is ready. So 1,000 words means 1,000 steps in a row, while most of the GPU sits waiting, and early words fade from that one small note.",
+        {
+          "h": "Now: the whole sentence on the board"
+        },
+        "A transformer is like a classroom with the sentence written on the board. Every word starts from its own vector, with no waiting, and attention lets every word look at every other word at the same moment. To a GPU that's one big grid of multiplications, none waiting for another's answer, which is exactly what GPUs are built for.",
+        {
+          "h": "Training: every guess in one pass"
+        },
+        "“The cat sat on the mat” holds five practice guesses: after “The”, guess “cat”; after “The cat”, guess “sat”; and so on. An RNN answers them one after another. A transformer answers all five in one pass, and a <b>mask</b> stops each word from seeing the words after it.",
+        "<mark>One pass over 1,000 words gives 1,000 practice guesses at once. That's what made training today's huge models possible.</mark>",
+        {
+          "note": "Writing an answer is still one token at a time, because the next word isn't known yet. That's the loop on the first slide.",
+          "kind": "key"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "The model sees",
+              "cells": [
+                {
+                  "text": "It should guess"
+                }
+              ]
+            },
+            {
+              "head": "The",
+              "cells": [
+                {
+                  "text": "cat",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "The cat",
+              "cells": [
+                {
+                  "text": "sat",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "The cat sat",
+              "cells": [
+                {
+                  "text": "on",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "The cat sat on",
+              "cells": [
+                {
+                  "text": "the",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "The cat sat on the",
+              "cells": [
+                {
+                  "text": "mat",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "A transformer answers all five rows in a single pass. An RNN has to do them one after another."
+        }
+      ],
+      "figure": {
+        "src": "images/parallel-training-light.svg",
+        "darkSrc": "images/parallel-training-dark.svg",
+        "alt": "Left, an RNN is a relay race: it reads The, cat, sat, on, the, mat one word at a time, passing a small memory note from each word to the next. On the GPU one worker is busy while the rest wait, and 1,000 words take 1,000 steps in a row. Right, a transformer reads the whole sentence at once: every word looks at every other word at the same moment, drawn as arcs between all six words. To the GPU this is one big grid of multiplications, so all workers are busy at once. Bottom, training: \"the cat sat on the mat\" holds five practice guesses. \"The\" guesses cat; \"The cat\" guesses sat; \"The cat sat\" guesses on; \"The cat sat on\" guesses the; \"The cat sat on the\" guesses mat. The later words are crossed out because the mask hides them. A transformer answers all five in one pass, so one pass over 1,000 words gives 1,000 practice guesses at once. Writing an answer is still one token at a time.",
+        "width": 1200,
+        "height": 600,
+        "caption": "A relay race waits for the baton; a classroom reads the board together. That's why transformers train fast on GPUs."
+      }
+    },
+    {
       "title": "The whole transformer, in one picture",
       "summary": "Text goes in, one block repeats many times, and out comes a probability for every possible next token.",
       "body": [
@@ -484,7 +588,7 @@
               "value": "slide 7",
               "goto": {
                 "chapter": "transformer",
-                "slide": 4
+                "slide": 5
               }
             },
             {
@@ -493,7 +597,7 @@
               "value": "slide 8",
               "goto": {
                 "chapter": "transformer",
-                "slide": 6
+                "slide": 7
               }
             },
             {
@@ -502,7 +606,7 @@
               "value": "slide 9",
               "goto": {
                 "chapter": "transformer",
-                "slide": 7
+                "slide": 8
               }
             },
             {
@@ -511,7 +615,7 @@
               "value": "slide 10",
               "goto": {
                 "chapter": "transformer",
-                "slide": 8
+                "slide": 9
               }
             },
             {
@@ -520,7 +624,7 @@
               "value": "slide 13",
               "goto": {
                 "chapter": "transformer",
-                "slide": 10
+                "slide": 11
               }
             },
             {

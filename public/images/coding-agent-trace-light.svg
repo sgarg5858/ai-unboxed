@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">One task, step by step</title>
+  <desc id="d">Seven steps to fix the failing test in auth.test.ts. 1, Bash npm test: 1 failed, rejects a wrong password, expected 401, got 500. 2, Read auth.test.ts: the test sends a wrong password and expects 401. 3, Grep for bad password in src: src/auth.ts line 42. 4, Read src/auth.ts: line 42 throws an error. 5, Edit src/auth.ts: replace the throw with return res.status 401. 6, Bash npm test: 12 passed. 7, text only: Fixed, a wrong password now returns 401 instead of crashing; no tool asked for, so the loop stops. Reads and searches run without asking; edits and commands ask first by default.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">"Fix the failing test in auth.test.ts"</text>
+  <text x="40" y="78" class="muted" font-size="15">Seven model calls. Each one picks a step after reading what the last step returned.</text>
+
+  <g class="muted head">
+    <text x="60" y="112">STEP · TOOL</text>
+    <text x="230" y="112">WHAT IT ASKS FOR</text>
+    <text x="560" y="112">WHAT COMES BACK</text>
+    <text x="1140" y="112" text-anchor="end">PERMISSION</text>
+  </g>
+
+  <g font-size="14">
+    <!-- 1 -->
+    <rect class="card" x="40" y="124" width="1120" height="46" rx="10"/>
+    <text x="60" y="152" class="ink"><tspan class="muted" font-weight="700">1</tspan>   <tspan font-weight="700">Bash</tspan></text>
+    <text x="230" y="152" class="ink mono" font-size="13">npm test</text>
+    <text x="560" y="152" class="negink"><tspan font-weight="700">✕ 1 failed:</tspan> rejects a wrong password (expected 401, got 500)</text>
+    <text x="1140" y="152" text-anchor="end" class="heatink" font-weight="700">? asks</text>
+    <!-- 2 -->
+    <rect class="card" x="40" y="176" width="1120" height="46" rx="10"/>
+    <text x="60" y="204" class="ink"><tspan class="muted" font-weight="700">2</tspan>   <tspan font-weight="700">Read</tspan></text>
+    <text x="230" y="204" class="ink mono" font-size="13">auth.test.ts</text>
+    <text x="560" y="204" class="ink">The test sends a wrong password and expects 401.</text>
+    <text x="1140" y="204" text-anchor="end" class="posink" font-weight="700">✓ allowed</text>
+    <!-- 3 -->
+    <rect class="card" x="40" y="228" width="1120" height="46" rx="10"/>
+    <text x="60" y="256" class="ink"><tspan class="muted" font-weight="700">3</tspan>   <tspan font-weight="700">Grep</tspan></text>
+    <text x="230" y="256" class="ink mono" font-size="13">"bad password" in src/</text>
+    <text x="560" y="256" class="ink mono" font-size="13">src/auth.ts:42</text>
+    <text x="1140" y="256" text-anchor="end" class="posink" font-weight="700">✓ allowed</text>
+    <!-- 4 -->
+    <rect class="card" x="40" y="280" width="1120" height="46" rx="10"/>
+    <text x="60" y="308" class="ink"><tspan class="muted" font-weight="700">4</tspan>   <tspan font-weight="700">Read</tspan></text>
+    <text x="230" y="308" class="ink mono" font-size="13">src/auth.ts</text>
+    <text x="560" y="308" class="ink">Line 42 throws an error instead of returning 401.</text>
+    <text x="1140" y="308" text-anchor="end" class="posink" font-weight="700">✓ allowed</text>
+    <!-- 5 -->
+    <rect class="card" x="40" y="332" width="1120" height="46" rx="10"/>
+    <text x="60" y="360" class="ink"><tspan class="muted" font-weight="700">5</tspan>   <tspan font-weight="700">Edit</tspan></text>
+    <text x="230" y="360" class="ink mono" font-size="13">src/auth.ts</text>
+    <text x="560" y="360" class="ink mono" font-size="13"><tspan class="negink">throw new Error(…)</tspan>  →  <tspan class="posink">return res.status(401).end()</tspan></text>
+    <text x="1140" y="360" text-anchor="end" class="heatink" font-weight="700">? asks</text>
+    <!-- 6 -->
+    <rect class="card" x="40" y="384" width="1120" height="46" rx="10"/>
+    <text x="60" y="412" class="ink"><tspan class="muted" font-weight="700">6</tspan>   <tspan font-weight="700">Bash</tspan></text>
+    <text x="230" y="412" class="ink mono" font-size="13">npm test</text>
+    <text x="560" y="412" class="posink" font-weight="700">✓ 12 passed</text>
+    <text x="1140" y="412" text-anchor="end" class="heatink" font-weight="700">? asks</text>
+    <!-- 7 -->
+    <rect class="possoft" x="40" y="436" width="1120" height="46" rx="10"/>
+    <text x="60" y="464" class="posink"><tspan font-weight="700">7</tspan>   <tspan font-weight="700">text only</tspan></text>
+    <text x="230" y="464" class="ink">"Fixed: a wrong password now returns 401 instead of crashing."</text>
+    <text x="1140" y="464" text-anchor="end" class="posink" font-weight="700">no tool asked for → loop stops</text>
+  </g>
+  <text x="40" y="506" class="muted" font-size="13">Permissions shown for Claude Code's default mode: reads and searches run; edits and commands ask, unless you've already allowed them.</text>
+</svg>

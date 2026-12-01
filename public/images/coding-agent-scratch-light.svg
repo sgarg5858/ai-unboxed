@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">A coding agent in about 200 lines</title>
+  <desc id="d">Left: the agent's parts. A system prompt listing three tools, read_file, list_files and edit_file, and how to ask for one. An inner loop: call the model; if the reply has tool lines, run each, add its result and call again; if not, print the reply. An outer loop that waits for your next message. Right: the conversation list for one request, create hello.py that prints Hello, world: the system prompt, your message, the model's tool line calling edit_file with path hello.py, an empty old_str and new_str print Hello world, the tool result, action created_file, and the model's final reply, Created hello.py, which has no tool line, so the loop stops. The whole list is sent on every call.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">A coding agent in about 200 lines</text>
+  <text x="40" y="78" class="muted" font-size="15">Three tools, a system prompt, two loops, and a list of messages that is its only memory.</text>
+
+  <!-- parts -->
+  <rect class="card" x="40" y="100" width="500" height="172" rx="14"/>
+  <text x="60" y="128" class="muted head">SYSTEM PROMPT</text>
+  <text x="60" y="152" class="ink" font-size="14">"You are a helpful coding assistant. Your tools:"</text>
+  <g class="mono" font-size="12.5">
+    <rect class="accsoft" x="60" y="164" width="170" height="26" rx="6"/><text x="70" y="182" class="accink">read_file(filename)</text>
+    <rect class="accsoft" x="240" y="164" width="146" height="26" rx="6"/><text x="250" y="182" class="accink">list_files(path)</text>
+    <rect class="accsoft" x="60" y="196" width="300" height="26" rx="6"/><text x="70" y="214" class="accink">edit_file(path, old_str, new_str)</text>
+  </g>
+  <text x="60" y="248" class="ink" font-size="14">"To use one, reply with one line:  <tspan class="mono" font-size="12.5">tool: NAME({JSON_ARGS})</tspan>"</text>
+
+  <rect class="hit" x="40" y="284" width="500" height="132" rx="14"/>
+  <text x="60" y="312" class="accink head">INNER LOOP</text>
+  <g font-size="14">
+    <text x="60" y="338" class="ink"><tspan class="accink" font-weight="700">1</tspan>  Call the model with the whole list.</text>
+    <text x="60" y="362" class="ink"><tspan class="accink" font-weight="700">2</tspan>  Tool lines in the reply? Run each one, add its</text>
+    <text x="80" y="382" class="ink">result to the list, and go back to 1.</text>
+    <text x="60" y="406" class="ink"><tspan class="accink" font-weight="700">3</tspan>  No tool lines? Print the reply and stop.</text>
+  </g>
+
+  <rect class="card" x="40" y="428" width="500" height="70" rx="14"/>
+  <text x="60" y="456" class="muted head">OUTER LOOP</text>
+  <text x="60" y="480" class="ink" font-size="14">Wait for your next message, add it, run the inner loop.</text>
+
+  <!-- conversation -->
+  <rect class="card" x="580" y="100" width="580" height="398" rx="14"/>
+  <text x="600" y="128" class="muted head">THE CONVERSATION LIST, FOR ONE REQUEST</text>
+  <g font-size="12.5">
+    <rect class="sunk" x="600" y="142" width="540" height="40" rx="8"/>
+    <text x="614" y="167" class="muted mono" font-weight="700">system</text>
+    <text x="700" y="167" class="muted">the prompt on the left, with the three tools</text>
+
+    <rect class="sunk" x="600" y="190" width="540" height="40" rx="8"/>
+    <text x="614" y="215" class="muted mono" font-weight="700">user</text>
+    <text x="700" y="215" class="ink" font-size="14" font-weight="700">Create hello.py that prints Hello, world</text>
+
+    <rect class="hit" x="600" y="238" width="540" height="58" rx="8"/>
+    <text x="614" y="263" class="accink mono" font-weight="700">assistant</text>
+    <text x="700" y="263" class="accink mono">tool: edit_file({"path": "hello.py",</text>
+    <text x="700" y="283" class="accink mono">  "old_str": "", "new_str": "print('Hello, world')"})</text>
+
+    <rect class="heat" x="600" y="304" width="540" height="40" rx="8"/>
+    <text x="614" y="329" class="heatink mono" font-weight="700">user</text>
+    <text x="700" y="329" class="heatink mono">tool_result({"action": "created_file", …})</text>
+
+    <rect class="possoft" x="600" y="352" width="540" height="40" rx="8"/>
+    <text x="614" y="377" class="posink mono" font-weight="700">assistant</text>
+    <text x="700" y="377" class="ink" font-size="14">Created hello.py.</text>
+    <text x="1126" y="377" text-anchor="end" class="posink" font-weight="700">no tool line → stop</text>
+  </g>
+  <text x="600" y="420" class="ink" font-size="14"><tspan font-weight="700">Tool results go back as messages too.</tspan> The harness runs</text>
+  <text x="600" y="440" class="ink" font-size="14">edit_file, the file appears, and the result is added to the list.</text>
+  <text x="600" y="462" class="accink" font-size="14" font-weight="700">The whole list is sent on every call.</text>
+</svg>

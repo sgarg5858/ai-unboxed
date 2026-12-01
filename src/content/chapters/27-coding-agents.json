@@ -1,0 +1,272 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "coding-agents",
+  "name": "The internals of coding agents",
+  "slides": [
+    {
+      "title": "A coding agent is a model in a loop",
+      "summary": "The model only writes text. A loop around it runs the tools the model asks for and feeds back the results, until the model replies without asking for one.",
+      "body": [
+        "A coding agent such as Claude Code or Codex has two parts. The <b>model</b> is the LLM that decides what to do next (how it works is in <i>How an LLM runs</i>). The <b>harness</b> is the program around it: it builds each request, runs tools and shows you the result.",
+        "Every task runs as a loop:",
+        {
+          "ul": [
+            "<b>Call the model</b> with the conversation so far and the list of tools it may use.",
+            "<b>If the reply asks for a tool</b>, such as \"run <code>npm test</code>\", the harness runs it, adds the result to the conversation and calls the model again.",
+            "<b>If the reply is only text</b>, the task is done and you see the answer."
+          ]
+        },
+        "<mark>The model never touches your files itself: it asks for a tool, and the harness decides whether to run it.</mark>",
+        "That's what makes it an <b>agent</b>: it picks each step from what the last one returned, instead of following a fixed script. A single tool call is explained in <i>Assistant architecture</i>; an agent repeats it until the job is done.",
+        {
+          "more": "Is this the ReAct pattern?",
+          "text": [
+            "Yes. <b>ReAct</b> (\"reason + act\", a 2022 research paper) is the name for a model that alternates between thinking and acting: it reasons about the task, takes one action, reads the result, then reasons again.",
+            "Claude Code's loop works this way. It has no flow chart and no plan drawn up in advance: each step is chosen after seeing what the previous one returned. The trade-off is that it never explores two options in parallel and backtracks; it commits to one step at a time."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-loop-light.svg",
+        "darkSrc": "images/coding-agent-loop-dark.svg",
+        "alt": "The agent loop. You type: fix the failing test in auth.test.ts. The harness sends the conversation and the tool list to the model. The model's reply either asks for a tool or is plain text. If it asks for a tool, such as Bash running npm test, the harness runs it on your computer, adds the result, 1 test failed, to the conversation, and calls the model again. If the reply is plain text, the loop stops and you see the answer. For this task the loop ran seven times: run the tests, read the test, search, read the code, edit it, run the tests again, then reply.",
+        "width": 1200,
+        "height": 480,
+        "caption": "The model decides; the harness acts. The loop ends when the model stops asking for tools."
+      }
+    },
+    {
+      "title": "Build one: a coding agent in about 200 lines",
+      "summary": "Stanford's Modern Software Developer course opens by writing a working coding agent in under 200 lines of Python: three tools, a system prompt and two loops.",
+      "body": [
+        "The course's first demo builds a small Claude Code from scratch. It has four parts:",
+        {
+          "ul": [
+            "<b>Three tools</b>, each a plain function: <code>read_file</code> returns a file's contents, <code>list_files</code> lists a folder, and <code>edit_file</code> swaps one piece of text for another (or creates the file if there's nothing to swap).",
+            "<b>A system prompt</b> that lists each tool's name, description and inputs, copied from the function's own comments, and says how to ask for one: reply with a line like <code>tool: read_file({\"filename\": \"app.py\"})</code>.",
+            "<b>An inner loop</b>: call the model; if the reply contains tool lines, run each one, add its result to the chat and call again; if not, print the reply.",
+            "<b>An outer loop</b> that waits for your next message."
+          ]
+        },
+        "The chat is a plain list of messages, and the whole list is sent on every call. <mark>The model remembers nothing between calls, so that list is the agent's entire memory.</mark>",
+        "It works: ask for a file and it creates one; ask it to change code and it reads, then edits. Everything a product like Claude Code adds on top makes this same loop safer, cheaper or better at long tasks.",
+        {
+          "note": "The toy asks for tools with a line of text that the code searches for. Real model APIs have a built-in format: you send each tool as a JSON schema, and the reply comes back with a separate <code>tool_use</code> block, so nothing has to be fished out of prose.",
+          "kind": "dev"
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-scratch-light.svg",
+        "darkSrc": "images/coding-agent-scratch-dark.svg",
+        "alt": "Inside the 200-line coding agent. Left: its parts, a system prompt listing the three tools read_file, list_files and edit_file, an inner loop that calls the model, runs any tool lines and calls again, and an outer loop that waits for the next message. Right: the conversation list for one request, create hello.py that prints Hello, world. First the system prompt, then your message, then the model's reply, a tool line calling edit_file with path hello.py, an empty old_str and the new text print Hello world, then the tool result, action created_file, added as a message, then the model's final reply, Created hello.py, which has no tool line, so the loop stops. The whole list is sent on every call.",
+        "width": 1200,
+        "height": 520,
+        "caption": "Two loops, three tools and a growing list of messages: that's a working agent."
+      }
+    },
+    {
+      "title": "The core tools: read, write, edit, run",
+      "summary": "A handful of general tools does most of the work. The shell is the most powerful, because it can run almost any program.",
+      "body": [
+        "Claude Code has about 40 built-in tools, but a few do most of the coding:",
+        {
+          "ul": [
+            "<b>Read</b> returns a file's contents with line numbers, so the model can refer to a line.",
+            "<b>Write</b> creates a file, or replaces a whole one.",
+            "<b>Edit</b> replaces one exact piece of text with another. The piece must appear exactly once in the file, and the file must have been read first, so the model can't change a file it hasn't seen or hit the wrong match.",
+            "<b>Bash</b> runs a shell command: tests, builds, git, installs, and searches with <code>grep</code> and <code>find</code>. Some versions add dedicated search tools, <b>Glob</b> for file names and <b>Grep</b> for contents."
+          ]
+        },
+        "Why edit by exact text? Rewriting a whole file costs many output tokens and can quietly change lines nobody meant to touch, and line numbers go out of date after the first edit. An exact snippet either matches once, or the edit fails with an error the model can fix.",
+        "<mark>Bash is the most powerful tool and the riskiest, because a shell command can do almost anything, so it's the tool that permission checks watch most closely.</mark>",
+        {
+          "more": "Can several tools run at once?",
+          "text": "Yes, when the model asks for more than one in a single reply. Claude Code runs read-only tools, such as reading several files, in parallel, but runs tools that change things, such as shell commands, one at a time, so two commands never trip over each other."
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-tools-light.svg",
+        "darkSrc": "images/coding-agent-tools-dark.svg",
+        "alt": "The four core tools, each with an example call from fixing auth.test.ts. Read: returns a file with line numbers, so the model can point at a line; it runs without asking. Write: creates or replaces a whole file, best for new files. Edit: replaces an exact snippet, throw new Error bad password, with return res.status 401; the snippet must match exactly once, and the file must have been read first. Write and Edit ask first by default. Bash: runs any shell command, such as npm test or git status; the most powerful tool, and the one permission checks watch most. Below: about 40 more built-in tools, such as web search, sub-agents, skills, plan mode and to-do lists, plus any tools from MCP servers.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Four general tools cover most coding work; the shell covers the rest."
+      }
+    },
+    {
+      "title": "One task, step by step",
+      "summary": "Follow \"Fix the failing test in auth.test.ts\" through the loop: each step is one model call that picks one tool, until a text-only reply ends the task.",
+      "body": [
+        "The model plans one step at a time, using what the last tool returned. A typical run takes seven calls: run the tests, read the failing test, search for the code, read it, edit it, run the tests again, then report.",
+        "Before each tool runs, the harness checks permission. By default, reading is allowed, while edits and shell commands ask you first, unless you've allowed them already.",
+        {
+          "h": "When does the loop stop?"
+        },
+        {
+          "ul": [
+            "<b>The model replies with text only</b>: the normal end.",
+            "<b>A turn limit is reached</b>, if one is set (for example <code>--max-turns</code> when Claude Code runs without a person watching).",
+            "<b>The context is full</b> and can't be shrunk any further.",
+            "<b>You interrupt it</b> (Esc in Claude Code), or a <b>hook</b>, a script you've set up, stops it."
+          ]
+        },
+        "<mark>The loop ends when the model stops asking for tools, so an agent that believes it's done will stop, tested or not.</mark> That's why good instructions say how to check the work, such as which test command to run."
+      ],
+      "figure": {
+        "src": "images/coding-agent-trace-light.svg",
+        "darkSrc": "images/coding-agent-trace-dark.svg",
+        "alt": "Seven steps to fix the failing test in auth.test.ts. Step 1, Bash, npm test: 1 failed, rejects a wrong password, expected 401, got 500. Step 2, Read auth.test.ts: the test sends a wrong password and expects 401. Step 3, Grep for bad password in src: found at src/auth.ts line 42. Step 4, Read src/auth.ts: line 42 throws an error. Step 5, Edit src/auth.ts: replace throw new Error bad password with return res.status 401. Step 6, Bash, npm test: 12 passed. Step 7, text only: Fixed, a wrong password now returns 401 instead of crashing; no tool asked for, so the loop stops. Reads run without asking; edits and commands ask for permission by default.",
+        "width": 1200,
+        "height": 520,
+        "caption": "Seven model calls for one request. Each step depends on the result of the one before."
+      }
+    },
+    {
+      "title": "The harness: everything around the loop",
+      "summary": "The loop is a few lines of code. Most of a coding agent is the harness around it: what goes into each request, which actions may run, and how long work keeps going.",
+      "body": [
+        "Claude Code, Codex and Cursor's agent all run a loop like the 200-line one. What sets them apart is the harness:",
+        {
+          "ul": [
+            "<b>What the model sees</b>: the system prompt, your CLAUDE.md or AGENTS.md, memory, and short descriptions of skills.",
+            "<b>What it can do</b>: built-in tools, tools from MCP servers, and tools that start a sub-agent or load a skill.",
+            "<b>Whether an action runs</b>: permission rules and modes, hooks, and a sandbox that limits what shell commands can reach.",
+            "<b>Keeping long work going</b>: compaction when the context fills, sub-agents with a fresh context, and a saved transcript you can resume."
+          ]
+        },
+        "<mark>A 2026 study of Claude Code's source code found that its core is a simple while-loop, and almost all of the code is the harness around it.</mark>",
+        "The trend is a <b>thin harness around a capable model</b>: fewer tools, shorter prompts and no hard-coded plans, trusting the model to choose each step. As models improve, instructions that once had to be spelled out move into training.",
+        {
+          "more": "How thin is the part that decides?",
+          "text": "One community analysis of Claude Code's source estimated that only about 1.6% of the code is AI decision logic, and 98.4% is the infrastructure around it. Other designs put more into the harness: LangGraph routes every step through a flow chart the developer draws, and Devin keeps explicit plans and task lists."
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-harness-light.svg",
+        "darkSrc": "images/coding-agent-harness-dark.svg",
+        "alt": "The harness around the agent loop. In the centre, the loop: the model asks for a tool, the tool runs, the result goes back to the model. Around it, four parts of the harness. What the model sees: system prompt, CLAUDE.md or AGENTS.md, memory, skill descriptions. What it can do: built-in tools, MCP tools, sub-agents, skills. Whether an action runs: permission rules and modes, hooks, sandbox. Keeping long work going: compaction, sub-agents with fresh context, saved transcripts and resume. A study of Claude Code's source found the loop is a small part; nearly all the code is the harness.",
+        "width": 1200,
+        "height": 500,
+        "caption": "Same loop, different harness: that's most of the difference between coding agents."
+      }
+    },
+    {
+      "title": "Inside one request",
+      "summary": "Every model call sends one request with three parts: the system prompt, the tool list and the messages. Most of it you never typed.",
+      "body": [
+        "Put a proxy between Claude Code and the API, a tool that records what's sent, as the Stanford course's first assignment does, and each request looks like this:",
+        {
+          "ul": [
+            "<b>system</b>: who the agent is (\"You are Claude Code, Anthropic's official CLI for Claude\"), how it should work, and facts about your machine, such as the working folder, the date and git status.",
+            "<b>tools</b>: every tool's name, description and inputs: about 40 built-in ones, plus any from MCP servers.",
+            "<b>messages</b>: the conversation. Your first message arrives with text the harness added, such as your CLAUDE.md inside a <code>&lt;system-reminder&gt;</code> tag. Tool results are sent back as messages too."
+          ]
+        },
+        "<mark>You typed one line, but the request carries thousands of tokens before it, and the whole request is sent again on every step of the loop.</mark> Prompt caching keeps that affordable: the unchanged start is reused, not re-processed (see <i>Prompt caching in Claude Code</i>).",
+        "In Claude Code, <code>/context</code> shows how much of the window each part takes."
+      ],
+      "figure": {
+        "src": "images/coding-agent-request-light.svg",
+        "darkSrc": "images/coding-agent-request-dark.svg",
+        "alt": "One request from Claude Code, as a proxy records it. The model name, then three parts. System: You are Claude Code, Anthropic's official CLI for Claude, then instructions on how to work, and environment facts such as the working folder, date and git status. Tools: Read, Edit, Bash, Agent, Skill and about 35 more built-in tools, plus MCP tools such as mcp__github__create_issue. Messages: your first message, which starts with a system-reminder holding your CLAUDE.md, then what you typed, fix the failing test in auth.test.ts; then the model's tool call, Bash npm test; then the tool result, 1 failed. Only one line of it was typed by you.",
+        "width": 1200,
+        "height": 540,
+        "caption": "One line typed by you; everything else added by the harness, on every call."
+      }
+    },
+    {
+      "title": "Tool definitions are prompt too",
+      "summary": "A tool's name, description and inputs are text the model reads on every request. Write them like documentation, and keep the list short.",
+      "body": [
+        "The model can only choose a tool from what its definition says. A good definition has:",
+        {
+          "ul": [
+            "<b>A clear name</b> that says what it does.",
+            "<b>A description</b> that says when to use it, and when not to. Some of Claude Code's run to several paragraphs, with rules and common mistakes.",
+            "<b>Typed inputs</b>, each with its own description, written as a <b>JSON schema</b> (a standard format that lists each input's name, type and whether it's required).",
+            "<b>Useful errors</b>: a result like \"old_str not found\" tells the model what to fix on the next step."
+          ]
+        },
+        "<mark>Every tool costs tokens on every request and gives the model one more option to get wrong, so more tools can make an agent worse.</mark>",
+        {
+          "h": "Keeping the list short"
+        },
+        {
+          "ul": [
+            "<b>General tools</b>: one shell tool replaces dozens of narrow ones, like \"list issues\" or \"create branch\", because the model already knows command-line programs such as <code>git</code> and <code>gh</code>.",
+            "<b>Tool search</b>: Claude Code can list some tools by name only, and load a tool's full definition when the model looks for it.",
+            "<b>Fewer MCP servers</b>: each server adds all of its tools. Their names start with <code>mcp__</code> and the server's name, like <code>mcp__github__create_issue</code>."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-tool-def-light.svg",
+        "darkSrc": "images/coding-agent-tool-def-dark.svg",
+        "alt": "Anatomy of a tool definition, using edit_file from the 200-line agent. Name: edit_file. Description: replaces the first occurrence of old_str with new_str in a file; if old_str is empty, creates or overwrites the file. Inputs: path, old_str and new_str, all strings. Error result: old_str not found. All of it is text the model reads on every request. Right: two ways to keep tool lists short. General tools: one Bash tool instead of many narrow tools such as list issues, create branch and merge. Tool search: some tools are listed by name only, and their full definitions load when the model looks for them.",
+        "width": 1200,
+        "height": 480,
+        "caption": "The model picks tools by reading their definitions, so write them for the model."
+      }
+    },
+    {
+      "title": "The system prompt, and where your instructions go",
+      "summary": "The harness writes the system prompt; you add your own rules in CLAUDE.md or AGENTS.md. Those rules are strong guidance, but only rules enforced in code are guaranteed.",
+      "body": [
+        "<b>The system prompt</b> is written by the makers of the harness and sent on every request. Claude Code's covers who it is, how to work on code, safety and when to ask first, how to save memories, and facts about your environment. You can't edit it.",
+        "It's getting shorter. In September 2026 the Stanford course counted about 50 to 80 lines, down from 200 to 250 a few months before. Advice such as how to use git moved out of the prompt and into the model's training.",
+        "<b>Your instructions</b> go in a file the harness loads at the start of every session: <code>CLAUDE.md</code> for Claude Code, <code>AGENTS.md</code> for most other agents, such as Codex. Claude Code doesn't put it in the system prompt: it adds it to your first message, inside a <code>&lt;system-reminder&gt;</code>.",
+        "<mark>CLAUDE.md is guidance the model usually follows, not a guarantee. Anything that must never happen belongs in permission rules or hooks, which the harness enforces in code.</mark>",
+        "Keep it short: the commands to build, test and run the project, and the rules a newcomer would get wrong. Too many instructions over-constrain the model. Writing a good one is covered in <i>Customising your agent and repository</i>.",
+        {
+          "more": "Can there be more than one CLAUDE.md?",
+          "text": "Yes. Claude Code loads them from broadest to most specific: one set by your organisation, your personal <code>~/.claude/CLAUDE.md</code>, and the project's own, checked into git. Files in subfolders load only when the agent reads files there, so instructions for one part of the codebase don't fill the context the rest of the time."
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-instructions-light.svg",
+        "darkSrc": "images/coding-agent-instructions-dark.svg",
+        "alt": "Three layers of instructions. The system prompt, written by the harness makers: who the agent is, how to work, safety, memory and environment; you can't edit it, and it shrank from about 200 to 250 lines to about 50 to 80; the model follows it closely, but it's still just text. CLAUDE.md or AGENTS.md, written by you: build and test commands and project rules, added to your first message; the model usually follows it, but it's guidance. Permission rules and hooks, set by you and enforced in code by the harness: for example, never run git push or always run the linter after an edit; these are guaranteed.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Prompts guide the model. Only code can guarantee a rule."
+      }
+    },
+    {
+      "title": "Plan mode, skills and sub-agents: just text and tools",
+      "summary": "Look inside the requests and most harness features are built from two parts: text added to the context, and tools the model can call.",
+      "body": [
+        {
+          "ul": [
+            "<b>Plan mode</b>: a tool switches it on, and the harness adds a block of instructions: understand the request, explore the code, design, review, then write a plan file. The agent can look but not change anything until you approve the plan.",
+            "<b>Skills</b>: only each skill's name and a short description sit in the context. When one is used, the harness adds its full instructions, from a SKILL.md file, to the chat.",
+            "<b>Sub-agents</b>: the Agent tool starts a second loop with a fresh, empty context and its own task. Only its final answer comes back to the main conversation.",
+            "<b>Compaction</b>: when the context fills, the model writes a summary of the conversation, and the work carries on from the summary.",
+            "<b>Hooks</b>: your own scripts, run by the harness at set moments, such as before a tool runs. They add nothing to the context unless they choose to."
+          ]
+        },
+        "<mark>Each feature trades power for context: hooks cost nothing, a skill costs one line until it's used, and an MCP server's tools can cost their full definitions on every request.</mark>",
+        {
+          "more": "Why give a sub-agent a fresh context?",
+          "text": "A search through 30 files would put all 30 into the main conversation. A sub-agent reads them in its own context and sends back a short summary, so the main context stays small. The catch: it starts knowing nothing about your chat, so its task description must say everything it needs."
+        },
+        {
+          "more": "More on skills and compaction",
+          "text": "What a skill is and how it loads is in <i>Skills: from idea to shipped code</i>; what compaction keeps and loses is in <i>Context windows for AI engineers</i>.",
+          "goto": {
+            "chapter": "context-window",
+            "slide": 5
+          },
+          "link": "Auto-compact in Context windows for AI engineers"
+        }
+      ],
+      "figure": {
+        "src": "images/coding-agent-features-light.svg",
+        "darkSrc": "images/coding-agent-features-dark.svg",
+        "alt": "Harness features, what each adds to a request, and its context cost, from cheapest to most expensive. Hooks: nothing, they are scripts the harness runs at set moments; zero. Compaction: a summary replaces the old conversation; frees space. Skills: one line per skill, and its SKILL.md instructions only when used; low until used. Sub-agents: the Agent tool starts a new loop with a fresh context, and only its answer comes back; small. Plan mode: tools to enter and leave it, plus a block of planning instructions; a cost while planning. MCP servers: every tool's full definition, on every request unless tool search defers it; high.",
+        "width": 1200,
+        "height": 480,
+        "caption": "Every feature is text in the context or a tool the model can call, at a different context cost."
+      }
+    }
+  ]
+}

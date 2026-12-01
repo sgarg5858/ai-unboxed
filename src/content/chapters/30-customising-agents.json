@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "customising-agents",
+  "name": "Customising your agent and repository",
+  "slides": [
+    {
+      "title": "Coming soon: Customising your agent and repository",
+      "summary": "Instruction files, hooks, permissions and custom sub-agents: shaping how an agent works in your project. This chapter is on its way.",
+      "body": [
+        "Every project has its own commands, conventions and no-go areas. You tell the agent about them in files the harness reads, and you enforce the hard rules in code.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "CLAUDE.md and AGENTS.md: what to put in, and what to leave out",
+            "Rules, memory and settings files",
+            "Hooks: lint gates, test runs and guardrails that always run",
+            "Permission rules and modes",
+            "Custom sub-agents: planner, implementer and reviewer",
+            "Plugins: sharing a setup with your team"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Customising your agent and repository",
+            "orbit": ["CLAUDE.md", "AGENTS.md", "Hooks", "Permissions", "Sub-agents", "Plugins"],
+            "status": ["Trimming a CLAUDE.md", "Drafting slides", "Wiring up a hook"],
+            "progress": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}

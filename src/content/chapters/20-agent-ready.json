@@ -13,12 +13,12 @@
         },
         {
           "ul": [
-            "Instruction files: CLAUDE.md and AGENTS.md",
+            "What makes a repo agent-ready: structure, docs, tests and checks",
             "Fast, reliable tests the agent can run",
             "Types, linters and formatters as guardrails",
-            "Clear structure and docs an agent can find",
             "One-command setup and repeatable builds",
-            "CI checks on every change"
+            "Scoring and auditing how ready a repo is",
+            "Common gaps that block agents in real repos"
           ]
         }
       ],
@@ -27,9 +27,9 @@
           "type": "widget",
           "name": "coming-soon",
           "props": {
-            "num": "08",
+            "num": "03",
             "title": "Agent-ready codebases",
-            "orbit": ["CLAUDE.md", "Tests", "Types", "Linters", "Docs", "CI"],
+            "orbit": ["Structure", "Tests", "Types", "Linters", "Docs", "CI"],
             "status": ["Tidying the repo", "Writing the CLAUDE.md", "Drafting slides"],
             "progress": 0.15
           }

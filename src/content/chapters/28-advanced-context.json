@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "advanced-context",
+  "name": "Advanced context engineering",
+  "slides": [
+    {
+      "title": "Coming soon: Advanced context engineering",
+      "summary": "Giving the agent the right information at the right time: specs, plans, compaction and well-designed tools. This chapter is on its way.",
+      "body": [
+        "A coding agent only knows what's in its context. <b>Context engineering</b> is choosing what goes in, when, and in what form, so the agent stays on track over a long task.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Prompting techniques for coding, and when each one helps",
+            "Spec-driven development: agree a written spec before any code",
+            "RePPIT: research, propose, plan, implement, test",
+            "The context tax: when a long session needs compacting",
+            "MCP in depth: servers, clients, tools and transports",
+            "Designing tools that agents find easy to use"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Advanced context engineering",
+            "orbit": ["Specs", "RePPIT", "Prompting", "Compaction", "MCP", "Tool design"],
+            "status": ["Writing the spec first", "Drafting slides", "Measuring the context tax"],
+            "progress": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}
