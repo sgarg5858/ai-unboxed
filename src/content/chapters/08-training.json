@@ -52,9 +52,9 @@
       "slides": [5, 8],
       "at": {
         "5": 12,
-        "6": 64,
-        "7": 108,
-        "8": 143
+        "6": 134,
+        "7": 178,
+        "8": 213
       },
       "marks": [
         {
@@ -78,31 +78,39 @@
           "label": "loss.backward()"
         },
         {
-          "at": 64,
+          "at": 62,
+          "label": "1,000 guesses, one backward pass"
+        },
+        {
+          "at": 91,
+          "label": "Shared weights add up their blame"
+        },
+        {
+          "at": 134,
           "label": "Gradient descent"
         },
         {
-          "at": 80,
+          "at": 150,
           "label": "One step, with numbers"
         },
         {
-          "at": 96,
+          "at": 166,
           "label": "The learning rate"
         },
         {
-          "at": 108,
+          "at": 178,
           "label": "Batch, SGD and mini-batch"
         },
         {
-          "at": 143,
+          "at": 213,
           "label": "The training loop"
         },
         {
-          "at": 159,
+          "at": 229,
           "label": "Batches and epochs"
         },
         {
-          "at": 171,
+          "at": 241,
           "label": "The loss curve"
         }
       ]
@@ -619,6 +627,15 @@
         },
         "<mark>Backpropagation only measures. It does not change any weights; that is the next step.</mark>",
         "The embedding table gets gradients too: the rows for “The”, “sky” and “is” are nudged like any other weight. That is how embeddings learn.",
+        {
+          "more": "1,000 guesses, but only one backward pass?",
+          "text": [
+            "Yes. One forward pass makes a guess at every position, so a 1,000-token text gives 1,000 guesses (see <i>Training data</i>). Each guess gets its own loss, and those are <b>averaged into one number</b>. Backprop starts from that one number and runs once, not 1,000 times.",
+            "<b>The same weights are used at every position:</b> there's one query table and one MLP, not a copy per word. So each weight collects a little blame from every guess and adds it up into one gradient.",
+            "<b>The backward pass is parallel too.</b> It's made of the same big matrix multiplications as the forward pass, so every position is handled at once.",
+            "<b>Blame flows back through attention.</b> The guess made after “The cat sat” used those three words, so its blame reaches them too, but never the words the mask hid from it. Then every weight takes one step, together."
+          ]
+        },
         {
           "more": "How does it do this for billions of weights?",
           "text": "It uses the chain rule from calculus, reusing each layer's result for the layer before it. One backward pass costs roughly twice a forward pass. You never write it yourself: in PyTorch, this whole slide is one call, <code>loss.backward()</code>."
