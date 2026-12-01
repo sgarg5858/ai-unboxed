@@ -494,7 +494,7 @@
           "name": "Context compaction",
           "goto": {
             "chapter": "context-window",
-            "slide": 4
+            "slide": 5
           }
         },
         {

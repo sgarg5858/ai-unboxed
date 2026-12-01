@@ -56,6 +56,53 @@
           "label": "Summary"
         }
       ]
+    },
+    {
+      "src": "videos/context-window/auto_compact.mp4",
+      "title": "When the window fills: auto-compact",
+      "description": "What fills the context window, what Claude Code keeps and forgets when it compacts, what happens to the prompt cache, the same idea in the API, and how to work well with it.",
+      "slides": [5, 5],
+      "at": {
+        "5": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Compacting conversation…"
+        },
+        {
+          "at": 15,
+          "label": "What fills the window"
+        },
+        {
+          "at": 53,
+          "label": "The window nears its limit"
+        },
+        {
+          "at": 73,
+          "label": "What compaction does"
+        },
+        {
+          "at": 117,
+          "label": "What can be lost"
+        },
+        {
+          "at": 141,
+          "label": "What happens to the cache"
+        },
+        {
+          "at": 189,
+          "label": "The same idea in the Claude API"
+        },
+        {
+          "at": 219,
+          "label": "Working well with compaction"
+        },
+        {
+          "at": 267,
+          "label": "In short"
+        }
+      ]
     }
   ],
   "slides": [
@@ -179,6 +226,81 @@
         "width": 1200,
         "height": 440,
         "caption": "Five ways to make room, each giving up something different."
+      }
+    },
+    {
+      "title": "When the window fills: auto-compact",
+      "summary": "What Claude Code keeps, reloads and forgets when it compacts a long conversation, and what that does to the prompt cache.",
+      "body": [
+        "Every message resends the whole conversation, so a long session slowly fills the window. As it nears the limit, Claude Code <b>compacts</b>: it asks the model to summarise the conversation so far, then carries on from that summary.",
+        {
+          "h": "What's kept"
+        },
+        {
+          "ul": [
+            "<b>The summary</b>: what you asked for, what's been done, key code, and what comes next.",
+            "<b>Reloaded from disk</b>: the system prompt still applies, and your project CLAUDE.md, memory, skill descriptions and plan are put back.",
+            "<b>Up to five recent files</b> are read again, so the work can carry on."
+          ]
+        },
+        "<mark>A summary is lossy. Rules you only gave in chat, exact wording and dead ends you'd ruled out can disappear, so put lasting rules in CLAUDE.md.</mark>",
+        {
+          "h": "What happens to the cache"
+        },
+        "The prompt cache is a saved KV cache that only matches a prompt identical from the first token (see <i>Prompt caching</i>). After compaction, the unchanged start, such as the system prompt and tools, still hits the cache, but everything from the summary on is new. So the next turn costs more once; after that the prompt is much shorter, and caching works as before.",
+        {
+          "note": "In Claude Code, <code>/compact focus on …</code> compacts now and steers the summary, <code>/clear</code> starts fresh for unrelated work, <code>/context</code> shows what's filling the window, and <code>/autocompact</code> sets when it kicks in. In the Claude API, server-side compaction summarises once the input passes a threshold (150,000 tokens by default) and returns a compaction block that you send back with later requests.",
+          "kind": "dev"
+        }
+      ],
+      "viz": [
+        {
+          "type": "stages",
+          "items": [
+            {
+              "label": "Turns 1 to 84",
+              "sub": "replaced by one summary",
+              "value": "summarised",
+              "tone": "heat"
+            },
+            {
+              "label": "CLAUDE.md, memory, plan",
+              "sub": "read again from disk",
+              "value": "kept",
+              "tone": "pos"
+            },
+            {
+              "label": "Recent files",
+              "sub": "up to five, re-read",
+              "value": "kept",
+              "tone": "pos"
+            },
+            {
+              "label": "Rules given only in chat",
+              "sub": "may not make it into the summary",
+              "value": "at risk",
+              "tone": "neg"
+            },
+            {
+              "label": "Prompt cache",
+              "sub": "hit for the unchanged start, miss from the summary on",
+              "value": "one miss",
+              "tone": "heat"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Compaction trades detail for room. Anything that must survive belongs in a file, not in the chat."
+        }
+      ],
+      "figure": {
+        "src": "images/context-compact-light.svg",
+        "darkSrc": "images/context-compact-dark.svg",
+        "alt": "Before compaction the window is nearly full: system prompt; CLAUDE.md, memory and skills; turns 1 to 84; file reads; tool output; errors and dead ends. After compaction it is mostly free: the system prompt still applies; project CLAUDE.md and memory are read again from disk; skill descriptions and the plan are put back; a summary of the conversation covers what was asked, what was done, key code and what comes next; up to 5 recent files are re-read; background tasks get a reminder that they are still running. Can be lost: exact wording, early instructions given in chat, long error messages, and dead ends already ruled out. Prompt cache: the unchanged start, such as the system prompt and tools, is still a cache hit; from the summary on nothing matches, so the next turn costs more once.",
+        "width": 1200,
+        "height": 560,
+        "caption": "The conversation becomes one summary; the essentials are reloaded around it."
       }
     }
   ]
