@@ -1374,7 +1374,12 @@
         },
         {
           "more": "Where does the turning happen?",
-          "text": "Inside attention, in every layer, on the <b>query</b> and <b>key</b> vectors that attention uses to compare tokens. The token's own vector is never changed. Attention, the next chapter, explains queries and keys."
+          "text": "Inside attention, in every layer, on the <b>query</b> and <b>key</b> vectors that attention uses to compare tokens. The token's own vector is never changed.",
+          "goto": {
+            "chapter": "attention",
+            "slide": 12
+          },
+          "link": "RoPE inside attention, in Attention"
         },
         {
           "more": "Relative position, not absolute",

@@ -259,6 +259,54 @@
       "at": {
         "10": 0
       }
+    },
+    {
+      "src": "videos/attention/rope_inside_attention.mp4",
+      "title": "RoPE inside attention",
+      "description": "How RoPE and attention work together: where the turning happens, why only distance matters, why many speeds, and what it means for the KV cache and long contexts.",
+      "slides": [11, 12],
+      "at": {
+        "11": 25,
+        "12": 51
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Attention needs position"
+        },
+        {
+          "at": 25,
+          "label": "Attention is blind to order"
+        },
+        {
+          "at": 51,
+          "label": "Where RoPE happens"
+        },
+        {
+          "at": 101,
+          "label": "Why only the distance matters"
+        },
+        {
+          "at": 150,
+          "label": "Many pairs, many speeds"
+        },
+        {
+          "at": 203,
+          "label": "What attention gets out of it"
+        },
+        {
+          "at": 248,
+          "label": "RoPE and the KV cache"
+        },
+        {
+          "at": 270,
+          "label": "Stretching the context"
+        },
+        {
+          "at": 318,
+          "label": "In short"
+        }
+      ]
     }
   ],
   "slides": [
@@ -846,6 +894,76 @@
         "width": 1200,
         "height": 680,
         "caption": "Without position, \"dog bites man\" and \"man bites dog\" look the same to attention. A position vector, read off waves at different speeds, stamps each token with where it sits."
+      }
+    },
+    {
+      "title": "RoPE inside attention",
+      "summary": "Modern models turn each query and key by its position before comparing them, so a score depends on how far apart two tokens are.",
+      "body": [
+        "The last slide added position to the input, as the original Transformer did. Most modern models use <b>RoPE</b> instead (introduced in Embeddings), and it works inside attention itself, in every layer and every head.",
+        {
+          "ul": [
+            "<b>Make the query, key and value</b> as usual.",
+            "<b>Turn the query and the key</b> by an amount set by the token's position. Each pair of numbers turns at its own speed: the same fast-to-slow waves as the last slide, used as turns instead of additions.",
+            "<b>Compare, share out and blend</b> as usual. The value is never turned: position has already done its job by shaping the scores."
+          ]
+        },
+        "<mark>Because both the query and the key are turned, the angle between them, and so their score, depends only on how far apart the two tokens are, not on where they sit.</mark>",
+        "Each score now mixes two things: how well the content matches, and the distance. Matching words close by get a head start, but a strong match can still win from far away. Different heads learn to lean on different speeds: some watch the last few words, others look far back.",
+        {
+          "more": "RoPE and the KV cache",
+          "text": "A token's position never changes, so its key is turned once and cached already turned. A new token turns only its own query and key; nothing in the cache is recomputed."
+        },
+        {
+          "more": "How RoPE helps stretch the context window",
+          "text": [
+            "A model trained on 8,000 tokens has never seen the turns its slow pairs make at position 100,000, so quality falls apart there.",
+            "Because RoPE is just turning, it can be adjusted after training: squeeze positions closer together, or slow the pairs down. Methods such as YaRN combine both with a short fine-tune. Llama 3.1 went from 8,000 to 128,000 tokens this way, together with extra training on long documents."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "stages",
+          "items": [
+            {
+              "label": "Query",
+              "sub": "turned by its position",
+              "value": "turned",
+              "tone": "heat"
+            },
+            {
+              "label": "Key",
+              "sub": "turned by its position, then cached",
+              "value": "turned",
+              "tone": "heat"
+            },
+            {
+              "label": "Value",
+              "sub": "the content that gets blended",
+              "value": "as is",
+              "tone": "pos"
+            },
+            {
+              "label": "The token's own vector",
+              "sub": "RoPE never touches it",
+              "value": "as is",
+              "tone": "pos"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Only the two vectors that get compared are turned, so position shapes the scores and nothing else."
+        }
+      ],
+      "figure": {
+        "src": "images/rope-in-attention-light.svg",
+        "darkSrc": "images/rope-in-attention-dark.svg",
+        "alt": "Inside one attention layer, in every head: a token vector at position 2 makes a query, a key and a value. The query and the key are each turned by position; the value is not turned. The turned query and key are compared to give one score per pair of tokens, and the shares blend the values. Right, why only the distance matters, at 30 degrees per step: in \"the cat sat\", cat at position 1 is turned 30 degrees and sat at position 2 is turned 60 degrees, a gap of 30 degrees. The same words later, at 101 and 102, are turned much further but still 30 degrees apart, so they get the same score. Bottom: fast pairs handle nearby words and slow pairs far ones; the KV cache stores keys already turned; slowing the turns stretches the context window.",
+        "width": 1200,
+        "height": 520,
+        "caption": "Queries and keys are turned before they're compared; values aren't. The gap between two turns shows only how far apart the tokens are."
       }
     }
   ]

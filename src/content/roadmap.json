@@ -35,6 +35,13 @@
           }
         },
         {
+          "name": "Positional encoding and RoPE",
+          "goto": {
+            "chapter": "attention",
+            "slide": 12
+          }
+        },
+        {
           "name": "Context windows",
           "goto": {
             "chapter": "tokens",
