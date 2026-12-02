@@ -108,11 +108,13 @@ A chapter can list a few videos (`videos` in its JSON). Each covers a range of s
 
 **Making a video: one at a time, in sequence.** Voice generation and rendering each load a model or a browser and use a lot of memory, so run them strictly one after another, never in parallel. Running several at once ran a laptop out of memory. For each video, finish every step before starting the next video:
 
-1. **Script:** write the narration from the slides it covers, one sentence per beat, grouped into scenes. In a series, open by picking up from the previous video and close by naming the next one; no quizzes or recaps.
-2. **Voice:** generate one clip per sentence (the course uses Kokoro's "Heart" voice), then join them with short pauses into one track. The join step records when each sentence starts, which drives the animation timing and the `marks`.
-3. **Visuals:** build the animated page for the timeline, render a still at the end of every sentence, and check them for overlaps and wrong numbers before rendering.
-4. **Render:** capture every frame (1920×1080, 30 fps) and encode it with the voice track to MP4. Restart the browser every ~1,500 frames and retry slow frames.
-5. **Ship:** check a frame or two from the MP4 against its subtitles, copy it to `src/content/videos/<chapter-id>/`, add it to the chapter's `videos` with `slides`, `at` and `marks` taken from the timeline, then run the tests.
+The tooling lives outside the repo, in `~/ai-unboxed-video-tools/` (see its `README.md`); each video is a folder under `projects/`.
+
+1. **Script** (`script.py`): write the narration from the slides it covers, one sentence per beat, grouped into scenes. In a series, open by picking up from the previous video and close by naming the next one; no quizzes or recaps. Spell out what the voice would misread ("N P M test", "CLAUDE dot M D") and add an optional `SUBS = [(spoken, shown), …]` list so the subtitles still show `npm test` and `CLAUDE.md`.
+2. **Voice:** `python3 tts.py projects/<p>` generates one clip per sentence (Kokoro's "Heart" voice), then `python3 assemble.py projects/<p>` joins them with short pauses into one track. The join step records when each sentence starts (`timeline.json`), which drives the animation timing and the `marks`.
+3. **Visuals:** build the animated page for the timeline (`scenes.html`, `build.js`, `hooks.js`, `style.css`, then `python3 build_page.py projects/<p>`). Show the process happening (things moving, filling, typing), not text cards appearing one after another; `projects/pd` is the reference. Render a still at the end of every sentence (`node still.js projects/<p>`), and mid-animation where needed (`node stillat.js projects/<p> name=<seconds>`), and check them for overlaps and wrong numbers before rendering.
+4. **Render: always `node render_hd.js projects/<p> projects/<p>/out.mp4`**, which captures every frame at **1920×1080**, 30 fps, and encodes it with the voice track to MP4. Plain `render.js` makes a 1280×720 preview only; never ship it. It restarts the browser every ~1,500 frames and retries slow frames.
+5. **Ship:** confirm the MP4 is 1920×1080 (`node_modules/ffmpeg-static/ffmpeg -i out.mp4` shows the size), check a frame or two against its subtitles, copy it to `src/content/videos/<chapter-id>/`, add it to the chapter's `videos` with `slides`, `at` and `marks` taken from the timeline, then run the tests.
 
 ## Request → render walkthrough
 

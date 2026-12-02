@@ -2,6 +2,131 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "coding-agents",
   "name": "The internals of coding agents",
+  "videos": [
+    {
+      "src": "videos/coding-agents/inside_the_agent_loop.mp4",
+      "title": "Inside the agent loop",
+      "description": "A coding agent is a model in a loop: the model asks for tools, the harness runs them. A from-scratch agent, the core tools, and one bug fix followed through all seven model calls.",
+      "slides": [1, 4],
+      "at": {
+        "1": 0,
+        "2": 78,
+        "3": 168,
+        "4": 225
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A model in a loop"
+        },
+        {
+          "at": 23,
+          "label": "Model and harness"
+        },
+        {
+          "at": 78,
+          "label": "Build one from scratch"
+        },
+        {
+          "at": 132,
+          "label": "The conversation is a list"
+        },
+        {
+          "at": 168,
+          "label": "The core tools"
+        },
+        {
+          "at": 225,
+          "label": "One task, step by step"
+        },
+        {
+          "at": 284,
+          "label": "When the loop stops"
+        }
+      ]
+    },
+    {
+      "src": "videos/coding-agents/the_harness_and_one_request.mp4",
+      "title": "The harness and one request",
+      "description": "What the harness around the loop decides, what one request to the model really contains, and why tool definitions are prompt too.",
+      "slides": [5, 7],
+      "at": {
+        "5": 0,
+        "6": 94,
+        "7": 182
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Same loop, different harness"
+        },
+        {
+          "at": 18,
+          "label": "What the harness decides"
+        },
+        {
+          "at": 61,
+          "label": "How big is each part?"
+        },
+        {
+          "at": 94,
+          "label": "Inside one request"
+        },
+        {
+          "at": 152,
+          "label": "One line of yours"
+        },
+        {
+          "at": 182,
+          "label": "Tool definitions are prompt"
+        },
+        {
+          "at": 221,
+          "label": "Keep the list short"
+        }
+      ]
+    },
+    {
+      "src": "videos/coding-agents/instructions_features_text_and_tools.mp4",
+      "title": "Instructions, and features as text and tools",
+      "description": "Who writes the system prompt and CLAUDE.md, which rules are guaranteed, and how plan mode, skills and sub-agents are built from text and tools.",
+      "slides": [8, 9],
+      "at": {
+        "8": 0,
+        "9": 133
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Who writes the instructions?"
+        },
+        {
+          "at": 14,
+          "label": "The system prompt"
+        },
+        {
+          "at": 50,
+          "label": "CLAUDE.md and AGENTS.md"
+        },
+        {
+          "at": 94,
+          "label": "Guidance or guarantee?"
+        },
+        {
+          "at": 133,
+          "label": "Plan mode and skills"
+        },
+        {
+          "at": 176,
+          "label": "Sub-agents"
+        },
+        {
+          "at": 207,
+          "label": "The context cost of each feature"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
       "title": "A coding agent is a model in a loop",
