@@ -249,6 +249,19 @@
         },
         "The prompt cache is a saved KV cache that only matches a prompt identical from the first token (see <i>Prompt caching</i>). After compaction, the unchanged start, such as the system prompt and tools, still hits the cache, but everything from the summary on is new. So the next turn costs more once; after that the prompt is much shorter, and caching works as before.",
         {
+          "more": "What happens to the KV cache itself?",
+          "text": [
+            "Compacting is itself a request. Claude Code sends the system prompt, the tools and the whole history being summarised, then an instruction to summarise it. While the cache is warm, that request reads its prefix from the cache, so a mid-session compaction costs a fraction of what its size suggests. After a break longer than the cache lifetime, nothing is left to read, and the whole history is processed again.",
+            "Nothing deletes the old conversation’s KV cache. No request reads it again, so it simply expires when its lifetime runs out (5 minutes or 1 hour, see <i>Prompt caching</i>). From then on, each turn’s KV cache is built from the short summary, so every request processes far fewer tokens and needs far less GPU memory.",
+            "Your project context, such as CLAUDE.md and memory, is cached together with the conversation, so it’s rebuilt too, even if the files haven’t changed."
+          ],
+          "goto": {
+            "chapter": "prompt-caching",
+            "slide": 4
+          },
+          "link": "Cache lifetimes in Prompt caching"
+        },
+        {
           "note": "In Claude Code, <code>/compact focus on …</code> compacts now and steers the summary, <code>/clear</code> starts fresh for unrelated work, <code>/context</code> shows what's filling the window, and <code>/autocompact</code> sets when it kicks in. In the Claude API, server-side compaction summarises once the input passes a threshold (150,000 tokens by default) and returns a compaction block that you send back with later requests.",
           "kind": "dev"
         }
