@@ -53,6 +53,7 @@
       "slides": [2, 6],
       "at": {
         "2": 17,
+        "3": 169,
         "4": 64,
         "5": 67,
         "6": 79
@@ -113,41 +114,6 @@
         {
           "at": 305,
           "label": "Every layer and head"
-        }
-      ]
-    },
-    {
-      "src": "videos/attention/how_768_numbers_become_64.mp4",
-      "title": "Attention · How 768 numbers become 64",
-      "description": "The size rule for multiplying a token by a table, worked through a tiny (2 × 3) × (3 × 2) example: every cell of the result is one row times one column.",
-      "slides": [3, 3],
-      "at": {
-        "3": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "768 numbers in, 64 out"
-        },
-        {
-          "at": 14,
-          "label": "The size rule"
-        },
-        {
-          "at": 40,
-          "label": "A tiny version: (2 × 3) × (3 × 2)"
-        },
-        {
-          "at": 60,
-          "label": "One row times one column"
-        },
-        {
-          "at": 105,
-          "label": "Every cell is a dot product"
-        },
-        {
-          "at": 118,
-          "label": "GPT-2: 64 columns"
         }
       ]
     },
