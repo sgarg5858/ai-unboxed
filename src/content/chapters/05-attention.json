@@ -292,30 +292,34 @@
         },
         {
           "at": 105,
+          "label": "Which weights share a ruler"
+        },
+        {
+          "at": 129,
           "label": "Smaller and faster"
         },
         {
-          "at": 119,
+          "at": 143,
           "label": "Quantizing the KV cache"
         },
         {
-          "at": 132,
+          "at": 169,
           "label": "PagedAttention: wasted space"
         },
         {
-          "at": 159,
+          "at": 196,
           "label": "Blocks of 16 tokens"
         },
         {
-          "at": 174,
+          "at": 211,
           "label": "Block tables"
         },
         {
-          "at": 189,
+          "at": 226,
           "label": "Sharing a system prompt"
         },
         {
-          "at": 200,
+          "at": 237,
           "label": "Putting them together"
         }
       ],
