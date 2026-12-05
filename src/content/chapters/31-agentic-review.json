@@ -2,38 +2,917 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "agentic-review",
   "name": "Agentic code review",
-  "slides": [
+  "videos": [
     {
-      "title": "Coming soon: Agentic code review",
-      "summary": "Using agents to review pull requests: what they catch, what they miss, and where people still look. This chapter is on its way.",
-      "body": [
-        "Agents now write much of the code, so review is the bottleneck. AI reviewers read every change, but they need the right rules and context, and a person still owns what ships.",
+      "src": "videos/agentic-review/finding_bugs_in_layers.mp4",
+      "title": "Agentic code review 1 · Finding bugs in layers",
+      "description": "Why review had to change once Claude wrote most of the code, the layers every change passes through, and how Code Review finds, verifies, ranks and posts bugs.",
+      "slides": [1, 3],
+      "at": {
+        "1": 0,
+        "2": 70,
+        "3": 130
+      },
+      "marks": [
         {
-          "h": "What this chapter will cover"
+          "at": 0,
+          "label": "Who checks Claude’s code?"
         },
         {
-          "ul": [
-            "What AI review catches well, and what it misses",
-            "One reviewer, or many specialist review agents",
-            "Custom rules for your team",
-            "Risk-based review: which changes still need a person",
-            "Fitting AI review into the pull-request flow"
+          "at": 18,
+          "label": "Why review had to change"
+        },
+        {
+          "at": 50,
+          "label": "A new question"
+        },
+        {
+          "at": 70,
+          "label": "Layers, not one gate"
+        },
+        {
+          "at": 130,
+          "label": "Inside Code Review"
+        },
+        {
+          "at": 146,
+          "label": "Find and verify"
+        },
+        {
+          "at": 171,
+          "label": "Rank and post"
+        },
+        {
+          "at": 198,
+          "label": "Up next"
+        }
+      ]
+    },
+    {
+      "src": "videos/agentic-review/findings_triggers_review_md.mp4",
+      "title": "Agentic code review 2 · Findings, triggers and REVIEW.md",
+      "description": "What a review leaves on your PR and how to answer it, when reviews run and what they cost, and how REVIEW.md decides what gets reported.",
+      "slides": [4, 6],
+      "at": {
+        "4": 0,
+        "5": 78,
+        "6": 138
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "What lands on your PR"
+        },
+        {
+          "at": 16,
+          "label": "Comments on the exact line"
+        },
+        {
+          "at": 27,
+          "label": "Important, Nit, Pre-existing"
+        },
+        {
+          "at": 47,
+          "label": "The check run"
+        },
+        {
+          "at": 64,
+          "label": "Answering findings"
+        },
+        {
+          "at": 78,
+          "label": "When reviews run"
+        },
+        {
+          "at": 117,
+          "label": "What it costs"
+        },
+        {
+          "at": 138,
+          "label": "CLAUDE.md and REVIEW.md"
+        },
+        {
+          "at": 152,
+          "label": "Watch REVIEW.md filter"
+        },
+        {
+          "at": 182,
+          "label": "Rules come from main"
+        }
+      ]
+    },
+    {
+      "src": "videos/agentic-review/risk_evals_people.mp4",
+      "title": "Agentic code review 3 · Risk, evals and people",
+      "description": "Which changes still need a person, how past incidents become an eval for the reviewer, how review rounds were made to converge, and where people stay in the loop.",
+      "slides": [7, 9],
+      "at": {
+        "7": 0,
+        "8": 79,
+        "9": 177
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Who still has to look?"
+        },
+        {
+          "at": 18,
+          "label": "Risk tiers"
+        },
+        {
+          "at": 51,
+          "label": "Rules on top"
+        },
+        {
+          "at": 69,
+          "label": "An agent’s approval isn’t a person’s"
+        },
+        {
+          "at": 79,
+          "label": "Incidents become tests"
+        },
+        {
+          "at": 105,
+          "label": "Measuring noise"
+        },
+        {
+          "at": 124,
+          "label": "50 rounds overnight"
+        },
+        {
+          "at": 142,
+          "label": "Making review converge"
+        },
+        {
+          "at": 159,
+          "label": "Before and after"
+        },
+        {
+          "at": 177,
+          "label": "Where people stay"
+        },
+        {
+          "at": 195,
+          "label": "You land it, you own it"
+        },
+        {
+          "at": 203,
+          "label": "Try it yourself"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "Why code review had to change",
+      "summary": "Agents now write most of the code. Reading every line by hand can’t keep up, so the question review asks has to change.",
+      "body": [
+        "On the Claude Code team, Claude writes about <b>90%</b> of the code. From June to September 2026, merged pull requests more than doubled, while the share that had to be reverted fell by more than 40%.",
+        "A <b>pull request (PR)</b> is a proposed change that is checked before it joins the main code. A <b>revert</b> undoes a change that broke something. At this volume, a person reading every line is no longer realistic.",
+        "<mark>So the team stopped asking “did a person read it?” and started asking “what could go wrong, and which check, automated or human, is the right one to catch it?”</mark>",
+        "Their goal: most PRs merge with <b>at most one person</b> involved, who may be the author, and with no rise in reverts or incidents.",
+        {
+          "more": "How do they know it’s working?",
+          "text": [
+            "They count human time: approvals per PR, human comments, and how long a PR waits on a person. Revert and incident rates are the guardrail: “If they rise, we haven’t saved human time, we’ve only moved it.”",
+            "Sources for this chapter: Anthropic’s post <a href=\"https://claude.dev/blog/solving-code-review-at-anthropic/\" target=\"_blank\" rel=\"noopener noreferrer\">How the Claude Code team does code review</a> (October 2026) and the <a href=\"https://code.claude.com/docs/en/code-review\" target=\"_blank\" rel=\"noopener noreferrer\">Code Review docs</a>."
           ]
         }
       ],
       "viz": [
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Agentic code review",
-            "orbit": ["Bugs", "Rules", "Specialists", "Risk", "Pull requests"],
-            "status": ["Reviewing the reviewer", "Drafting slides"],
-            "progress": 0.05
-          }
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "before"
+                },
+                {
+                  "text": "after"
+                }
+              ]
+            },
+            {
+              "head": "changes landing per day (Anthropic monorepo)",
+              "cells": [
+                {
+                  "text": "~2,500 (May)"
+                },
+                {
+                  "text": "30,000+ (Sep)",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "merged PRs to Claude Code",
+              "cells": [
+                {
+                  "text": "June"
+                },
+                {
+                  "text": "more than 2×",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "share of PRs reverted",
+              "cells": [
+                {
+                  "text": "June"
+                },
+                {
+                  "text": "down 40%+",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "More code, fewer reverts: review had to scale without becoming the bottleneck."
         }
-      ]
+      ],
+      "figure": {
+        "src": "images/review-why-light.svg",
+        "darkSrc": "images/review-why-dark.svg",
+        "alt": "Left, bars for changes landing per day in Anthropic’s monorepo: about 2,500 in May and more than 30,000 in September. Right, the old question “did a person read every line?” crossed out, replaced by “what could go wrong, and which check catches it?”",
+        "width": 1200,
+        "height": 420,
+        "caption": "Twelve times the changes: the question review asks had to change."
+      }
+    },
+    {
+      "title": "Layers, not one gate",
+      "summary": "A change passes several checks. Each catches some problems and misses others; together, with quick rollback, they cover the rest.",
+      "body": [
+        "Instead of one big review at the end, a change passes through layers:",
+        {
+          "ul": [
+            "<b>Before the PR</b>: Claude runs the tests, build and linter, and a sub-agent reviews the diff with a fresh context.",
+            "<b>CI on every PR</b>: automatic checks (lint, types, tests, build). A red check blocks the merge.",
+            "<b>AI code review</b> and a separate <b>security review</b>: open findings block the merge.",
+            "<b>Human approval</b>, scaled by how risky the change is.",
+            "<b>Merge queue</b>: checks run again on the latest main code, so two PRs that pass alone can’t combine into a broken main.",
+            "<b>After merge</b>: feature flags (switches that turn a feature off without a new release), staged releases, then fix forward or roll back."
+          ]
+        },
+        "<mark>Review became something that runs all the time, “more like spellcheck while you write”, not a single gate at the end.</mark>"
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "problem",
+              "cells": [
+                {
+                  "text": "caught by"
+                }
+              ]
+            },
+            {
+              "head": "a typo breaks the build",
+              "cells": [
+                {
+                  "text": "CI",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "a logic bug in token refresh",
+              "cells": [
+                {
+                  "text": "AI code review",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "a secret written into a log",
+              "cells": [
+                {
+                  "text": "security review",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "two PRs that clash",
+              "cells": [
+                {
+                  "text": "merge queue",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "a bug only real users hit",
+              "cells": [
+                {
+                  "text": "flag + rollback",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Each layer has its own job. No single layer has to catch everything."
+        }
+      ],
+      "figure": {
+        "src": "images/review-layers-light.svg",
+        "darkSrc": "images/review-layers-dark.svg",
+        "alt": "A pipeline of seven layers from left to right: before the PR (tests, build, a fresh-context sub-agent), CI, AI code review, security review, human approval by risk, merge queue, and after merge (flags, staged release, rollback). Under each layer, a few problems it stops; some problems slip past one layer and are caught by a later one.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Each layer catches some problems and misses others."
+      }
+    },
+    {
+      "title": "Inside Code Review: find, verify, rank, post",
+      "summary": "Many agents look for bugs at once, other agents check each one, and only findings that survive are posted.",
+      "body": [
+        "<b>Code Review</b> is Claude’s managed reviewer for GitHub PRs, on Team and Enterprise plans. It reads the change against the whole repository and the PR’s stated goal, and focuses on correctness: bugs that would break production.",
+        {
+          "ul": [
+            "<b>Find</b>: several agents examine the change in parallel.",
+            "<b>Verify</b>: each candidate is checked against the code. A group votes, and a finding survives only if enough agree it’s real.",
+            "<b>Rank</b>: duplicates are merged and the rest sorted by severity.",
+            "<b>Post</b>: inline comments and a summary go on the PR."
+          ]
+        },
+        "<mark>Verification is what keeps it useful: style-only, cleanup-only and unconfirmed findings are dropped before anyone sees them.</mark>",
+        "It is read-only: it never pushes commits or runs your code. Admins pick a level per repository: <b>Quick</b>, <b>Standard</b> (the default) or <b>Deep</b>, which takes longest and costs most.",
+        {
+          "more": "Did it help?",
+          "text": "During the research preview, the share of Anthropic’s internal PRs getting substantive review comments rose from 16% to 54%. Most PRs over 1,000 lines get findings; most small ones come back clean. The team A/B tested the filters on its own PRs before keeping them."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "stage",
+              "cells": [
+                {
+                  "text": "an example PR"
+                }
+              ]
+            },
+            {
+              "head": "find",
+              "cells": [
+                {
+                  "text": "9 candidate bugs"
+                }
+              ]
+            },
+            {
+              "head": "verify",
+              "cells": [
+                {
+                  "text": "6 voted down, 3 confirmed",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "rank",
+              "cells": [
+                {
+                  "text": "1 Important · 1 Nit · 1 Pre-existing"
+                }
+              ]
+            },
+            {
+              "head": "post",
+              "cells": [
+                {
+                  "text": "3 inline comments + a summary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "An illustrative run: most candidates never reach the PR."
+        }
+      ],
+      "figure": {
+        "src": "images/review-pipeline-light.svg",
+        "darkSrc": "images/review-pipeline-dark.svg",
+        "alt": "Four stages left to right. Find: four agents each report candidate bugs, nine in total. Verify: voters check each candidate against the code; six are voted down and three survive. Rank: the three are sorted by severity, Important first. Post: they appear as inline comments on the pull request.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Find many, keep only what survives the vote."
+      }
+    },
+    {
+      "title": "What a review leaves on your PR",
+      "summary": "Inline comments tagged by severity, a summary and a check run. It informs the decision; people make it.",
+      "body": [
+        "Each finding is a comment on the line it’s about, tagged by severity:",
+        {
+          "ul": [
+            "🔴 <b>Important</b>: a bug that should be fixed before merging.",
+            "🟡 <b>Nit</b>: a minor issue worth fixing.",
+            "🟣 <b>Pre-existing</b>: a bug that was there before this PR, so it isn’t blamed on the author."
+          ]
+        },
+        "There’s also a summary with a count of issues, and a <b>check run</b> (the status line GitHub shows for each automated check) named <b>Claude Code Review</b>.",
+        "<mark>A review doesn’t approve or block the PR by itself: its check finishes as neutral, and people decide.</mark>",
+        "Every finding gets an answer: push a fix (the next review closes the thread), resolve it with a reason, or reply to explain (the next review reads your reply).",
+        {
+          "more": "Why answer every finding?",
+          "text": "On the Claude Code team, an open finding blocks the merge. A security finding must be fixed or closed with a short reason, which is how a false alarm is cleared. If a later commit fixes the issue, the finding clears itself. Expanding “Why this was flagged” on a comment shows the reasoning and how it was verified."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "severity",
+              "cells": [
+                {
+                  "text": "file:line"
+                },
+                {
+                  "text": "issue"
+                }
+              ]
+            },
+            {
+              "head": "🔴 Important",
+              "cells": [
+                {
+                  "text": "src/auth/session.ts:142"
+                },
+                {
+                  "text": "Token refresh races with logout, leaving stale sessions active"
+                }
+              ]
+            },
+            {
+              "head": "🟡 Nit",
+              "cells": [
+                {
+                  "text": "src/auth/session.ts:88"
+                },
+                {
+                  "text": "parseExpiry silently returns 0 on malformed input"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "The check run’s details list findings like this, most severe first (example from the docs)."
+        }
+      ],
+      "figure": {
+        "src": "images/review-findings-light.svg",
+        "darkSrc": "images/review-findings-dark.svg",
+        "alt": "A pull request diff of src/auth/session.ts. On line 142, a red Important comment: token refresh races with logout. On line 88, a yellow Nit: parseExpiry returns 0 on bad input. Below, a purple Pre-existing comment on older code. At the bottom, the check run “Claude Code Review” finishes as neutral, and three ways to answer a finding: push a fix, resolve with a reason, or reply.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Findings inform the decision; they don’t make it."
+      }
+    },
+    {
+      "title": "When it runs, and what it costs",
+      "summary": "Each repository chooses when reviews run. Cost has no flat price: it grows with the size of the change and the number of reviews.",
+      "body": [
+        "Each repository picks one setting:",
+        {
+          "ul": [
+            "<b>Once after PR creation</b>: when a PR is opened, reopened or marked ready for review.",
+            "<b>After every push</b>: on each push to the PR’s branch, and it closes threads once their issues are fixed. New repositories start here, and it runs the most reviews.",
+            "<b>Manual</b>: only when someone comments <code>@claude review</code> on the PR."
+          ]
+        },
+        "Draft PRs and PRs from forks are never reviewed automatically. <code>@claude review always</code> also reviews every later push, and <code>@claude review stop</code> ends that.",
+        "<mark>There’s no flat price: cost depends on the level, the size of the change and how many candidate bugs need checking, and “After every push” multiplies it by the number of pushes.</mark>",
+        {
+          "more": "Setting it up and capping spend",
+          "text": [
+            "An Owner turns it on under Organization settings › Claude Ship on claude.ai: connect GitHub, install the Claude GitHub App, pick repositories, then open a test PR. A <b>Claude Code Review</b> check should appear within a few minutes.",
+            "It’s billed to the organization as usage credits. Set a monthly spend limit: when it runs out, reviews are skipped and the PR gets a comment saying why. To estimate, pilot a few repositories on Once or Manual, read the average cost per review on the Claude Ship page, and multiply by your PRs per month. Analytics live at claude.ai/analytics/code-review."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "setting",
+              "cells": [
+                {
+                  "text": "reviews for a PR with 6 pushes"
+                }
+              ]
+            },
+            {
+              "head": "Once after PR creation",
+              "cells": [
+                {
+                  "text": "1",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "After every push",
+              "cells": [
+                {
+                  "text": "up to 6",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "Manual",
+              "cells": [
+                {
+                  "text": "only when someone asks"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Pushes that change nothing meaningful can keep the earlier result, so “up to”."
+        }
+      ],
+      "figure": {
+        "src": "images/review-triggers-light.svg",
+        "darkSrc": "images/review-triggers-dark.svg",
+        "alt": "Three timelines for the same pull request with six pushes. Once after PR creation: one review, when the PR opens. After every push: a review after each push, up to six. Manual: a review only where someone commented @claude review. Draft PRs and forks get no automatic reviews.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Same PR, three settings: the setting decides how many reviews you pay for."
+      }
+    },
+    {
+      "title": "Telling the reviewer what matters: REVIEW.md",
+      "summary": "CLAUDE.md gives project context; REVIEW.md tells reviews what to report, skip and always check.",
+      "body": [
+        "Two files steer a review. <b>CLAUDE.md</b> is the project context every Claude task reads (see The internals of coding agents). <b>REVIEW.md</b> is for reviews only. It can:",
+        {
+          "ul": [
+            "Define what <b>Important</b> means in this repository.",
+            "Cap nits, for example “at most five Nits per review”.",
+            "Skip paths and categories: generated files, lockfiles, anything CI already checks.",
+            "List rules to <b>always check</b>, such as “log lines never include email addresses”.",
+            "Require evidence, such as a <code>file:line</code> citation for every claim."
+          ]
+        },
+        "<mark>REVIEW.md is read from the default branch, never from the PR itself, so a PR can’t rewrite the rules it’s judged by.</mark>",
+        "Good ones say what failure looks like in that code: for docs it’s “it lies”, for config it’s “it misroutes”. When the reviewer keeps flagging the same thing, the fix goes into REVIEW.md, CLAUDE.md, a skill or a lint rule.",
+        {
+          "more": "Details and limits",
+          "text": [
+            "A review reads the root CLAUDE.md plus the CLAUDE.md files in the folders of each changed file. A REVIEW.md can also sit in a subfolder to add checks for that area, and a line like <code>@review-security.md</code> pulls in another file (at most 8 files, under 150,000 bytes in all). Protect the default branch so these rules can’t be bypassed.",
+            "The local <code>/code-review</code> command reads only CLAUDE.md, so put guidance meant for both in CLAUDE.md."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "rule in REVIEW.md",
+              "cells": [
+                {
+                  "text": "what happens on a PR"
+                }
+              ]
+            },
+            {
+              "head": "“Report at most five Nits”",
+              "cells": [
+                {
+                  "text": "12 nits found → 5 posted"
+                }
+              ]
+            },
+            {
+              "head": "“Skip generated files under src/gen/”",
+              "cells": [
+                {
+                  "text": "finding in src/gen/api.ts → dropped",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "“Log lines never include email addresses”",
+              "cells": [
+                {
+                  "text": "new log of user.email → Important",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Illustrative rules from the docs’ example, and their effect."
+        }
+      ],
+      "figure": {
+        "src": "images/review-reviewmd-light.svg",
+        "darkSrc": "images/review-reviewmd-dark.svg",
+        "alt": "Candidate findings flow through a REVIEW.md filter read from the protected default branch. Three rules act on them: cap nits at five, skip src/gen/, and always check that logs have no email addresses. Out come the posted findings. A PR that edits REVIEW.md doesn’t change the filter used for that PR.",
+        "width": 1200,
+        "height": 440,
+        "caption": "The rules come from main, not from the PR being judged."
+      }
+    },
+    {
+      "title": "Which changes still need a person",
+      "summary": "The Claude Code team sets human review by the risk of the change, not by who wrote it.",
+      "body": [
+        "A <b>classifier</b> (a model that sorts each change into a category) picks the tier from the change itself. A second classifier asks whether this change needs a person anyway.",
+        {
+          "ul": [
+            "Owner-listed sensitive paths and any CI workflow file always need a person.",
+            "Only trusted authors, mostly the owning team, get the lighter paths.",
+            "Whoever prompted the agent counts as a required reviewer.",
+            "An approval covers one specific commit. New commits nobody can vouch for need approval again."
+          ]
+        },
+        "<mark>An agent’s approval never counts as a person’s: “a person is accountable for every change that ships, whoever typed it.”</mark>",
+        {
+          "more": "What’s still missing?",
+          "text": "The team has no circuit breakers yet: rules that automatically tighten approval when revert or incident rates rise. Engineers want them before more code merges with no person involved. The advice for other teams: start strict, and loosen only with evidence."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "risk",
+              "cells": [
+                {
+                  "text": "examples"
+                },
+                {
+                  "text": "people needed"
+                }
+              ]
+            },
+            {
+              "head": "low",
+              "cells": [
+                {
+                  "text": "docs, copy, internal-only features, additions behind a flag"
+                },
+                {
+                  "text": "none, once checks are green"
+                }
+              ]
+            },
+            {
+              "head": "medium",
+              "cells": [
+                {
+                  "text": "ordinary product changes; caching, the auto-updater, system prompts"
+                },
+                {
+                  "text": "one"
+                }
+              ]
+            },
+            {
+              "head": "high",
+              "cells": [
+                {
+                  "text": "the highest-risk code, plus a few paths that always need two"
+                },
+                {
+                  "text": "two"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "The tiers the Claude Code team uses."
+        }
+      ],
+      "figure": {
+        "src": "images/review-risk-light.svg",
+        "darkSrc": "images/review-risk-dark.svg",
+        "alt": "A change enters a classifier, which routes it into one of three lanes. Low risk, such as docs or flagged additions: no person needed once checks are green. Medium risk, such as ordinary product changes: one person. High risk: two people. Sensitive paths and CI workflow files always go to a person, and an agent’s approval never counts as a person’s.",
+        "width": 1200,
+        "height": 440,
+        "caption": "The change sets the tier, not the author."
+      }
+    },
+    {
+      "title": "Making the reviewer better, and making review end",
+      "summary": "Past incidents become a test set for the reviewer, and caps stop review from going round in circles.",
+      "body": [
+        "<b>Incidents become tests.</b> PRs that once caused incidents or reverts, with the bug confirmed by engineers who know the code, form an <b>eval</b>: a test set for the reviewer. It runs daily, and a change to the reviewer’s prompts, tools or model is kept only if its score goes up.",
+        "<b>Noise is measured too.</b> Every comment is sorted by how the author responded (fixed, wrong, intentional, didn’t matter), and the reviewer is run on known-clean PRs to count harmful suggestions. Noise costs more when an agent is the author: a person waves off a nit in seconds, but an agent makes another commit, which starts another review.",
+        "One PR went through <b>more than 50 rounds</b> overnight. About 59% of what was flagged was old code, there since the first pass. The fixes:",
+        {
+          "ul": [
+            "After three rounds, ask the author to rethink the approach.",
+            "After the first passes, re-review only the new changes.",
+            "Flag the whole <b>class</b> of bug, so every instance is fixed at once.",
+            "Never repeat a finding already posted."
+          ]
+        },
+        "<mark>Review has to converge: fewer, better findings beat endless rounds.</mark>"
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "internal PRs",
+              "cells": [
+                {
+                  "text": "before"
+                },
+                {
+                  "text": "after"
+                }
+              ]
+            },
+            {
+              "head": "pass after one review-and-fix round",
+              "cells": [
+                {
+                  "text": "65%"
+                },
+                {
+                  "text": "78%",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "need five or more rounds",
+              "cells": [
+                {
+                  "text": "8.9%"
+                },
+                {
+                  "text": "1.5%",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "average reviews to pass",
+              "cells": [
+                {
+                  "text": "2.08"
+                },
+                {
+                  "text": "1.32",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "After the round cap and diff-only re-review."
+        }
+      ],
+      "figure": {
+        "src": "images/review-converge-light.svg",
+        "darkSrc": "images/review-converge-dark.svg",
+        "alt": "Left, a loop: past incidents become an eval set; each change to the reviewer is scored on it daily and kept only if the score rises. Right, bars before and after the convergence fixes: PRs passing after one round rose from 65% to 78%, PRs needing five or more rounds fell from 8.9% to 1.5%, and average reviews to pass fell from 2.08 to 1.32.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Better reviewer, fewer rounds."
+      }
+    },
+    {
+      "title": "Where people stay, and how to start",
+      "summary": "Checks handle the line-by-line hunt. People decide direction, review what’s risky and own the outcome.",
+      "body": [
+        "People stay in the loop for what checks can’t judge:",
+        {
+          "ul": [
+            "<b>Whether to build it at all</b>: direction, scope and taste. Raise a different direction early, not as a blocking comment on a finished PR.",
+            "<b>Risky code</b>: billing, the auto-updater, CI workflows.",
+            "<b>Architecture</b> that others will copy.",
+            "<b>Reading the evidence</b>: test output, screenshots, reviewer findings. If you can’t say what the checks would miss, ask for a real review."
+          ]
+        },
+        "<mark>“You land it, you own it”: changes are small and reversible, and a regression is something to fix, not to blame.</mark>",
+        {
+          "h": "Try it yourself"
+        },
+        {
+          "ul": [
+            "On any plan, run <code>/code-review</code> (and <code>/security-review</code>) in Claude Code before opening a PR.",
+            "Write a short CLAUDE.md with the commands that check your work, and a REVIEW.md.",
+            "On a team plan, pilot Code Review on one repository, require every thread to be resolved, and cap review rounds."
+          ]
+        },
+        {
+          "more": "More on local /code-review",
+          "text": "It reviews your branch’s commits plus uncommitted changes, or a target such as a PR number, a commit range or a folder. <code>--fix</code> applies its fixes, <code>--comment</code> posts them on the PR, and an effort level from <code>low</code> to <code>max</code> trades speed for coverage. <code>/code-review ultra</code> runs a deeper multi-agent review in the cloud."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "job",
+              "cells": [
+                {
+                  "text": "who does it"
+                }
+              ]
+            },
+            {
+              "head": "run tests, lint, types, build",
+              "cells": [
+                {
+                  "text": "CI",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "hunt bugs line by line",
+              "cells": [
+                {
+                  "text": "AI review",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "decide whether to build it",
+              "cells": [
+                {
+                  "text": "a person",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "approve risky code",
+              "cells": [
+                {
+                  "text": "a person",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "own what ships",
+              "cells": [
+                {
+                  "text": "a person",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Automation hunts; people decide and own."
+        }
+      ],
+      "figure": {
+        "src": "images/review-people-light.svg",
+        "darkSrc": "images/review-people-dark.svg",
+        "alt": "Two columns. Automated checks: tests and build, AI code review, security review, merge queue. People: deciding whether to build it, risky code, architecture others copy, reading the evidence, owning the outcome. Below, a starter checklist: run /code-review locally, add CLAUDE.md and REVIEW.md, pilot on one repository, resolve every thread, cap rounds.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Automation hunts; people decide and own."
+      }
     }
   ]
 }

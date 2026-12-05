@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Which changes still need a person</title>
+  <desc id="d">A change enters a classifier, which routes it into one of three lanes. Low risk, such as docs or flagged additions: no person needed once checks are green. Medium risk, such as ordinary product changes: one person. High risk: two people. Sensitive paths and CI workflow files always go to a person, and an agent’s approval never counts as a person’s.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Which changes still need a person</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">A classifier sets the tier from the change itself, not from who wrote it.</text>
+  <rect class="card" x="40" y="200" width="150" height="60" rx="10"/>
+  <text x="115" y="236" text-anchor="middle" class="ink" font-size="16" font-weight="700">a change</text>
+  <path class="line" d="M190 230 L236 230" marker-end="url(#a)"/>
+  <rect class="hit" x="240" y="180" width="170" height="100" rx="14"/>
+  <text x="325" y="224" text-anchor="middle" class="accink" font-size="17" font-weight="700">classifier</text>
+  <text x="325" y="248" text-anchor="middle" class="accink" font-size="13" font-weight="600">picks the tier</text>
+  <path class="line" d="M410 230 L486 145" marker-end="url(#a)"/>
+  <rect class="possoft" x="490" y="110" width="670" height="70" rx="12"/>
+  <text x="512" y="140" text-anchor="start" class="posink" font-size="13" font-weight="700" letter-spacing="1">LOW</text>
+  <text x="512" y="162" text-anchor="start" class="ink" font-size="14" font-weight="600">docs · copy · flagged additions</text>
+  <text x="1040" y="154" text-anchor="end" class="posink" font-size="14" font-weight="700">none, once checks are green</text>
+  <text x="1100" y="154" text-anchor="middle" class="posink" font-size="22" font-weight="800">0</text>
+  <path class="line" d="M410 230 L486 235" marker-end="url(#a)"/>
+  <rect class="heat" x="490" y="200" width="670" height="70" rx="12"/>
+  <text x="512" y="230" text-anchor="start" class="heatink" font-size="13" font-weight="700" letter-spacing="1">MEDIUM</text>
+  <text x="512" y="252" text-anchor="start" class="ink" font-size="14" font-weight="600">ordinary changes · caching · system prompts</text>
+  <text x="1040" y="244" text-anchor="end" class="heatink" font-size="14" font-weight="700">one person</text>
+  <circle class="heatfill" cx="1080" cy="226" r="7"/>
+  <path class="heatfill" d="M1069 248 Q1069 235 1080 235 Q1091 235 1091 248 Z"/>
+  <path class="line" d="M410 230 L486 325" marker-end="url(#a)"/>
+  <rect class="negsoft" x="490" y="290" width="670" height="70" rx="12"/>
+  <text x="512" y="320" text-anchor="start" class="negink" font-size="13" font-weight="700" letter-spacing="1">HIGH</text>
+  <text x="512" y="342" text-anchor="start" class="ink" font-size="14" font-weight="600">highest-risk code · always-two paths</text>
+  <text x="1040" y="334" text-anchor="end" class="negink" font-size="14" font-weight="700">two people</text>
+  <circle class="neg" cx="1080" cy="316" r="7"/>
+  <path class="neg" d="M1069 338 Q1069 325 1080 325 Q1091 325 1091 338 Z"/>
+  <circle class="neg" cx="1110" cy="316" r="7"/>
+  <path class="neg" d="M1099 338 Q1099 325 1110 325 Q1121 325 1121 338 Z"/>
+  <text x="40" y="408" text-anchor="start" class="muted" font-size="14" font-weight="600">Sensitive paths and CI workflow files always need a person. An agent’s approval never counts as a person’s.</text>
+</svg>

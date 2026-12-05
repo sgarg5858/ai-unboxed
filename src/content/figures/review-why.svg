@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Why code review had to change</title>
+  <desc id="d">Left, bars for changes landing per day in Anthropic’s monorepo: about 2,500 in May and more than 30,000 in September. Right, the old question “did a person read every line?” crossed out, replaced by “what could go wrong, and which check catches it?”</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Why code review had to change</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Far more changes, written mostly by agents: reading every line no longer scales.</text>
+  <rect class="card" x="40" y="100" width="520" height="290" rx="10"/>
+  <text x="60" y="130" text-anchor="start" class="accink head" font-size="12">CHANGES LANDING PER DAY · ANTHROPIC MONOREPO</text>
+  <rect class="acc" x="150" y="336" width="110" height="14" rx="6"/>
+  <text x="205" y="326" text-anchor="middle" class="accink" font-size="18" font-weight="700">~2,500</text>
+  <text x="205" y="374" text-anchor="middle" class="muted" font-size="13" font-weight="600">May</text>
+  <rect class="heatfill" x="370" y="180" width="110" height="170" rx="6"/>
+  <text x="425" y="170" text-anchor="middle" class="heatink" font-size="18" font-weight="700">30,000+</text>
+  <text x="425" y="374" text-anchor="middle" class="muted" font-size="13" font-weight="600">September</text>
+  <path class="thin" d="M120 350 H520"/>
+  <rect class="card" x="600" y="100" width="560" height="290" rx="10"/>
+  <text x="620" y="130" text-anchor="start" class="accink head" font-size="12">THE QUESTION REVIEW ASKS</text>
+  <text x="880" y="180" text-anchor="middle" class="muted" font-size="20" font-weight="700">Did a person read every line?</text>
+  <path class="sneg" d="M736 174 H1024"/>
+  <path class="line" d="M880 198 L880 236" marker-end="url(#a)"/>
+  <rect class="hit" x="630" y="246" width="500" height="84" rx="12"/>
+  <text x="880" y="280" text-anchor="middle" class="accink" font-size="18" font-weight="700">What could go wrong, and which check,</text>
+  <text x="880" y="306" text-anchor="middle" class="accink" font-size="18" font-weight="700">automated or human, catches it?</text>
+  <text x="880" y="364" text-anchor="middle" class="posink" font-size="14" font-weight="700">goal: at most one person per PR · no rise in reverts</text>
+</svg>

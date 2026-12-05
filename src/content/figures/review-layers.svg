@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Layers, not one gate</title>
+  <desc id="d">A pipeline of seven layers from left to right: before the PR (tests, build, a fresh-context sub-agent), CI, AI code review, security review, human approval by risk, merge queue, and after merge (flags, staged release, rollback). Under each layer, a few problems it stops; some problems slip past one layer and are caught by a later one.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Layers, not one gate</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Each layer catches some problems and misses others. Rollback handles the rest.</text>
+  <rect class="card" x="40" y="108" width="148" height="120" rx="12"/>
+  <text x="114.0" y="134" text-anchor="middle" class="accink head" font-size="12">BEFORE THE PR</text>
+  <text x="114.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">tests, build, lint</text>
+  <text x="114.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">fresh-context review</text>
+  <path class="line" d="M188 168 L200 168" marker-end="url(#a)"/>
+  <path class="thin" d="M114.0 236 V270"/>
+  <rect class="negsoft" x="48" y="272" width="132" height="40" rx="8"/>
+  <text x="114.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">slips</text>
+  <rect class="card" x="200" y="108" width="148" height="120" rx="12"/>
+  <text x="274.0" y="134" text-anchor="middle" class="accink head" font-size="12">CI</text>
+  <text x="274.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">lint, types,</text>
+  <text x="274.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">tests, build</text>
+  <path class="line" d="M348 168 L360 168" marker-end="url(#a)"/>
+  <path class="thin" d="M274.0 236 V270"/>
+  <rect class="negsoft" x="208" y="272" width="132" height="40" rx="8"/>
+  <text x="274.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">broken build</text>
+  <rect class="hit" x="360" y="108" width="148" height="120" rx="12"/>
+  <text x="434.0" y="134" text-anchor="middle" class="accink head" font-size="12">AI REVIEW</text>
+  <text x="434.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">agents find,</text>
+  <text x="434.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">verifiers vote</text>
+  <path class="line" d="M508 168 L520 168" marker-end="url(#a)"/>
+  <path class="thin" d="M434.0 236 V270"/>
+  <rect class="negsoft" x="368" y="272" width="132" height="40" rx="8"/>
+  <text x="434.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">logic bug</text>
+  <rect class="card" x="520" y="108" width="148" height="120" rx="12"/>
+  <text x="594.0" y="134" text-anchor="middle" class="accink head" font-size="12">SECURITY</text>
+  <text x="594.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">separate pass,</text>
+  <text x="594.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">findings block</text>
+  <path class="line" d="M668 168 L680 168" marker-end="url(#a)"/>
+  <path class="thin" d="M594.0 236 V270"/>
+  <rect class="negsoft" x="528" y="272" width="132" height="40" rx="8"/>
+  <text x="594.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">leaked secret</text>
+  <rect class="card" x="680" y="108" width="148" height="120" rx="12"/>
+  <text x="754.0" y="134" text-anchor="middle" class="accink head" font-size="12">PEOPLE</text>
+  <text x="754.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">approval scaled</text>
+  <text x="754.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">by risk</text>
+  <path class="line" d="M828 168 L840 168" marker-end="url(#a)"/>
+  <path class="thin" d="M754.0 236 V270"/>
+  <rect class="negsoft" x="688" y="272" width="132" height="40" rx="8"/>
+  <text x="754.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">wrong direction</text>
+  <rect class="card" x="840" y="108" width="148" height="120" rx="12"/>
+  <text x="914.0" y="134" text-anchor="middle" class="accink head" font-size="12">MERGE QUEUE</text>
+  <text x="914.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">re-run checks on</text>
+  <text x="914.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">latest main</text>
+  <path class="line" d="M988 168 L1000 168" marker-end="url(#a)"/>
+  <path class="thin" d="M914.0 236 V270"/>
+  <rect class="negsoft" x="848" y="272" width="132" height="40" rx="8"/>
+  <text x="914.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">clashing PRs</text>
+  <rect class="card" x="1000" y="108" width="148" height="120" rx="12"/>
+  <text x="1074.0" y="134" text-anchor="middle" class="accink head" font-size="12">AFTER MERGE</text>
+  <text x="1074.0" y="166" text-anchor="middle" class="ink" font-size="13" font-weight="600">flags, staged release,</text>
+  <text x="1074.0" y="188" text-anchor="middle" class="ink" font-size="13" font-weight="600">roll back</text>
+  <path class="thin" d="M1074.0 236 V270"/>
+  <rect class="negsoft" x="1008" y="272" width="132" height="40" rx="8"/>
+  <text x="1074.0" y="297" text-anchor="middle" class="negink" font-size="12" font-weight="700">user-only bug</text>
+  <path class="dash" d="M40 352 H1150"/>
+  <text x="40" y="340" text-anchor="start" class="muted" font-size="13">each layer stops some problems (red); the rest move on to the next layer</text>
+  <circle class="neg" cx="120" cy="352" r="6"/>
+  <circle class="neg" cx="410" cy="352" r="6"/>
+  <circle class="neg" cx="700" cy="352" r="6"/>
+  <circle class="neg" cx="1000" cy="352" r="6"/>
+  <text x="600" y="404" text-anchor="middle" class="accink" font-size="16" font-weight="700">“more like spellcheck while you write” than one gate at the end</text>
+</svg>

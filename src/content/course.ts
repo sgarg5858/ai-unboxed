@@ -189,7 +189,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'agentic-review',
           name: 'Agentic code review',
           load: () => json(import('./chapters/31-agentic-review.json')),
-          soon: true,
         },
         {
           id: 'agent-security',

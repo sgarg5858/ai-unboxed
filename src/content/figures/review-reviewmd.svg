@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Telling the reviewer what matters: REVIEW.md</title>
+  <desc id="d">Candidate findings flow through a REVIEW.md filter read from the protected default branch. Three rules act on them: cap nits at five, skip src/gen/, and always check that logs have no email addresses. Out come the posted findings. A PR that edits REVIEW.md doesn’t change the filter used for that PR.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Telling the reviewer what matters: REVIEW.md</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Rules from the protected main branch filter what gets posted.</text>
+  <text x="40" y="118" text-anchor="start" class="accink head" font-size="12">CANDIDATE FINDINGS</text>
+  <rect class="negsoft" x="40" y="134" width="300" height="42" rx="8"/>
+  <text x="56" y="160" text-anchor="start" class="negink" font-size="14" font-weight="700">race in token refresh</text>
+  <rect class="negsoft" x="40" y="190" width="300" height="42" rx="8"/>
+  <text x="56" y="216" text-anchor="start" class="negink" font-size="14" font-weight="700">logs user.email</text>
+  <rect class="sunk" x="40" y="246" width="300" height="42" rx="8"/>
+  <text x="56" y="272" text-anchor="start" class="ink" font-size="14" font-weight="700">unused var in src/gen/api.ts</text>
+  <rect class="heat" x="40" y="302" width="300" height="42" rx="8"/>
+  <text x="56" y="328" text-anchor="start" class="heatink" font-size="14" font-weight="700">12 nits: naming, spacing…</text>
+  <path class="line" d="M346 240 L416 240" marker-end="url(#a)"/>
+  <rect class="hit" x="420" y="110" width="360" height="260" rx="14"/>
+  <text x="440" y="140" text-anchor="start" class="accink mono" font-size="18" font-weight="700">REVIEW.md</text>
+  <text x="760" y="140" text-anchor="end" class="muted" font-size="12" font-weight="600">read from main</text>
+  <rect class="card" x="440" y="158" width="320" height="36" rx="8"/>
+  <text x="454" y="181" text-anchor="start" class="ink" font-size="13" font-weight="600">Report at most five Nits</text>
+  <rect class="card" x="440" y="204" width="320" height="36" rx="8"/>
+  <text x="454" y="227" text-anchor="start" class="ink" font-size="13" font-weight="600">Skip generated files under src/gen/</text>
+  <rect class="card" x="440" y="250" width="320" height="36" rx="8"/>
+  <text x="454" y="273" text-anchor="start" class="ink" font-size="13" font-weight="600">Always check: no emails in logs</text>
+  <rect class="card" x="440" y="296" width="320" height="36" rx="8"/>
+  <text x="454" y="319" text-anchor="start" class="ink" font-size="13" font-weight="600">Behavior claims need file:line</text>
+  <path class="line" d="M786 240 L856 240" marker-end="url(#a)"/>
+  <text x="860" y="118" text-anchor="start" class="accink head" font-size="12">POSTED</text>
+  <rect class="negsoft" x="860" y="134" width="300" height="42" rx="8"/>
+  <text x="876" y="160" text-anchor="start" class="negink" font-size="14" font-weight="700">🔴 race in token refresh</text>
+  <rect class="negsoft" x="860" y="190" width="300" height="42" rx="8"/>
+  <text x="876" y="216" text-anchor="start" class="negink" font-size="14" font-weight="700">🔴 logs user.email</text>
+  <rect class="heat" x="860" y="246" width="300" height="42" rx="8"/>
+  <text x="876" y="272" text-anchor="start" class="heatink" font-size="14" font-weight="700">🟡 5 of 12 nits</text>
+  <rect class="sunk" x="860" y="302" width="300" height="42" rx="8"/>
+  <text x="876" y="328" text-anchor="start" class="muted" font-size="14" font-weight="700">dropped: src/gen/api.ts</text>
+  <text x="600" y="404" text-anchor="middle" class="posink" font-size="15" font-weight="700">A PR that edits REVIEW.md doesn’t change the rules it’s judged by.</text>
+</svg>

@@ -992,13 +992,39 @@
           "name": "Agent readiness audits"
         },
         {
-          "name": "Agentic code review"
+          "name": "Layered checks: CI, merge queue and rollback",
+          "goto": {
+            "chapter": "agentic-review",
+            "slide": 2
+          }
         },
         {
-          "name": "Custom review rules"
+          "name": "Agentic code review",
+          "goto": {
+            "chapter": "agentic-review",
+            "slide": 3
+          }
         },
         {
-          "name": "Risk-based human review"
+          "name": "Custom review rules",
+          "goto": {
+            "chapter": "agentic-review",
+            "slide": 6
+          }
+        },
+        {
+          "name": "Risk-based human review",
+          "goto": {
+            "chapter": "agentic-review",
+            "slide": 7
+          }
+        },
+        {
+          "name": "Improving an AI reviewer with evals",
+          "goto": {
+            "chapter": "agentic-review",
+            "slide": 8
+          }
         },
         {
           "name": "SAST and SCA scanning"
