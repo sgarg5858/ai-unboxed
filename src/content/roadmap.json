@@ -167,13 +167,60 @@
           }
         },
         {
-          "name": "Multimodal inputs"
+          "name": "Multimodal inputs",
+          "goto": {
+            "chapter": "multimodal",
+            "slide": 1
+          }
         },
         {
-          "name": "Fine-tuning with LoRA"
+          "name": "Image patches and vision encoders",
+          "goto": {
+            "chapter": "multimodal",
+            "slide": 2
+          }
         },
         {
-          "name": "QLoRA"
+          "name": "Image token costs",
+          "goto": {
+            "chapter": "multimodal",
+            "slide": 4
+          }
+        },
+        {
+          "name": "PDF input",
+          "goto": {
+            "chapter": "multimodal",
+            "slide": 5
+          }
+        },
+        {
+          "name": "Audio and speech input",
+          "goto": {
+            "chapter": "multimodal",
+            "slide": 6
+          }
+        },
+        {
+          "name": "Video input",
+          "goto": {
+            "chapter": "multimodal",
+            "slide": 7
+          }
+        },
+        {
+          "name": "Fine-tuning with LoRA",
+          "goto": {
+            "chapter": "fine-tuning",
+            "slide": 6
+          }
+        },
+        {
+          "name": "QLoRA",
+          "goto": {
+            "chapter": "fine-tuning",
+            "slide": 7
+          }
         },
         {
           "name": "Quantization",
@@ -183,10 +230,18 @@
           }
         },
         {
-          "name": "Distillation"
+          "name": "Distillation",
+          "goto": {
+            "chapter": "fine-tuning",
+            "slide": 8
+          }
         },
         {
-          "name": "Open vs closed models"
+          "name": "Open vs closed models",
+          "goto": {
+            "chapter": "fine-tuning",
+            "slide": 1
+          }
         }
       ]
     },

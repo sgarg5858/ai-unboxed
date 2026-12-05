@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Cutting an image into patches</title>
+  <desc id="d">A small picture of a car with a grid drawn over it, cutting it into squares. One square is pulled out, flattened into a long strip of numbers, and turned into one vector by a learned layer. A row of such vectors, each tagged with its position, forms the image tokens.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Cutting an image into patches</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">A 224 × 224 image becomes 14 × 14 = 196 patches of 16 × 16 pixels.</text>
+  <rect class="sunk" x="50" y="110" width="250" height="250" rx="4"/>
+  <path class="acc" d="M83.0 278.0 L83.0 254.6 Q88.2 244.2 109.0 241.6 L135.0 218.2 Q142.8 213.0 155.8 213.0 L207.8 213.0 Q220.8 213.0 228.6 220.8 L249.4 241.6 Q267.6 244.2 267.6 259.8 L267.6 278.0 Z"/>
+  <circle class="ink" cx="122.0" cy="280.6" r="15.600000000000001"/>
+  <circle class="card" cx="122.0" cy="280.6" r="6.5"/>
+  <circle class="ink" cx="228.6" cy="280.6" r="15.600000000000001"/>
+  <circle class="card" cx="228.6" cy="280.6" r="6.5"/>
+  <path class="thin" d="M67.9 110 V360"/>
+  <path class="thin" d="M50 127.9 H300"/>
+  <path class="thin" d="M85.7 110 V360"/>
+  <path class="thin" d="M50 145.7 H300"/>
+  <path class="thin" d="M103.6 110 V360"/>
+  <path class="thin" d="M50 163.6 H300"/>
+  <path class="thin" d="M121.4 110 V360"/>
+  <path class="thin" d="M50 181.4 H300"/>
+  <path class="thin" d="M139.3 110 V360"/>
+  <path class="thin" d="M50 199.3 H300"/>
+  <path class="thin" d="M157.1 110 V360"/>
+  <path class="thin" d="M50 217.1 H300"/>
+  <path class="thin" d="M175.0 110 V360"/>
+  <path class="thin" d="M50 235.0 H300"/>
+  <path class="thin" d="M192.9 110 V360"/>
+  <path class="thin" d="M50 252.9 H300"/>
+  <path class="thin" d="M210.7 110 V360"/>
+  <path class="thin" d="M50 270.7 H300"/>
+  <path class="thin" d="M228.6 110 V360"/>
+  <path class="thin" d="M50 288.6 H300"/>
+  <path class="thin" d="M246.4 110 V360"/>
+  <path class="thin" d="M50 306.4 H300"/>
+  <path class="thin" d="M264.3 110 V360"/>
+  <path class="thin" d="M50 324.3 H300"/>
+  <path class="thin" d="M282.1 110 V360"/>
+  <path class="thin" d="M50 342.1 H300"/>
+  <rect class="hit" x="157.14285714285714" y="235.0" width="17.857142857142858" height="17.857142857142858" rx="0" stroke-width="3"/>
+  <text x="175.0" y="384" text-anchor="middle" class="muted" font-size="12" font-weight="700">224 × 224 pixels</text>
+  <path class="line" d="M177.0 243.92857142857142 L360 160" marker-end="url(#a)"/>
+  <rect class="hit" x="364" y="110" width="110" height="110" rx="4"/>
+  <path class="thin" d="M391.5 110 V220"/>
+  <path class="thin" d="M364 137.5 H474"/>
+  <path class="thin" d="M419.0 110 V220"/>
+  <path class="thin" d="M364 165.0 H474"/>
+  <path class="thin" d="M446.5 110 V220"/>
+  <path class="thin" d="M364 192.5 H474"/>
+  <text x="419" y="240" text-anchor="middle" class="accink" font-size="12" font-weight="700">one patch: 16 × 16 px</text>
+  <text x="419" y="258" text-anchor="middle" class="muted" font-size="12" font-weight="600">× 3 colours = 768 numbers</text>
+  <path class="line" d="M478 165 L520 165" marker-end="url(#a)"/>
+  <rect class="card" x="524" y="148" width="250" height="34" rx="6"/>
+  <text x="546" y="170" text-anchor="middle" class="ink mono" font-size="12" font-weight="600">0.82</text>
+  <text x="586" y="170" text-anchor="middle" class="ink mono" font-size="12" font-weight="600">0.41</text>
+  <text x="626" y="170" text-anchor="middle" class="ink mono" font-size="12" font-weight="600">0.13</text>
+  <text x="666" y="170" text-anchor="middle" class="ink mono" font-size="12" font-weight="600">0.77</text>
+  <text x="706" y="170" text-anchor="middle" class="ink mono" font-size="12" font-weight="600">…</text>
+  <text x="746" y="170" text-anchor="middle" class="ink mono" font-size="12" font-weight="600">0.29</text>
+  <text x="649" y="200" text-anchor="middle" class="muted" font-size="12" font-weight="600">flattened: 768 numbers in a row</text>
+  <path class="line" d="M778 165 L820 165" marker-end="url(#a)"/>
+  <rect class="acc" x="824" y="140" width="120" height="50" rx="10"/>
+  <text x="884" y="170" text-anchor="middle" class="onacc" font-size="13" font-weight="700">learned layer</text>
+  <path class="line" d="M948 165 L990 165" marker-end="url(#a)"/>
+  <rect class="hit" x="994" y="148" width="166" height="34" rx="6"/>
+  <text x="1077" y="170" text-anchor="middle" class="accink" font-size="13" font-weight="700">one image token</text>
+  <text x="364" y="310" text-anchor="start" class="accink head" font-size="12">196 IMAGE TOKENS, EACH WITH ITS POSITION</text>
+  <rect class="hit" x="364" y="324" width="44" height="34" rx="6"/>
+  <text x="386.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">1</text>
+  <rect class="hit" x="413" y="324" width="44" height="34" rx="6"/>
+  <text x="435.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">2</text>
+  <rect class="hit" x="462" y="324" width="44" height="34" rx="6"/>
+  <text x="484.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">3</text>
+  <rect class="hit" x="511" y="324" width="44" height="34" rx="6"/>
+  <text x="533.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">4</text>
+  <rect class="hit" x="560" y="324" width="44" height="34" rx="6"/>
+  <text x="582.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">5</text>
+  <rect class="hit" x="609" y="324" width="44" height="34" rx="6"/>
+  <text x="631.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">6</text>
+  <rect class="hit" x="658" y="324" width="44" height="34" rx="6"/>
+  <text x="680.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">7</text>
+  <rect class="hit" x="707" y="324" width="44" height="34" rx="6"/>
+  <text x="729.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">8</text>
+  <rect class="hit" x="756" y="324" width="44" height="34" rx="6"/>
+  <text x="778.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">9</text>
+  <rect class="hit" x="805" y="324" width="44" height="34" rx="6"/>
+  <text x="827.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">10</text>
+  <rect class="hit" x="854" y="324" width="44" height="34" rx="6"/>
+  <text x="876.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">11</text>
+  <rect class="hit" x="903" y="324" width="44" height="34" rx="6"/>
+  <text x="925.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">12</text>
+  <rect class="hit" x="952" y="324" width="44" height="34" rx="6"/>
+  <text x="974.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">13</text>
+  <rect class="hit" x="1001" y="324" width="44" height="34" rx="6"/>
+  <text x="1023.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">14</text>
+  <text x="1072" y="346" text-anchor="middle" class="accink" font-size="16" font-weight="700">…</text>
+  <rect class="hit" x="1099" y="324" width="44" height="34" rx="6"/>
+  <text x="1121.0" y="346.0" text-anchor="middle" class="accink" font-size="12" font-weight="700">196</text>
+</svg>

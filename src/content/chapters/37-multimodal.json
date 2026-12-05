@@ -1,0 +1,864 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "multimodal",
+  "name": "Images, audio and video",
+  "slides": [
+    {
+      "title": "One model, many inputs",
+      "summary": "Pictures, sound and video are cut into small pieces, and each piece becomes a vector the model reads just like a text token.",
+      "body": [
+        "A language model only ever reads a list of vectors (see <i>Embeddings</i>). Text gets there through tokens. Images, sound and video take a different road to the same place:",
+        {
+          "ul": [
+            "an <b>image</b> is cut into small squares of pixels, called <b>patches</b>;",
+            "<b>audio</b> is turned into a picture of sound, then cut into slices;",
+            "<b>video</b> becomes a few frames per second, plus its sound."
+          ]
+        },
+        "Each piece becomes one vector, placed in the same sequence as your text tokens.",
+        "<mark>After that, the transformer does what it always does: attention lets every word look at every image piece, which is how “what colour is the car?” finds the car.</mark>",
+        {
+          "more": "Which models take what?",
+          "text": "Claude reads images and PDFs. Some models, such as Google’s Gemini, also take audio and video directly. When a model can’t take a kind of input, you convert it first: a transcript for audio, a few frames for video."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "input",
+              "cells": [
+                {
+                  "text": "cut into"
+                },
+                {
+                  "text": "one token is"
+                }
+              ]
+            },
+            {
+              "head": "text",
+              "cells": [
+                {
+                  "text": "tokens"
+                },
+                {
+                  "text": "a word or part of one"
+                }
+              ]
+            },
+            {
+              "head": "image",
+              "cells": [
+                {
+                  "text": "patches",
+                  "tone": "accent"
+                },
+                {
+                  "text": "a small square of pixels"
+                }
+              ]
+            },
+            {
+              "head": "audio",
+              "cells": [
+                {
+                  "text": "spectrogram slices",
+                  "tone": "accent"
+                },
+                {
+                  "text": "a sliver of time"
+                }
+              ]
+            },
+            {
+              "head": "video",
+              "cells": [
+                {
+                  "text": "frames + audio",
+                  "tone": "accent"
+                },
+                {
+                  "text": "a patch of one frame, or a sliver of sound"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Different roads, one sequence of vectors."
+        }
+      ],
+      "figure": {
+        "src": "images/mm-inputs-light.svg",
+        "darkSrc": "images/mm-inputs-dark.svg",
+        "alt": "Three inputs on the left: a photo, a sound wave and a film strip. Each is cut into pieces that become coloured token boxes. They join a row of text tokens, “what colour is the car?”, in one sequence that flows into the transformer.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Everything becomes tokens in one sequence."
+      }
+    },
+    {
+      "title": "Cutting an image into patches",
+      "summary": "An image is cut into small squares. Each square is flattened into a list of numbers and turned into one vector: an image token.",
+      "body": [
+        "An image is a grid of pixels, each stored as three numbers: how red, green and blue it is. A 1000 × 1000 photo has a million pixels, far too many to read one at a time.",
+        "So the image is cut into small squares called <b>patches</b>, and each patch becomes one token:",
+        {
+          "ul": [
+            "The Vision Transformer (ViT) uses 16 × 16-pixel patches, so a 224 × 224 image becomes 14 × 14 = <b>196 patches</b>.",
+            "Each patch holds 16 × 16 × 3 = 768 numbers. They’re laid out in one long list, and a learned layer turns that list into a vector.",
+            "A position is added to each vector, so the model knows where the patch sat in the picture, just as text tokens carry their position."
+          ]
+        },
+        "<mark>The ViT paper’s title sums it up: “An image is worth 16x16 words.” Each patch is read like one word.</mark>",
+        {
+          "more": "Why not one token per pixel?",
+          "text": "Attention compares every token with every other one. A million pixel tokens would mean a trillion comparisons in every layer; 196 patches need about 38,000."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "size"
+                }
+              ]
+            },
+            {
+              "head": "image",
+              "cells": [
+                {
+                  "text": "224 × 224 pixels"
+                }
+              ]
+            },
+            {
+              "head": "one patch",
+              "cells": [
+                {
+                  "text": "16 × 16 pixels"
+                }
+              ]
+            },
+            {
+              "head": "numbers in a patch",
+              "cells": [
+                {
+                  "text": "16 × 16 × 3 = 768"
+                }
+              ]
+            },
+            {
+              "head": "patches (tokens)",
+              "cells": [
+                {
+                  "text": "14 × 14 = 196",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "The numbers from the ViT paper."
+        }
+      ],
+      "figure": {
+        "src": "images/mm-patches-light.svg",
+        "darkSrc": "images/mm-patches-dark.svg",
+        "alt": "A small picture of a car with a grid drawn over it, cutting it into squares. One square is pulled out, flattened into a long strip of numbers, and turned into one vector by a learned layer. A row of such vectors, each tagged with its position, forms the image tokens.",
+        "width": 1200,
+        "height": 420,
+        "caption": "One square of pixels becomes one token."
+      }
+    },
+    {
+      "title": "The vision encoder and the projector",
+      "summary": "A vision model reads the patches and describes what is in each one. A small layer then translates that into the language model’s own vectors.",
+      "body": [
+        "Patches on their own are just colours. Before the language model sees them, two parts prepare them:",
+        {
+          "ul": [
+            "<b>Vision encoder:</b> a transformer trained on images (often <b>CLIP</b>, trained on hundreds of millions of pictures with their captions). It reads all the patches together and gives back one vector per patch that describes what is there: fur, a wheel, a letter.",
+            "<b>Projector:</b> a small layer that translates those vectors into the language model’s embedding space, so they sit beside word embeddings and mean something to it.",
+            "<b>Language model:</b> reads the image tokens and your text tokens as one sequence and writes the answer in text."
+          ]
+        },
+        "<mark>LLaVA (2023) built an image chat model this way: a CLIP encoder, a single linear projection layer and the Vicuna language model.</mark>",
+        {
+          "note": "LLaVA trained in two stages. First, with the encoder and the language model frozen, only the projector learned, from pictures and captions. Then the projector and the language model learned together from conversations about images.",
+          "kind": "example"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "part",
+              "cells": [
+                {
+                  "text": "job"
+                },
+                {
+                  "text": "in LLaVA"
+                }
+              ]
+            },
+            {
+              "head": "vision encoder",
+              "cells": [
+                {
+                  "text": "turns patches into meaning"
+                },
+                {
+                  "text": "CLIP ViT-L/14",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "projector",
+              "cells": [
+                {
+                  "text": "translates into word-embedding space"
+                },
+                {
+                  "text": "one linear layer",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "language model",
+              "cells": [
+                {
+                  "text": "reads image + text tokens, writes text"
+                },
+                {
+                  "text": "Vicuna",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/mm-encoder-light.svg",
+        "darkSrc": "images/mm-encoder-dark.svg",
+        "alt": "A pipeline from left to right. Image patches go into a vision encoder, which outputs one meaning vector per patch. A small projector box translates them into the language model’s embedding space. They join the text tokens of the question, and the language model writes the answer.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Encoder, projector, language model."
+      }
+    },
+    {
+      "title": "What an image costs in Claude",
+      "summary": "Claude cuts images into 28 × 28-pixel patches, and each patch is one token. Big images are scaled down first, so cost is capped.",
+      "body": [
+        "Claude splits an image into 28 × 28-pixel patches, and each patch is one <b>visual token</b>, billed like a text token:",
+        {
+          "note": "tokens = ⌈width ÷ 28⌉ × ⌈height ÷ 28⌉, where ⌈ ⌉ means round up.",
+          "kind": "key"
+        },
+        {
+          "ul": [
+            "A 1000 × 1000 photo: 36 × 36 = <b>1,296 tokens</b>, about as much as 1,000 words of text.",
+            "A 200 × 200 thumbnail: 8 × 8 = 64 tokens.",
+            "A 4000 × 3000 phone photo is too big. It’s scaled down first, to at most 1,568 pixels on the long edge and 1,568 visual tokens, so it ends up near 1,500 tokens."
+          ]
+        },
+        "<mark>Big images don’t cost more than the cap, but they don’t carry more detail either: crop to the part that matters instead.</mark>",
+        "Newer models (Claude 4.7 and later) also have a high-resolution tier, up to 2,576 pixels and 4,784 visual tokens, for small text and fine detail.",
+        {
+          "more": "Limits",
+          "text": "Each image can be up to 8000 × 8000 pixels and 10 MB on the API, in JPEG, PNG, GIF (first frame only) or WebP. A request can hold up to 100 images for models with a 200k-token context window, and 600 for the others. Images under about 200 pixels, blurry or rotated ones are more likely to be misread."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "image",
+              "cells": [
+                {
+                  "text": "size"
+                },
+                {
+                  "text": "visual tokens"
+                }
+              ]
+            },
+            {
+              "head": "thumbnail",
+              "cells": [
+                {
+                  "text": "200 × 200"
+                },
+                {
+                  "text": "64"
+                }
+              ]
+            },
+            {
+              "head": "photo",
+              "cells": [
+                {
+                  "text": "1000 × 1000"
+                },
+                {
+                  "text": "1,296"
+                }
+              ]
+            },
+            {
+              "head": "screenshot",
+              "cells": [
+                {
+                  "text": "1280 × 800"
+                },
+                {
+                  "text": "46 × 29 = 1,334"
+                }
+              ]
+            },
+            {
+              "head": "phone photo",
+              "cells": [
+                {
+                  "text": "4000 × 3000"
+                },
+                {
+                  "text": "scaled down: about 1,500",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "From the formula; the cap is 1,568 on the standard tier."
+        }
+      ],
+      "figure": {
+        "src": "images/mm-cost-light.svg",
+        "darkSrc": "images/mm-cost-dark.svg",
+        "alt": "A 1000 by 1000 image with a 28-pixel grid: 36 columns times 36 rows makes 1,296 tokens. Beside it, a large phone photo shrinks to fit under the 1,568-token cap before it is cut into patches.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Count the 28-pixel squares."
+      }
+    },
+    {
+      "title": "PDFs: every page twice",
+      "summary": "Claude reads each PDF page as an image and as its extracted text, so it sees both the layout and the exact words.",
+      "body": [
+        "When you send Claude a PDF, every page goes in two ways at once:",
+        {
+          "ul": [
+            "as an <b>image</b> of the page, so charts, tables, diagrams and layout survive;",
+            "as its <b>extracted text</b>, so every word and number is exact."
+          ]
+        },
+        "<mark>A page usually costs 1,500–3,000 text tokens plus up to 1,568 image tokens: a 100-page report can take several hundred thousand tokens.</mark>",
+        {
+          "ul": [
+            "Put the PDF before your question.",
+            "A request takes up to 600 pages (100 when the context window is under 1 million tokens).",
+            "Dense PDFs, with small fonts, big tables or heavy graphics, can fill the context window before reaching the page limit, so split large ones."
+          ]
+        },
+        {
+          "more": "Why both?",
+          "text": "Plain text extraction loses anything that isn’t text: a chart’s bars, which cell sits in which column, a signature. The image alone can blur small print. Together, Claude can read the chart and quote the exact figure."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "one page",
+              "cells": [
+                {
+                  "text": "tokens"
+                }
+              ]
+            },
+            {
+              "head": "extracted text",
+              "cells": [
+                {
+                  "text": "1,500–3,000"
+                }
+              ]
+            },
+            {
+              "head": "page image",
+              "cells": [
+                {
+                  "text": "up to 1,568"
+                }
+              ]
+            },
+            {
+              "head": "total",
+              "cells": [
+                {
+                  "text": "up to about 4,600",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "From Claude’s PDF documentation."
+        }
+      ],
+      "figure": {
+        "src": "images/mm-pdf-light.svg",
+        "darkSrc": "images/mm-pdf-dark.svg",
+        "alt": "A PDF page with a heading, a paragraph and a bar chart splits into two copies: an image of the page, cut into patches, and its extracted text as tokens. Both go into Claude together. Counters show 1,500 to 3,000 text tokens and up to 1,568 image tokens.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Each page goes in as a picture and as text."
+      }
+    },
+    {
+      "title": "Audio: a picture of sound",
+      "summary": "Sound is turned into a spectrogram, a picture of which pitches are loud at each moment, and that picture is cut into tokens.",
+      "body": [
+        "Sound is a wave: air pressure going up and down. A microphone records it as numbers; Whisper, OpenAI’s speech model, resamples all audio to 16,000 numbers per second. Raw waves are long and hard to read, so they’re turned into a picture first.",
+        {
+          "ul": [
+            "A <b>spectrogram</b> has time going across and pitch going up, and is bright where a pitch is loud. Whisper uses 80 pitch bands, spaced the way human hearing is (the <b>Mel</b> scale), and one column every 10 milliseconds.",
+            "From there it’s treated much like an image: an audio encoder reads the spectrogram and gives back vectors, one per short slice of time.",
+            "Whisper reads 30 seconds at a time; longer recordings are cut into 30-second pieces."
+          ]
+        },
+        "<mark>Audio becomes a picture of sound, and the picture becomes tokens.</mark>",
+        {
+          "note": "Whisper turns speech into text, and was trained on 680,000 hours of audio. Models that chat about audio, such as Gemini, instead put the audio tokens in the sequence: 32 per second, so a minute is about 1,920 tokens.",
+          "kind": "example"
+        },
+        "If a model doesn’t accept audio, transcribe it first with a speech model and send the text."
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "step",
+              "cells": [
+                {
+                  "text": "what"
+                }
+              ]
+            },
+            {
+              "head": "record",
+              "cells": [
+                {
+                  "text": "16,000 numbers per second"
+                }
+              ]
+            },
+            {
+              "head": "spectrogram",
+              "cells": [
+                {
+                  "text": "80 pitch bands, 100 columns per second"
+                }
+              ]
+            },
+            {
+              "head": "chunk",
+              "cells": [
+                {
+                  "text": "30 seconds at a time (Whisper)"
+                }
+              ]
+            },
+            {
+              "head": "tokens",
+              "cells": [
+                {
+                  "text": "32 per second in Gemini, about 1,920 a minute",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/mm-audio-light.svg",
+        "darkSrc": "images/mm-audio-dark.svg",
+        "alt": "A sound wave turns into a spectrogram: time runs left to right, pitch bottom to top, with bright bands where speech is loud. The spectrogram is cut into thin time slices, and each slice becomes a token.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Wave, spectrogram, tokens."
+      }
+    },
+    {
+      "title": "Video: frames plus sound",
+      "summary": "A video is sampled to about one frame per second. Each frame becomes image tokens, and the soundtrack becomes audio tokens.",
+      "body": [
+        "A video is a stack of images, 24 to 60 every second, plus a soundtrack. Sending every frame would cost far too many tokens, so models <b>sample</b>:",
+        {
+          "ul": [
+            "Gemini takes <b>1 frame per second</b> by default and turns each one into image tokens.",
+            "The soundtrack goes in alongside, as audio tokens.",
+            "That’s about 100 tokens per second of video at the default low resolution and about 300 at high resolution: roughly 6,000 to 18,000 tokens a minute."
+          ]
+        },
+        "<mark>At one frame per second, anything shorter than a second can fall between frames and never be seen.</mark>",
+        {
+          "note": "For a model that only takes images, do the sampling yourself: pull a few frames from the video (for example with ffmpeg), send them as images in order, and add a transcript of the sound.",
+          "kind": "dev"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "video length",
+              "cells": [
+                {
+                  "text": "default resolution"
+                },
+                {
+                  "text": "high resolution"
+                }
+              ]
+            },
+            {
+              "head": "1 second",
+              "cells": [
+                {
+                  "text": "≈ 100 tokens"
+                },
+                {
+                  "text": "≈ 300 tokens"
+                }
+              ]
+            },
+            {
+              "head": "1 minute",
+              "cells": [
+                {
+                  "text": "≈ 6,000"
+                },
+                {
+                  "text": "≈ 18,000"
+                }
+              ]
+            },
+            {
+              "head": "1 hour",
+              "cells": [
+                {
+                  "text": "≈ 360,000",
+                  "tone": "heat"
+                },
+                {
+                  "text": "≈ 1 million",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Gemini’s documented rates, rounded."
+        }
+      ],
+      "figure": {
+        "src": "images/mm-video-light.svg",
+        "darkSrc": "images/mm-video-dark.svg",
+        "alt": "A film strip of many frames, with only one frame per second highlighted and picked out. Each picked frame is cut into patches, and the soundtrack below becomes a row of audio tokens; both join one sequence.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Keep one frame a second, plus the sound."
+      }
+    },
+    {
+      "title": "Images, PDFs and audio in practice",
+      "summary": "Put media before your question, crop to what matters, and double-check counts and exact numbers.",
+      "body": [
+        {
+          "h": "Get better answers"
+        },
+        {
+          "ul": [
+            "<b>Media first:</b> put images and PDFs before your question.",
+            "<b>Crop and resize:</b> send the part that matters. It saves tokens and makes small text bigger.",
+            "<b>Label several images</b> (“Image 1:”, “Image 2:”) so you can refer to each one.",
+            "<b>Use clear images:</b> blurry, rotated or tiny ones are more likely to be misread."
+          ]
+        },
+        {
+          "h": "Where models still slip"
+        },
+        "Counting many similar objects, reading tiny text, exact positions and distances, and reading precise values off a chart are common weak spots.",
+        "<mark>If the answer depends on a count or an exact number from an image, check it.</mark>",
+        {
+          "more": "What about making images?",
+          "text": "This chapter is about reading images. Image generators work differently: most use diffusion, which starts from noise and removes it step by step until a picture appears."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "task",
+              "cells": [
+                {
+                  "text": "do this"
+                }
+              ]
+            },
+            {
+              "head": "a bug in a screenshot",
+              "cells": [
+                {
+                  "text": "crop to the error and its surroundings"
+                }
+              ]
+            },
+            {
+              "head": "a 50-page contract",
+              "cells": [
+                {
+                  "text": "send the PDF before your question"
+                }
+              ]
+            },
+            {
+              "head": "a podcast",
+              "cells": [
+                {
+                  "text": "send audio to a model that takes it, or transcribe first"
+                }
+              ]
+            },
+            {
+              "head": "count items on a shelf",
+              "cells": [
+                {
+                  "text": "ask for a list, then check it",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/mm-practice-light.svg",
+        "darkSrc": "images/mm-practice-dark.svg",
+        "alt": "Four tip cards: media before the question, crop to what matters, label several images, check counts and exact numbers. A small example shows a full-screen screenshot cropped down to the error message, with its token count falling.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Small habits, better answers."
+      }
+    }
+  ],
+  "videos": [
+    {
+      "src": "videos/multimodal/images_become_tokens.mp4",
+      "title": "Images, audio and video 1 · Images become tokens",
+      "slides": [1, 3],
+      "at": {
+        "1": 0,
+        "2": 54,
+        "3": 112
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "How does a picture get in?"
+        },
+        {
+          "at": 13,
+          "label": "Everything becomes pieces"
+        },
+        {
+          "at": 28,
+          "label": "Patches, slices and frames"
+        },
+        {
+          "at": 40,
+          "label": "One sequence, and attention"
+        },
+        {
+          "at": 54,
+          "label": "Pixels: three numbers each"
+        },
+        {
+          "at": 69,
+          "label": "Cutting into patches"
+        },
+        {
+          "at": 85,
+          "label": "One patch becomes a token"
+        },
+        {
+          "at": 99,
+          "label": "Positions"
+        },
+        {
+          "at": 112,
+          "label": "The vision encoder"
+        },
+        {
+          "at": 135,
+          "label": "The projector"
+        },
+        {
+          "at": 146,
+          "label": "Image and text together"
+        },
+        {
+          "at": 154,
+          "label": "How LLaVA was built"
+        },
+        {
+          "at": 169,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
+      "src": "videos/multimodal/what_images_and_pdfs_cost.mp4",
+      "title": "Images, audio and video 2 · What images and PDFs cost",
+      "slides": [4, 5],
+      "at": {
+        "4": 0,
+        "5": 76
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Images cost tokens"
+        },
+        {
+          "at": 11,
+          "label": "28-pixel patches"
+        },
+        {
+          "at": 27,
+          "label": "A 1000 × 1000 photo"
+        },
+        {
+          "at": 38,
+          "label": "A thumbnail"
+        },
+        {
+          "at": 44,
+          "label": "A phone photo and the cap"
+        },
+        {
+          "at": 61,
+          "label": "Crop for detail"
+        },
+        {
+          "at": 76,
+          "label": "PDFs: every page twice"
+        },
+        {
+          "at": 86,
+          "label": "Why both?"
+        },
+        {
+          "at": 97,
+          "label": "Tokens per page"
+        },
+        {
+          "at": 111,
+          "label": "Limits and tips"
+        },
+        {
+          "at": 123,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
+      "src": "videos/multimodal/audio_video_and_tips.mp4",
+      "title": "Images, audio and video 3 · Audio, video and tips",
+      "slides": [6, 8],
+      "at": {
+        "6": 0,
+        "7": 69,
+        "8": 111
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Sound and video"
+        },
+        {
+          "at": 11,
+          "label": "Sound is a wave"
+        },
+        {
+          "at": 25,
+          "label": "The spectrogram"
+        },
+        {
+          "at": 40,
+          "label": "Audio tokens"
+        },
+        {
+          "at": 52,
+          "label": "Gemini, and transcripts"
+        },
+        {
+          "at": 69,
+          "label": "Video: frames plus sound"
+        },
+        {
+          "at": 80,
+          "label": "One frame a second"
+        },
+        {
+          "at": 96,
+          "label": "What sampling misses"
+        },
+        {
+          "at": 111,
+          "label": "Four habits"
+        },
+        {
+          "at": 127,
+          "label": "Why cropping matters"
+        },
+        {
+          "at": 139,
+          "label": "Where models slip"
+        },
+        {
+          "at": 153,
+          "label": "Recap"
+        }
+      ]
+    }
+  ]
+}

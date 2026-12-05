@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">PDFs: every page twice</title>
+  <desc id="d">A PDF page with a heading, a paragraph and a bar chart splits into two copies: an image of the page, cut into patches, and its extracted text as tokens. Both go into Claude together. Counters show 1,500 to 3,000 text tokens and up to 1,568 image tokens.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">PDFs: every page twice</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Each page goes in as a picture and as its extracted text.</text>
+  <rect class="card" x="60" y="100" width="200" height="270" rx="6"/>
+  <rect class="acc" x="80" y="118" width="120" height="12" rx="3"/>
+  <rect class="sunk" x="80" y="144" width="160" height="7" rx="3"/>
+  <rect class="sunk" x="80" y="160" width="130" height="7" rx="3"/>
+  <rect class="sunk" x="80" y="176" width="160" height="7" rx="3"/>
+  <rect class="sunk" x="80" y="192" width="130" height="7" rx="3"/>
+  <rect class="sunk" x="80" y="208" width="160" height="7" rx="3"/>
+  <rect class="heatfill" x="90" y="280" width="24" height="50" rx="2"/>
+  <rect class="heatfill" x="126" y="250" width="24" height="80" rx="2"/>
+  <rect class="heatfill" x="162" y="295" width="24" height="35" rx="2"/>
+  <rect class="heatfill" x="198" y="265" width="24" height="65" rx="2"/>
+  <path class="thin" d="M84 332 H236"/>
+  <path class="line" d="M264 180 L330 150" marker-end="url(#a)"/>
+  <path class="line" d="M264 290 L330 300" marker-end="url(#a)"/>
+  <rect class="hit" x="334" y="100" width="250" height="130" rx="10"/>
+  <text x="350" y="122" text-anchor="start" class="accink head" font-size="12">PAGE IMAGE</text>
+  <rect class="card" x="350" y="134" width="90" height="84" rx="4"/>
+  <path class="thin" d="M372.5 134 V218"/>
+  <path class="thin" d="M395.0 134 V218"/>
+  <path class="thin" d="M417.5 134 V218"/>
+  <path class="thin" d="M350 155 H440"/>
+  <path class="thin" d="M350 176 H440"/>
+  <path class="thin" d="M350 197 H440"/>
+  <text x="510" y="172" text-anchor="middle" class="muted" font-size="12" font-weight="600">up to</text>
+  <text x="510" y="196" text-anchor="middle" class="accink" font-size="15" font-weight="700">1,568 tokens</text>
+  <rect class="possoft" x="334" y="250" width="250" height="120" rx="10"/>
+  <text x="350" y="272" text-anchor="start" class="posink head" font-size="12">EXTRACTED TEXT</text>
+  <rect class="card" x="350" y="284" width="70" height="30" rx="6"/>
+  <text x="385.0" y="304.0" text-anchor="middle" class="ink" font-size="12" font-weight="700">Q3</text>
+  <rect class="card" x="426" y="284" width="70" height="30" rx="6"/>
+  <text x="461.0" y="304.0" text-anchor="middle" class="ink" font-size="12" font-weight="700">revenue</text>
+  <rect class="card" x="502" y="284" width="70" height="30" rx="6"/>
+  <text x="537.0" y="304.0" text-anchor="middle" class="ink" font-size="12" font-weight="700">rose</text>
+  <rect class="card" x="350" y="324" width="70" height="30" rx="6"/>
+  <text x="385.0" y="344.0" text-anchor="middle" class="ink" font-size="12" font-weight="700">12%</text>
+  <text x="436" y="345" text-anchor="start" class="posink" font-size="13" font-weight="700">1,500–3,000 tokens</text>
+  <path class="line" d="M588 165 L660 225" marker-end="url(#a)"/>
+  <path class="line" d="M588 310 L660 245" marker-end="url(#a)"/>
+  <rect class="acc" x="664" y="190" width="140" height="70" rx="12"/>
+  <text x="734" y="231" text-anchor="middle" class="onacc" font-size="18" font-weight="700">Claude</text>
+  <rect class="card" x="850" y="140" width="310" height="160" rx="12"/>
+  <text x="870" y="166" text-anchor="start" class="muted head" font-size="12">ONE PAGE</text>
+  <text x="870" y="196" text-anchor="start" class="ink" font-size="14" font-weight="600">text: 1,500–3,000 tokens</text>
+  <text x="870" y="222" text-anchor="start" class="ink" font-size="14" font-weight="600">image: up to 1,568 tokens</text>
+  <text x="870" y="256" text-anchor="start" class="heatink" font-size="16" font-weight="700">up to about 4,600 tokens</text>
+  <text x="870" y="282" text-anchor="start" class="muted" font-size="12" font-weight="600">100 pages: several hundred thousand</text>
+</svg>

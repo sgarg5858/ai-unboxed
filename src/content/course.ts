@@ -82,6 +82,11 @@ export const SECTIONS: readonly SectionContent[] = [
           name: 'Parameters, depth and experts',
           load: () => json(import('./chapters/06-transformer-block.json')),
         },
+        {
+          id: 'multimodal',
+          name: 'Images, audio and video',
+          load: () => json(import('./chapters/37-multimodal.json')),
+        },
       ],
     },
     {
@@ -126,6 +131,11 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'training',
           name: 'Training',
           load: () => json(import('./chapters/08-training.json')),
+        },
+        {
+          id: 'fine-tuning',
+          name: 'Fine-tuning and open models',
+          load: () => json(import('./chapters/36-fine-tuning.json')),
         },
         {
           id: 'reasoning',

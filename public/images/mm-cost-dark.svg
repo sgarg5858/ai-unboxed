@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">What an image costs in Claude</title>
+  <desc id="d">A 1000 by 1000 image with a 28-pixel grid: 36 columns times 36 rows makes 1,296 tokens. Beside it, a large phone photo shrinks to fit under the 1,568-token cap before it is cut into patches.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">What an image costs in Claude</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">tokens = ⌈width ÷ 28⌉ × ⌈height ÷ 28⌉</text>
+  <rect class="sunk" x="60" y="122" width="250" height="250" rx="4"/>
+  <path class="acc" d="M102.0 294.0 L102.0 272.4 Q106.8 262.8 126.0 260.4 L150.0 238.8 Q157.2 234.0 169.2 234.0 L217.2 234.0 Q229.2 234.0 236.4 241.2 L255.6 260.4 Q272.4 262.8 272.4 277.2 L272.4 294.0 Z"/>
+  <circle class="ink" cx="138.0" cy="296.4" r="14.399999999999999"/>
+  <circle class="card" cx="138.0" cy="296.4" r="6.0"/>
+  <circle class="ink" cx="236.4" cy="296.4" r="14.399999999999999"/>
+  <circle class="card" cx="236.4" cy="296.4" r="6.0"/>
+  <path class="thin" d="M66.9 122 V372"/>
+  <path class="thin" d="M60 128.9 H310"/>
+  <path class="thin" d="M73.9 122 V372"/>
+  <path class="thin" d="M60 135.9 H310"/>
+  <path class="thin" d="M80.8 122 V372"/>
+  <path class="thin" d="M60 142.8 H310"/>
+  <path class="thin" d="M87.8 122 V372"/>
+  <path class="thin" d="M60 149.8 H310"/>
+  <path class="thin" d="M94.7 122 V372"/>
+  <path class="thin" d="M60 156.7 H310"/>
+  <path class="thin" d="M101.7 122 V372"/>
+  <path class="thin" d="M60 163.7 H310"/>
+  <path class="thin" d="M108.6 122 V372"/>
+  <path class="thin" d="M60 170.6 H310"/>
+  <path class="thin" d="M115.6 122 V372"/>
+  <path class="thin" d="M60 177.6 H310"/>
+  <path class="thin" d="M122.5 122 V372"/>
+  <path class="thin" d="M60 184.5 H310"/>
+  <path class="thin" d="M129.4 122 V372"/>
+  <path class="thin" d="M60 191.4 H310"/>
+  <path class="thin" d="M136.4 122 V372"/>
+  <path class="thin" d="M60 198.4 H310"/>
+  <path class="thin" d="M143.3 122 V372"/>
+  <path class="thin" d="M60 205.3 H310"/>
+  <path class="thin" d="M150.3 122 V372"/>
+  <path class="thin" d="M60 212.3 H310"/>
+  <path class="thin" d="M157.2 122 V372"/>
+  <path class="thin" d="M60 219.2 H310"/>
+  <path class="thin" d="M164.2 122 V372"/>
+  <path class="thin" d="M60 226.2 H310"/>
+  <path class="thin" d="M171.1 122 V372"/>
+  <path class="thin" d="M60 233.1 H310"/>
+  <path class="thin" d="M178.1 122 V372"/>
+  <path class="thin" d="M60 240.1 H310"/>
+  <path class="thin" d="M185.0 122 V372"/>
+  <path class="thin" d="M60 247.0 H310"/>
+  <path class="thin" d="M191.9 122 V372"/>
+  <path class="thin" d="M60 253.9 H310"/>
+  <path class="thin" d="M198.9 122 V372"/>
+  <path class="thin" d="M60 260.9 H310"/>
+  <path class="thin" d="M205.8 122 V372"/>
+  <path class="thin" d="M60 267.8 H310"/>
+  <path class="thin" d="M212.8 122 V372"/>
+  <path class="thin" d="M60 274.8 H310"/>
+  <path class="thin" d="M219.7 122 V372"/>
+  <path class="thin" d="M60 281.7 H310"/>
+  <path class="thin" d="M226.7 122 V372"/>
+  <path class="thin" d="M60 288.7 H310"/>
+  <path class="thin" d="M233.6 122 V372"/>
+  <path class="thin" d="M60 295.6 H310"/>
+  <path class="thin" d="M240.6 122 V372"/>
+  <path class="thin" d="M60 302.6 H310"/>
+  <path class="thin" d="M247.5 122 V372"/>
+  <path class="thin" d="M60 309.5 H310"/>
+  <path class="thin" d="M254.4 122 V372"/>
+  <path class="thin" d="M60 316.4 H310"/>
+  <path class="thin" d="M261.4 122 V372"/>
+  <path class="thin" d="M60 323.4 H310"/>
+  <path class="thin" d="M268.3 122 V372"/>
+  <path class="thin" d="M60 330.3 H310"/>
+  <path class="thin" d="M275.3 122 V372"/>
+  <path class="thin" d="M60 337.3 H310"/>
+  <path class="thin" d="M282.2 122 V372"/>
+  <path class="thin" d="M60 344.2 H310"/>
+  <path class="thin" d="M289.2 122 V372"/>
+  <path class="thin" d="M60 351.2 H310"/>
+  <path class="thin" d="M296.1 122 V372"/>
+  <path class="thin" d="M60 358.1 H310"/>
+  <path class="thin" d="M303.1 122 V372"/>
+  <path class="thin" d="M60 365.1 H310"/>
+  <text x="185.0" y="114" text-anchor="middle" class="muted" font-size="12" font-weight="700">1000 px → 36 squares</text>
+  <text x="320" y="247.0" text-anchor="start" class="muted" font-size="12" font-weight="700">36</text>
+  <rect class="hit" x="350" y="170" width="230" height="110" rx="12"/>
+  <text x="465" y="206" text-anchor="middle" class="accink" font-size="22" font-weight="700">36 × 36</text>
+  <text x="465" y="240" text-anchor="middle" class="accink" font-size="20" font-weight="700">= 1,296 tokens</text>
+  <text x="465" y="264" text-anchor="middle" class="muted" font-size="12" font-weight="600">≈ 1,000 words of text</text>
+  <rect class="card" x="640" y="100" width="300" height="225" rx="6"/>
+  <text x="790" y="122" text-anchor="middle" class="muted" font-size="12" font-weight="700">phone photo 4000 × 3000</text>
+  <rect class="sunk" x="660" y="130" width="260" height="180" rx="4"/>
+  <path class="acc" d="M711.0 256.0 L711.0 236.2 Q715.4 227.4 733.0 225.2 L755.0 205.4 Q761.6 201.0 772.6 201.0 L816.6 201.0 Q827.6 201.0 834.2 207.6 L851.8 225.2 Q867.2 227.4 867.2 240.6 L867.2 256.0 Z"/>
+  <circle class="ink" cx="744.0" cy="258.2" r="13.200000000000001"/>
+  <circle class="card" cx="744.0" cy="258.2" r="5.5"/>
+  <circle class="ink" cx="834.2" cy="258.2" r="13.200000000000001"/>
+  <circle class="card" cx="834.2" cy="258.2" r="5.5"/>
+  <path class="sacc" d="M945 215 L985 215" marker-end="url(#b)"/>
+  <text x="965" y="205" text-anchor="middle" class="accink" font-size="11" font-weight="700">scale</text>
+  <rect class="heat" x="990" y="160" width="146" height="110" rx="6"/>
+  <path class="thin" d="M1008.2 160 V270"/>
+  <path class="thin" d="M1026.5 160 V270"/>
+  <path class="thin" d="M1044.8 160 V270"/>
+  <path class="thin" d="M1063.0 160 V270"/>
+  <path class="thin" d="M1081.2 160 V270"/>
+  <path class="thin" d="M1099.5 160 V270"/>
+  <path class="thin" d="M1117.8 160 V270"/>
+  <path class="thin" d="M990 178.3 H1136"/>
+  <path class="thin" d="M990 196.7 H1136"/>
+  <path class="thin" d="M990 215.0 H1136"/>
+  <path class="thin" d="M990 233.3 H1136"/>
+  <path class="thin" d="M990 251.7 H1136"/>
+  <text x="1063" y="290" text-anchor="middle" class="heatink" font-size="14" font-weight="700">≈ 1,500 tokens</text>
+  <text x="1063" y="308" text-anchor="middle" class="muted" font-size="12" font-weight="600">cap: 1,568</text>
+  <text x="60" y="395" text-anchor="start" class="muted" font-size="14" font-weight="600">Bigger images cost no more than the cap, but they carry no more detail: crop to the part that matters.</text>
+</svg>

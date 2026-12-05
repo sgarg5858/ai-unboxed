@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Images, PDFs and audio in practice</title>
+  <desc id="d">Four tip cards: media before the question, crop to what matters, label several images, check counts and exact numbers. A small example shows a full-screen screenshot cropped down to the error message, with its token count falling.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Images, PDFs and audio in practice</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Small habits, better answers.</text>
+  <rect class="hit" x="40" y="100" width="265" height="110" rx="12"/>
+  <text x="58" y="128" text-anchor="start" class="accink head" font-size="12">MEDIA FIRST</text>
+  <text x="58" y="160" text-anchor="start" class="ink" font-size="14" font-weight="600">image or PDF,</text>
+  <text x="58" y="182" text-anchor="start" class="ink" font-size="14" font-weight="600">then your question</text>
+  <rect class="hit" x="325" y="100" width="265" height="110" rx="12"/>
+  <text x="343" y="128" text-anchor="start" class="accink head" font-size="12">CROP</text>
+  <text x="343" y="160" text-anchor="start" class="ink" font-size="14" font-weight="600">send only the part</text>
+  <text x="343" y="182" text-anchor="start" class="ink" font-size="14" font-weight="600">that matters</text>
+  <rect class="hit" x="610" y="100" width="265" height="110" rx="12"/>
+  <text x="628" y="128" text-anchor="start" class="accink head" font-size="12">LABEL</text>
+  <text x="628" y="160" text-anchor="start" class="ink" font-size="14" font-weight="600">“Image 1:”, “Image 2:”</text>
+  <text x="628" y="182" text-anchor="start" class="ink" font-size="14" font-weight="600">so you can refer to each</text>
+  <rect class="heat" x="895" y="100" width="265" height="110" rx="12"/>
+  <text x="913" y="128" text-anchor="start" class="heatink head" font-size="12">CHECK</text>
+  <text x="913" y="160" text-anchor="start" class="ink" font-size="14" font-weight="600">counts and exact numbers</text>
+  <text x="913" y="182" text-anchor="start" class="ink" font-size="14" font-weight="600">from images</text>
+  <rect class="card" x="40" y="236" width="420" height="160" rx="8"/>
+  <text x="56" y="258" text-anchor="start" class="muted head" font-size="12">FULL SCREENSHOT 2560 × 1440</text>
+  <rect class="sunk" x="56" y="270" width="380" height="8" rx="3"/>
+  <rect class="sunk" x="56" y="290" width="343" height="8" rx="3"/>
+  <rect class="sunk" x="56" y="310" width="306" height="8" rx="3"/>
+  <rect class="sunk" x="56" y="330" width="269" height="8" rx="3"/>
+  <rect class="sunk" x="56" y="350" width="352" height="8" rx="3"/>
+  <rect class="negsoft" x="250" y="330" width="170" height="40" rx="4"/>
+  <text x="335" y="355" text-anchor="middle" class="negink mono" font-size="13" font-weight="700">Error: 401</text>
+  <path class="dash" d="M244 324 H426 V376 H244 Z"/>
+  <path class="sacc" d="M470 316 L540 316" marker-end="url(#b)"/>
+  <rect class="card" x="550" y="276" width="260" height="80" rx="8"/>
+  <rect class="negsoft" x="570" y="296" width="220" height="40" rx="4"/>
+  <text x="680" y="321" text-anchor="middle" class="negink mono" font-size="14" font-weight="700">Error: 401</text>
+  <text x="880" y="300" text-anchor="start" class="muted" font-size="13" font-weight="600">scaled down to the cap: ≈ 1,500 tokens,</text>
+  <text x="880" y="320" text-anchor="start" class="muted" font-size="13" font-weight="600">and the error text is tiny</text>
+  <text x="880" y="350" text-anchor="start" class="posink" font-size="13" font-weight="700">cropped: 10 × 3 = 30 tokens,</text>
+  <text x="880" y="370" text-anchor="start" class="posink" font-size="13" font-weight="700">and the text stays sharp</text>
+</svg>

@@ -1,0 +1,929 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "fine-tuning",
+  "name": "Fine-tuning and open models",
+  "videos": [
+    {
+      "src": "videos/fine-tuning/open_vs_closed_models.mp4",
+      "title": "Fine-tuning and open models 1 · Open vs closed models",
+      "description": "What closed, open-weight and fully open models give you, how far open models trail the frontier, and how to choose between them.",
+      "slides": [1, 3],
+      "at": {
+        "1": 0,
+        "2": 88,
+        "3": 135
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Download or call an API?"
+        },
+        {
+          "at": 17,
+          "label": "Who gets the weights file?"
+        },
+        {
+          "at": 24,
+          "label": "Closed models"
+        },
+        {
+          "at": 40,
+          "label": "Open-weight models"
+        },
+        {
+          "at": 55,
+          "label": "Fully open models"
+        },
+        {
+          "at": 71,
+          "label": "Licences"
+        },
+        {
+          "at": 88,
+          "label": "About 4 months behind"
+        },
+        {
+          "at": 102,
+          "label": "The hardest tasks"
+        },
+        {
+          "at": 116,
+          "label": "The real trade-offs"
+        },
+        {
+          "at": 135,
+          "label": "Start with a closed API"
+        },
+        {
+          "at": 146,
+          "label": "When to switch"
+        },
+        {
+          "at": 161,
+          "label": "Mixing both"
+        }
+      ]
+    },
+    {
+      "src": "videos/fine-tuning/what_fine_tuning_changes.mp4",
+      "title": "Fine-tuning and open models 2 · What fine-tuning changes",
+      "slides": [4, 5],
+      "at": {
+        "4": 0,
+        "5": 96
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Teaching a model your task"
+        },
+        {
+          "at": 17,
+          "label": "What fine-tuning changes"
+        },
+        {
+          "at": 34,
+          "label": "Good for"
+        },
+        {
+          "at": 48,
+          "label": "Poor for"
+        },
+        {
+          "at": 60,
+          "label": "Kinds of fine-tuning"
+        },
+        {
+          "at": 86,
+          "label": "Try prompting first"
+        },
+        {
+          "at": 96,
+          "label": "Why full fine-tuning is expensive"
+        },
+        {
+          "at": 106,
+          "label": "Gradients and Adam"
+        },
+        {
+          "at": 123,
+          "label": "128 GB for a 65B model"
+        },
+        {
+          "at": 140,
+          "label": "Many copies"
+        }
+      ]
+    },
+    {
+      "src": "videos/fine-tuning/lora_qlora_distillation.mp4",
+      "title": "Fine-tuning and open models 3 · LoRA, QLoRA and distillation",
+      "slides": [6, 8],
+      "at": {
+        "6": 0,
+        "7": 80,
+        "8": 114
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Fine-tuning on less memory"
+        },
+        {
+          "at": 15,
+          "label": "LoRA: a thin side path"
+        },
+        {
+          "at": 30,
+          "label": "16.8 million vs 131,072"
+        },
+        {
+          "at": 51,
+          "label": "How the input flows"
+        },
+        {
+          "at": 65,
+          "label": "Swappable adapters"
+        },
+        {
+          "at": 80,
+          "label": "QLoRA: a 4-bit frozen model"
+        },
+        {
+          "at": 94,
+          "label": "65B on one GPU"
+        },
+        {
+          "at": 114,
+          "label": "Distillation"
+        },
+        {
+          "at": 130,
+          "label": "DeepSeek’s students"
+        },
+        {
+          "at": 146,
+          "label": "Fine-tuning in practice"
+        },
+        {
+          "at": 164,
+          "label": "Where fine-tuning is heading"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "Open, closed, and in between",
+      "summary": "A closed model is used through its maker’s API. An open-weight model can be downloaded and run anywhere. Fully open models also share their training data and code.",
+      "body": [
+        "Every model is a file of weights. The question is who gets the file.",
+        {
+          "ul": [
+            "<b>Closed</b> (Claude, GPT, Gemini): you send requests to the maker’s API. You never see the weights; the maker runs the model, updates it and eventually retires it.",
+            "<b>Open-weight</b> (Llama, Qwen, DeepSeek, Mistral, Gemma, OpenAI’s gpt-oss): you can download the weights and run them on your own GPUs, in a cloud, or on a laptop.",
+            "<b>Fully open</b> (such as AI2’s OLMo): the weights plus the training data and code, so anyone can study it or train it again."
+          ]
+        },
+        "<mark>“Open weights” isn’t the same as “open source”: you get the finished model, but usually not the data or the recipe that made it.</mark>",
+        {
+          "more": "Licences: read them before you ship",
+          "text": "Some open models use standard licences such as Apache 2.0 (most Qwen models, gpt-oss) or MIT (DeepSeek-R1), which allow almost any use. Others have their own terms: Llama’s licence, for example, makes companies with more than 700 million monthly users ask Meta for permission. That’s why the Open Source Initiative doesn’t count Llama or Gemma as open source."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "you get"
+                },
+                {
+                  "text": "examples"
+                }
+              ]
+            },
+            {
+              "head": "closed",
+              "cells": [
+                {
+                  "text": "an API to call"
+                },
+                {
+                  "text": "Claude, GPT, Gemini",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "open-weight",
+              "cells": [
+                {
+                  "text": "the weights file"
+                },
+                {
+                  "text": "Llama, Qwen, DeepSeek, gpt-oss",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "fully open",
+              "cells": [
+                {
+                  "text": "weights + data + code"
+                },
+                {
+                  "text": "OLMo",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Three levels of openness."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-open-closed-light.svg",
+        "darkSrc": "images/ft-open-closed-dark.svg",
+        "alt": "Three columns. Closed: your app sends a request over the internet to the maker’s API, and the weights stay locked inside the maker’s data centre. Open-weight: a weights file downloads to your own server, cloud or laptop. Fully open: the weights file plus the training data and the training code.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Who gets the weights file?"
+      }
+    },
+    {
+      "title": "How far behind are open models?",
+      "summary": "Only a few months on average, more on the hardest tasks. The bigger differences are cost, privacy, control and who does the work.",
+      "body": [
+        "Epoch AI tracks the best models of each kind. Since early 2026, the best open-weight models have trailed the best closed ones by about <b>4 months</b> on its capability index. On the hardest tasks, such as tough reasoning and cyber-security, the gap is wider: six months or more.",
+        "Most of today’s leading open models come from Chinese labs (Qwen, DeepSeek, Kimi, GLM), alongside Llama, Gemma, Mistral and gpt-oss.",
+        "<mark>So the choice is rarely about raw quality alone. It’s about cost, privacy, control and who runs the servers.</mark>",
+        {
+          "more": "When are open models cheaper?",
+          "text": "With an API you pay per token. With open weights you pay for GPUs, busy or idle. At low or bursty volume the API is usually cheaper and simpler; at high, steady volume your own GPUs can cost much less per token. Many companies also host open models behind an API, so you can get an open model’s price without running servers."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "closed API"
+                },
+                {
+                  "text": "open weights"
+                }
+              ]
+            },
+            {
+              "head": "quality",
+              "cells": [
+                {
+                  "text": "the very best"
+                },
+                {
+                  "text": "a few months behind",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "you pay",
+              "cells": [
+                {
+                  "text": "per token"
+                },
+                {
+                  "text": "per GPU hour"
+                }
+              ]
+            },
+            {
+              "head": "your data",
+              "cells": [
+                {
+                  "text": "goes to the provider"
+                },
+                {
+                  "text": "can stay on your servers",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "the model",
+              "cells": [
+                {
+                  "text": "can change or be retired"
+                },
+                {
+                  "text": "you keep the exact version",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "fine-tuning",
+              "cells": [
+                {
+                  "text": "shrinking (next slides)"
+                },
+                {
+                  "text": "any kind",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "running it",
+              "cells": [
+                {
+                  "text": "nothing to do"
+                },
+                {
+                  "text": "you run, scale and secure it"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "The trade-offs, side by side."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-gap-light.svg",
+        "darkSrc": "images/ft-gap-dark.svg",
+        "alt": "A chart of capability over time with two rising lines. The closed frontier leads; the best open-weight models follow the same path about four months later. A note marks the gap as wider on the hardest tasks.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Open models follow the frontier a few months behind."
+      }
+    },
+    {
+      "title": "Which should you pick?",
+      "summary": "Start with a closed API, and switch to open weights when a concrete need appears.",
+      "body": [
+        "A simple path that works for most teams:",
+        {
+          "ul": [
+            "<b>Start with a closed API.</b> It’s the strongest model, there’s nothing to run, and it’s the fastest way to try an idea.",
+            "<b>Switch to open weights</b> when a real need appears: data that can’t leave your servers, offline or on-device use, very high steady volume, a version that must never change, or fine-tuning the model itself.",
+            "<b>Or mix them:</b> a closed model for hard questions, and a small open model for easy, high-volume work such as sorting tickets."
+          ]
+        },
+        "<mark>Pick by the need, not the label, and test both on your own tasks: a few months of benchmark gap may not matter for yours.</mark>",
+        {
+          "note": "A support team starts with Claude through the API. Later, sorting 2 million tickets a month, it fine-tunes a small open model for that one job, and keeps Claude for writing the replies.",
+          "kind": "example"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "your need",
+              "cells": [
+                {
+                  "text": "pick"
+                }
+              ]
+            },
+            {
+              "head": "best quality, least effort",
+              "cells": [
+                {
+                  "text": "closed API",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "data must stay in-house",
+              "cells": [
+                {
+                  "text": "open weights",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "offline, or on a device",
+              "cells": [
+                {
+                  "text": "a small open model",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "huge, steady volume",
+              "cells": [
+                {
+                  "text": "open weights, or a hosted open model",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "change the model itself",
+              "cells": [
+                {
+                  "text": "open weights + fine-tuning",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Start on the first row; move down only when a need pushes you."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-choose-light.svg",
+        "darkSrc": "images/ft-choose-dark.svg",
+        "alt": "A decision path. Start: closed API. Four questions branch off it: must data stay in-house, must it run offline, is volume huge and steady, must the model itself change? Any yes leads to open weights; all no keeps the closed API. A third box shows mixing both: closed for hard questions, a small open model for easy, high-volume ones.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Start simple; switch when a need appears."
+      }
+    },
+    {
+      "title": "What fine-tuning changes",
+      "summary": "Fine-tuning trains an existing model further on your own examples. It changes how the model behaves, not reliably what it knows.",
+      "body": [
+        "An assistant is made by training a base model further on examples (see <i>Training</i>). <b>Fine-tuning</b> is that same step, run again on your examples, so the model behaves the way you need.",
+        {
+          "ul": [
+            "<b>Good for:</b> a fixed format (always valid JSON), a tone or style, a narrow task done the same way every time, or a small model copying a big one’s skill.",
+            "<b>Poor for:</b> adding facts. They’re stored unreliably, can’t be cited and go stale; for knowledge, use retrieval."
+          ]
+        },
+        {
+          "h": "Three kinds"
+        },
+        {
+          "ul": [
+            "<b>Supervised (SFT):</b> show pairs of a prompt and its ideal answer; the model learns to copy them.",
+            "<b>Preference (DPO):</b> show two answers and which is better; the model learns to prefer the better kind.",
+            "<b>Reinforcement:</b> let the model try, grade each answer with a checker, and reward the good ones. Used for tasks with checkable answers, such as maths or code."
+          ]
+        },
+        "<mark>Try prompting first: a clear instruction and a few examples often get most of the way, with nothing to train.</mark>",
+        {
+          "more": "Fine-tuning, RAG or long context?",
+          "text": "RAG, long context and fine-tuning solve different problems; the RAG chapter compares them.",
+          "goto": {
+            "chapter": "rag",
+            "slide": 12
+          },
+          "link": "RAG, long context or fine-tuning?"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "goal",
+              "cells": [
+                {
+                  "text": "kind"
+                },
+                {
+                  "text": "your data"
+                }
+              ]
+            },
+            {
+              "head": "always answer in your JSON format",
+              "cells": [
+                {
+                  "text": "supervised",
+                  "tone": "accent"
+                },
+                {
+                  "text": "500 requests, each with its ideal JSON"
+                }
+              ]
+            },
+            {
+              "head": "shorter, kinder replies",
+              "cells": [
+                {
+                  "text": "preference",
+                  "tone": "accent"
+                },
+                {
+                  "text": "pairs of replies, the better one marked"
+                }
+              ]
+            },
+            {
+              "head": "solve maths reliably",
+              "cells": [
+                {
+                  "text": "reinforcement",
+                  "tone": "accent"
+                },
+                {
+                  "text": "problems, plus a checker for the answer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Illustrative examples of each kind."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-what-light.svg",
+        "darkSrc": "images/ft-what-dark.svg",
+        "alt": "Left, a base model and a stack of your examples go into training; out comes the same model with its knobs slightly turned. Right, two lists: fine-tuning is good for format, tone, a narrow task and copying a bigger model; it is poor for adding facts, which belong in retrieval.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Behaviour, not facts."
+      }
+    },
+    {
+      "title": "Why full fine-tuning is expensive",
+      "summary": "Training needs far more memory than running: about 16 bytes for every weight, before counting the activations.",
+      "body": [
+        "Running a model needs its weights: 2 bytes each in 16 bits. Training every weight, called <b>full fine-tuning</b>, needs much more for each one:",
+        {
+          "ul": [
+            "the <b>weight</b> itself (2 bytes) and its <b>gradient</b>, which says which way to nudge it (2 bytes);",
+            "the <b>optimizer’s notes</b>: Adam, the usual optimizer, keeps a running average of each weight’s gradients and of their size, plus a precise 32-bit copy of the weight (12 bytes);",
+            "plus the <b>activations</b> saved during the forward pass, which grow with batch size and text length."
+          ]
+        },
+        "<mark>About 16 bytes per weight: Llama 3 8B needs about 128 GB just for these, against 16 GB to run it.</mark>",
+        "That’s two 80 GB GPUs for an 8B model; the QLoRA paper put a 65B model at more than 780 GB, a whole server. And every fine-tune saves a full new copy of the model."
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "per weight",
+              "cells": [
+                {
+                  "text": "bytes"
+                },
+                {
+                  "text": "Llama 3 8B"
+                }
+              ]
+            },
+            {
+              "head": "the weight",
+              "cells": [
+                {
+                  "text": "2"
+                },
+                {
+                  "text": "16 GB"
+                }
+              ]
+            },
+            {
+              "head": "its gradient",
+              "cells": [
+                {
+                  "text": "2"
+                },
+                {
+                  "text": "16 GB"
+                }
+              ]
+            },
+            {
+              "head": "Adam’s notes + 32-bit copy",
+              "cells": [
+                {
+                  "text": "12"
+                },
+                {
+                  "text": "96 GB"
+                }
+              ]
+            },
+            {
+              "head": "total",
+              "cells": [
+                {
+                  "text": "16"
+                },
+                {
+                  "text": "≈ 128 GB",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Before activations. Running the same model needs about 16 GB."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-memory-light.svg",
+        "darkSrc": "images/ft-memory-dark.svg",
+        "alt": "Two bars for Llama 3 8B. Running it: 16 GB of weights, which fits one GPU. Full fine-tuning: 16 GB of weights, 16 GB of gradients and 96 GB of optimizer notes, about 128 GB in total, overflowing one 80 GB GPU.",
+        "width": 1200,
+        "height": 420,
+        "caption": "Training every weight needs about 8 times the memory of running it."
+      }
+    },
+    {
+      "title": "LoRA: train a tiny add-on",
+      "summary": "Freeze the model and learn a small correction beside each big table. You train well under 1% of the numbers.",
+      "body": [
+        "Fine-tuning changes each weight table only a little, and that small change has a simple shape. <b>LoRA</b> (low-rank adaptation) uses this: it freezes the original tables and learns the change as two thin tables instead.",
+        {
+          "ul": [
+            "A 4096 × 4096 table holds 16.8 million numbers. LoRA adds a 4096 × 16 table and a 16 × 4096 table beside it: 131,072 numbers, about <b>0.8%</b>.",
+            "On every pass, the input goes through the big table as usual and through the two thin ones, and the two results are added.",
+            "Only the thin tables learn, so gradients and optimizer notes are needed for under 1% of the numbers."
+          ]
+        },
+        "<mark>The original model never changes: your fine-tune is a small adapter file, from a few megabytes to a few hundred.</mark>",
+        "Adapters can be swapped, one base model with a different adapter per customer or task (servers can even mix them in one batch), or merged into the weights so running it costs nothing extra.",
+        {
+          "more": "How much does it save?",
+          "text": "The LoRA paper fine-tuned GPT-3 175B with about 10,000 times fewer trainable numbers and 3 times less GPU memory than full fine-tuning, at similar quality. The 16 in “rank 16” is a dial: higher ranks can learn bigger changes, at more cost; 8 to 64 is common.",
+          "goto": {
+            "chapter": "serving",
+            "slide": 6
+          },
+          "link": "Serving many LoRA adapters, in Serving"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "one 4096 × 4096 table",
+              "cells": [
+                {
+                  "text": "full fine-tuning"
+                },
+                {
+                  "text": "LoRA, rank 16"
+                }
+              ]
+            },
+            {
+              "head": "numbers trained",
+              "cells": [
+                {
+                  "text": "16.8 million"
+                },
+                {
+                  "text": "131,072",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "share",
+              "cells": [
+                {
+                  "text": "100%"
+                },
+                {
+                  "text": "0.8%",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "what you save",
+              "cells": [
+                {
+                  "text": "a whole new model"
+                },
+                {
+                  "text": "a small adapter"
+                }
+              ]
+            },
+            {
+              "head": "the original",
+              "cells": [
+                {
+                  "text": "changed"
+                },
+                {
+                  "text": "untouched",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/ft-lora-light.svg",
+        "darkSrc": "images/ft-lora-dark.svg",
+        "alt": "A big frozen weight table, 4096 by 4096, drawn locked. Beside it, a side path through two thin tables, 4096 by 16 and 16 by 4096, which learn. The input goes through both paths and the results are added. Counters compare 16.8 million numbers in the big table with 131,072 in the add-on.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Freeze the big table; learn a thin side path."
+      }
+    },
+    {
+      "title": "QLoRA: LoRA on a 4-bit model",
+      "summary": "Store the frozen model in 4 bits and train the add-on in 16 bits. A 65B model fine-tunes on one 48 GB GPU.",
+      "body": [
+        "With LoRA the big model is frozen: it’s only read, never updated. So it can be stored small, with 4-bit quantization (see <i>Parameters, depth and experts</i>).",
+        {
+          "ul": [
+            "The frozen weights are kept in 4 bits, in a format called NF4 that suits how weights are spread, and turned back into 16-bit numbers just before each calculation.",
+            "The LoRA add-on is trained in 16 bits as usual, so its learning stays precise.",
+            "Two more tricks: even the rulers (the scales) are stored in fewer bits, and memory spikes spill over into the computer’s main memory instead of crashing."
+          ]
+        },
+        "<mark>QLoRA fine-tuned a 65B model on a single 48 GB GPU, where ordinary 16-bit fine-tuning needs more than 780 GB, with the same quality.</mark>",
+        "That put fine-tuning within reach of one GPU: an 8B model fine-tunes on a single gaming-class card.",
+        {
+          "more": "Did it work?",
+          "text": "The paper’s best model, Guanaco, trained for 24 hours on one GPU, reached 99.3% of ChatGPT’s score on the Vicuna benchmark (in 2023).",
+          "goto": {
+            "chapter": "block",
+            "slide": 5
+          },
+          "link": "4-bit quantization, in Parameters, depth and experts"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "fine-tuning a 65B model",
+              "cells": [
+                {
+                  "text": "memory"
+                }
+              ]
+            },
+            {
+              "head": "full, 16-bit",
+              "cells": [
+                {
+                  "text": "more than 780 GB"
+                }
+              ]
+            },
+            {
+              "head": "LoRA, 16-bit frozen model",
+              "cells": [
+                {
+                  "text": "≈ 130 GB for the weights alone"
+                }
+              ]
+            },
+            {
+              "head": "QLoRA, 4-bit frozen model",
+              "cells": [
+                {
+                  "text": "fits one 48 GB GPU",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Numbers from the QLoRA paper; the middle row is 65 billion × 2 bytes."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-qlora-light.svg",
+        "darkSrc": "images/ft-qlora-dark.svg",
+        "alt": "The same LoRA picture, with the big frozen table shrunk to 4 bits and the thin add-on still in 16 bits. Below, three memory bars for fine-tuning a 65B model: full 16-bit, more than 780 GB; LoRA on a 16-bit model, about 130 GB for the weights; QLoRA, under 48 GB, fitting one GPU.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Quantize what’s frozen; train what’s small."
+      }
+    },
+    {
+      "title": "Distillation, and fine-tuning in practice",
+      "summary": "A big teacher model can train a small student. And a practical path from an idea to a fine-tuned model.",
+      "body": [
+        {
+          "h": "Distillation"
+        },
+        "<b>Distillation</b> fine-tunes a small <b>student</b> model on answers written by a big <b>teacher</b>. The student picks up the teacher’s style and much of its skill for that kind of task, at a fraction of the cost to run.",
+        {
+          "note": "DeepSeek trained its big R1 reasoning model, had it write about 800,000 worked answers, and used them to fine-tune small Qwen and Llama models (1.5B to 70B). The small ones reason far better than before, though not as well as the teacher.",
+          "kind": "example"
+        },
+        "Check the terms first: closed providers such as OpenAI and Anthropic forbid using their models’ outputs to build competing models.",
+        {
+          "h": "In practice"
+        },
+        {
+          "ul": [
+            "<b>1.</b> Try prompting, a few examples and RAG first.",
+            "<b>2.</b> Write an eval set of real cases before training, so you can tell whether it worked.",
+            "<b>3.</b> Collect a few hundred to a few thousand good examples; quality beats quantity.",
+            "<b>4.</b> Train a LoRA or QLoRA adapter on an open model, with tools such as Hugging Face’s TRL or Unsloth.",
+            "<b>5.</b> Compare it with the base model on your eval set, then serve the adapter."
+          ]
+        },
+        "<mark>Closed providers are stepping back from fine-tuning, so today it mostly means open-weight models.</mark>",
+        {
+          "more": "What happened to closed-model fine-tuning?",
+          "text": "OpenAI’s fine-tuning platform is closed to new users, and existing customers can start jobs only until 6 January 2027. Fine-tuning Claude was offered for Claude 3 Haiku on Amazon Bedrock, and ended when that model was retired in September 2026."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "model",
+              "cells": [
+                {
+                  "text": "size"
+                },
+                {
+                  "text": "role"
+                }
+              ]
+            },
+            {
+              "head": "DeepSeek-R1",
+              "cells": [
+                {
+                  "text": "671B (37B active per token)"
+                },
+                {
+                  "text": "teacher",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "R1-Distill-Llama-70B",
+              "cells": [
+                {
+                  "text": "70B"
+                },
+                {
+                  "text": "student: one or two GPUs",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "R1-Distill-Qwen-7B",
+              "cells": [
+                {
+                  "text": "7B"
+                },
+                {
+                  "text": "student: runs on a laptop",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "One teacher, several students."
+        }
+      ],
+      "figure": {
+        "src": "images/ft-distill-light.svg",
+        "darkSrc": "images/ft-distill-dark.svg",
+        "alt": "Left, a big teacher model writes worked answers, which flow into a small student model during fine-tuning. Right, five steps in practice: prompt and RAG first, write an eval set, collect examples, train a LoRA adapter on an open model, compare and serve.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Learn from a teacher; measure before you ship."
+      }
+    }
+  ]
+}
