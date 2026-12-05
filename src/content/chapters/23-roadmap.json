@@ -35,7 +35,7 @@
       "summary": "How a language model reads text, works on it and writes an answer, and the settings that shape what it says.",
       "body": [
         "This area covers the model itself: tokens, attention, the transformer, and what happens at each step of writing an answer.",
-        "Most of it is already in the LLM architecture section. Fine-tuning, LoRA, QLoRA, distillation and open vs closed models are in <i>Fine-tuning and open models</i>. Images, audio and video as input are in <i>Multimodal LLMs</i>. Still to come are the prompting topics (few-shot prompting, structured outputs).",
+        "Most of it is already in the LLM architecture section. Fine-tuning, LoRA, QLoRA, distillation and open vs closed models are in <i>Fine-tuning and open models</i>. Images, audio and video as input are in <i>Multimodal LLMs</i>. Few-shot prompting is in <i>Context engineering</i>. Still to come: structured outputs.",
         "Tap a ticked topic to jump to the slide that teaches it."
       ],
       "viz": [

@@ -98,7 +98,18 @@
           }
         },
         {
-          "name": "Few-shot prompting"
+          "name": "Few-shot prompting",
+          "goto": {
+            "chapter": "context",
+            "slide": 2
+          }
+        },
+        {
+          "name": "In-context learning",
+          "goto": {
+            "chapter": "context",
+            "slide": 2
+          }
         },
         {
           "name": "Chain of thought",

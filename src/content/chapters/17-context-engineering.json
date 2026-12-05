@@ -35,6 +35,82 @@
           }
         }
       ]
+    },
+    {
+      "title": "Few-shot prompting: show, don't tell",
+      "summary": "Put a few worked examples in the prompt, and the model copies their pattern. Nothing is trained: it learns from what it reads.",
+      "body": [
+        "Say you want an assistant to sort product reviews into <b>positive</b>, <b>negative</b> or <b>neutral</b>. You can describe the task, or you can show it. Showing usually wins.",
+        {
+          "h": "Zero-shot: just the instruction"
+        },
+        "The simplest prompt is the instruction plus the review, with no examples. That's called <b>zero-shot</b>. Ask about <i>\"The battery died in an hour.\"</i> and the answer is usually right, but its shape changes from run to run: a full sentence one time, <i>\"Negative.\"</i> with an explanation the next, <i>\"Mostly negative\"</i> after that. If your code expects one word from a list of three, each of those breaks it.",
+        {
+          "h": "Few-shot: add a few worked examples"
+        },
+        "Now put three solved examples before the real question: <i>\"Loved it, works perfectly\"</i> → positive, <i>\"Arrived broken, waste of money\"</i> → negative, <i>\"It's okay, nothing special\"</i> → neutral. The model now answers with one word, <i>negative</i>, in exactly the shape of the examples.",
+        {
+          "ul": [
+            "<b>Shot</b> just means example: three examples is <b>3-shot</b>, one is <b>1-shot</b>, a handful is <b>few-shot</b>.",
+            "The examples sit in the prompt next to everything else the system adds, like the system prompt and the chat so far."
+          ]
+        },
+        {
+          "h": "Why it works"
+        },
+        "<mark>A language model only ever predicts the next token, and after a run of examples the most likely next token is another answer in the same format.</mark> Without examples, a word like <i>\"The\"</i> that starts a whole sentence was a strong choice too. The examples shift the odds towards a single label.",
+        "<mark class=\"info\">Nothing is trained: the model's weights don't change, and it picks the pattern up from what it reads, which is called in-context learning.</mark> It also means the effect is gone in the next chat. Examples only work while they're in the prompt, so they're sent again with every request.",
+        {
+          "h": "Where it goes wrong"
+        },
+        "The model copies <i>everything</i> about your examples, not just the part you meant:",
+        {
+          "ul": [
+            "<b>Length and wording:</b> if every example answer is one word, replies get short. If one example has a mistake, the model may copy it.",
+            "<b>Lopsided labels:</b> if most examples share one label, the model leans towards it. Show three positive reviews, and an unclear review is more likely to come back positive.",
+            "<b>Order:</b> the label of the last example tends to pull the hardest."
+          ]
+        },
+        {
+          "h": "Doing it well"
+        },
+        "<mark>Use three to five examples that are varied (different lengths and wording) and balanced (every label you expect).</mark> Then:",
+        {
+          "ul": [
+            "Format them exactly like the real task, so the pattern is easy to see.",
+            "Include a tricky case or two, like a mixed review, so the model sees where the lines are.",
+            "Put them near the start of the prompt: they're re-sent with every request, and prompt caching can reuse an unchanged start cheaply."
+          ]
+        },
+        {
+          "note": "Try without examples first. Modern models often follow a clear instruction on their own. Reach for examples when the output format keeps drifting, or when the task is easier to show than to describe.",
+          "kind": "key"
+        },
+        {
+          "more": "Where did the name come from?",
+          "text": [
+            "The 2020 GPT-3 paper, <i>Language Models are Few-Shot Learners</i>, showed that a large enough model could do new tasks from a few examples in the prompt, with no retraining. Before that, teaching a model a new task usually meant fine-tuning it on thousands of examples.",
+            "The biases above (lopsided labels, the last example's pull) were measured in <i>Calibrate Before Use</i> (Zhao et al., 2021)."
+          ]
+        },
+        {
+          "more": "How does this connect to the rest of the prompt?",
+          "text": "Examples are one more piece the system glues into the text the model reads, next to the system prompt, the chat history and tool results.",
+          "goto": {
+            "chapter": "assistant",
+            "slide": 5
+          },
+          "link": "Building the prompt, in Assistant architecture"
+        }
+      ],
+      "figure": {
+        "src": "images/few-shot-prompting-light.svg",
+        "darkSrc": "images/few-shot-prompting-dark.svg",
+        "alt": "Two prompts sent to the same model. Zero-shot: only the instruction and the review “The battery died in an hour.” Three runs give three differently shaped answers: a full sentence, “Negative.” with an explanation, and “Mostly negative.” Few-shot: the same prompt with three worked examples first (positive, negative, neutral). Three runs all answer with the single word “negative”.",
+        "width": 1200,
+        "height": 480,
+        "caption": "The examples set the shape of the answer, not just the label."
+      }
     }
   ]
 }
