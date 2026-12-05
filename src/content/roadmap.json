@@ -52,7 +52,7 @@
           "name": "Positional encoding and RoPE",
           "goto": {
             "chapter": "attention",
-            "slide": 12
+            "slide": 13
           }
         },
         {
@@ -391,8 +391,8 @@
         {
           "name": "PagedAttention",
           "goto": {
-            "chapter": "map",
-            "slide": 5
+            "chapter": "attention",
+            "slide": 11
           }
         },
         {

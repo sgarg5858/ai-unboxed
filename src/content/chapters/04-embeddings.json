@@ -1087,7 +1087,7 @@
           "text": "The wave pattern the original Transformer used is covered at the end of the Attention chapter. RoPE, which most modern models use instead, is covered a few slides on, in this chapter.",
           "goto": {
             "chapter": "attention",
-            "slide": 11
+            "slide": 12
           },
           "link": "The wave pattern, in Attention"
         }
@@ -1377,7 +1377,7 @@
           "text": "Inside attention, in every layer, on the <b>query</b> and <b>key</b> vectors that attention uses to compare tokens. The token's own vector is never changed.",
           "goto": {
             "chapter": "attention",
-            "slide": 12
+            "slide": 13
           },
           "link": "RoPE inside attention, in Attention"
         },

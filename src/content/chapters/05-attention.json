@@ -295,13 +295,72 @@
       }
     },
     {
+      "src": "videos/attention/quantization_paged_attention.mp4",
+      "title": "Making memory go further · Quantization and PagedAttention",
+      "description": "How servers fit more KV cache into GPU memory: quantization stores every number with fewer bits, and PagedAttention hands out cache in small blocks so no space is wasted.",
+      "slides": [11, 11],
+      "marks": [
+        {
+          "at": 0,
+          "label": "Two things in GPU memory"
+        },
+        {
+          "at": 20,
+          "label": "Memory as a shelf"
+        },
+        {
+          "at": 39,
+          "label": "Quantization: fewer bits"
+        },
+        {
+          "at": 54,
+          "label": "A knob with 16 clicks"
+        },
+        {
+          "at": 65,
+          "label": "Each group gets its own clicks"
+        },
+        {
+          "at": 80,
+          "label": "Smaller and faster"
+        },
+        {
+          "at": 95,
+          "label": "Quantizing the KV cache"
+        },
+        {
+          "at": 108,
+          "label": "PagedAttention: wasted space"
+        },
+        {
+          "at": 135,
+          "label": "Blocks of 16 tokens"
+        },
+        {
+          "at": 149,
+          "label": "Block tables"
+        },
+        {
+          "at": 165,
+          "label": "Sharing a system prompt"
+        },
+        {
+          "at": 176,
+          "label": "Putting them together"
+        }
+      ],
+      "at": {
+        "11": 0
+      }
+    },
+    {
       "src": "videos/attention/rope_inside_attention.mp4",
       "title": "RoPE inside attention",
       "description": "How RoPE and attention work together: where the turning happens, why only distance matters, why many speeds, and what it means for the KV cache and long contexts.",
-      "slides": [11, 12],
+      "slides": [12, 13],
       "at": {
-        "11": 25,
-        "12": 51
+        "12": 25,
+        "13": 51
       },
       "marks": [
         {
@@ -836,6 +895,112 @@
         "width": 1200,
         "height": 740,
         "caption": "Many layers, many heads per layer, and a KV cache for each layer so past tokens are never worked out again."
+      }
+    },
+    {
+      "title": "Making the KV cache fit: quantization and PagedAttention",
+      "summary": "Two techniques let a GPU hold more KV cache: store each number with fewer bits, and hand out memory in small blocks instead of reserving it up front.",
+      "body": [
+        "GPU memory holds the model’s weights plus a KV cache for every conversation. The more cache fits, the more people one GPU can serve at once.",
+        {
+          "h": "Quantization: smaller numbers"
+        },
+        {
+          "ul": [
+            "Each number is normally stored with 16 bits. <b>Quantization</b> stores it with fewer, like 8 or 4: roughly right, much smaller.",
+            "4 bits allow only 16 values, like a volume knob with 16 clicks. Each small group of numbers gets its own clicks, spread over just its range, so each number moves only a little: 0.43 becomes 0.42.",
+            "Weights in 8 bits take half the space. A KV cache in 8 bits holds twice as many tokens."
+          ]
+        },
+        {
+          "h": "PagedAttention: no wasted space"
+        },
+        {
+          "ul": [
+            "Nobody knows how long an answer will be. Older servers reserved room for the longest possible answer up front, and most of it sat empty.",
+            "<b>PagedAttention</b> (from vLLM) cuts the cache into blocks of 16 tokens, and gives a conversation a new block only when its last one is full. A <b>block table</b> lists where each conversation’s blocks are, and attention reads them through it.",
+            "A finished conversation frees its blocks at once, and conversations that start with the same text can share blocks."
+          ]
+        },
+        "<mark>Quantization makes each number smaller; PagedAttention stops space going to waste. Both let one GPU serve more people at once.</mark>",
+        {
+          "more": "Show me the numbers",
+          "text": [
+            "How 4-bit rounding works, step by step, is in <i>Parameters, depth and experts</i>.",
+            "The vLLM paper found that older servers used only 20–38% of their KV cache memory for real tokens; paging cut the waste to a few percent and let the same GPU serve 2–4 times as many requests."
+          ],
+          "goto": {
+            "chapter": "block",
+            "slide": 5
+          },
+          "link": "4-bit quantization, in Parameters, depth and experts"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "before"
+                },
+                {
+                  "text": "after"
+                }
+              ]
+            },
+            {
+              "head": "weights, 8-bit",
+              "cells": [
+                {
+                  "text": "16 GB"
+                },
+                {
+                  "text": "8 GB",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "KV cache per token, 8-bit",
+              "cells": [
+                {
+                  "text": "128 KB"
+                },
+                {
+                  "text": "64 KB",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "a 1,000-token answer",
+              "cells": [
+                {
+                  "text": "8,000 tokens reserved"
+                },
+                {
+                  "text": "63 blocks of 16",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Llama 3 8B. Paging reserves only what’s used, rounded up to the next block."
+        }
+      ],
+      "figure": {
+        "src": "images/kv-memory-light.svg",
+        "darkSrc": "images/kv-memory-dark.svg",
+        "alt": "Left, quantization: a number stored with 16 bits, 0.4271896, becomes 0.42 stored with 4 bits. Below, two equal shelves of KV cache memory: with 16 bits per number it holds 8 tokens, with 8 bits it holds 16. Right, PagedAttention: the old way reserves 18 slots for one conversation and fills only 3. The paged way cuts memory into blocks of 16 tokens; Ana’s and Ben’s blocks sit anywhere, and each conversation’s block table lists where its blocks are. Bottom: both let one GPU serve more conversations at once.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Smaller numbers, and no space reserved for nothing."
       }
     },
     {
