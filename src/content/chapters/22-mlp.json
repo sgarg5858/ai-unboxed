@@ -55,7 +55,7 @@
       "at": {
         "3": 44,
         "4": 96,
-        "5": 131
+        "5": 195
       },
       "marks": [
         {
@@ -80,14 +80,30 @@
         },
         {
           "at": 116,
-          "label": "Why the bend matters"
+          "label": "Why bend? Two steps collapse into one"
         },
         {
-          "at": 131,
+          "at": 130,
+          "label": "No bend: 100 layers worth one"
+        },
+        {
+          "at": 144,
+          "label": "Straight lines spread noise"
+        },
+        {
+          "at": 162,
+          "label": "The bend is a switch"
+        },
+        {
+          "at": 178,
+          "label": "Kinks can make any shape"
+        },
+        {
+          "at": 195,
           "label": "Step 3: shrink back"
         },
         {
-          "at": 150,
+          "at": 213,
           "label": "Add it to the token"
         }
       ]
@@ -407,8 +423,10 @@
         {
           "h": "Why the bend matters"
         },
-        "Two matrix multiplications in a row are the same as one. Without a bend between them, the MLP, and the whole stack of layers, would collapse into one straight-line function, however many layers it had.",
-        "<mark>The bend lets the model make decisions, like “only if this pattern is here”, and so learn complicated things.</mark>",
+        "Without a bend, the MLP is just two multiplications in a row, and two multiplications always collapse into one: ×2 then ×3 is just ×6. Stack 100 layers like that and they’re worth one.",
+        "A straight line also lets every detector push, even the ones that didn’t fire. “Money or banking” scores −3.02 for “it”, so it would shove “it” 3 steps away from banking: pure noise.",
+        "<mark>The bend works like a switch: positive scores pass, negative ones become about 0, so only the detectors that fired add anything. That’s a decision: “add this only if this pattern is here”.</mark>",
+        "Switches also combine. Each one puts a kink in the line, and enough kinks can follow almost any shape. That’s how thousands of detectors in dozens of layers learn complicated things.",
         {
           "note": "Switch between GELU and ReLU on the right. ReLU cuts every negative score to exactly 0. GELU lets a little through: for “it”, “a pronoun for an object” scores −1.00 and comes out as −0.16.",
           "kind": "example"
