@@ -35,6 +35,13 @@
           }
         },
         {
+          "name": "Matrix multiplication: rows times columns",
+          "goto": {
+            "chapter": "attention",
+            "slide": 3
+          }
+        },
+        {
           "name": "Why attention slows with more tokens",
           "goto": {
             "chapter": "attention",

@@ -53,7 +53,6 @@
       "slides": [2, 6],
       "at": {
         "2": 17,
-        "3": 169,
         "4": 64,
         "5": 67,
         "6": 79
@@ -114,6 +113,41 @@
         {
           "at": 305,
           "label": "Every layer and head"
+        }
+      ]
+    },
+    {
+      "src": "videos/attention/how_768_numbers_become_64.mp4",
+      "title": "Attention · How 768 numbers become 64",
+      "description": "The size rule for multiplying a token by a table, worked through a tiny (2 × 3) × (3 × 2) example: every cell of the result is one row times one column.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "768 numbers in, 64 out"
+        },
+        {
+          "at": 14,
+          "label": "The size rule"
+        },
+        {
+          "at": 40,
+          "label": "A tiny version: (2 × 3) × (3 × 2)"
+        },
+        {
+          "at": 60,
+          "label": "One row times one column"
+        },
+        {
+          "at": 105,
+          "label": "Every cell is a dot product"
+        },
+        {
+          "at": 118,
+          "label": "GPT-2: 64 columns"
         }
       ]
     },
@@ -406,7 +440,7 @@
           ]
         },
         {
-          "note": "Token [1, 0, 2, 1] and a 4 × 2 table. Column 1 is [1, 0, 0, 1]: 1·1 + 0·0 + 2·0 + 1·1 = 2. Column 2 is [1, 1, 1, 0]: 1·1 + 0·1 + 2·1 + 1·0 = 3. So 4 numbers in, [2, 3] out.",
+          "note": "Two tokens at once: token 1 is [1, 0, 2] and token 2 is [0, 1, 1], so they stack into a 2 × 3 grid. The table is 3 × 2: column 1 is [1, 0, 1], column 2 is [2, 1, 0]. Each result cell is one row times one column: token 1 times column 1 is 1·1 + 0·0 + 2·1 = 3. Four cells, so (2 × 3) × (3 × 2) gives a 2 × 2 result: [[3, 2], [1, 1]].",
           "kind": "example"
         },
         "Each column is like one small question about the token, and the 64 answers make up its query, key or value for that head. Each answer is the same “do they line up?” comparison as the matching step: a <b>dot product</b>, done once per column.",
@@ -423,88 +457,35 @@
               "head": "",
               "cells": [
                 {
-                  "text": "token"
+                  "text": "col 1 [1,0,1]"
                 },
                 {
-                  "text": "column 1"
-                },
-                {
-                  "text": "column 2"
+                  "text": "col 2 [2,1,0]"
                 }
               ]
             },
             {
-              "head": "row 1",
+              "head": "token 1 [1,0,2]",
               "cells": [
                 {
-                  "text": "1",
-                  "tone": "accent"
-                },
-                {
-                  "text": "1"
-                },
-                {
-                  "text": "1"
-                }
-              ]
-            },
-            {
-              "head": "row 2",
-              "cells": [
-                {
-                  "text": "0",
-                  "tone": "accent"
-                },
-                {
-                  "text": "0"
-                },
-                {
-                  "text": "1"
-                }
-              ]
-            },
-            {
-              "head": "row 3",
-              "cells": [
-                {
-                  "text": "2",
-                  "tone": "accent"
-                },
-                {
-                  "text": "0"
-                },
-                {
-                  "text": "1"
-                }
-              ]
-            },
-            {
-              "head": "row 4",
-              "cells": [
-                {
-                  "text": "1",
-                  "tone": "accent"
-                },
-                {
-                  "text": "1"
-                },
-                {
-                  "text": "0"
-                }
-              ]
-            },
-            {
-              "head": "result",
-              "cells": [
-                {
-                  "text": ""
-                },
-                {
-                  "text": "2",
+                  "text": "1·1+0·0+2·1 = 3",
                   "tone": "heat"
                 },
                 {
-                  "text": "3",
+                  "text": "1·2+0·1+2·0 = 2",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "token 2 [0,1,1]",
+              "cells": [
+                {
+                  "text": "0·1+1·0+1·1 = 1",
+                  "tone": "heat"
+                },
+                {
+                  "text": "0·2+1·1+1·0 = 1",
                   "tone": "heat"
                 }
               ]
@@ -513,13 +494,13 @@
         },
         {
           "type": "caption",
-          "html": "Multiply the token by each column row by row, then add down the column: 2 and 3."
+          "html": "Each cell is one token’s row times one table column. A 2 × 3 times a 3 × 2 gives a 2 × 2: two numbers for each token."
         }
       ],
       "figure": {
         "src": "images/matmul-columns-light.svg",
         "darkSrc": "images/matmul-columns-dark.svg",
-        "alt": "Left, the size rule: a 1 × 768 token times a 768 × 64 table gives a 1 × 64 result; the inner sizes must match and the outer sizes are what you get. Middle, a tiny example: the token [1, 0, 2, 1] next to a 4 × 2 table. Column 1 is [1, 0, 0, 1]; multiplying pair by pair and adding gives 1·1 + 0·0 + 2·0 + 1·1 = 2. Column 2 gives 3, so the result is [2, 3]: one number per column. Right, GPT-2, one head: 64 columns of 768 numbers each, so 64 comparisons and 64 numbers out; each column asks one small question about the token.",
+        "alt": "Left, the size rule: a 1 × 768 token times a 768 × 64 table gives a 1 × 64 result; the inner sizes must match and the outer sizes are what you get. Middle, a tiny example with two tokens at once: a 2 × 3 grid (token 1 is [1, 0, 2], token 2 is [0, 1, 1]) times a 3 × 2 table (column 1 is [1, 0, 1], column 2 is [2, 1, 0]) gives a 2 × 2 result. Each cell is one row times one column: row 1 times column 1 is 1·1 + 0·0 + 2·1 = 3, so the result is [[3, 2], [1, 1]]. Right, GPT-2, one head: 64 columns of 768 numbers each, so 64 comparisons and 64 numbers out; each column asks one small question about the token.",
         "width": 1200,
         "height": 430,
         "caption": "One number per column: that's all a vector-times-table multiplication is."
