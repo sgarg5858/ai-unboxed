@@ -272,6 +272,17 @@
           "kind": "analogy"
         },
         "<mark>Every weight is only slightly off, so the model works almost the same at a quarter of the memory.</mark> That's how a 7B model fits on a laptop.",
+        "<b>In short:</b> quantization is why big models run on laptops, why servers answer faster, and why one GPU can serve more people. The price is a small quality loss you can measure on your own prompts.",
+        {
+          "more": "In practice: what quantization buys you",
+          "text": [
+            "<b>A model on your laptop.</b> Llama 3 8B is about 16 GB in 16 bits, too much for a 16 GB laptop. The 8-bit file (Q8_0) is about 8.5 GB, and the 4-bit one (Q4_K_M) about 4.9 GB, which fits comfortably. <code>ollama run llama3</code> downloads a 4-bit version (about 4.7 GB) by default, and labels like Q4 and Q8 in model file names mean 4 and 8 bits.",
+            "<b>A bigger model on fewer GPUs.</b> Llama 3 70B is about 140 GB in 16 bits: two 80 GB GPUs. At 4 bits it’s about 40 GB, so one 48 GB GPU or a 64 GB Mac can run it.",
+            "<b>Faster answers.</b> Writing each token means reading every weight once, so half the bytes means roughly half the reading time. That’s why servers often run in 8 bits (FP8) even when the full model fits; in vLLM it’s one flag, <code>--quantization fp8</code>.",
+            "<b>More people per GPU.</b> The KV cache can be stored in 8 bits too (<code>--kv-cache-dtype fp8</code> in vLLM), so each conversation needs half the memory.",
+            "<b>Check the cost yourself.</b> Run 50 of your real prompts through both versions and compare. 8 bits rarely shows a difference; 4 bits is usually fine for chat, summaries and simple code, while small models and hard reasoning suffer first. For the same memory, a bigger model at 4 bits usually beats a smaller one at 16 bits."
+          ]
+        },
         {
           "more": "Show the maths",
           "text": [

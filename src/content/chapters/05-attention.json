@@ -280,38 +280,42 @@
         },
         {
           "at": 54,
-          "label": "A knob with 16 clicks"
+          "label": "Why 4 bits give 16 values"
         },
         {
-          "at": 65,
-          "label": "Each group gets its own clicks"
+          "at": 75,
+          "label": "A ruler with 16 marks"
         },
         {
-          "at": 80,
+          "at": 88,
+          "label": "Each group gets its own ruler"
+        },
+        {
+          "at": 105,
           "label": "Smaller and faster"
         },
         {
-          "at": 95,
+          "at": 119,
           "label": "Quantizing the KV cache"
         },
         {
-          "at": 108,
+          "at": 132,
           "label": "PagedAttention: wasted space"
         },
         {
-          "at": 135,
+          "at": 159,
           "label": "Blocks of 16 tokens"
         },
         {
-          "at": 149,
+          "at": 174,
           "label": "Block tables"
         },
         {
-          "at": 165,
+          "at": 189,
           "label": "Sharing a system prompt"
         },
         {
-          "at": 176,
+          "at": 200,
           "label": "Putting them together"
         }
       ],
@@ -874,7 +878,8 @@
         {
           "ul": [
             "Each number is normally stored with 16 bits. <b>Quantization</b> stores it with fewer, like 8 or 4: roughly right, much smaller.",
-            "4 bits allow only 16 values, like a volume knob with 16 clicks. Each small group of numbers gets its own clicks, spread over just its range, so each number moves only a little: 0.43 becomes 0.42.",
+            "Each bit is a switch, 0 or 1, so 4 bits make only 2 × 2 × 2 × 2 = <b>16 possible values</b>. Picture a ruler with just 16 marks: every number is rounded to its nearest mark.",
+            "The trick: each small group of numbers gets its own short ruler, with the 16 marks squeezed into just the range that group uses. The marks sit close together, so rounding moves each number only a little: 0.43 becomes 0.42.",
             "Weights in 8 bits take half the space. A KV cache in 8 bits holds twice as many tokens."
           ]
         },
@@ -892,7 +897,7 @@
         {
           "more": "Show me the numbers",
           "text": [
-            "How 4-bit rounding works, step by step, is in <i>Parameters, depth and experts</i>.",
+            "How 4-bit rounding works step by step, and what quantization buys you in practice (a model on your laptop, faster answers), are in <i>Parameters, depth and experts</i>.",
             "The vLLM paper found that older servers used only 20–38% of their KV cache memory for real tokens; paging cut the waste to a few percent and let the same GPU serve 2–4 times as many requests."
           ],
           "goto": {
