@@ -72,8 +72,8 @@
         {
           "name": "KV cache",
           "goto": {
-            "chapter": "output",
-            "slide": 4
+            "chapter": "attention",
+            "slide": 11
           }
         },
         {
@@ -419,8 +419,8 @@
         {
           "name": "Prefix caching",
           "goto": {
-            "chapter": "output",
-            "slide": 5
+            "chapter": "prompt-caching",
+            "slide": 6
           }
         },
         {

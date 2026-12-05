@@ -2,6 +2,47 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "context",
   "name": "Context engineering",
+  "videos": [
+    {
+      "src": "videos/context/few_shot_prompting.mp4",
+      "title": "Few-shot prompting",
+      "description": "What zero-shot and few-shot prompts look like, why examples work without any training (next-token prediction, in-context learning), where they go wrong, and how to pick good ones.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Show, don't tell"
+        },
+        {
+          "at": 21,
+          "label": "Zero-shot: just the instruction"
+        },
+        {
+          "at": 58,
+          "label": "Few-shot: add worked examples"
+        },
+        {
+          "at": 92,
+          "label": "Why it works"
+        },
+        {
+          "at": 135,
+          "label": "Where it goes wrong"
+        },
+        {
+          "at": 169,
+          "label": "Doing it well"
+        },
+        {
+          "at": 211,
+          "label": "In short"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
       "title": "Coming soon: Context engineering",

@@ -978,13 +978,11 @@
           "kind": "key"
         },
         {
-          "more": "What does the cache cost?",
-          "text": "Memory. It grows with every token, in every layer. The table shows GPT-2's numbers; big models with long texts can need gigabytes, more than the model itself.",
-          "goto": {
-            "chapter": "output",
-            "slide": 4
-          },
-          "link": "The KV cache, in Output & inference"
+          "more": "What does the cache buy, and cost?",
+          "text": [
+            "<b>Speed:</b> without the cache, every step would redo the keys and values of the whole text, so each step’s work would grow with the square of the length. With it, each step only works out the one new token, and the work grows in a straight line. That’s what makes long, streamed answers possible.",
+            "<b>Memory:</b> the cache grows with every token, in every layer. The table shows GPT-2’s numbers; big models with long texts can need gigabytes, more than the model itself. Models shrink it with <b>GQA</b> (several query heads share one key/value head, so there’s less to store) and by storing it with fewer bits, which the next slide covers."
+          ]
         },
         {
           "more": "How long is the cache kept?",
