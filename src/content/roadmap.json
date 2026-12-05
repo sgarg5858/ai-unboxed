@@ -364,14 +364,14 @@
           "name": "Time to first token",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 5
           }
         },
         {
           "name": "Throughput vs latency",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 6
           }
         },
         {
@@ -385,7 +385,7 @@
           "name": "Continuous batching",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 6
           }
         },
         {
@@ -771,17 +771,31 @@
           }
         },
         {
-          "name": "Prefill vs decode",
+          "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",
             "slide": 4
           }
         },
         {
-          "name": "Compute-bound vs memory-bound",
+          "name": "CUDA and kernels",
           "goto": {
             "chapter": "map",
             "slide": 4
+          }
+        },
+        {
+          "name": "Prefill vs decode",
+          "goto": {
+            "chapter": "map",
+            "slide": 5
+          }
+        },
+        {
+          "name": "Compute-bound vs memory-bound",
+          "goto": {
+            "chapter": "map",
+            "slide": 5
           }
         },
         {

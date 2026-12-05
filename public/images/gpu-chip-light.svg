@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Inside the chip: tensor cores, CUDA and kernels</title>
+  <desc id="d">Left, an H100 chip split into 132 streaming multiprocessors (SMs), drawn as a grid of small squares with one highlighted. Middle, a zoom into that one SM: 128 CUDA cores that each do one multiply-add at a time, and 4 tensor cores that each multiply a whole tile of numbers in one step. Right, the software stack from top to bottom: PyTorch or vLLM calls kernels (matrix multiplication, attention, softmax); kernels are written in CUDA, which compiles them to GPU machine code; that code runs as thousands of copies on the SMs.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="460" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Inside the chip: tensor cores, CUDA and kernels</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">The hardware does the maths; CUDA kernels tell it what to do.</text>
+  <rect class="card" x="40" y="100" width="330" height="320" rx="10"/>
+  <text x="60" y="128" text-anchor="start" class="accink head" font-size="12">THE CHIP · 132 SMs</text>
+  <rect class="hit" x="60" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="140" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="164" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="188" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="212" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="236" width="19" height="19" rx="3"/>
+  <rect class="heatfill" x="132" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="236" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="260" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="284" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="308" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="332" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="356" width="19" height="19" rx="3"/>
+  <rect class="hit" x="60" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="84" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="108" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="132" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="156" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="180" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="204" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="228" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="252" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="276" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="300" y="380" width="19" height="19" rx="3"/>
+  <rect class="hit" x="324" y="380" width="19" height="19" rx="3"/>
+  <text x="205" y="412" text-anchor="middle" class="muted" font-size="13" font-weight="600">132 small workshops</text>
+  <path class="thin" d="M313 222 L392 120"/>
+  <path class="thin" d="M313 241 L392 420"/>
+  <rect class="heat" x="392" y="100" width="380" height="320" rx="14"/>
+  <text x="412" y="128" text-anchor="start" class="heatink head" font-size="12">ONE SM</text>
+  <text x="412" y="154" text-anchor="start" class="ink" font-size="13" font-weight="700">128 CUDA cores · one multiply-add each</text>
+  <rect class="card" x="412" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="166" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="179" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="192" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="205" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="218" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="231" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="244" width="17" height="9" rx="2"/>
+  <rect class="card" x="412" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="433" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="454" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="475" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="496" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="517" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="538" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="559" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="580" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="601" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="622" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="643" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="664" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="685" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="706" y="257" width="17" height="9" rx="2"/>
+  <rect class="card" x="727" y="257" width="17" height="9" rx="2"/>
+  <text x="412" y="290" text-anchor="start" class="ink" font-size="13" font-weight="700">4 tensor cores · a tile × a tile, in one step</text>
+  <rect class="card" x="412" y="302" width="76" height="76" rx="8"/>
+  <rect class="heatfill" x="420" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="436" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="452" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="468" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="420" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="436" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="452" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="468" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="420" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="436" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="452" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="468" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="420" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="436" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="452" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="468" y="358" width="12" height="12" rx="2"/>
+  <rect class="card" x="500" y="302" width="76" height="76" rx="8"/>
+  <rect class="heatfill" x="508" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="524" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="540" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="556" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="508" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="524" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="540" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="556" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="508" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="524" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="540" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="556" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="508" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="524" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="540" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="556" y="358" width="12" height="12" rx="2"/>
+  <rect class="card" x="588" y="302" width="76" height="76" rx="8"/>
+  <rect class="heatfill" x="596" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="612" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="628" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="644" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="596" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="612" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="628" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="644" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="596" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="612" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="628" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="644" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="596" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="612" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="628" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="644" y="358" width="12" height="12" rx="2"/>
+  <rect class="card" x="676" y="302" width="76" height="76" rx="8"/>
+  <rect class="heatfill" x="684" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="700" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="716" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="732" y="310" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="684" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="700" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="716" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="732" y="326" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="684" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="700" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="716" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="732" y="342" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="684" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="700" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="716" y="358" width="12" height="12" rx="2"/>
+  <rect class="heatfill" x="732" y="358" width="12" height="12" rx="2"/>
+  <text x="582" y="404" text-anchor="middle" class="heatink" font-size="13" font-weight="700">≈ 15× the maths of the CUDA cores</text>
+  <rect class="card" x="800" y="100" width="360" height="320" rx="10"/>
+  <text x="820" y="128" text-anchor="start" class="accink head" font-size="12">THE SOFTWARE</text>
+  <rect class="card" x="820" y="146" width="320" height="48" rx="10"/>
+  <text x="836" y="168" text-anchor="start" class="ink" font-size="15" font-weight="700">PyTorch / vLLM</text>
+  <text x="836" y="186" text-anchor="start" class="muted" font-size="12" font-weight="600">calls kernels</text>
+  <path class="line" d="M980 194 L980 210" marker-end="url(#a)"/>
+  <rect class="hit" x="820" y="212" width="320" height="48" rx="10"/>
+  <text x="836" y="234" text-anchor="start" class="accink" font-size="15" font-weight="700">kernels</text>
+  <text x="836" y="252" text-anchor="start" class="muted" font-size="12" font-weight="600">matmul · attention · softmax</text>
+  <path class="line" d="M980 260 L980 276" marker-end="url(#a)"/>
+  <rect class="heat" x="820" y="278" width="320" height="48" rx="10"/>
+  <text x="836" y="300" text-anchor="start" class="heatink" font-size="15" font-weight="700">CUDA</text>
+  <text x="836" y="318" text-anchor="start" class="muted" font-size="12" font-weight="600">compiles them to GPU code</text>
+  <path class="line" d="M980 326 L980 342" marker-end="url(#a)"/>
+  <rect class="possoft" x="820" y="344" width="320" height="48" rx="10"/>
+  <text x="836" y="366" text-anchor="start" class="posink" font-size="15" font-weight="700">the SMs</text>
+  <text x="836" y="384" text-anchor="start" class="muted" font-size="12" font-weight="600">run thousands of copies</text>
+  <text x="600" y="446" text-anchor="middle" class="ink" font-size="15" font-weight="700">CUDA is how you program an NVIDIA GPU; the tensor cores are where the maths happens.</text>
+</svg>

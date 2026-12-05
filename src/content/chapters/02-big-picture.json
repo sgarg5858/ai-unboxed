@@ -7,11 +7,11 @@
       "src": "videos/map/prefill_decode.mp4",
       "title": "How an LLM runs · Prefill and decode on a GPU",
       "description": "Where the weights, memory and compute cores live, how weights stream to the chip in tiles, why they can't stay there, and why prefill is compute-bound while decode waits on memory.",
-      "slides": [2, 4],
+      "slides": [2, 3],
       "at": {
         "2": 0,
         "3": 17,
-        "4": 219
+        "5": 219
       },
       "marks": [
         {
@@ -61,12 +61,67 @@
       ]
     },
     {
+      "src": "videos/map/gpu_chip_cuda_kernels.mp4",
+      "title": "Inside the chip · Tensor cores, CUDA and kernels",
+      "description": "What’s on a GPU chip (SMs, CUDA cores, tensor cores, warps), what a kernel is, what CUDA is, and how PyTorch uses them.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "What’s really on the chip"
+        },
+        {
+          "at": 16,
+          "label": "132 SMs: small workshops"
+        },
+        {
+          "at": 32,
+          "label": "CUDA cores vs tensor cores"
+        },
+        {
+          "at": 48,
+          "label": "Where an LLM’s maths runs"
+        },
+        {
+          "at": 65,
+          "label": "Warps: 32 in lockstep"
+        },
+        {
+          "at": 80,
+          "label": "Kernels"
+        },
+        {
+          "at": 98,
+          "label": "What CUDA is"
+        },
+        {
+          "at": 114,
+          "label": "PyTorch calls the kernels"
+        },
+        {
+          "at": 137,
+          "label": "FlashAttention is a kernel"
+        },
+        {
+          "at": 152,
+          "label": "Why 8 bits is faster"
+        },
+        {
+          "at": 164,
+          "label": "Why NVIDIA leads"
+        }
+      ]
+    },
+    {
       "src": "videos/map/batching_kv_cache.mp4",
       "title": "How an LLM runs · Batching and the KV cache",
       "description": "What the KV cache stores and how big it gets, how one GPU answers many people at once, why their rows never mix, PagedAttention and continuous batching.",
-      "slides": [5, 5],
+      "slides": [6, 6],
       "at": {
-        "5": 0
+        "6": 0
       },
       "marks": [
         {
@@ -633,7 +688,7 @@
             "A few companies take the other path. Groq and Cerebras build chips with far more on-chip memory and keep the weights there. Decode is very fast, but a big model needs hundreds of Groq chips, or Cerebras's chip the size of a whole silicon wafer."
           ]
         },
-        "<mark>For any job, ask one question: are the cores busy calculating, or waiting for the next tile to arrive?</mark> The next slide answers it for prefill and decode."
+        "<mark>For any job, ask one question: are the cores busy calculating, or waiting for the next tile to arrive?</mark> <i>Prefill and decode, step by step</i>, two slides on, answers it."
       ],
       "figure": {
         "src": "images/gpu-architecture-light.svg",
@@ -642,6 +697,108 @@
         "width": 1200,
         "height": 640,
         "caption": "One GPU: weights in memory, maths in the cores, and tiles of weights streaming across the link between them."
+      }
+    },
+    {
+      "title": "Inside the chip: tensor cores, CUDA and kernels",
+      "summary": "What the “compute cores” really are, and how a program like PyTorch gets them working.",
+      "body": [
+        "The previous slide called the compute cores “thousands of small calculators”. Here’s what’s actually on an H100’s chip, and how software drives it.",
+        {
+          "h": "The hardware"
+        },
+        {
+          "ul": [
+            "The chip is split into <b>132 streaming multiprocessors (SMs)</b>: small workshops, all working at the same time, each with its own scratch memory.",
+            "Each SM has <b>128 CUDA cores</b>, plain calculators that do one multiply-add at a time, and <b>4 tensor cores</b>, which multiply a whole small tile of numbers by another tile in one step.",
+            "An LLM is almost all matrix multiplication, so almost all its maths runs on the tensor cores: about 1,000 trillion operations a second in 16 bits, roughly 15 times what the CUDA cores manage.",
+            "Workers move in teams of 32, called <b>warps</b>, all running the same instruction on different numbers. That’s why GPUs love big, regular blocks of work."
+          ]
+        },
+        {
+          "h": "The software"
+        },
+        {
+          "ul": [
+            "A <b>kernel</b> is a small program the GPU runs as thousands of copies at once, one per tile of data: one kernel for matrix multiplication, one for attention, one for softmax.",
+            "<b>CUDA</b> is NVIDIA’s toolkit for writing kernels: C++ with a few extras, a compiler that turns it into GPU machine code, and ready-made kernels such as cuBLAS for matrix multiplication.",
+            "PyTorch and vLLM call kernels that experts have already written, so you rarely write CUDA yourself. One decode step launches hundreds of them."
+          ]
+        },
+        "<mark>CUDA is how you program an NVIDIA GPU; the tensor cores are where the maths actually happens.</mark>",
+        {
+          "more": "What this explains",
+          "text": [
+            "<b>FlashAttention</b> is a smarter kernel: it keeps attention’s tiles in on-chip memory instead of writing big grids out to GPU memory and reading them back.",
+            "<b>Lower precision is faster:</b> tensor cores do about twice as many 8-bit operations a second as 16-bit ones, one more reason quantization speeds things up.",
+            "<b>NVIDIA’s lead:</b> CUDA only runs on NVIDIA GPUs. AMD has ROCm, Apple has Metal and Google’s TPUs use XLA, but years of CUDA kernels are a big part of why NVIDIA leads in AI. Tools like Triton let people write kernels in Python instead."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "part (H100)",
+              "cells": [
+                {
+                  "text": "how many"
+                },
+                {
+                  "text": "does"
+                }
+              ]
+            },
+            {
+              "head": "SMs",
+              "cells": [
+                {
+                  "text": "132"
+                },
+                {
+                  "text": "run kernels, each with its own scratch memory"
+                }
+              ]
+            },
+            {
+              "head": "CUDA cores",
+              "cells": [
+                {
+                  "text": "16,896"
+                },
+                {
+                  "text": "one multiply-add at a time · ≈ 67 trillion/s"
+                }
+              ]
+            },
+            {
+              "head": "tensor cores",
+              "cells": [
+                {
+                  "text": "528",
+                  "tone": "heat"
+                },
+                {
+                  "text": "a tile × a tile in one step · ≈ 1,000 trillion/s",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Speeds are for 16-bit numbers; 8-bit (FP8) runs about twice as fast on the tensor cores."
+        }
+      ],
+      "figure": {
+        "src": "images/gpu-chip-light.svg",
+        "darkSrc": "images/gpu-chip-dark.svg",
+        "alt": "Left, an H100 chip split into 132 streaming multiprocessors (SMs), drawn as a grid of small squares with one highlighted. Middle, a zoom into that one SM: 128 CUDA cores that each do one multiply-add at a time, and 4 tensor cores that each multiply a whole tile of numbers in one step. Right, the software stack from top to bottom: PyTorch or vLLM calls kernels (matrix multiplication, attention, softmax); kernels are written in CUDA, which compiles them to GPU machine code; that code runs as thousands of copies on the SMs.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Hardware does the maths; kernels tell it what to do."
       }
     },
     {
