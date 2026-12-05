@@ -82,11 +82,6 @@ export const SECTIONS: readonly SectionContent[] = [
           name: 'Parameters, depth and experts',
           load: () => json(import('./chapters/06-transformer-block.json')),
         },
-        {
-          id: 'multimodal',
-          name: 'Images, audio and video',
-          load: () => json(import('./chapters/37-multimodal.json')),
-        },
       ],
     },
     {
@@ -146,6 +141,16 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'hallucination',
           name: 'Why LLMs hallucinate',
           load: () => json(import('./chapters/10-why-llms-hallucinate.json')),
+        },
+      ],
+    },
+    {
+      name: 'Multimodal LLMs',
+      chapters: [
+        {
+          id: 'multimodal',
+          name: 'Multimodal LLMs',
+          load: () => json(import('./chapters/37-multimodal.json')),
         },
       ],
     },
