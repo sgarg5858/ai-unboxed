@@ -42,17 +42,24 @@
           }
         },
         {
+          "name": "Causal attention and pronouns (“it” → cat or mat)",
+          "goto": {
+            "chapter": "attention",
+            "slide": 8
+          }
+        },
+        {
           "name": "Why attention slows with more tokens",
           "goto": {
             "chapter": "attention",
-            "slide": 9
+            "slide": 10
           }
         },
         {
           "name": "Positional encoding and RoPE",
           "goto": {
             "chapter": "attention",
-            "slide": 13
+            "slide": 14
           }
         },
         {
@@ -447,7 +454,7 @@
           "name": "PagedAttention",
           "goto": {
             "chapter": "attention",
-            "slide": 11
+            "slide": 12
           }
         },
         {

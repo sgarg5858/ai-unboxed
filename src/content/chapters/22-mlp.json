@@ -699,6 +699,15 @@
             "slide": 7
           },
           "link": "Mixture of experts, in Parameters, depth and experts"
+        },
+        {
+          "more": "Example: how the MLP helps “it” find the cat",
+          "text": "In “The cat sat on the mat, because it was tired”, the MLP at “cat” adds features like <i>alive, can get tired</i>, and the MLP at “mat” adds <i>object, can be cozy</i>. Attention at “tired” can then match “cat”, and the next MLP turns what attention gathered into “the cat is tired”. Attention moves information; the MLP supplies what the model knows.",
+          "goto": {
+            "chapter": "attention",
+            "slide": 8
+          },
+          "link": "How “it” finds the cat, in Attention"
         }
       ],
       "figure": {
