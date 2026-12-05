@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
   <title id="t">Inside one request</title>
-  <desc id="d">One request from Claude Code, as a proxy records it. The model name, then three parts. System: You are Claude Code, Anthropic's official CLI for Claude, then how to work, safety and memory, and environment facts such as the working folder, date and git status. Tools: Read, Edit, Bash, Agent, Skill and about 35 more built-in tools, plus MCP tools such as mcp__github__create_issue. Messages: your first message, which starts with a system-reminder holding your CLAUDE.md, then the line you typed, fix the failing test in auth.test.ts; then the model's tool call, Bash npm test; then the tool result, 1 failed. Only one line was typed by you, and the whole request is sent again on every step of the loop.</desc>
+  <desc id="d">One request from Claude Code, as a proxy records it. The model name, then three parts. System: You are Claude Code, Anthropic's official CLI for Claude, then how to work, safety and memory, and environment facts such as the working folder, date and git status. Tools: the core tools such as Read, Edit, Bash, Agent and Skill in full; dozens more built-in tools and MCP tools such as mcp__github__create_issue by name only, until tool search loads them. Messages: your first message, which starts with a system-reminder holding your CLAUDE.md, then the line you typed, fix the failing test in auth.test.ts; then the model's tool call, Bash npm test; then the tool result, 1 failed. Only one line was typed by you, and the whole request is sent again on every step of the loop.</desc>
   <style>
     .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
     .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
@@ -37,7 +37,7 @@
     <!-- tools -->
     <text x="72" y="266" class="accink" font-weight="700">"tools": [</text>
     <rect class="sunk" x="96" y="276" width="714" height="36" rx="8"/>
-    <text x="110" y="299" class="ink">Read, Edit, Bash, Agent, Skill, … <tspan class="muted">~35 more</tspan>, mcp__github__create_issue, …</text>
+    <text x="110" y="299" class="ink">Read, Edit, Bash, Agent, Skill, … <tspan class="muted">+ more by name</tspan>, mcp__github__create_issue, …</text>
     <text x="72" y="330" class="accink" font-weight="700">],</text>
 
     <!-- messages -->

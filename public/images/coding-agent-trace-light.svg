@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
   <title id="t">One task, step by step</title>
-  <desc id="d">Seven steps to fix the failing test in auth.test.ts. 1, Bash npm test: 1 failed, rejects a wrong password, expected 401, got 500. 2, Read auth.test.ts: the test sends a wrong password and expects 401. 3, Grep for bad password in src: src/auth.ts line 42. 4, Read src/auth.ts: line 42 throws an error. 5, Edit src/auth.ts: replace the throw with return res.status 401. 6, Bash npm test: 12 passed. 7, text only: Fixed, a wrong password now returns 401 instead of crashing; no tool asked for, so the loop stops. Reads and searches run without asking; edits and commands ask first by default.</desc>
+  <desc id="d">Seven steps to fix the failing test in auth.test.ts. 1, Bash npm test: 1 failed, rejects a wrong password, expected 401, got 500. 2, Read auth.test.ts: the test sends a wrong password and expects 401. 3, Bash grep for bad password in src: src/auth.ts line 42. 4, Read src/auth.ts: line 42 throws an error. 5, Edit src/auth.ts: replace the throw with return res.status 401. 6, Bash npm test: 12 passed. 7, text only: Fixed, a wrong password now returns 401 instead of crashing; no tool asked for, so the loop stops. In manual mode, reads and searches run without asking; edits and commands ask first.</desc>
   <style>
     .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
     .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
@@ -45,7 +45,7 @@
     <text x="1140" y="204" text-anchor="end" class="posink" font-weight="700">✓ allowed</text>
     <!-- 3 -->
     <rect class="card" x="40" y="228" width="1120" height="46" rx="10"/>
-    <text x="60" y="256" class="ink"><tspan class="muted" font-weight="700">3</tspan>   <tspan font-weight="700">Grep</tspan></text>
+    <text x="60" y="256" class="ink"><tspan class="muted" font-weight="700">3</tspan>   <tspan font-weight="700">grep</tspan></text>
     <text x="230" y="256" class="ink mono" font-size="13">"bad password" in src/</text>
     <text x="560" y="256" class="ink mono" font-size="13">src/auth.ts:42</text>
     <text x="1140" y="256" text-anchor="end" class="posink" font-weight="700">✓ allowed</text>
@@ -73,5 +73,5 @@
     <text x="230" y="464" class="ink">"Fixed: a wrong password now returns 401 instead of crashing."</text>
     <text x="1140" y="464" text-anchor="end" class="posink" font-weight="700">no tool asked for → loop stops</text>
   </g>
-  <text x="40" y="506" class="muted" font-size="13">Permissions shown for Claude Code's default mode: reads and searches run; edits and commands ask, unless you've already allowed them.</text>
+  <text x="40" y="506" class="muted" font-size="13">Permissions shown for manual mode: reads and searches run; edits and commands ask. Auto mode lets a classifier decide instead.</text>
 </svg>

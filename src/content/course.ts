@@ -85,7 +85,9 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
     {
-      name: 'Inference: running the model',
+      // In reading order: picking the next word (output, then a recap of the whole pass),
+      // running it on GPUs (one GPU, then production), and building with it (context, then caching).
+      name: 'Inference',
       chapters: [
         {
           id: 'output',
@@ -108,14 +110,14 @@ export const SECTIONS: readonly SectionContent[] = [
           load: () => json(import('./chapters/24-serving.json')),
         },
         {
-          id: 'prompt-caching',
-          name: 'Prompt caching in Claude Code',
-          load: () => json(import('./chapters/25-prompt-caching.json')),
-        },
-        {
           id: 'context-window',
           name: 'Context windows for AI engineers',
           load: () => json(import('./chapters/26-context-window.json')),
+        },
+        {
+          id: 'prompt-caching',
+          name: 'Prompt caching in Claude Code',
+          load: () => json(import('./chapters/25-prompt-caching.json')),
         },
       ],
     },

@@ -114,10 +114,10 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Serving 3 · Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [4, 4],
+      "slides": [4, 5],
       "at": {
         "4": 0,
-        "6": 139
+        "5": 139
       },
       "marks": [
         {
@@ -166,9 +166,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Serving 4 · Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [5, 5],
+      "slides": [6, 6],
       "at": {
-        "5": 0
+        "6": 0
       },
       "marks": [
         {
@@ -396,6 +396,39 @@
       }
     },
     {
+      "title": "Inference engines and operations",
+      "summary": "An inference engine turns a model into a fast, shared service; operations keep it running.",
+      "body": [
+        "You rarely write serving code yourself. An <b>inference engine</b> does the batching, the KV cache, fast GPU code and splitting across GPUs for you.",
+        {
+          "ul": [
+            "<b>vLLM</b>: the popular open-source default.",
+            "<b>SGLang</b>: open source; strong when many requests share a prompt.",
+            "<b>TensorRT-LLM</b>: NVIDIA's, tuned for top speed on NVIDIA GPUs.",
+            "<b>llama.cpp</b> and <b>Ollama</b>: run models on a laptop, for one user."
+          ]
+        },
+        {
+          "h": "Operations"
+        },
+        {
+          "ul": [
+            "<b>Cold starts</b>: a new server must load the weights before it can answer, so keep some ready.",
+            "<b>Autoscaling</b>: add or remove servers as traffic changes, based on the queue and the time to first token.",
+            "<b>Many fine-tunes</b>: one base model can serve hundreds of small fine-tuned add-ons (LoRA adapters), switching per request."
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/serving-stack-light.svg",
+        "darkSrc": "images/serving-stack-dark.svg",
+        "alt": "The pieces of an inference service. Apps and users send requests to an API gateway, which handles sign-in, rate limits and routing, and passes them to one of many inference servers. Each server runs an inference engine such as vLLM, SGLang or TensorRT-LLM, with a scheduler for continuous batching and chunked prefill, a KV cache manager for PagedAttention and shared prefixes, and kernels such as FlashAttention and quantized maths, on top of 8 GPUs. On the right, an autoscaler watches the queue and time to first token and adds servers, which must load their weights first, a cold start; and a library of LoRA adapters lets one base model serve many fine-tuned versions. An engine makes one GPU server fast; the gateway, autoscaler and adapters keep a fleet available, full and affordable. On a laptop or one machine, llama.cpp or Ollama plays the engine's role for a single user.",
+        "width": 1200,
+        "height": 520,
+        "caption": "From an API call to the GPUs: the pieces of an inference service."
+      }
+    },
+    {
       "title": "Why output tokens cost more",
       "summary": "Providers charge several times more per output token than per input token, because the GPU produces output far more slowly.",
       "body": [
@@ -428,39 +461,6 @@
         "width": 1200,
         "height": 420,
         "caption": "Rough upper limits for Llama 3 8B on one H100; real numbers are lower, but the gap is the point."
-      }
-    },
-    {
-      "title": "Inference engines and operations",
-      "summary": "An inference engine turns a model into a fast, shared service; operations keep it running.",
-      "body": [
-        "You rarely write serving code yourself. An <b>inference engine</b> does the batching, the KV cache, fast GPU code and splitting across GPUs for you.",
-        {
-          "ul": [
-            "<b>vLLM</b>: the popular open-source default.",
-            "<b>SGLang</b>: open source; strong when many requests share a prompt.",
-            "<b>TensorRT-LLM</b>: NVIDIA's, tuned for top speed on NVIDIA GPUs.",
-            "<b>llama.cpp</b> and <b>Ollama</b>: run models on a laptop, for one user."
-          ]
-        },
-        {
-          "h": "Operations"
-        },
-        {
-          "ul": [
-            "<b>Cold starts</b>: a new server must load the weights before it can answer, so keep some ready.",
-            "<b>Autoscaling</b>: add or remove servers as traffic changes, based on the queue and the time to first token.",
-            "<b>Many fine-tunes</b>: one base model can serve hundreds of small fine-tuned add-ons (LoRA adapters), switching per request."
-          ]
-        }
-      ],
-      "figure": {
-        "src": "images/serving-stack-light.svg",
-        "darkSrc": "images/serving-stack-dark.svg",
-        "alt": "The pieces of an inference service. Apps and users send requests to an API gateway, which handles sign-in, rate limits and routing, and passes them to one of many inference servers. Each server runs an inference engine such as vLLM, SGLang or TensorRT-LLM, with a scheduler for continuous batching and chunked prefill, a KV cache manager for PagedAttention and shared prefixes, and kernels such as FlashAttention and quantized maths, on top of 8 GPUs. On the right, an autoscaler watches the queue and time to first token and adds servers, which must load their weights first, a cold start; and a library of LoRA adapters lets one base model serve many fine-tuned versions. An engine makes one GPU server fast; the gateway, autoscaler and adapters keep a fleet available, full and affordable. On a laptop or one machine, llama.cpp or Ollama plays the engine's role for a single user.",
-        "width": 1200,
-        "height": 520,
-        "caption": "From an API call to the GPUs: the pieces of an inference service."
       }
     }
   ]

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
   <title id="t">The core tools</title>
-  <desc id="d">Four core tools with examples from fixing auth.test.ts. Read: read src/auth.ts, returns the file with line numbers; runs without asking. Write: creates a file, or replaces all of it. Edit: replaces an exact snippet, throw new Error bad password, with return res.status 401; the snippet must appear exactly once and the file must have been read first. Bash: runs any shell command, such as npm test or git status; the most powerful tool, and the one permission checks watch most. Below: about 40 more built-in tools, such as web search, sub-agents, skills, plan mode and to-do lists, plus tools from MCP servers.</desc>
+  <desc id="d">Four core tools with examples from fixing auth.test.ts. Read: read src/auth.ts, returns the file with line numbers; runs without asking. Write: creates a file, or replaces all of it. Edit: replaces an exact snippet, throw new Error bad password, with return res.status 401; the snippet must appear exactly once in the file. Bash: runs any shell command, such as npm test or git status; the most powerful tool, and the one permission checks watch most. Below: dozens more built-in tools, such as web search, sub-agents, skills, plan mode and asking you a question, plus tools from MCP servers. Edits and commands ask first in manual mode.</desc>
   <style>
     .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
     .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
@@ -48,7 +48,7 @@
   </g>
   <text x="346" y="274" class="ink" font-size="13.5">Best for new files. For small</text>
   <text x="346" y="294" class="ink" font-size="13.5">changes, Edit is cheaper.</text>
-  <text x="346" y="330" class="heatink" font-size="13" font-weight="700">? asks first, by default</text>
+  <text x="346" y="330" class="heatink" font-size="13" font-weight="700">? asks first (manual mode)</text>
 
   <!-- Edit -->
   <rect class="card" x="612" y="100" width="266" height="250" rx="14"/>
@@ -59,8 +59,8 @@
   <rect class="possoft" x="632" y="212" width="226" height="34" rx="8"/>
   <text x="642" y="234" class="posink mono" font-size="11.5">+ return res.status(401).end()</text>
   <text x="632" y="274" class="ink" font-size="13.5">Must match exactly once, and the</text>
-  <text x="632" y="294" class="ink" font-size="13.5">file must have been read first.</text>
-  <text x="632" y="330" class="heatink" font-size="13" font-weight="700">? asks first, by default</text>
+  <text x="632" y="294" class="ink" font-size="13.5">file, or the edit fails.</text>
+  <text x="632" y="330" class="heatink" font-size="13" font-weight="700">? asks first (manual mode)</text>
 
   <!-- Bash -->
   <rect class="heat" x="898" y="100" width="262" height="250" rx="14"/>
@@ -77,6 +77,6 @@
 
   <!-- more -->
   <rect class="sunk" x="40" y="370" width="1120" height="68" rx="12"/>
-  <text x="60" y="398" class="muted head">PLUS ABOUT 40 MORE BUILT-IN TOOLS</text>
-  <text x="60" y="424" class="ink" font-size="14">web search and fetch · start a sub-agent · use a skill · plan mode · to-do lists · ask you a question · …   <tspan class="accink" font-weight="700">+ tools from MCP servers</tspan></text>
+  <text x="60" y="398" class="muted head">PLUS DOZENS MORE BUILT-IN TOOLS</text>
+  <text x="60" y="424" class="ink" font-size="14">web search and fetch · start a sub-agent · use a skill · plan mode · ask you a question · fetch a page · …   <tspan class="accink" font-weight="700">+ tools from MCP servers</tspan></text>
 </svg>

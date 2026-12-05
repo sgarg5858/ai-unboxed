@@ -248,6 +248,13 @@
           }
         },
         {
+          "name": "Mixture of experts: stored vs active parameters",
+          "goto": {
+            "chapter": "block",
+            "slide": 7
+          }
+        },
+        {
           "name": "Distillation",
           "goto": {
             "chapter": "fine-tuning",
@@ -437,28 +444,28 @@
           "name": "Time to first token",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 4
           }
         },
         {
           "name": "Throughput vs latency",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 5
           }
         },
         {
           "name": "Inference serving with vLLM",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 5
           }
         },
         {
           "name": "Continuous batching",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 5
           }
         },
         {
@@ -596,7 +603,7 @@
           "name": "Stop conditions",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 4
+            "slide": 5
           }
         },
         {
@@ -847,28 +854,28 @@
           "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 6
           }
         },
         {
           "name": "CUDA and kernels",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 6
           }
         },
         {
           "name": "Prefill vs decode",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 4
           }
         },
         {
           "name": "Compute-bound vs memory-bound",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 4
           }
         },
         {
@@ -945,21 +952,21 @@
           "name": "Input vs output token cost",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 6
           }
         },
         {
           "name": "Cold starts and autoscaling",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 5
           }
         },
         {
           "name": "Serving many LoRA adapters",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 5
           }
         },
         {
@@ -998,45 +1005,59 @@
           }
         },
         {
-          "name": "Coding agent harnesses",
+          "name": "How a tool call runs: permission, results and limits",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 5
+            "slide": 4
           }
         },
         {
-          "name": "Anatomy of an agent request",
+          "name": "How agents find code: search vs index",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 4
+          }
+        },
+        {
+          "name": "Coding agent harnesses",
           "goto": {
             "chapter": "coding-agents",
             "slide": 6
           }
         },
         {
-          "name": "Writing tool definitions",
+          "name": "Anatomy of an agent request",
           "goto": {
             "chapter": "coding-agents",
             "slide": 7
           }
         },
         {
-          "name": "Coding agent system prompts",
+          "name": "Writing tool definitions",
           "goto": {
             "chapter": "coding-agents",
             "slide": 8
           }
         },
         {
-          "name": "Plan mode",
+          "name": "Coding agent system prompts",
           "goto": {
             "chapter": "coding-agents",
             "slide": 9
           }
         },
         {
+          "name": "Plan mode",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 10
+          }
+        },
+        {
           "name": "Sub-agents",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 9
+            "slide": 10
           }
         },
         {
