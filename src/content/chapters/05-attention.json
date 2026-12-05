@@ -358,19 +358,19 @@
           "label": "Many pairs, many speeds"
         },
         {
-          "at": 203,
+          "at": 259,
           "label": "What attention gets out of it"
         },
         {
-          "at": 248,
+          "at": 304,
           "label": "RoPE and the KV cache"
         },
         {
-          "at": 270,
+          "at": 326,
           "label": "Stretching the context"
         },
         {
-          "at": 318,
+          "at": 417,
           "label": "In short"
         }
       ]
