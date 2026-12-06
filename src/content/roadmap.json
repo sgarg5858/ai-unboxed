@@ -451,7 +451,7 @@
           "name": "Time to first token",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 5
           }
         },
         {
@@ -894,49 +894,49 @@
           "name": "GPU memory, cores and the link",
           "goto": {
             "chapter": "map",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "On-chip memory (SRAM vs HBM)",
           "goto": {
             "chapter": "map",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "CPU vs GPU vs TPU: which chip for which job",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 7
           }
         },
         {
           "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 6
           }
         },
         {
           "name": "CUDA and kernels",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 6
           }
         },
         {
           "name": "Prefill vs decode",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 5
           }
         },
         {
           "name": "Compute-bound vs memory-bound",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 5
           }
         },
         {

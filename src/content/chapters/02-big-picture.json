@@ -7,11 +7,11 @@
       "src": "videos/map/prefill_decode.mp4",
       "title": "Prefill and decode on a GPU",
       "description": "Where the weights, memory and compute cores live, how weights stream to the chip in tiles, why they can't stay there, and why prefill is compute-bound while decode waits on memory.",
-      "slides": [2, 4],
+      "slides": [2, 2],
       "at": {
         "2": 0,
-        "3": 17,
-        "4": 219
+        "4": 17,
+        "5": 219
       },
       "marks": [
         {
@@ -61,12 +61,58 @@
       ]
     },
     {
+      "src": "videos/map/what_goes_in_each_step.mp4",
+      "title": "What goes in on each step",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "What goes in on each step"
+        },
+        {
+          "at": 16,
+          "label": "Prefill: the whole prompt, once"
+        },
+        {
+          "at": 31,
+          "label": "Only the last row is used"
+        },
+        {
+          "at": 41,
+          "label": "Decode: one token + its position"
+        },
+        {
+          "at": 55,
+          "label": "Inside a layer: Q reads the cache"
+        },
+        {
+          "at": 72,
+          "label": "One row through norms and MLP"
+        },
+        {
+          "at": 86,
+          "label": "Without the cache"
+        },
+        {
+          "at": 106,
+          "label": "Why decode is memory-bound"
+        },
+        {
+          "at": 120,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
       "src": "videos/map/gpu_chip_cuda_kernels.mp4",
       "title": "Inside the chip: tensor cores, CUDA and kernels",
       "description": "What’s on a GPU chip (SMs, CUDA cores, tensor cores, warps), what a kernel is, what CUDA is, and how PyTorch uses them.",
-      "slides": [5, 5],
+      "slides": [6, 6],
       "at": {
-        "5": 0
+        "6": 0
       },
       "marks": [
         {
@@ -119,9 +165,9 @@
       "src": "videos/map/cpu_gpu_tpu.mp4",
       "title": "CPU, GPU and TPU",
       "description": "What each chip is built for, why memory speed sets the ceiling for writing tokens, and which chip wins for agentic workflows, training and inference.",
-      "slides": [6, 6],
+      "slides": [7, 7],
       "at": {
-        "6": 0
+        "7": 0
       },
       "marks": [
         {
@@ -250,7 +296,7 @@
       "title": "The loop, in two stages",
       "summary": "You've seen the loop: one token per run, fed back in. On real hardware it has two very different stages, prefill and decode.",
       "body": [
-        "A quick recap from <i>Transformer architecture</i>: the model writes one token per run, adds it to the text and runs again, until the end token wins. This is <b>autoregressive decoding</b>. Press <i>Run one step</i> to watch it.",
+        "A quick recap from <i>Transformer architecture</i>: the model writes one token per run, and the new token becomes the input to the next run, until the end token wins. This is <b>autoregressive decoding</b>. Press <i>Run one step</i> to watch it.",
         {
           "h": "Two stages"
         },
@@ -314,7 +360,7 @@
                   ]
                 }
               ],
-              "caption": "Run 2 done. The text is now 4 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 2 done. The text is now 4 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -345,7 +391,7 @@
                   ]
                 }
               ],
-              "caption": "Run 3 done. The text is now 5 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 3 done. The text is now 5 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -380,7 +426,7 @@
                   ]
                 }
               ],
-              "caption": "Run 4 done. The text is now 6 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 4 done. The text is now 6 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -419,7 +465,7 @@
                   ]
                 }
               ],
-              "caption": "Run 5 done. The text is now 7 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 5 done. The text is now 7 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -462,7 +508,7 @@
                   ]
                 }
               ],
-              "caption": "Run 6 done. The text is now 8 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 6 done. The text is now 8 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -509,7 +555,7 @@
                   ]
                 }
               ],
-              "caption": "Run 7 done. The text is now 9 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 7 done. The text is now 9 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -560,7 +606,7 @@
                   ]
                 }
               ],
-              "caption": "Run 8 done. The text is now 10 tokens long; the model reads it all again (or reuses its cache)."
+              "caption": "Run 8 done. The text is now 10 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
             },
             {
               "blocks": [
@@ -618,6 +664,102 @@
           "restartLabel": "Start over"
         }
       ]
+    },
+    {
+      "title": "What goes in on each step",
+      "summary": "After prefill, each step feeds the model just one token: the one it has just predicted, plus its position. Everything else it knows about the text comes in through attention, reading the KV cache.",
+      "body": [
+        "It’s easy to picture the model re-reading the whole conversation for every new word. It doesn’t.",
+        {
+          "ul": [
+            "<b>Prefill</b>: the whole prompt, say 1,000 tokens, goes in at once, a table of 1,000 rows. Every layer saves each token’s key and value in its KV cache. Only the last row’s output is used: it predicts token 1,001.",
+            "<b>Each decode step</b>: the input is just <b>one token</b>, the one just predicted, plus its <b>position number</b> (the next one after the text so far). A table of one row, not the whole text.",
+            "<b>Inside each layer</b>, that one token computes its own query, key and value. Its key and value are added to the cache; its query is compared with every key in the cache and blends their values. That’s how it “sees” the whole text without the text being fed in again.",
+            "<b>Everything else</b>, the norms and the MLP, works on that single row, and the one output vector predicts the next token. Then the loop repeats with that token alone."
+          ]
+        },
+        "<mark>After prefill, the model’s input is one token and its position; the rest of the text lives in the KV cache, and only attention reads it.</mark>",
+        "Without the cache, every step would have to take the whole sequence again and recompute every key and value, then use only the last row: the same output, far slower. In Hugging Face, <code>use_cache=False</code> does exactly that.",
+        "It’s also why decode is limited by memory: every step reads all the weights from GPU memory just to process one row. The next slides show where that time goes, and batching (in <i>Inference engineering</i>) shows how servers fill the other rows with other people.",
+        {
+          "more": "What exactly is the position number for?",
+          "text": "The model has no other way to know where the new token sits. Models with RoPE (such as Llama) use the position to rotate the token’s query and key, so attention scores depend on how far apart tokens are; the cached keys were rotated with their own positions when they were saved. See <i>RoPE inside attention</i> in <i>Attention</i>."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "run",
+              "cells": [
+                {
+                  "text": "input rows"
+                },
+                {
+                  "text": "from the cache"
+                },
+                {
+                  "text": "output used"
+                }
+              ]
+            },
+            {
+              "head": "prefill",
+              "cells": [
+                {
+                  "text": "1,000 (the prompt)"
+                },
+                {
+                  "text": "none; fills it",
+                  "tone": "accent"
+                },
+                {
+                  "text": "last row → token 1,001"
+                }
+              ]
+            },
+            {
+              "head": "step 1",
+              "cells": [
+                {
+                  "text": "1 (token 1,001)"
+                },
+                {
+                  "text": "reads 1,000 K,V; adds 1",
+                  "tone": "heat"
+                },
+                {
+                  "text": "→ token 1,002"
+                }
+              ]
+            },
+            {
+              "head": "step 2",
+              "cells": [
+                {
+                  "text": "1 (token 1,002)"
+                },
+                {
+                  "text": "reads 1,001 K,V; adds 1",
+                  "tone": "heat"
+                },
+                {
+                  "text": "→ token 1,003"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/decode-input-light.svg",
+        "darkSrc": "images/decode-input-dark.svg",
+        "width": 1200,
+        "height": 440,
+        "alt": "Prefill: a table of 1,000 prompt rows enters the layers; every layer stores 1,000 keys and values in its KV cache; only the last output row is used, predicting token 1,001. Decode step 1: a table of a single row, token 1,001 with its position, enters the layers; in each layer it adds its key and value to the cache and its query reads all 1,001 cached keys and values; norms and the MLP work on that one row; the output predicts token 1,002. Step 2 repeats with token 1,002 alone.",
+        "caption": "One token in per step; the rest of the text comes from the cache."
+      }
     },
     {
       "title": "Inside a GPU: where the maths happens",

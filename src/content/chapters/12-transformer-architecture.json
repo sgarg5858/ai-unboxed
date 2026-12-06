@@ -10,9 +10,9 @@
       "slides": [1, 3],
       "at": {
         "1": 11,
-        "2": 55,
-        "3": 116,
-        "4": 214
+        "2": 73,
+        "3": 134,
+        "4": 232
       },
       "marks": [
         {
@@ -24,47 +24,51 @@
           "label": "The loop: one token per run"
         },
         {
-          "at": 38,
+          "at": 39,
+          "label": "For now: the whole text goes in"
+        },
+        {
+          "at": 57,
           "label": "How a reply stops"
         },
         {
-          "at": 55,
+          "at": 73,
           "label": "What GPT means"
         },
         {
-          "at": 78,
+          "at": 96,
           "label": "RNNs vs transformers"
         },
         {
-          "at": 116,
+          "at": 134,
           "label": "Relay race vs classroom"
         },
         {
-          "at": 175,
+          "at": 193,
           "label": "Training: every guess in one pass"
         },
         {
-          "at": 214,
+          "at": 232,
           "label": "The whole transformer, step by step"
         },
         {
-          "at": 222,
+          "at": 240,
           "label": "Tokenizer, embedding and position"
         },
         {
-          "at": 247,
+          "at": 265,
           "label": "The block: attention and the skip line"
         },
         {
-          "at": 265,
+          "at": 283,
           "label": "Norm, MLP, add · × N blocks"
         },
         {
-          "at": 287,
+          "at": 305,
           "label": "Final norm, linear, softmax"
         },
         {
-          "at": 304,
+          "at": 322,
           "label": "The loop closes"
         }
       ]
@@ -294,7 +298,7 @@
   "slides": [
     {
       "title": "The loop: how a model writes an answer",
-      "summary": "The model picks one token, adds it to the text, and runs again. It stops when it picks the end token.",
+      "summary": "The model picks one token, adds it to the text, and runs again. Thanks to the KV cache, only that new token actually goes in on each run (see <i>What goes in on each step</i> in <i>How an LLM runs</i>). It stops when it picks the end token.",
       "body": [
         "Give the model “The pizza is ready”. It doesn't write the reply in one go. It writes it <b>one token at a time</b>, in a loop.",
         {
