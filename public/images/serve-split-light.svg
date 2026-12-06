@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Splitting a model across GPUs</title>
+  <desc id="d">Four ways to split a model over 4 GPUs. Tensor parallel: each weight table cut into 4 column slices, then 4 row slices, with an all-reduce adding the partial sums; two all-reduces per layer over NVLink. Pipeline parallel: layers 1 to 20, 21 to 40, 41 to 60, 61 to 80 on GPUs 1 to 4, with a timeline showing bubbles, idle time, shrinking when the batch is cut into micro-batches. Expert parallel: experts spread across GPUs and tokens routed to them all-to-all. Context parallel: a long sequence cut into 4 slices, with key and value blocks passed around a ring.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="480" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Splitting a model across GPUs</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Four splits over 4 GPUs: what each holds, and how they talk.</text>
+  <rect class="card" x="40" y="100" width="265" height="340" rx="12"/>
+  <text x="56" y="126" text-anchor="start" class="accink head" font-size="12">TENSOR PARALLEL</text>
+  <rect class="card" x="325" y="100" width="265" height="340" rx="12"/>
+  <text x="341" y="126" text-anchor="start" class="heatink head" font-size="12">PIPELINE PARALLEL</text>
+  <rect class="card" x="610" y="100" width="265" height="340" rx="12"/>
+  <text x="626" y="126" text-anchor="start" class="posink head" font-size="12">EXPERT PARALLEL</text>
+  <rect class="card" x="895" y="100" width="265" height="340" rx="12"/>
+  <text x="911" y="126" text-anchor="start" class="negink head" font-size="12">CONTEXT PARALLEL</text>
+  <rect class="hit" x="56" y="142" width="50" height="60" rx="4"/>
+  <text x="81" y="177" text-anchor="middle" class="accink" font-size="10" font-weight="700">cols 1</text>
+  <rect class="hit" x="114" y="142" width="50" height="60" rx="4"/>
+  <text x="139" y="177" text-anchor="middle" class="accink" font-size="10" font-weight="700">cols 2</text>
+  <rect class="hit" x="172" y="142" width="50" height="60" rx="4"/>
+  <text x="197" y="177" text-anchor="middle" class="accink" font-size="10" font-weight="700">cols 3</text>
+  <rect class="hit" x="230" y="142" width="50" height="60" rx="4"/>
+  <text x="255" y="177" text-anchor="middle" class="accink" font-size="10" font-weight="700">cols 4</text>
+  <text x="172" y="222" text-anchor="middle" class="ink" font-size="11" font-weight="600">then rows → partial sums</text>
+  <rect class="hit" x="56" y="232" width="50" height="40" rx="4"/>
+  <text x="81" y="257" text-anchor="middle" class="accink" font-size="10" font-weight="700">rows 1</text>
+  <rect class="hit" x="114" y="232" width="50" height="40" rx="4"/>
+  <text x="139" y="257" text-anchor="middle" class="accink" font-size="10" font-weight="700">rows 2</text>
+  <rect class="hit" x="172" y="232" width="50" height="40" rx="4"/>
+  <text x="197" y="257" text-anchor="middle" class="accink" font-size="10" font-weight="700">rows 3</text>
+  <rect class="hit" x="230" y="232" width="50" height="40" rx="4"/>
+  <text x="255" y="257" text-anchor="middle" class="accink" font-size="10" font-weight="700">rows 4</text>
+  <rect class="accsoft" x="56" y="286" width="226" height="32" rx="8"/>
+  <text x="169" y="307" text-anchor="middle" class="accink" font-size="11" font-weight="700">all-reduce: add partial sums</text>
+  <text x="56" y="346" text-anchor="start" class="ink" font-size="12" font-weight="700">2 all-reduces per layer</text>
+  <text x="56" y="366" text-anchor="start" class="muted" font-size="11" font-weight="600">needs NVLink (~900 GB/s)</text>
+  <text x="56" y="386" text-anchor="start" class="muted" font-size="11" font-weight="600">70B on 4 GPUs: 35 GB each</text>
+  <rect class="heat" x="341" y="142" width="110" height="24" rx="4"/>
+  <text x="396" y="158" text-anchor="middle" class="heatink" font-size="10" font-weight="700">layers 1–20</text>
+  <text x="463" y="158" text-anchor="start" class="muted" font-size="10" font-weight="700">GPU 1</text>
+  <rect class="heat" x="341" y="172" width="110" height="24" rx="4"/>
+  <text x="396" y="188" text-anchor="middle" class="heatink" font-size="10" font-weight="700">21–40</text>
+  <text x="463" y="188" text-anchor="start" class="muted" font-size="10" font-weight="700">GPU 2</text>
+  <rect class="heat" x="341" y="202" width="110" height="24" rx="4"/>
+  <text x="396" y="218" text-anchor="middle" class="heatink" font-size="10" font-weight="700">41–60</text>
+  <text x="463" y="218" text-anchor="start" class="muted" font-size="10" font-weight="700">GPU 3</text>
+  <rect class="heat" x="341" y="232" width="110" height="24" rx="4"/>
+  <text x="396" y="248" text-anchor="middle" class="heatink" font-size="10" font-weight="700">61–80</text>
+  <text x="463" y="248" text-anchor="start" class="muted" font-size="10" font-weight="700">GPU 4</text>
+  <rect class="heatfill" x="341" y="280" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="365" y="280" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="389" y="280" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="413" y="280" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="365" y="294" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="389" y="294" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="413" y="294" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="437" y="294" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="389" y="308" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="413" y="308" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="437" y="308" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="461" y="308" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="413" y="322" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="437" y="322" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="461" y="322" width="22" height="11" rx="2"/>
+  <rect class="heatfill" x="485" y="322" width="22" height="11" rx="2"/>
+  <text x="341" y="362" text-anchor="start" class="ink" font-size="11" font-weight="600">micro-batches flow through;</text>
+  <text x="341" y="380" text-anchor="start" class="muted" font-size="11" font-weight="600">idle gaps = bubbles</text>
+  <text x="341" y="398" text-anchor="start" class="muted" font-size="11" font-weight="600">slower links are fine</text>
+  <rect class="possoft" x="626" y="150" width="50" height="70" rx="6"/>
+  <text x="651" y="170" text-anchor="middle" class="posink" font-size="10" font-weight="700">GPU 1</text>
+  <text x="651" y="190" text-anchor="middle" class="ink" font-size="10" font-weight="700">E1 E2</text>
+  <rect class="possoft" x="684" y="150" width="50" height="70" rx="6"/>
+  <text x="709" y="170" text-anchor="middle" class="posink" font-size="10" font-weight="700">GPU 2</text>
+  <text x="709" y="190" text-anchor="middle" class="ink" font-size="10" font-weight="700">E3 E4</text>
+  <rect class="possoft" x="742" y="150" width="50" height="70" rx="6"/>
+  <text x="767" y="170" text-anchor="middle" class="posink" font-size="10" font-weight="700">GPU 3</text>
+  <text x="767" y="190" text-anchor="middle" class="ink" font-size="10" font-weight="700">E5 E6</text>
+  <rect class="possoft" x="800" y="150" width="50" height="70" rx="6"/>
+  <text x="825" y="170" text-anchor="middle" class="posink" font-size="10" font-weight="700">GPU 4</text>
+  <text x="825" y="190" text-anchor="middle" class="ink" font-size="10" font-weight="700">E7 E8</text>
+  <path class="spos" d="M651 222 Q709 270 767 222"/>
+  <path class="spos" d="M709 222 Q767 270 825 222"/>
+  <path class="spos" d="M767 222 Q709 270 651 222"/>
+  <path class="spos" d="M825 222 Q767 270 709 222"/>
+  <path class="spos" d="M651 222 Q680 270 709 222"/>
+  <text x="626" y="300" text-anchor="start" class="ink" font-size="11" font-weight="600">all-to-all: tokens go to</text>
+  <text x="626" y="318" text-anchor="start" class="ink" font-size="11" font-weight="600">their experts and back</text>
+  <text x="626" y="346" text-anchor="start" class="muted" font-size="11" font-weight="600">one hot expert slows all</text>
+  <circle class="thin" cx="1024" cy="220" r="62"/>
+  <rect class="negsoft" x="994.0" y="144.0" width="60" height="28" rx="6"/>
+  <text x="1024.0" y="163.0" text-anchor="middle" class="negink" font-size="9" font-weight="700">tokens 0k+</text>
+  <rect class="negsoft" x="1056.0" y="206.0" width="60" height="28" rx="6"/>
+  <text x="1086.0" y="225.0" text-anchor="middle" class="negink" font-size="9" font-weight="700">tokens 250k+</text>
+  <rect class="negsoft" x="994.0" y="268.0" width="60" height="28" rx="6"/>
+  <text x="1024.0" y="287.0" text-anchor="middle" class="negink" font-size="9" font-weight="700">tokens 500k+</text>
+  <rect class="negsoft" x="932.0" y="206.0" width="60" height="28" rx="6"/>
+  <text x="962.0" y="225.0" text-anchor="middle" class="negink" font-size="9" font-weight="700">tokens 750k+</text>
+  <text x="911" y="320" text-anchor="start" class="ink" font-size="11" font-weight="600">each GPU: a slice of the</text>
+  <text x="911" y="338" text-anchor="start" class="ink" font-size="11" font-weight="600">sequence + its KV cache;</text>
+  <text x="911" y="356" text-anchor="start" class="muted" font-size="11" font-weight="600">K,V passed round a ring</text>
+  <text x="40" y="468" text-anchor="start" class="muted" font-size="13" font-weight="600">Split tables where links are fast, layers where they’re slow, experts for MoE, the sequence for huge contexts.</text>
+</svg>

@@ -102,13 +102,71 @@
       ]
     },
     {
+      "src": "videos/serving/throughput_vs_speed.mp4",
+      "title": "Throughput vs speed: how big a batch?",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Throughput vs speed"
+        },
+        {
+          "at": 14,
+          "label": "Two speeds"
+        },
+        {
+          "at": 32,
+          "label": "One read serves the batch"
+        },
+        {
+          "at": 50,
+          "label": "64 users: ~8,800 tok/s"
+        },
+        {
+          "at": 72,
+          "label": "Total = per user × batch"
+        },
+        {
+          "at": 83,
+          "label": "Arithmetic intensity"
+        },
+        {
+          "at": 101,
+          "label": "The ridge point: ~300"
+        },
+        {
+          "at": 116,
+          "label": "Memory-bound vs compute-bound"
+        },
+        {
+          "at": 137,
+          "label": "KV memory runs out first"
+        },
+        {
+          "at": 152,
+          "label": "Goodput"
+        },
+        {
+          "at": 167,
+          "label": "Tune for goodput"
+        },
+        {
+          "at": 183,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/fit_and_split.mp4",
       "title": "Will it fit? Memory and multiple GPUs",
       "description": "Adding up weights, KV cache and working space; quantization; choosing a GPU; tensor parallelism over NVLink, splitting by layers between servers, mixture of experts and racks.",
-      "slides": [3, 4],
+      "slides": [4, 5],
       "at": {
-        "3": 0,
-        "4": 144
+        "4": 0,
+        "5": 144
       },
       "marks": [
         {
@@ -162,12 +220,66 @@
       ]
     },
     {
+      "src": "videos/serving/splitting_across_gpus.mp4",
+      "title": "Splitting a model across GPUs",
+      "slides": [6, 6],
+      "at": {
+        "6": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Why split?"
+        },
+        {
+          "at": 17,
+          "label": "Tensor parallel: columns"
+        },
+        {
+          "at": 36,
+          "label": "Rows and the all-reduce"
+        },
+        {
+          "at": 52,
+          "label": "Two all-reduces per layer"
+        },
+        {
+          "at": 77,
+          "label": "Pipeline parallel"
+        },
+        {
+          "at": 96,
+          "label": "Bubbles and micro-batches"
+        },
+        {
+          "at": 119,
+          "label": "Expert parallel: all-to-all"
+        },
+        {
+          "at": 139,
+          "label": "Load imbalance"
+        },
+        {
+          "at": 153,
+          "label": "Context parallel: ring attention"
+        },
+        {
+          "at": 174,
+          "label": "Which split?"
+        },
+        {
+          "at": 192,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/decode_faster.mp4",
       "title": "Making decode faster",
       "description": "Speculative decoding (guess, then check), FlashAttention working in on-chip tiles, chunked prefill, and running prefill and decode on separate GPUs.",
-      "slides": [5, 5],
+      "slides": [7, 7],
       "at": {
-        "5": 0
+        "7": 0
       },
       "marks": [
         {
@@ -209,13 +321,83 @@
       ]
     },
     {
+      "src": "videos/serving/speculative_decoding.mp4",
+      "title": "Speculative decoding, in depth",
+      "slides": [8, 8],
+      "at": {
+        "8": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Speculative decoding"
+        },
+        {
+          "at": 14,
+          "label": "Why checking is cheap"
+        },
+        {
+          "at": 33,
+          "label": "Guess four tokens"
+        },
+        {
+          "at": 40,
+          "label": "Check in one pass"
+        },
+        {
+          "at": 59,
+          "label": "A free bonus token"
+        },
+        {
+          "at": 69,
+          "label": "Why the answer is the same"
+        },
+        {
+          "at": 82,
+          "label": "The accept rule"
+        },
+        {
+          "at": 98,
+          "label": "Exactly the big model’s distribution"
+        },
+        {
+          "at": 113,
+          "label": "Acceptance rate"
+        },
+        {
+          "at": 130,
+          "label": "Draft models"
+        },
+        {
+          "at": 140,
+          "label": "Medusa and EAGLE"
+        },
+        {
+          "at": 154,
+          "label": "N-gram lookup"
+        },
+        {
+          "at": 168,
+          "label": "Tree verification"
+        },
+        {
+          "at": 177,
+          "label": "When it doesn’t help"
+        },
+        {
+          "at": 193,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [6, 7],
+      "slides": [9, 10],
       "at": {
-        "6": 0,
-        "7": 139
+        "9": 0,
+        "10": 139
       },
       "marks": [
         {
@@ -264,9 +446,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [8, 8],
+      "slides": [11, 11],
       "at": {
-        "8": 0
+        "11": 0
       },
       "marks": [
         {
@@ -468,6 +650,133 @@
       }
     },
     {
+      "title": "Throughput vs speed: how big a batch?",
+      "summary": "One read of the weights serves the whole batch, so total throughput climbs with batch size while each user slows only a little, until the GPU runs out of memory or compute.",
+      "body": [
+        "Two speeds matter, and they pull against each other:",
+        {
+          "ul": [
+            "<b>Per-user speed</b> (time per output token): how fast one answer streams. What each person feels.",
+            "<b>Total throughput</b>: tokens per second across everyone on the GPU. What sets the cost per token."
+          ]
+        },
+        {
+          "h": "Why batching helps"
+        },
+        "Each decode step reads every weight from memory once, whatever the batch size. For Llama 3 8B on an H100 that’s 16 GB, about 5 ms, so one user gets about 200 tokens a second. With 64 users, the same read serves 64 tokens; the step only grows to about 7 ms, because each user’s KV cache must be read too. Each user still gets about 140 tokens a second, but the GPU now makes about 8,800.",
+        "<mark>Total throughput = per-user speed × batch size: bigger batches make tokens cheaper and each answer a little slower.</mark>",
+        {
+          "h": "Where it stops: the roofline"
+        },
+        {
+          "ul": [
+            "<b>Arithmetic intensity</b> is the maths done per byte read. In decode, each 2-byte weight does 2 operations (a multiply and an add) for each user, so the intensity is about <b>1 operation per byte, per user in the batch</b>.",
+            "An H100 can do about 990 trillion operations a second (bf16) but read only 3.35 trillion bytes, so it balances at about <b>300 operations per byte</b>: the <b>ridge point</b>.",
+            "Below it, decode is <b>memory-bound</b>: extra users are nearly free. Above it, it’s <b>compute-bound</b>: every extra user slows everyone. In practice, <b>KV memory runs out first</b>: an 80 GB H100 holds the 16 GB model plus roughly 400 users’ 1,000-token caches."
+          ]
+        },
+        {
+          "h": "Goodput: throughput that keeps its promises"
+        },
+        "Push the batch too far and every answer gets slow. <b>Goodput</b> counts only requests that met your targets, say a first token within 1 second and at least 30 tokens a second each, so servers tune for goodput, not raw throughput.",
+        {
+          "more": "Why is prefill compute-bound even for one user?",
+          "text": "Prefill processes the whole prompt at once: a 2,000-token prompt does 2,000 tokens’ worth of maths for each weight read, far above the ridge point. That’s why prefill is limited by compute and decode by memory, and why some servers run them on separate GPUs."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "batch",
+              "cells": [
+                {
+                  "text": "bytes read per step"
+                },
+                {
+                  "text": "per user"
+                },
+                {
+                  "text": "total"
+                }
+              ]
+            },
+            {
+              "head": "1",
+              "cells": [
+                {
+                  "text": "16.1 GB"
+                },
+                {
+                  "text": "~207 tok/s"
+                },
+                {
+                  "text": "~207 tok/s"
+                }
+              ]
+            },
+            {
+              "head": "8",
+              "cells": [
+                {
+                  "text": "17.0 GB"
+                },
+                {
+                  "text": "~196 tok/s"
+                },
+                {
+                  "text": "~1,570 tok/s"
+                }
+              ]
+            },
+            {
+              "head": "64",
+              "cells": [
+                {
+                  "text": "24.2 GB"
+                },
+                {
+                  "text": "~138 tok/s"
+                },
+                {
+                  "text": "~8,800 tok/s",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "256",
+              "cells": [
+                {
+                  "text": "48.8 GB"
+                },
+                {
+                  "text": "~69 tok/s"
+                },
+                {
+                  "text": "~17,500 tok/s",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "A simple model: Llama 3 8B on an H100, 1,000-token conversations (128 MB of KV cache each), step time = bytes ÷ 3.35 TB/s. Real servers reach less, but the shape is the same."
+        }
+      ],
+      "figure": {
+        "src": "images/serve-throughput-light.svg",
+        "darkSrc": "images/serve-throughput-dark.svg",
+        "alt": "Left, two curves against batch size from 1 to 256 for Llama 3 8B on an H100: total throughput rises steeply, from about 200 to about 17,500 tokens per second, while per-user speed falls gently, from about 200 to about 70. Right, a roofline: performance rises with arithmetic intensity until the ridge point at about 300 operations per byte, then flattens; decode at batch B sits at about B operations per byte, on the memory-bound slope, and prefill sits far to the right, compute-bound. A note: KV memory usually runs out before the ridge, at roughly 400 users.",
+        "width": 1200,
+        "height": 460,
+        "caption": "More users per read: more total, a little slower each."
+      }
+    },
+    {
       "title": "Will it fit? Sizing a deployment",
       "summary": "GPU memory must hold the weights, everyone's KV cache and some working space.",
       "body": [
@@ -604,6 +913,117 @@
       }
     },
     {
+      "title": "Splitting a model across GPUs",
+      "summary": "Every way of splitting a model trades memory for communication. How fast the GPUs can talk decides which split you can afford.",
+      "body": [
+        "Llama 3 70B needs about 140 GB in bf16, more than one 80 GB GPU. There are four ways to split a model, and they differ in what each GPU holds and how often the GPUs must talk:",
+        {
+          "ul": [
+            "<b>Tensor parallel: split every table.</b> In each pair of tables, the first is split by columns (each GPU computes some of the outputs) and the second by rows (each GPU computes a partial sum). One <b>all-reduce</b> then adds the partial sums so every GPU has the full result. That’s two all-reduces per layer, one after attention and one after the MLP, for every step: it needs NVLink, about 900 GB/s per GPU. On 4 GPUs, Llama 3 70B takes 35 GB each.",
+            "<b>Pipeline parallel: split by layers.</b> GPU 1 runs layers 1–40, GPU 2 layers 41–80, and they pass one small activation per token at the boundary, so a slower network between servers is fine. The catch is <b>bubbles</b>: while GPU 2 works, GPU 1 waits, unless the batch is cut into <b>micro-batches</b> that flow through like an assembly line.",
+            "<b>Expert parallel: split the experts</b> of a mixture-of-experts model. Each GPU holds some experts; every MoE layer sends each token to the GPUs holding its chosen experts and back, an <b>all-to-all</b> exchange. One overloaded expert slows the whole step, so balancing the router matters.",
+            "<b>Context parallel: split the sequence.</b> For very long prompts, each GPU holds a slice of the tokens and their KV cache, and the key and value blocks are passed around a ring (<b>ring attention</b>) so every query still sees every key."
+          ]
+        },
+        "<mark>Split tables where links are fast, layers where they’re slow, experts for MoE and the sequence for huge contexts.</mark> Real deployments mix them: tensor parallel inside a server, pipeline or expert parallel across servers.",
+        {
+          "more": "Why columns first, then rows?",
+          "text": "With the first table split by columns, each GPU ends up with a full slice of the wide middle vector, and the activation between the two tables (such as SiLU) works on each slice separately, so nothing has to be swapped. The second table, split by rows, turns each slice into a partial sum of the full output. Only then do the GPUs talk, once, to add the partial sums. Splitting the other way round would need a swap in the middle too."
+        },
+        {
+          "more": "How big is a pipeline bubble?",
+          "text": "With p pipeline stages and m micro-batches, the idle share is about (p − 1) ÷ (m + p − 1). With 4 stages and 1 micro-batch, GPUs idle 75% of the time; with 16 micro-batches, about 16%."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "split",
+              "cells": [
+                {
+                  "text": "each GPU holds"
+                },
+                {
+                  "text": "talks"
+                },
+                {
+                  "text": "needs"
+                }
+              ]
+            },
+            {
+              "head": "tensor",
+              "cells": [
+                {
+                  "text": "a slice of every table"
+                },
+                {
+                  "text": "2 all-reduces per layer"
+                },
+                {
+                  "text": "NVLink, ~900 GB/s",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "pipeline",
+              "cells": [
+                {
+                  "text": "a block of layers"
+                },
+                {
+                  "text": "1 hand-off per boundary"
+                },
+                {
+                  "text": "a slower network is fine",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "expert",
+              "cells": [
+                {
+                  "text": "some experts"
+                },
+                {
+                  "text": "all-to-all per MoE layer"
+                },
+                {
+                  "text": "fast links, balanced routing"
+                }
+              ]
+            },
+            {
+              "head": "context",
+              "cells": [
+                {
+                  "text": "a slice of the sequence"
+                },
+                {
+                  "text": "KV blocks round a ring"
+                },
+                {
+                  "text": "very long prompts"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/serve-split-light.svg",
+        "darkSrc": "images/serve-split-dark.svg",
+        "alt": "Four ways to split a model over 4 GPUs. Tensor parallel: each weight table cut into 4 column slices, then 4 row slices, with an all-reduce adding the partial sums; two all-reduces per layer over NVLink. Pipeline parallel: layers 1 to 20, 21 to 40, 41 to 60, 61 to 80 on GPUs 1 to 4, with a timeline showing bubbles, idle time, shrinking when the batch is cut into micro-batches. Expert parallel: experts spread across GPUs and tokens routed to them all-to-all. Context parallel: a long sequence cut into 4 slices, with key and value blocks passed around a ring.",
+        "width": 1200,
+        "height": 480,
+        "caption": "Tables, layers, experts or tokens: pick the split your links can afford."
+      }
+    },
+    {
       "title": "Making decode faster",
       "summary": "Three common tricks for the same problem: during decode, the cores mostly wait for memory.",
       "body": [
@@ -627,6 +1047,113 @@
         "width": 1200,
         "height": 520,
         "caption": "One trip of the weights, several tokens checked; attention worked through in on-chip tiles."
+      }
+    },
+    {
+      "title": "Speculative decoding, in depth",
+      "summary": "A cheap guesser proposes several tokens and the big model checks them all in one pass. A careful accept rule keeps the output exactly what the big model alone would write.",
+      "body": [
+        "Decode is limited by reading the weights, not by maths. Checking 5 tokens in one pass reads the weights once, just like generating 1, so it costs about the same. Speculative decoding uses that:",
+        {
+          "ul": [
+            "<b>Guess</b>: a cheap guesser proposes the next few tokens, say 4.",
+            "<b>Check</b>: the big model runs once over all 4 positions and gets its own probabilities at each.",
+            "<b>Accept</b>: guesses are accepted left to right. At the first rejection, that token is replaced by one the big model picks, and the rest are dropped. If all 4 pass, the big model adds a fifth token for free. So each pass yields between 1 and 5 tokens."
+          ]
+        },
+        {
+          "h": "Why the answer is exactly the same"
+        },
+        "If the guesser gave a token probability q and the big model gives it p, the token is accepted with probability min(1, p ÷ q). If it’s rejected, a replacement is sampled from where the big model wanted more than the guesser offered (max(0, p − q), rescaled). The proof (Leviathan et al. 2022; Chen et al. 2023) shows the output follows <b>exactly</b> the big model’s distribution. With greedy decoding it’s simpler: keep a guess only if it’s the big model’s top token.",
+        "<mark>Same answers, fewer passes: the speed-up depends only on how often the guesses are accepted.</mark> Predictable text (code, quoting, boilerplate) accepts most guesses; creative writing accepts fewer. Typical speed-ups are 2–3×.",
+        {
+          "h": "Where the guesses come from"
+        },
+        {
+          "ul": [
+            "<b>A small draft model</b> with the same tokenizer, such as Llama 3 1B guessing for Llama 3 70B.",
+            "<b>Extra heads on the big model</b>: Medusa adds heads that predict tokens 2, 3 and 4 ahead; EAGLE predicts from the big model’s own internal features, which makes its guesses more accurate.",
+            "<b>N-gram or prompt lookup</b>: copy the next tokens from the prompt. Ideal for editing code, where most of the output repeats the input.",
+            "<b>Self-speculation</b>: the big model’s first few layers guess, and the full model checks."
+          ]
+        },
+        "<b>Tree verification</b> checks several guessed branches in one pass, using an attention mask shaped like a tree, and keeps the longest accepted path.",
+        {
+          "more": "When doesn’t it help?",
+          "text": "Guessing and checking spend extra compute. At large batch sizes the GPU is already busy with maths, so the spare capacity that speculation uses is gone and the gain shrinks. It helps most when few users share a GPU and speed per user matters."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "guesser",
+              "cells": [
+                {
+                  "text": "how it guesses"
+                },
+                {
+                  "text": "trade-off"
+                }
+              ]
+            },
+            {
+              "head": "draft model",
+              "cells": [
+                {
+                  "text": "a small model, same tokenizer"
+                },
+                {
+                  "text": "extra model to run and fit"
+                }
+              ]
+            },
+            {
+              "head": "Medusa / EAGLE",
+              "cells": [
+                {
+                  "text": "extra heads on the big model"
+                },
+                {
+                  "text": "needs training the heads",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "n-gram / prompt lookup",
+              "cells": [
+                {
+                  "text": "copy from the prompt"
+                },
+                {
+                  "text": "free, great for code edits",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "self-speculation",
+              "cells": [
+                {
+                  "text": "the big model’s first layers"
+                },
+                {
+                  "text": "no extra model"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/serve-spec-light.svg",
+        "darkSrc": "images/serve-spec-dark.svg",
+        "alt": "Speculative decoding in one pass. A small draft model guesses four tokens: the, cat, sat, down. The big model checks all four positions at once. The first two are accepted, with p over q at least 1; the third is rejected with probability 1 minus p over q, and replaced by the big model’s own pick, on; the fourth guess is dropped. Result: three tokens from one big-model pass instead of one. Below, the accept rule: accept with probability min of 1 and p over q; otherwise sample from max of 0 and p minus q; the output distribution equals the big model’s.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Guess cheaply, check in one pass, keep exactly the big model’s answer."
       }
     },
     {

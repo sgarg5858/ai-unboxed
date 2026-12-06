@@ -458,7 +458,21 @@
           "name": "Throughput vs latency",
           "goto": {
             "chapter": "serving",
-            "slide": 2
+            "slide": 3
+          }
+        },
+        {
+          "name": "Roofline: arithmetic intensity and the ridge point",
+          "goto": {
+            "chapter": "serving",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Goodput under latency targets",
+          "goto": {
+            "chapter": "serving",
+            "slide": 3
           }
         },
         {
@@ -472,7 +486,7 @@
           "name": "Inference serving with vLLM",
           "goto": {
             "chapter": "serving",
-            "slide": 7
+            "slide": 10
           }
         },
         {
@@ -493,14 +507,28 @@
           "name": "Speculative decoding",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 8
+          }
+        },
+        {
+          "name": "Speculative decoding: lossless rejection sampling",
+          "goto": {
+            "chapter": "serving",
+            "slide": 8
+          }
+        },
+        {
+          "name": "Draft models, Medusa, EAGLE and n-gram drafting",
+          "goto": {
+            "chapter": "serving",
+            "slide": 8
           }
         },
         {
           "name": "GPU vs API cost",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 9
           }
         },
         {
@@ -713,7 +741,7 @@
           "name": "P95 latency",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 9
           }
         },
         {
@@ -915,91 +943,112 @@
           "name": "Sizing a deployment",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "Quantization for faster decode",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "Choosing a GPU",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "Tensor parallel inference",
           "goto": {
             "chapter": "serving",
-            "slide": 4
+            "slide": 6
           }
         },
         {
-          "name": "NVLink and InfiniBand",
-          "goto": {
-            "chapter": "serving",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Serving mixture of experts",
-          "goto": {
-            "chapter": "serving",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Racks, power and cooling",
-          "goto": {
-            "chapter": "serving",
-            "slide": 4
-          }
-        },
-        {
-          "name": "FlashAttention",
-          "goto": {
-            "chapter": "serving",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Chunked prefill and disaggregation",
-          "goto": {
-            "chapter": "serving",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Time per output token",
+          "name": "Pipeline parallel inference and bubbles",
           "goto": {
             "chapter": "serving",
             "slide": 6
           }
         },
         {
+          "name": "Expert parallelism and all-to-all routing",
+          "goto": {
+            "chapter": "serving",
+            "slide": 6
+          }
+        },
+        {
+          "name": "Context parallelism and ring attention",
+          "goto": {
+            "chapter": "serving",
+            "slide": 6
+          }
+        },
+        {
+          "name": "NVLink and InfiniBand",
+          "goto": {
+            "chapter": "serving",
+            "slide": 5
+          }
+        },
+        {
+          "name": "Serving mixture of experts",
+          "goto": {
+            "chapter": "serving",
+            "slide": 6
+          }
+        },
+        {
+          "name": "Racks, power and cooling",
+          "goto": {
+            "chapter": "serving",
+            "slide": 5
+          }
+        },
+        {
+          "name": "FlashAttention",
+          "goto": {
+            "chapter": "serving",
+            "slide": 7
+          }
+        },
+        {
+          "name": "Chunked prefill and disaggregation",
+          "goto": {
+            "chapter": "serving",
+            "slide": 7
+          }
+        },
+        {
+          "name": "Time per output token",
+          "goto": {
+            "chapter": "serving",
+            "slide": 9
+          }
+        },
+        {
           "name": "Input vs output token cost",
           "goto": {
             "chapter": "serving",
-            "slide": 8
+            "slide": 11
           }
         },
         {
           "name": "Cold starts and autoscaling",
           "goto": {
             "chapter": "serving",
-            "slide": 7
+            "slide": 10
           }
         },
         {
           "name": "Serving many LoRA adapters",
           "goto": {
             "chapter": "serving",
-            "slide": 7
+            "slide": 10
           }
         },
         {
