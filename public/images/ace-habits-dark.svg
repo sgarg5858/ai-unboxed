@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Prompting habits and what replaced them</title>
+  <desc id="d">Four old prompting habits, each with an arrow to what replaced it. CRITICAL: you MUST becomes a plain sentence, plus a hook for rules that can't bend. Think hard, step by step becomes the effort setting. Prefill becomes structured output matching a JSON schema. Keep going, don't be lazy becomes a test the agent must pass.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Old habit → what does the job now</text>
+  <text x="40" y="78" class="muted" font-size="15">Newer models follow plain instructions closely, so pushing harder now makes them overdo it.</text>
+  <text x="40" y="112" class="negink head" font-size="12">OLD HABIT</text>
+  <text x="510" y="112" class="posink head" font-size="12">NOW</text>
+  <text x="870" y="112" class="muted head" font-size="12">WHY</text>
+
+  <rect class="negsoft" x="40" y="124" width="380" height="58" rx="10"/>
+  <text x="60" y="159" class="ink mono" font-size="15" font-weight="700">CRITICAL: you MUST…</text>
+  <path class="line" d="M428 153 L500 153" marker-end="url(#a)"/>
+  <rect class="possoft" x="510" y="124" width="340" height="58" rx="10"/>
+  <text x="530" y="150" class="ink" font-size="15" font-weight="700">a plain sentence</text>
+  <text x="530" y="170" class="muted" font-size="13" font-weight="600">+ a hook if the rule can't bend</text>
+  <text x="870" y="150" class="muted" font-size="13" font-weight="600">Caps make the model apply the</text>
+  <text x="870" y="170" class="muted" font-size="13" font-weight="600">rule even where it doesn't fit.</text>
+
+  <rect class="negsoft" x="40" y="196" width="380" height="58" rx="10"/>
+  <text x="60" y="231" class="ink mono" font-size="15" font-weight="700">think hard, step by step</text>
+  <path class="line" d="M428 225 L500 225" marker-end="url(#a)"/>
+  <rect class="possoft" x="510" y="196" width="340" height="58" rx="10"/>
+  <text x="530" y="222" class="ink" font-size="15" font-weight="700">the effort setting</text>
+  <text x="530" y="242" class="muted" font-size="13" font-weight="600">low · medium · high</text>
+  <text x="870" y="222" class="muted" font-size="13" font-weight="600">How long it thinks is now a dial,</text>
+  <text x="870" y="242" class="muted" font-size="13" font-weight="600">not a phrase.</text>
+
+  <rect class="negsoft" x="40" y="268" width="380" height="58" rx="10"/>
+  <text x="60" y="303" class="ink mono" font-size="15" font-weight="700">prefill the reply's first words</text>
+  <path class="line" d="M428 297 L500 297" marker-end="url(#a)"/>
+  <rect class="possoft" x="510" y="268" width="340" height="58" rx="10"/>
+  <text x="530" y="294" class="ink" font-size="15" font-weight="700">structured output</text>
+  <text x="530" y="314" class="muted" font-size="13" font-weight="600">the reply must match a JSON schema</text>
+  <text x="870" y="294" class="muted" font-size="13" font-weight="600">Claude 4.6 and later reject</text>
+  <text x="870" y="314" class="muted" font-size="13" font-weight="600">prefill with an error.</text>
+
+  <rect class="negsoft" x="40" y="340" width="380" height="58" rx="10"/>
+  <text x="60" y="375" class="ink mono" font-size="15" font-weight="700">keep going, don't be lazy</text>
+  <path class="line" d="M428 369 L500 369" marker-end="url(#a)"/>
+  <rect class="possoft" x="510" y="340" width="340" height="58" rx="10"/>
+  <text x="530" y="366" class="ink" font-size="15" font-weight="700">a test it must pass</text>
+  <text x="530" y="386" class="muted" font-size="13" font-weight="600">plus the scope you want</text>
+  <text x="870" y="366" class="muted" font-size="13" font-weight="600">Nagging causes extra work; a check</text>
+  <text x="870" y="386" class="muted" font-size="13" font-weight="600">tells it when to stop.</text>
+
+  <text x="40" y="426" class="muted" font-size="12" font-weight="600">Sources: Anthropic's prompting guide and Claude Code's best-practices guide, December 2026.</text>
+</svg>

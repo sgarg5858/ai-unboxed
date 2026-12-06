@@ -172,7 +172,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'advanced-context',
           name: 'Advanced context engineering',
           load: () => json(import('./chapters/28-advanced-context.json')),
-          soon: true,
         },
       ],
     },

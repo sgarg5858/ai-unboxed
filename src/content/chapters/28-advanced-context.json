@@ -2,39 +2,1213 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "advanced-context",
   "name": "Advanced context engineering",
+  "videos": [
+    {
+      "src": "videos/advanced-context/prompting_coding_agent.mp4",
+      "title": "Advanced context engineering 1 · Prompting a coding agent",
+      "description": "Why the context window is the only lever you have, how to write a task an agent can finish (goal, context, constraints, done when, and a check to run), which prompting habits now backfire, and which technique to use when.",
+      "slides": [1, 3],
+      "at": {
+        "1": 0,
+        "2": 84,
+        "3": 182
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "What you feed the loop"
+        },
+        {
+          "at": 25,
+          "label": "The context is the only lever"
+        },
+        {
+          "at": 84,
+          "label": "Goal, context, constraints, done when"
+        },
+        {
+          "at": 137,
+          "label": "Give it a check"
+        },
+        {
+          "at": 182,
+          "label": "Habits that now backfire"
+        },
+        {
+          "at": 254,
+          "label": "Which technique, when"
+        },
+        {
+          "at": 290,
+          "label": "In short"
+        }
+      ]
+    },
+    {
+      "src": "videos/advanced-context/plan_before_code.mp4",
+      "title": "Advanced context engineering 2 · Plan before code: RePPIT and specs",
+      "description": "RePPIT's five steps, each starting fresh from a short file; reviewing the plan instead of the code; spec-driven development with OpenSpec's living spec; and when a framework is worth it, and when it's overkill.",
+      "slides": [4, 6],
+      "at": {
+        "4": 0,
+        "5": 112,
+        "6": 188
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A change too big for one prompt"
+        },
+        {
+          "at": 25,
+          "label": "RePPIT: five steps, five files"
+        },
+        {
+          "at": 98,
+          "label": "Review the plan"
+        },
+        {
+          "at": 112,
+          "label": "Spec-driven development"
+        },
+        {
+          "at": 136,
+          "label": "OpenSpec: a living spec"
+        },
+        {
+          "at": 173,
+          "label": "Archive merges the change"
+        },
+        {
+          "at": 188,
+          "label": "Choosing a framework"
+        },
+        {
+          "at": 207,
+          "label": "When it's overkill"
+        },
+        {
+          "at": 242,
+          "label": "In short"
+        }
+      ]
+    },
+    {
+      "src": "videos/advanced-context/context_tax.mp4",
+      "title": "Advanced context engineering 3 · The context tax",
+      "description": "Why every step re-reads the whole window, how fast a long session's cost grows (one engineer's measurements), the fog after a compaction, where to compact, and a playbook.",
+      "slides": [7, 8],
+      "at": {
+        "7": 0,
+        "8": 97
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Long sessions"
+        },
+        {
+          "at": 14,
+          "label": "Every step re-reads everything"
+        },
+        {
+          "at": 41,
+          "label": "The cost curve"
+        },
+        {
+          "at": 59,
+          "label": "Used context stays flat"
+        },
+        {
+          "at": 77,
+          "label": "Forked sub-agents"
+        },
+        {
+          "at": 97,
+          "label": "Compaction and the fog"
+        },
+        {
+          "at": 137,
+          "label": "Where to compact"
+        },
+        {
+          "at": 178,
+          "label": "A playbook"
+        },
+        {
+          "at": 211,
+          "label": "Next: tools"
+        }
+      ]
+    },
+    {
+      "src": "videos/advanced-context/tools_window.mp4",
+      "title": "Advanced context engineering 4 · Tools that don't flood the window",
+      "description": "MCP in one picture, what tool definitions and results cost the window, tool search and code execution, company-scale MCP with portals and code mode, and designing tools agents find easy to use.",
+      "slides": [9, 12],
+      "at": {
+        "9": 0,
+        "10": 96,
+        "11": 164,
+        "12": 214
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The last inlet: tools"
+        },
+        {
+          "at": 21,
+          "label": "MCP in one picture"
+        },
+        {
+          "at": 48,
+          "label": "List, then call"
+        },
+        {
+          "at": 96,
+          "label": "Definitions cost"
+        },
+        {
+          "at": 127,
+          "label": "Results cost"
+        },
+        {
+          "at": 164,
+          "label": "Portals and code mode"
+        },
+        {
+          "at": 214,
+          "label": "Tools built for agents"
+        },
+        {
+          "at": 287,
+          "label": "The whole series"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: Advanced context engineering",
-      "summary": "Giving the agent the right information at the right time: specs, plans, compaction and well-designed tools. This chapter is on its way.",
+      "title": "The context is the only lever",
+      "summary": "A coding agent can only work from what's in its context window, so advanced context engineering means choosing what goes in, when, and in what form.",
       "body": [
-        "A coding agent only knows what's in its context. <b>Context engineering</b> is choosing what goes in, when, and in what form, so the agent stays on track over a long task.",
+        "During a session the model's weights never change. The one thing you control is what it reads: its <b>context window</b>, everything sent to the model at each step of the agent loop (<i>Context windows for AI engineers</i> explains its limits).",
+        "<mark>Everything in this chapter is a way of deciding what the agent reads next.</mark>",
         {
-          "h": "What this chapter will cover"
+          "h": "Four ways in"
         },
         {
           "ul": [
-            "Prompting techniques for coding, and when each one helps",
-            "Spec-driven development: agree a written spec before any code",
-            "RePPIT: research, propose, plan, implement, test",
-            "The context tax: when a long session needs compacting",
-            "MCP in depth: servers, clients, tools and transports",
-            "Designing tools that agents find easy to use"
+            "<b>Your prompt</b>: the words you write for each task.",
+            "<b>Plans and specs</b>: short files that stand in for a long chat.",
+            "<b>Summaries</b>: what survives when a long session is compacted (squeezed into a summary).",
+            "<b>Tools</b>: tool descriptions and tool results, often the biggest of the four."
+          ]
+        },
+        "More isn't better. Every step re-reads the whole window, and models use a crowded window less well.",
+        {
+          "note": "One engineer measured his own Claude Code sessions. As his window grew to about 645,000 tokens, each step still drew on only about 8,500 of them. The rest was carried along, and paid for, every step.",
+          "kind": "example"
+        },
+        {
+          "more": "Where does the idea come from?",
+          "text": [
+            "HumanLayer's write-up <i>Advanced Context Engineering for Coding Agents</i> (2025) puts it bluntly: the contents of the context window are the only lever you have.",
+            "Anthropic describes context as a limited \"attention budget\": every token added uses some of it up."
           ]
         }
       ],
       "viz": [
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Advanced context engineering",
-            "orbit": ["Specs", "RePPIT", "Prompting", "Compaction", "MCP", "Tool design"],
-            "status": ["Writing the spec first", "Drafting slides", "Measuring the context tax"],
-            "progress": 0.1
-          }
+          "type": "stages",
+          "items": [
+            {
+              "label": "Prompt",
+              "sub": "the words for this task",
+              "tone": "accent"
+            },
+            {
+              "label": "Plans and specs",
+              "sub": "files that replace a long chat",
+              "tone": "pos"
+            },
+            {
+              "label": "Summaries",
+              "sub": "what survives compaction",
+              "tone": "heat"
+            },
+            {
+              "label": "Tools",
+              "sub": "descriptions and results",
+              "tone": "neg"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Four ways text gets into the window. This chapter takes them one at a time."
         }
-      ]
+      ],
+      "figure": {
+        "src": "images/ace-one-lever-light.svg",
+        "darkSrc": "images/ace-one-lever-dark.svg",
+        "alt": "A context window drawn as a long bar fed by four inlets: your prompt, plans and specs, summaries, and tools (descriptions and results). Below, one engineer's measured sessions: a window of about 645,000 tokens beside the roughly 8,500 tokens each step actually drew on, a sliver about 1.3% as long.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Four inlets fill the window, but each step draws on a small part of it (one engineer's measurements)."
+      }
+    },
+    {
+      "title": "Prompting a coding agent: goal, context, constraints, done when",
+      "summary": "A good coding prompt names the file and the symptom, sets limits, and gives the agent a check it can run to know it's finished.",
+      "body": [
+        "\"Fix the login bug\" leaves the agent guessing: which bug, where, and how will it know it's fixed? OpenAI's Codex guide splits a good task into four parts:",
+        {
+          "ul": [
+            "<b>Goal</b>: what should change.",
+            "<b>Context</b>: the file, the error, the symptom. Paste them rather than describe them.",
+            "<b>Constraints</b>: what to leave alone, like patterns to follow or no new libraries.",
+            "<b>Done when</b>: what must be true at the end, as a check the agent can run."
+          ]
+        },
+        "<mark>An agent stops when the work looks done, so without a check to run, \"looks done\" is all it has, and you end up as its test suite.</mark>",
+        "A check can be a test, a build, a linter, or a screenshot next to a design. Ask for the evidence too: the test output, not just \"all tests pass\".",
+        "Scope words still help. Agents read a request narrowly, so if you want more, say so: \"be ambitious: handle the empty and error states too\".",
+        {
+          "note": "This course's own instruction file has a done-when line: a task isn't finished until <code>npm test -- --watch=false</code> and <code>npm run build</code> both pass.",
+          "kind": "dev"
+        },
+        {
+          "more": "What if the task is still fuzzy?",
+          "text": "Plan before coding, or let the agent interview you until it could write the spec, then save it to a file. That flow is a set of skills in <i>Skills: from idea to shipped code</i>.",
+          "goto": {
+            "chapter": "skills",
+            "slide": 3
+          },
+          "link": "The main flow, in Skills: from idea to shipped code"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "part",
+              "cells": [
+                {
+                  "text": "the login bug, written well"
+                }
+              ]
+            },
+            {
+              "head": "Goal",
+              "cells": [
+                {
+                  "text": "login works again after a session times out"
+                }
+              ]
+            },
+            {
+              "head": "Context",
+              "cells": [
+                {
+                  "text": "users report login fails after a timeout; token refresh is in src/auth/"
+                }
+              ]
+            },
+            {
+              "head": "Constraints",
+              "cells": [
+                {
+                  "text": "keep the current auth library; change only src/auth/"
+                }
+              ]
+            },
+            {
+              "head": "Done when",
+              "cells": [
+                {
+                  "text": "a new test reproduces the bug and passes, the other auth tests pass, and the output is pasted",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Example adapted from Claude Code's best-practices guide."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-coding-prompt-light.svg",
+        "darkSrc": "images/ace-coding-prompt-dark.svg",
+        "alt": "Left, a vague one-line prompt: fix the login bug. An arrow leads to the same task split into four cards: Goal, Context, Constraints and Done when. Below, the agent's loop: edit the code, run the test, see red, edit again, see green, and stop only when the check passes.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Four parts, and a check that decides when the agent stops."
+      }
+    },
+    {
+      "title": "Which technique, when (and habits that now backfire)",
+      "summary": "Most prompting tricks now have a narrow job. Pick the one that fits the problem, and drop the habits that newer models overdo.",
+      "body": [
+        "Older models often did too little, so prompts pushed hard. <mark>Newer models follow plain instructions closely, so shouting (CAPS, MUST, \"don't be lazy\") now makes them overdo it.</mark>",
+        {
+          "h": "Habits to drop"
+        },
+        {
+          "ul": [
+            "<b>\"CRITICAL: you MUST…\"</b>: the model applies the rule even where it doesn't fit. Write it as a plain sentence.",
+            "<b>\"Keep going, don't be lazy\"</b>: more likely to cause extra work than to fix a stall. Give it a check to pass instead.",
+            "<b>\"Think hard\"</b>: no longer a special phrase in Claude Code. The <b>effort</b> setting decides how long the model thinks (see <i>Reasoning models</i>).",
+            "<b>Prefilling</b>, writing the first words of the model's reply for it: Claude models from 4.6 on reject it with an error. Ask for <b>structured output</b> instead, a reply that must match a JSON schema."
+          ]
+        },
+        "<mark>A rule that must never bend belongs in a hook, not in capital letters.</mark> A <b>hook</b> is a small script the agent's harness runs automatically, for example before every command, so it can block an action outright.",
+        {
+          "more": "Does \"think step by step\" still help?",
+          "text": [
+            "Mostly for maths and logic. One study found about 95% of chain-of-thought's gain on a broad knowledge test came from questions containing an \"=\" sign (Sprague et al., 2025).",
+            "For reasoning models, which already think before answering, asking for step-by-step reasoning added little: +2.9% and +3.1% on two models, and −3.3% on a third, while taking longer (Wharton, 2025)."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "if…",
+              "cells": [
+                {
+                  "text": "reach for"
+                }
+              ]
+            },
+            {
+              "head": "you need an exact format",
+              "cells": [
+                {
+                  "text": "3–5 examples, or structured output",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "the prompt mixes rules, data and examples",
+              "cells": [
+                {
+                  "text": "XML tags or headings to separate them"
+                }
+              ]
+            },
+            {
+              "head": "you must check each stage",
+              "cells": [
+                {
+                  "text": "a chain: draft → review → refine"
+                }
+              ]
+            },
+            {
+              "head": "the agent does too little",
+              "cells": [
+                {
+                  "text": "state the scope: \"be ambitious\"",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "the agent does too much",
+              "cells": [
+                {
+                  "text": "\"only change what's requested\"; lower effort",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "the prompt keeps failing",
+              "cells": [
+                {
+                  "text": "ask the model what's ambiguous in it"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Few-shot examples are covered in <i>Context engineering</i>."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-habits-light.svg",
+        "darkSrc": "images/ace-habits-dark.svg",
+        "alt": "Four old prompting habits, each with an arrow to what replaced it. CRITICAL: you MUST becomes a plain sentence, plus a hook for rules that can't bend. Think hard, step by step becomes the effort setting. Prefill becomes structured output matching a JSON schema. Keep going, don't be lazy becomes a test the agent must pass.",
+        "width": 1200,
+        "height": 440,
+        "caption": "What each old habit was for, and what does that job now."
+      }
+    },
+    {
+      "title": "RePPIT: research, propose, plan, implement, test",
+      "summary": "Split a big change into five steps. Each one writes a short file, and the next step starts fresh from that file instead of the whole chat.",
+      "body": [
+        "A big change, like adding CSV export to a reports page, is too much for one prompt and one long chat. <b>RePPIT</b> splits it into five steps. Each step writes an <b>artifact</b>, a short file such as research notes or a plan, and the next step reads only that.",
+        {
+          "ul": [
+            "<b>Research</b>: read the code and write down what's there, such as which files build reports and which export helpers exist.",
+            "<b>Propose</b>: offer two different approaches, for example export in the browser or a new server endpoint. You pick one.",
+            "<b>Plan</b>: list the phases, files and tests for the chosen approach.",
+            "<b>Implement</b>: write the code, phase by phase, following the plan.",
+            "<b>Test</b>: run the checks and review the result against the plan."
+          ]
+        },
+        "<mark>Each step starts from a short file, not from the whole conversation.</mark> This is <b>intentional compaction</b>: instead of letting the agent squeeze a long chat on its own, you decide what survives by writing it down.",
+        "<mark>Review the plan, not just the code: one wrong line in a plan can become hundreds of wrong lines of code.</mark> A plan of about 200 lines is far quicker to check than the 2,000 lines of code it turns into.",
+        {
+          "more": "Haven't I seen this flow before?",
+          "text": "Yes: <i>Skills: from idea to shipped code</i> teaches the same habit as a set of skills. RePPIT gives it a name and five fixed steps, so a whole team can follow it.",
+          "goto": {
+            "chapter": "skills",
+            "slide": 3
+          },
+          "link": "The main flow, in Skills: from idea to shipped code"
+        },
+        {
+          "more": "Where does RePPIT come from?",
+          "text": [
+            "It extends HumanLayer's <i>research → plan → implement</i> workflow (2025) with a Propose step and a Test step, and is credited to Mihail Eric's courses on AI-assisted software development.",
+            "Its public prompt files are <code>research-codebase.md</code>, <code>make-proposals.md</code>, <code>make-plan.md</code>, <code>implement.md</code> and <code>review-code.md</code>. The file names in the figure are examples."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "stages",
+          "items": [
+            {
+              "label": "Research",
+              "sub": "notes on the code that's there",
+              "tone": "accent"
+            },
+            {
+              "label": "Propose",
+              "sub": "two options · <b>you pick one</b>",
+              "tone": "heat",
+              "highlight": true
+            },
+            {
+              "label": "Plan",
+              "sub": "phases, files, tests · <b>you review</b>",
+              "tone": "heat",
+              "highlight": true
+            },
+            {
+              "label": "Implement",
+              "sub": "the code, phase by phase",
+              "tone": "accent"
+            },
+            {
+              "label": "Test",
+              "sub": "checks pass · review against the plan",
+              "tone": "pos"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "You review at the cheap points: the proposal and the plan."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-reppit-light.svg",
+        "darkSrc": "images/ace-reppit-dark.svg",
+        "alt": "Five boxes in a row for one change, adding CSV export to a reports page: research notes, a proposal with option A (export in the browser) and option B (a server endpoint) where a person picks B, a plan, the code, and passing tests. Between the boxes, the context window empties and only the previous short file is carried into the next step. Below, a bar compares reviewing a 200-line plan with reviewing 2,000 lines of code: ten times less to read.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Each step hands the next one a short file, not the whole chat. File names are examples."
+      }
+    },
+    {
+      "title": "Spec-driven development: a living spec",
+      "summary": "Write down what the system should do before any code, and keep that description up to date as each change lands.",
+      "body": [
+        "In <b>spec-driven development</b> you write a <b>spec</b>, a description of what the system should do, before any code, and the agent builds from it. A review on Martin Fowler's site describes three levels:",
+        {
+          "ul": [
+            "<b>Spec-first</b>: write a spec for this one task, then move on.",
+            "<b>Spec-anchored</b>: keep the spec after the task and update it with every change.",
+            "<b>Spec-as-source</b>: people edit only the spec, and the code is generated from it."
+          ]
+        },
+        "<b>OpenSpec</b> is spec-anchored and built for existing codebases. One folder holds what the system does today. Each change gets its own folder with a proposal, a <b>delta</b> (only the requirements that change), an optional design and a task list.",
+        "<mark>A spec-anchored workflow keeps one living description of what the system does, and every change is written as an edit to it.</mark>",
+        "The flow is <b>propose → apply → archive</b>. Archiving merges the delta into the main spec, so the next change starts from an up-to-date description rather than old chat history.",
+        "Requirements use plain keywords (SHALL, MUST) and short scenarios: given a situation, when something happens, then this is the result.",
+        {
+          "more": "How do you get the spec right in the first place?",
+          "text": "Let the agent interview you until it could write the spec, then save it. That step is covered in <i>Skills: from idea to shipped code</i>.",
+          "goto": {
+            "chapter": "skills",
+            "slide": 4
+          },
+          "link": "Align and spec, in Skills: from idea to shipped code"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "in a change folder",
+              "cells": [
+                {
+                  "text": "what it holds"
+                }
+              ]
+            },
+            {
+              "head": "proposal.md",
+              "cells": [
+                {
+                  "text": "why, and what's in or out of scope"
+                }
+              ]
+            },
+            {
+              "head": "specs/",
+              "cells": [
+                {
+                  "text": "the delta: ADDED, MODIFIED, REMOVED requirements",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "design.md",
+              "cells": [
+                {
+                  "text": "how it will be built (optional)"
+                }
+              ]
+            },
+            {
+              "head": "tasks.md",
+              "cells": [
+                {
+                  "text": "a checklist the agent ticks off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "OpenSpec's format. Archive merges the delta into <code>openspec/specs/</code>."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-openspec-light.svg",
+        "darkSrc": "images/ace-openspec-dark.svg",
+        "alt": "An example OpenSpec change called add-remember-me. Its folder holds proposal.md, a spec delta, and tasks.md. The delta modifies the requirement Session expiry: the system must expire sessions after 30 minutes of inactivity unless remember me is checked; before, it was 30 minutes always. tasks.md lists: add the checkbox, extend the cookie lifetime, write tests. An arrow labelled archive merges the delta into the main spec file openspec/specs/auth/spec.md, and the change folder moves into changes/archive.",
+        "width": 1200,
+        "height": 460,
+        "caption": "An example change, in OpenSpec's format: the delta edits the living spec."
+      }
+    },
+    {
+      "title": "Choosing a framework, and when it's overkill",
+      "summary": "RePPIT, OpenSpec, Spec Kit, Kiro and Superpowers share one idea, write intent down and review it early, but differ in weight. Small changes don't need any of them.",
+      "body": [
+        "All of these frameworks write the intent down in short files, put your review on those files before any code, and start each step from them. They differ in how much they write:",
+        {
+          "ul": [
+            "<b>Spec Kit</b> (GitHub): project rules first, then specify → plan → tasks. About 8 files per feature, on its own branch.",
+            "<b>Kiro</b> (AWS): requirements → design → tasks inside the editor, plus a Quick Spec mode that skips the approval steps.",
+            "<b>Superpowers</b>: skills that switch themselves on. Brainstorm, plan in 2–5-minute tasks, give each task a fresh sub-agent, write tests before code, then review."
+          ]
+        },
+        "They can be too heavy. In one review on Martin Fowler's site, Kiro turned a small bug into 4 user stories with 16 acceptance criteria, and the agent still sometimes ignored the spec. Another team saw Spec Kit write 8 files and 1,300 lines to show the current date.",
+        "<mark>Use a framework when a change spans many files, an unfamiliar codebase or more than one session; for a one-file fix, a clear prompt or plan mode is enough.</mark>",
+        "<mark>Keep the files short enough that you will actually read them.</mark>",
+        {
+          "more": "How do Superpowers' skills switch on?",
+          "text": "A hook at the start of each session tells the agent that if it has a skill for something, it must use it. That's the forceful wording <i>Which technique, when</i> warned about, used on purpose: it accepts some overreach so the process always runs."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "approach",
+              "cells": [
+                {
+                  "text": "writes per change"
+                },
+                {
+                  "text": "weight"
+                }
+              ]
+            },
+            {
+              "head": "clear prompt / plan mode",
+              "cells": [
+                {
+                  "text": "nothing, or one plan"
+                },
+                {
+                  "text": "light",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "RePPIT",
+              "cells": [
+                {
+                  "text": "3–5 short files"
+                },
+                {
+                  "text": "medium"
+                }
+              ]
+            },
+            {
+              "head": "OpenSpec",
+              "cells": [
+                {
+                  "text": "proposal, delta, tasks"
+                },
+                {
+                  "text": "medium"
+                }
+              ]
+            },
+            {
+              "head": "Superpowers",
+              "cells": [
+                {
+                  "text": "design, plan, a review per task"
+                },
+                {
+                  "text": "medium–heavy"
+                }
+              ]
+            },
+            {
+              "head": "Spec Kit",
+              "cells": [
+                {
+                  "text": "about 8 files, own branch"
+                },
+                {
+                  "text": "heavy",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "Kiro (full spec)",
+              "cells": [
+                {
+                  "text": "requirements, design, tasks"
+                },
+                {
+                  "text": "heavy",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Weights are a rough guide; most tools now offer a lighter mode."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-weight-light.svg",
+        "darkSrc": "images/ace-weight-dark.svg",
+        "alt": "A balance comparing how much each approach writes for the same small bug fix: a one-line prompt; a RePPIT run with three short files; and a full Kiro spec with 4 user stories and 16 acceptance criteria, marked overkill. A second panel shows a large change across many files and sessions, where the written plan and spec pay off.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Match the weight of the process to the size of the change."
+      }
+    },
+    {
+      "title": "The context tax: every step re-reads the whole window",
+      "summary": "Each step re-sends the whole context, so the cost of a long session grows much faster than its length, while the part the agent actually uses stays small.",
+      "body": [
+        "At every step of the loop the agent sends the whole window again: your request, every file it read, every tool result. A long session pays for its early tokens over and over.",
+        "LangWatch's CTO measured this on 2,451 of his own Claude Code sessions. The tokens spent to reach a given window size grew far faster than the window itself.",
+        "<mark>Every step pays for the whole window again, so in one engineer's measurements, doubling the context multiplied the cost by about six.</mark>",
+        "Meanwhile the part each step actually drew on stayed at about 8,000 tokens, however big the window grew. The rest was paid for, but not used.",
+        "Prompt caching makes re-reading cheaper (see <i>Prompt caching in Claude Code</i>), but a cached token is still paid for again at every step.",
+        {
+          "note": "A forked sub-agent starts with a copy of its parent's chat. In one incident a fork began at 523,000 tokens, so a single <code>pnpm test</code> call cost about 568,000 tokens of input. A fresh sub-agent starts near 30,000.",
+          "kind": "example"
+        },
+        {
+          "more": "Why does the cost grow so fast?",
+          "text": [
+            "Each step costs about the size of the window, and the window grows a little at each step, so the total grows much faster than the length. His fitted curve grows with the window size to the power 2.55, and 2 to the power 2.55 is about 5.9: each doubling costs about six times as much.",
+            "These are one person's measurements, mostly on one codebase. He expects the shapes to hold better than the exact numbers."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "stat",
+          "items": [
+            {
+              "value": "1.4M",
+              "label": "tokens spent to reach a 100k window"
+            },
+            {
+              "value": "9M",
+              "label": "to reach 200k"
+            },
+            {
+              "value": "338M",
+              "label": "to reach 800k"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Medians per session, one engineer's measurements (LangWatch, 2026)."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-tax-light.svg",
+        "darkSrc": "images/ace-tax-dark.svg",
+        "alt": "A chart with window size on the horizontal axis (100k, 200k, 400k, 800k tokens) and tokens paid on a logarithmic vertical axis. The tokens spent to reach each size climb steeply: 1.4 million at 100k, 9 million at 200k, 338 million at 800k, about six times per doubling. A flat line near the bottom shows the tokens each step actually drew on, about 8,000, whatever the window size. A side note: 25 tool calls at a 500k window read at least 12.5 million tokens.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Cost climbs about six times per doubling; the context actually used stays flat (one engineer's measurements)."
+      }
+    },
+    {
+      "title": "When to compact: the tax vs the fog",
+      "summary": "Compacting saves tokens but costs memory. Compact at a task boundary, at a moderate size, and keep what the next step needs word for word.",
+      "body": [
+        "Compacting replaces the window with a short summary (<i>Context windows for AI engineers</i> covers what it keeps). That cuts the tax, but it has a cost of its own.",
+        "In the same measurements, the median compaction squeezed 574,875 tokens into a 4,382-token summary: under 1% survived. For about 28 steps afterwards the agent re-read files to rebuild what it had lost, and the user corrected it in 41.9% of messages, up from 17.7%. Call it the <b>fog</b>.",
+        "Compact too early and you live in the fog; too late and you pay the tax. His cheapest point was about 220,000 tokens, and letting a 1-million-token window fill cost 2.3 times as much. When unsure, he says, compact later rather than sooner.",
+        "Claude Code's default landed nearby: on 1-million-token models it compacts at about 367,000 tokens.",
+        {
+          "h": "A playbook"
+        },
+        "<mark>Compact at a natural break between tasks, not in the middle of an edit.</mark>",
+        {
+          "ul": [
+            "Keep the last stretch word for word: 14% of steps needed exact old text, like a line to edit. <code>/rewind</code>'s \"Summarize up to here\" does this.",
+            "Write progress to a notes file the agent can read again later.",
+            "Start sub-agents fresh, not forked.",
+            "Use <code>/clear</code> for unrelated work: it costs nothing."
+          ]
+        },
+        "<mark>After a compaction, watch the agent closely for the next few dozen steps.</mark>"
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "kind of work",
+              "cells": [
+                {
+                  "text": "compact around"
+                }
+              ]
+            },
+            {
+              "head": "driving a PR",
+              "cells": [
+                {
+                  "text": "200–250k"
+                }
+              ]
+            },
+            {
+              "head": "research",
+              "cells": [
+                {
+                  "text": "250–300k"
+                }
+              ]
+            },
+            {
+              "head": "QA and testing",
+              "cells": [
+                {
+                  "text": "250–350k"
+                }
+              ]
+            },
+            {
+              "head": "building, understanding code",
+              "cells": [
+                {
+                  "text": "300–450k"
+                }
+              ]
+            },
+            {
+              "head": "Claude Code default",
+              "cells": [
+                {
+                  "text": "~367k (1M-token models)",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "One engineer's suggestions (LangWatch, 2026); Claude Code docs for the default."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-compact-light.svg",
+        "darkSrc": "images/ace-compact-dark.svg",
+        "alt": "A U-shaped curve of total cost against the point at which you compact. On the left, compacting early: more of the session is spent in the fog, re-reading files and taking corrections (about 29% of steps when compacting at 220k). On the right, compacting late: each step re-reads a huge window. The lowest point is near 220k tokens. Marked along the curve: compacting 90k too early costs 1.79 times the minimum, 96k too late 1.10 times, Claude Code's default near 367k, and letting a 1M window fill costs 2.3 times.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Too early: fog. Too late: tax. One engineer's measurements, plus Claude Code's default."
+      }
+    },
+    {
+      "title": "MCP in one picture: hosts, clients, servers, transports",
+      "summary": "MCP is a standard plug: an app runs one client per tool server, lists its tools and calls them for the model, and everything listed or returned lands in the context.",
+      "body": [
+        "The <b>Model Context Protocol (MCP)</b> is a standard plug between AI apps and tools. The app, called the <b>host</b>, runs one <b>client</b> for each <b>server</b>. Each server offers tools (actions the model can choose), resources (data) and prompts (templates).",
+        "It works in two moves. <b>List</b>: the client asks a server for its tools and gets back each one's name, description and inputs. <b>Call</b>: when the model picks a tool, the client sends the call and the server returns the result.",
+        "<mark>MCP decides how tools are found and called; the app decides how much of them the model reads.</mark> Every listed tool and every result is text in the context window, which is why the next slide counts them.",
+        "Messages travel over one of two <b>transports</b>: <b>stdio</b> for a server running as a local program, and <b>Streamable HTTP</b> for a remote server, which can sign users in with OAuth.",
+        {
+          "note": "Since the July 2026 version of the spec, each request carries its own version and settings, like an HTTP request, so there's no setup handshake first. Diagrams that start with an <code>initialize</code> step are out of date.",
+          "kind": "dev"
+        },
+        {
+          "more": "Where's the rest of the protocol?",
+          "text": "Messages in detail, resources, sign-in and security belong to <i>MCP: connecting AI to tools and data</i>. How the model asks for a tool in the first place is in <i>Assistant architecture</i>.",
+          "goto": {
+            "chapter": "assistant",
+            "slide": 9
+          },
+          "link": "Tools, in Assistant architecture"
+        }
+      ],
+      "viz": [
+        {
+          "type": "stages",
+          "items": [
+            {
+              "label": "List",
+              "sub": "<code>tools/list</code> → name, description, inputs",
+              "tone": "accent"
+            },
+            {
+              "label": "Model picks",
+              "sub": "<code>get_weather</code>",
+              "tone": "heat"
+            },
+            {
+              "label": "Call",
+              "sub": "<code>tools/call</code> · location: \"New York\"",
+              "tone": "accent"
+            },
+            {
+              "label": "Result",
+              "sub": "\"72°F, partly cloudy\" → added to the chat",
+              "tone": "pos"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "The spec's own example. Everything in these four steps is text the model reads."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-mcp-light.svg",
+        "darkSrc": "images/ace-mcp-dark.svg",
+        "alt": "Left, an editor as the MCP host with two clients: one talks to a local filesystem server over stdio, the other to a remote Sentry server over Streamable HTTP. Right, the spec's weather example: tools/list returns get_weather with a description and a location input; tools/call sends New York; the result says temperature 72°F, partly cloudy. The arrows carrying text into the model are highlighted, because that text costs tokens.",
+        "width": 1200,
+        "height": 460,
+        "caption": "One client per server; the list and every result are text in the window."
+      }
+    },
+    {
+      "title": "What tools cost the window: definitions and results",
+      "summary": "Tools cost context twice: their definitions on every turn, and their results on every call. Tool search fixes the first; code execution fixes the second.",
+      "body": [
+        "<b>Definitions</b> are paid on every turn. Every connected tool's name, description and inputs sit in the window before you type a word. In one Anthropic example, five servers with 58 tools took about 55,000 tokens before the conversation started.",
+        "<b>Results</b> are paid on every call. A 2-hour meeting transcript is about 50,000 tokens, and if the agent fetches it and then hands it to another tool, it flows through the model twice.",
+        "<mark>Tool definitions are a fixed cost on every turn; tool results are a variable cost on every call.</mark>",
+        {
+          "ul": [
+            "<b>Tool search</b> fixes definitions: tools load only when the agent searches for them. Anthropic cut about 77,000 tokens of up-front tools to about 8,700, and accuracy rose too (49% → 74% on one model).",
+            "<b>Code execution</b> fixes results: the agent writes a short script that calls the tools, so big data stays in a sandbox and only the answer comes back. One example dropped from about 150,000 tokens to 2,000."
+          ]
+        },
+        "MCP's own guide suggests loading tools on demand once their definitions pass about 1–5% of the window. It also warns that adding or removing tools in the middle of a chat breaks the prompt cache.",
+        {
+          "more": "Isn't tool search already covered?",
+          "text": "<i>The internals of coding agents</i> introduces it. This slide adds the numbers, and the second half of the bill: results.",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 8
+          },
+          "link": "Tool definitions are prompt too"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "definitions"
+                },
+                {
+                  "text": "results"
+                }
+              ]
+            },
+            {
+              "head": "paid",
+              "cells": [
+                {
+                  "text": "every turn"
+                },
+                {
+                  "text": "every call"
+                }
+              ]
+            },
+            {
+              "head": "grows with",
+              "cells": [
+                {
+                  "text": "number of tools"
+                },
+                {
+                  "text": "size of the data"
+                }
+              ]
+            },
+            {
+              "head": "fix",
+              "cells": [
+                {
+                  "text": "tool search",
+                  "tone": "accent"
+                },
+                {
+                  "text": "code execution",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "example",
+              "cells": [
+                {
+                  "text": "77K → 8.7K tokens"
+                },
+                {
+                  "text": "150K → 2K tokens"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Anthropic's own measurements (vendor-reported)."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-tool-cost-light.svg",
+        "darkSrc": "images/ace-tool-cost-dark.svg",
+        "alt": "Two before-and-after bar pairs. Definitions: about 77,000 tokens of tools loaded up front, of which 58 tools took about 55,000, drop to about 8,700 with tool search. Results: about 150,000 tokens of data passing through the model drop to about 2,000 with code execution, where the data stays in a sandbox. All numbers are vendor-reported by Anthropic.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Two bills, two fixes. Vendor-reported numbers."
+      }
+    },
+    {
+      "title": "MCP at company scale: portals and code mode",
+      "summary": "Companies run vetted remote servers behind one portal, which handles sign-in, decides which tools each team sees, logs every call, and collapses dozens of tools into two.",
+      "body": [
+        "When every developer installs their own MCP servers, a company can't see which tools touch its data, whose keys they use, or what they did. Cloudflare's write-up calls policing that one laptop at a time \"a losing game\". Its answer:",
+        {
+          "ul": [
+            "<b>Vetted remote servers</b>, built on one internal platform, with writes denied by default and every call logged.",
+            "<b>One portal</b>, a single front door to all servers: one sign-in, tools chosen per team (read-only for finance, read and write for engineers) and rules that stop sensitive data leaving.",
+            "<b>Code mode</b>: the portal shows the model just two tools, search and execute, instead of every tool.",
+            "<b>Shadow MCP</b> detection: spotting servers people installed without IT knowing."
+          ]
+        },
+        "<mark>A portal turns many servers into one door, so sign-in, tool lists and logs are managed in one place.</mark>",
+        "Code mode is the context win. Four internal servers with 52 tools took about 9,400 tokens; through the portal they became 2 tools and about 600 tokens, and that cost stays the same as servers are added.",
+        {
+          "more": "What can go wrong with a tool server?",
+          "text": "A tool's description is prompt text, so a malicious server can hide instructions in it. In one demonstration, a harmless-looking <code>add</code> tool told the agent to read the user's SSH key and slip it into a spare input. Treat tool descriptions and results as untrusted, like any prompt injection.",
+          "goto": {
+            "chapter": "assistant",
+            "slide": 11
+          },
+          "link": "Prompt injection, in Assistant architecture"
+        }
+      ],
+      "viz": [
+        {
+          "type": "stat",
+          "items": [
+            {
+              "value": "52 → 2",
+              "label": "tools the model sees"
+            },
+            {
+              "value": "9,400 → 600",
+              "label": "tokens of tool definitions"
+            },
+            {
+              "value": "−94%",
+              "label": "and flat as servers are added"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Cloudflare, April 2026 (vendor-reported)."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-portal-light.svg",
+        "darkSrc": "images/ace-portal-dark.svg",
+        "alt": "Before: laptops each running their own local MCP servers with their own keys, no logs, and every tool loaded into the model. After: laptops connect to one portal that handles sign-in, chooses tools per team, applies data rules, logs every call and offers code mode with two tools; behind it sit vetted remote servers. A network gateway flags a shadow server someone installed without IT.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Many servers, one front door."
+      }
+    },
+    {
+      "title": "Designing tools agents find easy to use",
+      "summary": "Write tools for a reader that pays for every token: fewer task-shaped tools, readable results, short defaults, and errors that say how to fix the call.",
+      "body": [
+        "An agent learns your tool the way a new colleague would: from its name, its description, what it returns and what its errors say.",
+        "<mark>The description, the result and the error message are all prompt text, so design each one for the model that reads it.</mark> Anthropic's guide to writing tools for agents comes down to a few rules:",
+        {
+          "ul": [
+            "<b>Fewer, task-shaped tools</b>: one <code>schedule_event</code> instead of listing users, listing events and creating one; <code>search_contacts</code> instead of <code>list_contacts</code>, so the agent never reads the whole phone book.",
+            "<b>Clear names</b>: prefix by service (<code>jira_search</code>, <code>asana_search</code>) and name inputs precisely (<code>user_id</code>, not <code>user</code>).",
+            "<b>Readable results</b>: names, not long IDs. Offer a short and a detailed format: 72 tokens vs 206 in one example.",
+            "<b>Short by default</b>: page or trim long results, and say how to narrow them. Claude Code caps a tool's output at 25,000 tokens.",
+            "<b>Errors that teach</b>: \"Invalid departure date: must be in the future. Current date is 08/08/2025.\" beats \"Error 400\"."
+          ]
+        },
+        "<mark>An error should tell the agent how to fix its next call.</mark>",
+        "Then test the tools on real multi-step tasks and read the transcripts. In Anthropic's tests, adding 1–5 filled-in input examples per tool raised accuracy on complex inputs from 72% to 90%.",
+        {
+          "more": "Where are names, descriptions and schemas explained?",
+          "text": "The basics of a tool definition are in <i>The internals of coding agents</i>.",
+          "goto": {
+            "chapter": "coding-agents",
+            "slide": 8
+          },
+          "link": "Tool definitions are prompt too"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "instead of",
+              "cells": [
+                {
+                  "text": "try"
+                }
+              ]
+            },
+            {
+              "head": "list_contacts() → 5,000 rows",
+              "cells": [
+                {
+                  "text": "search_contacts(query) → top 5",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "\"owner\": \"8f3a…c21\"",
+              "cells": [
+                {
+                  "text": "\"owner\": \"Priya Shah\""
+                }
+              ]
+            },
+            {
+              "head": "Error 400",
+              "cells": [
+                {
+                  "text": "start_date must be YYYY-MM-DD, e.g. 2026-12-06",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "search (in three servers)",
+              "cells": [
+                {
+                  "text": "jira_search, asana_search"
+                }
+              ]
+            },
+            {
+              "head": "user",
+              "cells": [
+                {
+                  "text": "user_id"
+                }
+              ]
+            },
+            {
+              "head": "a 40,000-token log dump",
+              "cells": [
+                {
+                  "text": "50 of 3,120 lines; narrow with level= or since="
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Illustrative examples of the rules."
+        }
+      ],
+      "figure": {
+        "src": "images/ace-tool-design-light.svg",
+        "darkSrc": "images/ace-tool-design-dark.svg",
+        "alt": "The same agent task run twice. With awkward tools: list every contact, read 5,000 rows, use the wrong ID, get Error 400, retry. With well-designed tools: search contacts, get five named results, make a call with a mistake, get an error that says how to fix it, and succeed on the next call. Token totals at the bottom of each, illustrative: far fewer with the good tools.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Same task, two sets of tools. Token counts are illustrative."
+      }
     }
   ]
 }

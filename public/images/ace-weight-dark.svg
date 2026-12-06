@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Match the process to the change</title>
+  <desc id="d">A balance comparing how much each approach writes for the same small bug fix: a one-line prompt; a RePPIT run with three short files; and a full Kiro spec with 4 user stories and 16 acceptance criteria, marked overkill. A second panel shows a large change across many files and sessions, where the written plan and spec pay off.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Match the weight of the process to the change</text>
+  <text x="40" y="78" class="muted" font-size="15">What each approach writes before any code.</text>
+
+  <rect class="sunk" x="40" y="100" width="640" height="300" rx="14"/>
+  <text x="60" y="128" class="ink" font-size="16" font-weight="700">A small bug fix: one file, one session</text>
+  <rect class="possoft" x="60" y="148" width="600" height="56" rx="10"/>
+  <text x="80" y="172" class="posink" font-size="15" font-weight="700">Clear prompt + a test to pass</text>
+  <rect class="pos" x="420" y="164" width="24" height="24" rx="4"/>
+  <text x="456" y="182" class="posink" font-size="13" font-weight="700">1 prompt · just right</text>
+  <text x="80" y="194" class="muted" font-size="12" font-weight="600">goal, context, constraints, done when</text>
+  <rect class="card" x="60" y="216" width="600" height="56" rx="10"/>
+  <text x="80" y="249" class="ink" font-size="15" font-weight="700">RePPIT</text>
+  <rect class="acc" x="380" y="232" width="24" height="24" rx="4"/><rect class="acc" x="408" y="232" width="24" height="24" rx="4"/><rect class="acc" x="436" y="232" width="24" height="24" rx="4"/>
+  <text x="472" y="250" class="muted" font-size="13" font-weight="700">3 files · more than needed</text>
+  <rect class="negsoft" x="60" y="284" width="600" height="100" rx="10"/>
+  <text x="80" y="310" class="negink" font-size="15" font-weight="700">Full spec (Kiro, in one review)</text>
+  <text x="80" y="332" class="muted" font-size="12" font-weight="600">4 user stories · 16 acceptance criteria</text>
+  <text x="80" y="370" class="negink" font-size="13" font-weight="700">"a sledgehammer to crack a nut"</text>
+  <g class="neg">
+    <rect x="420" y="300" width="14" height="14" rx="3"/><rect x="438" y="300" width="14" height="14" rx="3"/><rect x="456" y="300" width="14" height="14" rx="3"/><rect x="474" y="300" width="14" height="14" rx="3"/>
+    <rect x="420" y="320" width="14" height="14" rx="3"/><rect x="438" y="320" width="14" height="14" rx="3"/><rect x="456" y="320" width="14" height="14" rx="3"/><rect x="474" y="320" width="14" height="14" rx="3"/>
+    <rect x="420" y="340" width="14" height="14" rx="3"/><rect x="438" y="340" width="14" height="14" rx="3"/><rect x="456" y="340" width="14" height="14" rx="3"/><rect x="474" y="340" width="14" height="14" rx="3"/>
+    <rect x="420" y="360" width="14" height="14" rx="3"/><rect x="438" y="360" width="14" height="14" rx="3"/><rect x="456" y="360" width="14" height="14" rx="3"/><rect x="474" y="360" width="14" height="14" rx="3"/>
+  </g>
+  <text x="500" y="344" class="negink" font-size="13" font-weight="700">overkill</text>
+
+  <rect class="sunk" x="710" y="100" width="450" height="300" rx="14"/>
+  <text x="730" y="128" class="ink" font-size="16" font-weight="700">A big change: many files, many sessions</text>
+  <text x="730" y="160" class="muted" font-size="13" font-weight="600">e.g. CSV export across API, UI and tests</text>
+  <rect class="possoft" x="730" y="180" width="410" height="120" rx="10"/>
+  <text x="750" y="208" class="posink" font-size="15" font-weight="700">A plan or spec pays off</text>
+  <text x="750" y="234" class="ink" font-size="13" font-weight="600">· review ~200 lines before ~2,000 of code</text>
+  <text x="750" y="256" class="ink" font-size="13" font-weight="600">· each session starts from a short file</text>
+  <text x="750" y="278" class="ink" font-size="13" font-weight="600">· the next change starts from an up-to-date spec</text>
+  <text x="730" y="336" class="muted" font-size="13" font-weight="600">Rule of thumb: many files, an unfamiliar</text>
+  <text x="730" y="356" class="muted" font-size="13" font-weight="600">codebase or more than one session →</text>
+  <text x="730" y="376" class="muted" font-size="13" font-weight="600">use a framework. Otherwise, don't.</text>
+  <text x="40" y="426" class="muted" font-size="12" font-weight="600">The Kiro example is from Birgitta Böckeler's review on martinfowler.com (October 2025).</text>
+</svg>

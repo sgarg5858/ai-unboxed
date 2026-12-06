@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">RePPIT for one change</title>
+  <desc id="d">Five boxes in a row for one change, adding CSV export to a reports page: research notes, a proposal with option A (export in the browser) and option B (a server endpoint) where a person picks B, a plan, the code, and passing tests. Between the boxes, the context window empties and only the previous short file is carried into the next step. Below, a bar compares reviewing a 200-line plan with reviewing 2,000 lines of code: ten times less to read.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="460" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">One change, five fresh starts</text>
+  <text x="40" y="78" class="muted" font-size="15">Example: add CSV export to the reports page. Each step reads only the file before it.</text>
+
+  <rect class="hit" x="40" y="104" width="196" height="150" rx="12"/>
+  <text x="58" y="130" class="accink head" font-size="12">1 · RESEARCH</text>
+  <text x="58" y="158" class="ink" font-size="13" font-weight="600">Reports are built in</text>
+  <text x="58" y="177" class="ink mono" font-size="12">reports/build.ts</text>
+  <text x="58" y="200" class="ink" font-size="13" font-weight="600">An export helper exists</text>
+  <text x="58" y="219" class="ink mono" font-size="12">lib/download.ts</text>
+  <text x="58" y="244" class="muted mono" font-size="11">→ research.md</text>
+
+  <rect class="heat" x="276" y="104" width="196" height="150" rx="12"/>
+  <text x="294" y="130" class="heatink head" font-size="12">2 · PROPOSE</text>
+  <rect class="card" x="292" y="142" width="164" height="34" rx="8"/>
+  <text x="304" y="164" class="muted" font-size="13" font-weight="600">A · export in browser</text>
+  <rect class="possoft" x="292" y="184" width="164" height="34" rx="8"/>
+  <text x="304" y="206" class="posink" font-size="13" font-weight="700">B · server endpoint ✓</text>
+  <text x="294" y="244" class="heatink" font-size="12" font-weight="700">you pick one</text>
+
+  <rect class="heat" x="512" y="104" width="196" height="150" rx="12"/>
+  <text x="530" y="130" class="heatink head" font-size="12">3 · PLAN</text>
+  <text x="530" y="158" class="ink" font-size="13" font-weight="600">Phase 1: endpoint + test</text>
+  <text x="530" y="180" class="ink" font-size="13" font-weight="600">Phase 2: button + test</text>
+  <text x="530" y="202" class="ink" font-size="13" font-weight="600">Files: 4 · ~200 lines</text>
+  <text x="530" y="244" class="heatink" font-size="12" font-weight="700">you review it</text>
+
+  <rect class="card" x="748" y="104" width="196" height="150" rx="12"/>
+  <text x="766" y="130" class="accink head" font-size="12">4 · IMPLEMENT</text>
+  <text x="766" y="158" class="posink mono" font-size="12">+ GET /reports/:id.csv</text>
+  <text x="766" y="178" class="posink mono" font-size="12">+ ExportButton</text>
+  <text x="766" y="198" class="negink mono" font-size="12">− old TODO</text>
+  <text x="766" y="244" class="muted" font-size="12" font-weight="600">phase by phase</text>
+
+  <rect class="possoft" x="984" y="104" width="176" height="150" rx="12"/>
+  <text x="1002" y="130" class="posink head" font-size="12">5 · TEST</text>
+  <text x="1002" y="160" class="posink mono" font-size="13" font-weight="700">✓ 2 new tests</text>
+  <text x="1002" y="182" class="posink mono" font-size="13" font-weight="700">✓ 48 existing</text>
+  <text x="1002" y="244" class="muted" font-size="12" font-weight="600">check against plan</text>
+
+  <path class="line" d="M238 179 L272 179" marker-end="url(#a)"/>
+  <path class="line" d="M474 179 L508 179" marker-end="url(#a)"/>
+  <path class="line" d="M710 179 L744 179" marker-end="url(#a)"/>
+  <path class="line" d="M946 179 L980 179" marker-end="url(#a)"/>
+
+  <text x="40" y="290" class="muted" font-size="12" font-weight="700">CONTEXT AT THE START OF EACH STEP</text>
+  <rect class="sunk" x="40" y="300" width="196" height="26" rx="6"/><rect class="acc" x="40" y="300" width="24" height="26" rx="6"/>
+  <rect class="sunk" x="276" y="300" width="196" height="26" rx="6"/><rect class="acc" x="276" y="300" width="30" height="26" rx="6"/>
+  <rect class="sunk" x="512" y="300" width="196" height="26" rx="6"/><rect class="heatfill" x="512" y="300" width="30" height="26" rx="6"/>
+  <rect class="sunk" x="748" y="300" width="196" height="26" rx="6"/><rect class="heatfill" x="748" y="300" width="36" height="26" rx="6"/>
+  <rect class="sunk" x="984" y="300" width="176" height="26" rx="6"/><rect class="pos" x="984" y="300" width="40" height="26" rx="6"/>
+  <text x="40" y="346" class="muted" font-size="12" font-weight="600">Short and fresh each time: only the previous file, not the whole chat.</text>
+
+  <line class="line" x1="40" y1="366" x2="1160" y2="366"/>
+  <text x="40" y="392" class="ink" font-size="14" font-weight="700">Where to look hardest</text>
+  <rect class="heat" x="230" y="378" width="90" height="22" rx="5"/>
+  <text x="332" y="395" class="heatink" font-size="13" font-weight="700">review the plan · ~200 lines</text>
+  <rect class="sunk" x="230" y="410" width="900" height="22" rx="5"/>
+  <text x="240" y="426" class="muted" font-size="13" font-weight="700">or review the code it becomes · ~2,000 lines (10× more to read)</text>
+  <text x="40" y="452" class="muted" font-size="11" font-weight="600">File names, paths and counts are illustrative.</text>
+</svg>

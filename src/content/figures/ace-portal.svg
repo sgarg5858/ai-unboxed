@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">MCP at company scale</title>
+  <desc id="d">Before: laptops each running their own local MCP servers with their own keys, no logs, and every tool loaded into the model. After: laptops connect to one portal that handles sign-in, chooses tools per team, applies data rules, logs every call and offers code mode with two tools; behind it sit vetted remote servers. A network gateway flags a shadow server someone installed without IT.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Many servers, one front door</text>
+  <text x="40" y="78" class="muted" font-size="15">The pattern in Cloudflare's enterprise MCP write-up (April 2026).</text>
+
+  <rect class="negsoft" x="40" y="100" width="380" height="300" rx="14"/>
+  <text x="60" y="128" class="negink head" font-size="12">BEFORE</text>
+  <rect class="card" x="60" y="144" width="150" height="40" rx="8"/><text x="135" y="169" text-anchor="middle" class="ink" font-size="13" font-weight="700">laptop</text>
+  <rect class="card" x="60" y="200" width="150" height="40" rx="8"/><text x="135" y="225" text-anchor="middle" class="ink" font-size="13" font-weight="700">laptop</text>
+  <rect class="card" x="60" y="256" width="150" height="40" rx="8"/><text x="135" y="281" text-anchor="middle" class="ink" font-size="13" font-weight="700">laptop</text>
+  <path class="line" d="M212 164 L268 150"/><path class="line" d="M212 164 L268 190"/><path class="line" d="M212 220 L268 230"/><path class="line" d="M212 276 L268 270"/><path class="line" d="M212 276 L268 310"/>
+  <g class="muted mono" font-size="11" font-weight="700">
+    <rect class="sunk" x="270" y="138" width="130" height="24" rx="6"/><text x="280" y="155">github (own key)</text>
+    <rect class="sunk" x="270" y="178" width="130" height="24" rx="6"/><text x="280" y="195">random-db-mcp</text>
+    <rect class="sunk" x="270" y="218" width="130" height="24" rx="6"/><text x="280" y="235">jira (own key)</text>
+    <rect class="sunk" x="270" y="258" width="130" height="24" rx="6"/><text x="280" y="275">drive (own key)</text>
+    <rect class="sunk" x="270" y="298" width="130" height="24" rx="6"/><text x="280" y="315">unknown-mcp</text>
+  </g>
+  <text x="60" y="350" class="negink" font-size="13" font-weight="700">no logs · keys everywhere</text>
+  <text x="60" y="372" class="negink" font-size="13" font-weight="700">every tool in the model's context</text>
+
+  <rect class="possoft" x="450" y="100" width="710" height="300" rx="14"/>
+  <text x="470" y="128" class="posink head" font-size="12">AFTER</text>
+  <rect class="card" x="470" y="160" width="120" height="40" rx="8"/><text x="530" y="185" text-anchor="middle" class="ink" font-size="13" font-weight="700">laptop</text>
+  <rect class="card" x="470" y="216" width="120" height="40" rx="8"/><text x="530" y="241" text-anchor="middle" class="ink" font-size="13" font-weight="700">laptop</text>
+  <rect class="card" x="470" y="272" width="120" height="40" rx="8"/><text x="530" y="297" text-anchor="middle" class="ink" font-size="13" font-weight="700">laptop</text>
+  <path class="line" d="M592 180 L640 220" marker-end="url(#a)"/><path class="line" d="M592 236 L640 236" marker-end="url(#a)"/><path class="line" d="M592 292 L640 252" marker-end="url(#a)"/>
+  <rect class="hit" x="644" y="148" width="250" height="176" rx="12"/>
+  <text x="769" y="174" text-anchor="middle" class="accink" font-size="16" font-weight="700">one portal</text>
+  <text x="664" y="200" class="ink" font-size="13" font-weight="600">· one sign-in (SSO)</text>
+  <text x="664" y="222" class="ink" font-size="13" font-weight="600">· tools chosen per team</text>
+  <text x="664" y="244" class="ink" font-size="13" font-weight="600">· data rules, every call logged</text>
+  <text x="664" y="270" class="accink" font-size="13" font-weight="700">· code mode: 2 tools</text>
+  <text x="664" y="292" class="muted" font-size="12" font-weight="600">search + execute</text>
+  <text x="664" y="312" class="muted" font-size="12" font-weight="600">52 tools → 2 · 9,400 → 600 tokens</text>
+  <path class="line" d="M896 236 L944 236" marker-end="url(#a)"/>
+  <rect class="card" x="948" y="150" width="192" height="40" rx="8"/><text x="1044" y="175" text-anchor="middle" class="ink" font-size="13" font-weight="700">vetted server</text>
+  <rect class="card" x="948" y="216" width="192" height="40" rx="8"/><text x="1044" y="241" text-anchor="middle" class="ink" font-size="13" font-weight="700">vetted server</text>
+  <rect class="card" x="948" y="282" width="192" height="40" rx="8"/><text x="1044" y="307" text-anchor="middle" class="ink" font-size="13" font-weight="700">vetted server</text>
+  <rect class="negsoft" x="470" y="340" width="420" height="44" rx="8"/>
+  <text x="486" y="367" class="negink" font-size="13" font-weight="700">⚑ gateway flags a shadow server: random-db-mcp</text>
+  <text x="40" y="426" class="muted" font-size="12" font-weight="600">Token numbers are Cloudflare's (vendor-reported). Server names are illustrative.</text>
+</svg>

@@ -566,10 +566,18 @@
           "name": "Long-term memory"
         },
         {
-          "name": "MCP servers"
+          "name": "MCP servers",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 9
+          }
         },
         {
-          "name": "MCP clients"
+          "name": "MCP clients",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 9
+          }
         },
         {
           "name": "Agent skills",
@@ -597,7 +605,11 @@
           "name": "Human in the loop"
         },
         {
-          "name": "Context engineering"
+          "name": "Context engineering",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 1
+          }
         },
         {
           "name": "Context compaction",
@@ -1061,6 +1073,48 @@
           }
         },
         {
+          "name": "Prompting coding agents (goal, context, constraints, done when)",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 2
+          }
+        },
+        {
+          "name": "Prompting habits that backfire",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Spec-driven frameworks compared (Spec Kit, Kiro, Superpowers)",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 6
+          }
+        },
+        {
+          "name": "The context tax: when to compact",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 7
+          }
+        },
+        {
+          "name": "Tool search and code mode",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 10
+          }
+        },
+        {
+          "name": "Designing tools for agents",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 12
+          }
+        },
+        {
           "name": "Sub-agents",
           "goto": {
             "chapter": "coding-agents",
@@ -1068,13 +1122,25 @@
           }
         },
         {
-          "name": "Spec-driven development"
+          "name": "Spec-driven development",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 5
+          }
         },
         {
-          "name": "RePPIT workflow"
+          "name": "RePPIT workflow",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 4
+          }
         },
         {
-          "name": "MCP transports"
+          "name": "MCP transports",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 9
+          }
         },
         {
           "name": "Web skills"
@@ -1169,7 +1235,11 @@
           "name": "Coding agent benchmarks"
         },
         {
-          "name": "MCP portals"
+          "name": "MCP portals",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 11
+          }
         },
         {
           "name": "LLM gateways"
