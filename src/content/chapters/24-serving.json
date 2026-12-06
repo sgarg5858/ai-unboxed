@@ -232,43 +232,63 @@
           "label": "Why split?"
         },
         {
-          "at": 17,
-          "label": "Tensor parallel: columns"
+          "at": 20,
+          "label": "Way 1: split by layers"
         },
         {
           "at": 36,
-          "label": "Rows and the all-reduce"
+          "label": "Follow one token"
         },
         {
-          "at": 52,
-          "label": "Two all-reduces per layer"
+          "at": 56,
+          "label": "A slow link is fine"
         },
         {
-          "at": 77,
-          "label": "Pipeline parallel"
+          "at": 68,
+          "label": "Bubbles"
         },
         {
-          "at": 96,
-          "label": "Bubbles and micro-batches"
+          "at": 82,
+          "label": "The assembly line"
         },
         {
-          "at": 119,
-          "label": "Expert parallel: all-to-all"
+          "at": 97,
+          "label": "Way 2: split every layer"
         },
         {
-          "at": 139,
-          "label": "Load imbalance"
+          "at": 114,
+          "label": "One table, four column slices"
         },
         {
-          "at": 153,
-          "label": "Context parallel: ring attention"
+          "at": 133,
+          "label": "Only a partial answer"
         },
         {
-          "at": 174,
-          "label": "Which split?"
+          "at": 149,
+          "label": "Four friends: the all-reduce"
         },
         {
-          "at": 192,
+          "at": 166,
+          "label": "160 all-reduces per token"
+        },
+        {
+          "at": 186,
+          "label": "The reward: faster tokens"
+        },
+        {
+          "at": 198,
+          "label": "The rule"
+        },
+        {
+          "at": 217,
+          "label": "Splitting the experts"
+        },
+        {
+          "at": 234,
+          "label": "Ring attention for long prompts"
+        },
+        {
+          "at": 251,
           "label": "Recap"
         }
       ]
@@ -914,25 +934,45 @@
     },
     {
       "title": "Splitting a model across GPUs",
-      "summary": "Every way of splitting a model trades memory for communication. How fast the GPUs can talk decides which split you can afford.",
+      "summary": "A model too big for one GPU has to be cut up, and every cut makes the GPUs talk to each other. Where you cut depends on how fast they can talk.",
       "body": [
-        "Llama 3 70B needs about 140 GB in bf16, more than one 80 GB GPU. There are four ways to split a model, and they differ in what each GPU holds and how often the GPUs must talk:",
+        "Llama 3 70B needs about 140 GB; one H100 holds 80 GB. So the model is cut into pieces and spread over several GPUs. There are two main ways to cut it.",
+        {
+          "h": "Way 1 · split by layers (pipeline parallel)"
+        },
         {
           "ul": [
-            "<b>Tensor parallel: split every table.</b> In each pair of tables, the first is split by columns (each GPU computes some of the outputs) and the second by rows (each GPU computes a partial sum). One <b>all-reduce</b> then adds the partial sums so every GPU has the full result. That’s two all-reduces per layer, one after attention and one after the MLP, for every step: it needs NVLink, about 900 GB/s per GPU. On 4 GPUs, Llama 3 70B takes 35 GB each.",
-            "<b>Pipeline parallel: split by layers.</b> GPU 1 runs layers 1–40, GPU 2 layers 41–80, and they pass one small activation per token at the boundary, so a slower network between servers is fine. The catch is <b>bubbles</b>: while GPU 2 works, GPU 1 waits, unless the batch is cut into <b>micro-batches</b> that flow through like an assembly line.",
-            "<b>Expert parallel: split the experts</b> of a mixture-of-experts model. Each GPU holds some experts; every MoE layer sends each token to the GPUs holding its chosen experts and back, an <b>all-to-all</b> exchange. One overloaded expert slows the whole step, so balancing the router matters.",
-            "<b>Context parallel: split the sequence.</b> For very long prompts, each GPU holds a slice of the tokens and their KV cache, and the key and value blocks are passed around a ring (<b>ring attention</b>) so every query still sees every key."
+            "The model is a stack of 80 layers. GPU 1 gets layers 1–40, GPU 2 gets 41–80: about 70 GB each.",
+            "A token runs through GPU 1’s layers, then GPU 1 hands it to GPU 2. Only the token’s vector is handed over: 8,192 numbers, about 16 KB. So a slow link is fine, even between servers.",
+            "The catch: while GPU 2 works, GPU 1 has nothing to do. Those idle gaps are <b>bubbles</b>. The fix is an <b>assembly line</b>: GPU 1 starts the next batch as soon as it passes one on, so both stay busy."
           ]
         },
-        "<mark>Split tables where links are fast, layers where they’re slow, experts for MoE and the sequence for huge contexts.</mark> Real deployments mix them: tensor parallel inside a server, pipeline or expert parallel across servers.",
         {
-          "more": "Why columns first, then rows?",
-          "text": "With the first table split by columns, each GPU ends up with a full slice of the wide middle vector, and the activation between the two tables (such as SiLU) works on each slice separately, so nothing has to be swapped. The second table, split by rows, turns each slice into a partial sum of the full output. Only then do the GPUs talk, once, to add the partial sums. Splitting the other way round would need a swap in the middle too."
+          "h": "Way 2 · split every layer (tensor parallel)"
         },
         {
-          "more": "How big is a pipeline bubble?",
-          "text": "With p pipeline stages and m micro-batches, the idle share is about (p − 1) ÷ (m + p − 1). With 4 stages and 1 micro-batch, GPUs idle 75% of the time; with 16 micro-batches, about 16%."
+          "ul": [
+            "Every layer is cut into pieces, and each of 4 GPUs holds a quarter of every layer (35 GB each).",
+            "Take the MLP’s first table, 8,192 → 28,672 numbers, cut into 4 slices of columns. Every GPU gets the whole token and works out its own 7,168 numbers. No talking needed.",
+            "The next table turns 28,672 numbers back into 8,192, but every output needs all 28,672 inputs, and each GPU has only its quarter. So each GPU gets only a <b>partial answer</b>."
+          ]
+        },
+        {
+          "note": "Like four friends each adding up a quarter of the receipts: to get the real total, they add their four subtotals together. The GPUs do the same, swapping partial answers and adding them up. That’s an <b>all-reduce</b>.",
+          "kind": "analogy"
+        },
+        "It happens twice per layer, after attention and after the MLP: 160 times per token for 80 layers. So tensor parallelism needs a very fast link, NVLink inside one server (about 900 GB/s). The reward: all 4 GPUs work on every token at once, each reading only a quarter of the weights, so each token comes out faster.",
+        "<mark>Cut every layer where GPUs talk fast (inside a server), and cut by layers where they talk slowly (between servers). Big deployments use both.</mark>",
+        {
+          "more": "Two special cases: experts and very long prompts",
+          "text": [
+            "<b>Expert parallel</b>: a mixture-of-experts model can give whole experts to different GPUs. Each token travels to the GPU holding its chosen experts and back (an <b>all-to-all</b> exchange). If one expert gets too popular, its GPU becomes a traffic jam, so routers are trained to share the work.",
+            "<b>Context parallel</b>: for a million-token prompt, each GPU keeps a slice of the text and its KV cache, and keys and values are passed around a ring (<b>ring attention</b>) so every token can still see every other."
+          ]
+        },
+        {
+          "more": "How big are the bubbles?",
+          "text": "With p pipeline stages and m batches in flight, the idle share is about (p − 1) ÷ (m + p − 1). With 4 stages and 1 batch, GPUs idle 75% of the time; with 16 batches in flight, about 16%."
         }
       ],
       "viz": [
@@ -940,7 +980,7 @@
           "type": "table",
           "rows": [
             {
-              "head": "split",
+              "head": "cut",
               "cells": [
                 {
                   "text": "each GPU holds"
@@ -954,13 +994,28 @@
               ]
             },
             {
-              "head": "tensor",
+              "head": "by layers (pipeline)",
               "cells": [
                 {
-                  "text": "a slice of every table"
+                  "text": "a block of layers"
                 },
                 {
-                  "text": "2 all-reduces per layer"
+                  "text": "one 16 KB hand-off per token"
+                },
+                {
+                  "text": "a slow link is fine",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "every layer (tensor)",
+              "cells": [
+                {
+                  "text": "a quarter of every layer"
+                },
+                {
+                  "text": "160 all-reduces per token"
                 },
                 {
                   "text": "NVLink, ~900 GB/s",
@@ -969,42 +1024,27 @@
               ]
             },
             {
-              "head": "pipeline",
-              "cells": [
-                {
-                  "text": "a block of layers"
-                },
-                {
-                  "text": "1 hand-off per boundary"
-                },
-                {
-                  "text": "a slower network is fine",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "expert",
+              "head": "experts",
               "cells": [
                 {
                   "text": "some experts"
                 },
                 {
-                  "text": "all-to-all per MoE layer"
+                  "text": "tokens to their experts and back"
                 },
                 {
-                  "text": "fast links, balanced routing"
+                  "text": "balanced routing"
                 }
               ]
             },
             {
-              "head": "context",
+              "head": "tokens (context)",
               "cells": [
                 {
-                  "text": "a slice of the sequence"
+                  "text": "a slice of the text"
                 },
                 {
-                  "text": "KV blocks round a ring"
+                  "text": "K, V around a ring"
                 },
                 {
                   "text": "very long prompts"
@@ -1012,15 +1052,19 @@
               ]
             }
           ]
+        },
+        {
+          "type": "caption",
+          "html": "Llama 3 70B: 80 layers, 8,192 numbers per token."
         }
       ],
       "figure": {
         "src": "images/serve-split-light.svg",
         "darkSrc": "images/serve-split-dark.svg",
-        "alt": "Four ways to split a model over 4 GPUs. Tensor parallel: each weight table cut into 4 column slices, then 4 row slices, with an all-reduce adding the partial sums; two all-reduces per layer over NVLink. Pipeline parallel: layers 1 to 20, 21 to 40, 41 to 60, 61 to 80 on GPUs 1 to 4, with a timeline showing bubbles, idle time, shrinking when the batch is cut into micro-batches. Expert parallel: experts spread across GPUs and tokens routed to them all-to-all. Context parallel: a long sequence cut into 4 slices, with key and value blocks passed around a ring.",
+        "alt": "Four ways to split a model over GPUs. Pipeline parallel: layers 1 to 20, 21 to 40, 41 to 60 and 61 to 80 on GPUs 1 to 4, with batches flowing through like an assembly line. Tensor parallel: each weight table cut into 4 column slices, then 4 row slices giving partial sums, added up by an all-reduce, like four friends adding their subtotals; 160 all-reduces per token over NVLink. Expert parallel: experts spread across GPUs and tokens routed to them all-to-all. Context parallel: a long sequence cut into 4 slices, with key and value blocks passed around a ring.",
         "width": 1200,
         "height": 480,
-        "caption": "Tables, layers, experts or tokens: pick the split your links can afford."
+        "caption": "Cut by layers where links are slow, every layer where they’re fast."
       }
     },
     {
