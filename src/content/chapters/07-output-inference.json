@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/chapter.schema.json",
   "id": "output",
-  "name": "Output & inference",
+  "name": "Choosing the next token",
   "videos": [
     {
       "src": "videos/output/temperature_context_window.mp4",

@@ -390,7 +390,7 @@
             "chapter": "output",
             "slide": 1
           },
-          "link": "Output & inference"
+          "link": "Choosing the next token"
         },
         {
           "more": "What happens next?",

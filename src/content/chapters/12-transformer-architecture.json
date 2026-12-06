@@ -1315,7 +1315,7 @@
               "type": "stages",
               "items": [
                 {
-                  "label": "Read more: Softmax and temperature, in Output & inference →",
+                  "label": "Read more: Softmax and temperature, in Choosing the next token →",
                   "goto": {
                     "chapter": "output",
                     "slide": 2

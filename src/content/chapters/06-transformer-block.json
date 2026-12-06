@@ -385,7 +385,7 @@
         },
         "Each parameter is stored as a fixed-size number: 2 bytes in bf16 (the usual format), 1 byte at 8 bits, or half a byte in 4-bit <b>quantised</b> formats. <mark>A 7B model needs about 14 GB in bf16 but only about 3.5 GB at 4 bits.</mark> That's how quantisation lets big models run on a laptop.",
         {
-          "note": "That's only the weights. Running the model also needs memory for the KV cache (see <i>Output & inference</i>), and training needs several times more for the extra numbers it keeps track of.",
+          "note": "That's only the weights. Running the model also needs memory for the KV cache (see <i>Choosing the next token</i>), and training needs several times more for the extra numbers it keeps track of.",
           "kind": "warn"
         }
       ],

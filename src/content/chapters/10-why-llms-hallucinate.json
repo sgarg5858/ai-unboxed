@@ -264,7 +264,7 @@
         },
         {
           "ul": [
-            "<b>Random picking</b>: with a high temperature or loose top-p, unlikely tokens get picked more often, and one odd token can send a sentence somewhere untrue (see <i>Output & inference</i>).",
+            "<b>Random picking</b>: with a high temperature or loose top-p, unlikely tokens get picked more often, and one odd token can send a sentence somewhere untrue (see <i>Choosing the next token</i>).",
             "<b>Long prompts</b>: details buried in the middle of a very long prompt are remembered less reliably, so the model fills the gaps with believable guesses.",
             "<b>Out-of-date knowledge</b>: the model doesn't know what has changed since its training cutoff, but it still answers as if it's up to date."
           ]

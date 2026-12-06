@@ -96,17 +96,17 @@ export const SECTIONS: readonly SectionContent[] = [
       chapters: [
         {
           id: 'output',
-          name: 'Output & inference',
+          name: 'Choosing the next token',
           load: () => json(import('./chapters/07-output-inference.json')),
         },
         {
           id: 'map',
-          name: 'How an LLM runs',
+          name: 'How an LLM runs on one GPU',
           load: () => json(import('./chapters/02-big-picture.json')),
         },
         {
           id: 'serving',
-          name: 'Serving LLMs in production',
+          name: 'Inference engineering: serving many users',
           load: () => json(import('./chapters/24-serving.json')),
         },
         {

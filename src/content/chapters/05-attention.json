@@ -887,7 +887,7 @@
         {
           "h": "Writing each new token: grows with n"
         },
-        "The answer is written one token at a time. The model doesn't redo the whole grid: it keeps every earlier token's name tag and backpack in the <b>KV cache</b> (see <i>Output & inference</i>), so only the new token asks its question, once against each of the n tokens before it.",
+        "The answer is written one token at a time. The model doesn't redo the whole grid: it keeps every earlier token's name tag and backpack in the <b>KV cache</b> (see <i>Choosing the next token</i>), so only the new token asks its question, once against each of the n tokens before it.",
         "So each new token costs a bit more than the last. It also has to read the whole KV cache from GPU memory every step, and that grows with n too. <mark>At 100,000 tokens, each new token does about 100 times the attention work it did at 1,000.</mark>",
         {
           "more": "Is attention always the slow part?",

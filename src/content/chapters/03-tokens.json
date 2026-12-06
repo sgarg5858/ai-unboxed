@@ -797,7 +797,7 @@
         },
         "<mark>When a chat gets too long, something has to give: the app drops or summarises the oldest messages, or the request is rejected. Anything dropped is simply gone, because the model has no memory of its own: it is <b>stateless</b>, and only knows what is in the current request.</mark>",
         {
-          "note": "This is where tokenization hits you in practice. Text that needs more tokens, like some languages or messy formatting, fills the window faster and costs more. How the model uses the window, and why long contexts are slow, comes in <i>Output & inference</i>.",
+          "note": "This is where tokenization hits you in practice. Text that needs more tokens, like some languages or messy formatting, fills the window faster and costs more. How the model uses the window, and why long contexts are slow, comes in <i>Choosing the next token</i>.",
           "kind": "dev"
         }
       ],
@@ -846,7 +846,7 @@
           "text": "Because the GPU reads the whole input at once, but writes output one token at a time.",
           "goto": {
             "chapter": "serving",
-            "slide": 7
+            "slide": 8
           },
           "link": "Why output tokens cost more"
         }

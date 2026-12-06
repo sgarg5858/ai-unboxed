@@ -153,7 +153,7 @@
       "title": "A coding agent is a model in a loop",
       "summary": "The model only writes text. A loop around it runs the tools the model asks for and feeds back the results, until the model replies without asking for one.",
       "body": [
-        "A coding agent such as Claude Code or Codex has two parts. The <b>model</b> is the LLM that decides what to do next (how it works is in <i>How an LLM runs</i>). The <b>harness</b> is the program around it: it builds each request, runs tools and shows you the result.",
+        "A coding agent such as Claude Code or Codex has two parts. The <b>model</b> is the LLM that decides what to do next (how it works is in <i>How an LLM runs on one GPU</i>). The <b>harness</b> is the program around it: it builds each request, runs tools and shows you the result.",
         "Every task runs as a loop:",
         {
           "ul": [

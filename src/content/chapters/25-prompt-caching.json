@@ -81,7 +81,7 @@
             "<b>Conversation</b> (your messages, Claude's replies, tool results): grows every turn."
           ]
         },
-        "So a normal turn only adds to the conversation, and everything before it stays cached. How the provider stores and finds the cache is covered in <i>Output & inference</i>."
+        "So a normal turn only adds to the conversation, and everything before it stays cached. How the provider stores and finds the cache is covered in <i>Choosing the next token</i>."
       ],
       "figure": {
         "src": "images/prompt-cache-turns-light.svg",

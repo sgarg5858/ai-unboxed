@@ -256,7 +256,7 @@
         },
         "Click any box for a short explanation and a link to its slide. After this, the <i>LLM architecture</i> section opens up the LLM box itself, from tokens and attention to how models are trained.",
         {
-          "note": "Not sure what a <i>token</i> or a <i>forward pass</i> is? The glossary in <i>How an LLM runs</i> has one-line definitions, and each term is explained fully the first time it matters.",
+          "note": "Not sure what a <i>token</i> or a <i>forward pass</i> is? The glossary in <i>How an LLM runs on one GPU</i> has one-line definitions, and each term is explained fully the first time it matters.",
           "kind": "dev"
         }
       ],
@@ -671,7 +671,7 @@
         {
           "h": "Why the order matters"
         },
-        "Providers can skip re-doing work (using the KV cache, explained in <i>Output & inference</i>) for any opening part that matches a recent request exactly. <mark>So the parts that rarely change go first, and the parts that change every turn go last.</mark> Turn the layers on and off on the right to see how much can be reused.",
+        "Providers can skip re-doing work (using the KV cache, explained in <i>Choosing the next token</i>) for any opening part that matches a recent request exactly. <mark>So the parts that rarely change go first, and the parts that change every turn go last.</mark> Turn the layers on and off on the right to see how much can be reused.",
         {
           "note": "It's like rendering a web page from templates: fixed layout first, then shared pieces, then the data for this request. The order is chosen to make caching work, just like serving static files separately from dynamic content.",
           "kind": "dev"

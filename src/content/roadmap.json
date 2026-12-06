@@ -457,8 +457,8 @@
         {
           "name": "Throughput vs latency",
           "goto": {
-            "chapter": "map",
-            "slide": 5
+            "chapter": "serving",
+            "slide": 2
           }
         },
         {
@@ -472,14 +472,14 @@
           "name": "Inference serving with vLLM",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 7
           }
         },
         {
           "name": "Continuous batching",
           "goto": {
-            "chapter": "map",
-            "slide": 5
+            "chapter": "serving",
+            "slide": 2
           }
         },
         {
@@ -493,14 +493,14 @@
           "name": "Speculative decoding",
           "goto": {
             "chapter": "serving",
-            "slide": 4
+            "slide": 5
           }
         },
         {
           "name": "GPU vs API cost",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 6
           }
         },
         {
@@ -713,7 +713,7 @@
           "name": "P95 latency",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 6
           }
         },
         {
@@ -880,21 +880,21 @@
           "name": "CPU vs GPU vs TPU: which chip for which job",
           "goto": {
             "chapter": "map",
-            "slide": 7
+            "slide": 6
           }
         },
         {
           "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 5
           }
         },
         {
           "name": "CUDA and kernels",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 5
           }
         },
         {
@@ -915,91 +915,91 @@
           "name": "Sizing a deployment",
           "goto": {
             "chapter": "serving",
-            "slide": 2
+            "slide": 3
           }
         },
         {
           "name": "Quantization for faster decode",
           "goto": {
             "chapter": "serving",
-            "slide": 2
+            "slide": 3
           }
         },
         {
           "name": "Choosing a GPU",
           "goto": {
             "chapter": "serving",
-            "slide": 2
+            "slide": 3
           }
         },
         {
           "name": "Tensor parallel inference",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "NVLink and InfiniBand",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "Serving mixture of experts",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "Racks, power and cooling",
           "goto": {
             "chapter": "serving",
-            "slide": 3
+            "slide": 4
           }
         },
         {
           "name": "FlashAttention",
           "goto": {
             "chapter": "serving",
-            "slide": 4
+            "slide": 5
           }
         },
         {
           "name": "Chunked prefill and disaggregation",
           "goto": {
             "chapter": "serving",
-            "slide": 4
+            "slide": 5
           }
         },
         {
           "name": "Time per output token",
           "goto": {
             "chapter": "serving",
-            "slide": 5
+            "slide": 6
           }
         },
         {
           "name": "Input vs output token cost",
           "goto": {
             "chapter": "serving",
-            "slide": 7
+            "slide": 8
           }
         },
         {
           "name": "Cold starts and autoscaling",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 7
           }
         },
         {
           "name": "Serving many LoRA adapters",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 7
           }
         },
         {

@@ -70,7 +70,7 @@
       "summary": "Running models in production: speed, cost, reliability and serving many users at once.",
       "body": [
         "A model on its own is not a product. This area covers the engineering around it: which model handles each request, what happens when one fails, how answers stream back quickly, and how to keep the bill under control.",
-        "The serving side is covered in <i>How an LLM runs</i> and <i>Serving LLMs in production</i> (time to first token, batching, speculative decoding, inference engines, GPU vs API cost), and token budgets and context management in <i>Context windows for AI engineers</i>. Still to come is the product side: routing between models, fallbacks, semantic caching, streaming, rate limits and multi-tenant design."
+        "The serving side is covered in <i>How an LLM runs on one GPU</i> and <i>Inference engineering: serving many users</i> (time to first token, batching, speculative decoding, inference engines, GPU vs API cost), and token budgets and context management in <i>Context windows for AI engineers</i>. Still to come is the product side: routing between models, fallbacks, semantic caching, streaming, rate limits and multi-tenant design."
       ],
       "viz": [
         {
@@ -104,7 +104,7 @@
       "summary": "How to measure whether an AI system gives good answers, and catch it when it gets worse.",
       "body": [
         "You can't improve what you can't measure. Evals are tests for AI systems: a set of questions, a way to score the answers, and monitoring once real users arrive.",
-        "The RAG testing slide covers test sets, faithfulness, answer relevance and LLM judges, and <i>Serving LLMs in production</i> covers P95 latency. Most of this area is coming in the Evals section."
+        "The RAG testing slide covers test sets, faithfulness, answer relevance and LLM judges, and <i>Inference engineering: serving many users</i> covers P95 latency. Most of this area is coming in the Evals section."
       ],
       "viz": [
         {
@@ -138,7 +138,7 @@
       "summary": "The hardware LLMs run on, and the engineering that makes serving them fast, reliable and affordable.",
       "body": [
         "This area covers what an AI engineer needs to know about GPUs and inference servers: where the weights and caches live, why decode is memory-bound, and how real deployments are sized, split, sped up, measured and paid for.",
-        "It's spread over <i>How an LLM runs</i>, <i>Serving LLMs in production</i> and the GPU slides in <i>Training</i>. Tap a topic to jump to its slide."
+        "It's spread over <i>How an LLM runs on one GPU</i>, <i>Inference engineering: serving many users</i> and the GPU slides in <i>Training</i>. Tap a topic to jump to its slide."
       ],
       "viz": [
         {

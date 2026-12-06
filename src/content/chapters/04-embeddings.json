@@ -450,7 +450,7 @@
         },
         "<mark>More dimensions can capture more complex patterns, but they also need more storage and more computation.</mark>",
         {
-          "note": "The width also sets the size of the KV cache, the memory a model keeps for every token in the conversation (see <i>Output &amp; inference</i>). Wider and deeper models need more memory per user, which is a big part of what they cost to serve.",
+          "note": "The width also sets the size of the KV cache, the memory a model keeps for every token in the conversation (see <i>Choosing the next token</i>). Wider and deeper models need more memory per user, which is a big part of what they cost to serve.",
           "kind": "dev"
         }
       ],
