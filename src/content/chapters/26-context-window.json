@@ -232,14 +232,14 @@
       "title": "When the window fills: auto-compact",
       "summary": "What Claude Code keeps, reloads and forgets when it compacts a long conversation, and what that does to the prompt cache.",
       "body": [
-        "Every message resends the whole conversation, so a long session slowly fills the window. As it nears the limit, Claude Code <b>compacts</b>: it asks the model to summarise the conversation so far, then carries on from that summary.",
+        "Every message resends the whole conversation, so a long session slowly fills the window. Before it fills, Claude Code <b>compacts</b>: it asks the model to summarise the conversation so far, then carries on from that summary. On models with a 1-million-token window it does this at about 367,000 tokens by default, to keep long sessions cheaper, rather than waiting for the window to fill.",
         {
           "h": "What's kept"
         },
         {
           "ul": [
             "<b>The summary</b>: what you asked for, what's been done, key code, and what comes next.",
-            "<b>Reloaded from disk</b>: the system prompt still applies, and your project CLAUDE.md, memory, skill descriptions and plan are put back.",
+            "<b>Reloaded from disk</b>: the system prompt still applies, and your project CLAUDE.md, memory and plan are put back. Skills you've used come back too (the first 5,000 tokens of each). Rules tied to particular folders, and CLAUDE.md files in subfolders, return only when the agent works there again.",
             "<b>Up to five recent files</b> are read again, so the work can carry on."
           ]
         },
@@ -262,7 +262,16 @@
           "link": "Cache lifetimes in Prompt caching"
         },
         {
-          "note": "In Claude Code, <code>/compact focus on …</code> compacts now and steers the summary, <code>/clear</code> starts fresh for unrelated work, <code>/context</code> shows what's filling the window, and <code>/autocompact</code> sets when it kicks in. In the Claude API, server-side compaction summarises once the input passes a threshold (150,000 tokens by default) and returns a compaction block that you send back with later requests.",
+          "more": "When is the best time to compact?",
+          "text": "Too early and the agent forgets too much; too late and every step re-reads a huge window. <i>Advanced context engineering</i> covers the trade-off with one engineer's measurements.",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 8
+          },
+          "link": "When to compact, in Advanced context engineering"
+        },
+        {
+          "note": "In Claude Code, <code>/compact focus on …</code> compacts now and steers the summary, <code>/clear</code> starts fresh for unrelated work, <code>/context</code> shows what's filling the window, and <code>/autocompact</code> sets when it kicks in (<code>/autocompact 1M</code> waits until the whole window is full). In the Claude API, server-side compaction summarises once the input passes a threshold (150,000 tokens by default) and returns a compaction block that you send back with later requests.",
           "kind": "dev"
         }
       ],

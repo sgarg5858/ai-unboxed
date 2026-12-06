@@ -846,7 +846,7 @@
           "text": "Because the GPU reads the whole input at once, but writes output one token at a time.",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 7
           },
           "link": "Why output tokens cost more"
         }

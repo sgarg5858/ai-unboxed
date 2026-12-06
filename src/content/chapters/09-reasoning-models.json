@@ -344,7 +344,7 @@
         {
           "ul": [
             "<b>OpenAI:</b> a reasoning <code>effort</code> setting, from <code>none</code> or <code>minimal</code> up to <code>high</code> and beyond, depending on the model.",
-            "<b>Anthropic:</b> <b>adaptive thinking</b> with an <code>effort</code> level from <code>low</code> to <code>max</code>. The model decides per request whether to think, and how much. Older models used a fixed <code>budget_tokens</code> limit.",
+            "<b>Anthropic:</b> <b>adaptive thinking</b> with an <code>effort</code> level from <code>low</code> to <code>max</code>. The model decides per request whether to think, and how much. Older models used a fixed <code>budget_tokens</code> limit; from Claude 4.7 on it returns an error, and the newest models always think adaptively.",
             "<b>Google Gemini:</b> a <code>thinking_level</code> from <code>minimal</code> to <code>high</code> (older models used a token budget)."
           ]
         },
