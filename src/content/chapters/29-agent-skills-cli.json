@@ -2,38 +2,990 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "agent-skills-cli",
   "name": "Agent skills and the CLI",
-  "slides": [
+  "videos": [
     {
-      "title": "Coming soon: Agent skills and the CLI",
-      "summary": "Skills package a workflow as instructions and scripts the agent loads only when it needs them. This chapter is on its way.",
-      "body": [
-        "A <b>skill</b> is a folder with a SKILL.md file of instructions, and often scripts, that teaches the agent a workflow. Only its short description sits in the context until it's used.",
+      "src": "videos/agent-skills-cli/inside_a_skill.mp4",
+      "title": "Agent skills and the CLI 1 · Inside a skill",
+      "description": "What's in a skill folder, how the agent picks a skill and what that costs, scripts and degrees of freedom, verification skills, composing skills (pstack and Matt Pocock's), and growing skills from your own sessions.",
+      "slides": [1, 6],
+      "at": {
+        "1": 0,
+        "2": 72,
+        "3": 120,
+        "4": 157,
+        "5": 193,
+        "6": 243
+      },
+      "marks": [
         {
-          "h": "What this chapter will cover"
+          "at": 0,
+          "label": "Opening a skill"
         },
         {
+          "at": 19,
+          "label": "One folder, one required file"
+        },
+        {
+          "at": 72,
+          "label": "How the agent picks a skill"
+        },
+        {
+          "at": 120,
+          "label": "Scripts"
+        },
+        {
+          "at": 157,
+          "label": "Verification skills"
+        },
+        {
+          "at": 193,
+          "label": "Composing skills"
+        },
+        {
+          "at": 243,
+          "label": "Growing skills from your sessions"
+        },
+        {
+          "at": 280,
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "src": "videos/agent-skills-cli/beyond_the_repo.mp4",
+      "title": "Agent skills and the CLI 2 · Beyond the repo",
+      "description": "Web skills and the snapshot-act-snapshot loop, why text beats screenshots, browse.sh site skills, and when to use a skill, MCP or a command-line tool.",
+      "slides": [7, 9],
+      "at": {
+        "7": 0,
+        "8": 88,
+        "9": 134
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Leaving the repository"
+        },
+        {
+          "at": 18,
+          "label": "Snapshot, act, snapshot again"
+        },
+        {
+          "at": 57,
+          "label": "Text, not screenshots"
+        },
+        {
+          "at": 88,
+          "label": "Site skills"
+        },
+        {
+          "at": 134,
+          "label": "Skill, MCP or CLI"
+        },
+        {
+          "at": 186,
+          "label": "Choose by fit"
+        },
+        {
+          "at": 210,
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "src": "videos/agent-skills-cli/working_from_terminal.mp4",
+      "title": "Agent skills and the CLI 3 · Working from the terminal",
+      "description": "Handing the agent evidence, one bug fixed in four terminal frames, six everyday keys, and running the agent headless in scripts and CI.",
+      "slides": [10, 11],
+      "at": {
+        "10": 0,
+        "11": 87
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Where the agent runs"
+        },
+        {
+          "at": 19,
+          "label": "The terminal is the toolbox"
+        },
+        {
+          "at": 40,
+          "label": "One bug, four frames"
+        },
+        {
+          "at": 64,
+          "label": "Six keys"
+        },
+        {
+          "at": 87,
+          "label": "Headless"
+        },
+        {
+          "at": 129,
+          "label": "Five questions"
+        },
+        {
+          "at": 142,
+          "label": "The whole series"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "What's inside a skill: one folder, one required file",
+      "summary": "A skill is a folder with a SKILL.md file (a name, a description and instructions), plus optional scripts, reference files and templates.",
+      "body": [
+        "<i>Skills: from idea to shipped code</i> showed what skills do. This chapter opens one up, then takes the agent beyond your repository and into the terminal.",
+        "A skill is a folder, and only one file in it is required: <b>SKILL.md</b>. It starts with a short header of two fields, then the instructions in plain text:",
+        {
           "ul": [
-            "What a skill is: SKILL.md plus scripts",
-            "Why skills cost almost no context until they're used",
-            "Web skills: letting the agent work in a browser",
-            "Skills, MCP or a plain command-line tool: which to use",
-            "Working effectively from the terminal"
+            "<b>name</b>: lowercase words joined by hyphens, up to 64 characters, matching the folder's name.",
+            "<b>description</b>: up to 1,024 characters saying what the skill does and when to use it.",
+            "<b>The body</b>: the steps, examples and edge cases, in any format."
+          ]
+        },
+        "Three optional folders can sit beside it: <code>scripts/</code> (code the agent runs), <code>references/</code> (longer documents it reads only when needed) and <code>assets/</code> (templates and data).",
+        "<mark>A skill is a prompt and a toolbox in one folder: the agent reads the instructions and runs the scripts only when a task calls for them.</mark>",
+        "<mark class=\"info\">The file format is shared across agents, but where each agent looks for skills is not, so the same folder may need copying.</mark>",
+        {
+          "more": "Which agents read skills?",
+          "text": [
+            "Anthropic published the format as an open standard in December 2025 and handed it to the Linux Foundation's Agentic AI Foundation in October 2026. More than 70 agent platforms read it.",
+            "Claude Code looks in <code>.claude/skills/</code> and Codex in <code>.agents/skills/</code>. In Claude Code, older slash-command files now work as skills too."
           ]
         }
       ],
       "viz": [
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Agent skills and the CLI",
-            "orbit": ["SKILL.md", "Scripts", "Web skills", "CLI", "MCP"],
-            "status": ["Writing a SKILL.md", "Drafting slides", "Testing a web skill"],
-            "progress": 0.1
-          }
+          "type": "table",
+          "rows": [
+            {
+              "head": "part",
+              "cells": [
+                {
+                  "text": "required?"
+                },
+                {
+                  "text": "rule"
+                }
+              ]
+            },
+            {
+              "head": "name",
+              "cells": [
+                {
+                  "text": "yes",
+                  "tone": "accent"
+                },
+                {
+                  "text": "≤ 64 chars, lowercase-and-hyphens, same as the folder"
+                }
+              ]
+            },
+            {
+              "head": "description",
+              "cells": [
+                {
+                  "text": "yes",
+                  "tone": "accent"
+                },
+                {
+                  "text": "≤ 1,024 chars: what it does, and when to use it"
+                }
+              ]
+            },
+            {
+              "head": "body",
+              "cells": [
+                {
+                  "text": "yes"
+                },
+                {
+                  "text": "steps, examples, edge cases"
+                }
+              ]
+            },
+            {
+              "head": "scripts/ · references/ · assets/",
+              "cells": [
+                {
+                  "text": "no"
+                },
+                {
+                  "text": "run or read only when needed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "The open Agent Skills format (agentskills.io)."
         }
-      ]
+      ],
+      "figure": {
+        "src": "images/skill-anatomy-light.svg",
+        "darkSrc": "images/skill-anatomy-dark.svg",
+        "alt": "An example skill folder called commit-message. Inside: SKILL.md, whose header has name commit-message (matching the folder name, up to 64 characters) and a description of up to 1,024 characters: writes a conventional commit message from the staged changes; use when the user asks for a commit message. Below the header, the steps. Beside it, scripts/staged_summary.sh, and dashed outlines for the optional references and assets folders.",
+        "width": 1200,
+        "height": 440,
+        "caption": "An example skill, in the shared format. The folder name and the name field must match."
+      }
+    },
+    {
+      "title": "How the agent picks a skill, and what that costs",
+      "summary": "The agent reads every skill's description at the start of a session, and opens a skill's full instructions only when your request matches it.",
+      "body": [
+        "At the start of a session the agent reads each skill's name and description, about 100 tokens per skill, and nothing more. When your request matches a description, it opens that skill's SKILL.md. Scripts and reference files cost nothing until they're used.",
+        "There's no separate classifier. <mark>The description is the trigger: the agent decides whether to open a skill by reading that one line, so write it with the words people actually type.</mark>",
+        "Compare <i>\"Helps with PDFs.\"</i> with <i>\"Extracts text and tables from PDF files, fills PDF forms, and merges PDFs. Use when working with PDF documents or when the user mentions PDFs, forms, or document extraction.\"</i> The second one names the jobs, and the words people use for them.",
+        "<mark>Forty installed skills cost about 4,000 tokens; loading all forty in full could cost up to 200,000.</mark>",
+        {
+          "ul": [
+            "Claude Code shows at most 1,536 characters of each description, and keeps the whole list to about 1% of the context window.",
+            "Typing <code>/name</code> runs a skill directly. Skills with side effects, like a deploy, can be hidden from automatic matching so only you can start them.",
+            "After compaction, each skill keeps its first 5,000 tokens, so put the most important instructions at the top."
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "request",
+              "cells": [
+                {
+                  "text": "\"Helps with PDFs.\""
+                },
+                {
+                  "text": "the better description"
+                }
+              ]
+            },
+            {
+              "head": "summarise this PDF",
+              "cells": [
+                {
+                  "text": "maybe"
+                },
+                {
+                  "text": "yes",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "fill in this form",
+              "cells": [
+                {
+                  "text": "unlikely"
+                },
+                {
+                  "text": "yes",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "merge these files",
+              "cells": [
+                {
+                  "text": "unlikely"
+                },
+                {
+                  "text": "yes",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "fix the CSS",
+              "cells": [
+                {
+                  "text": "no"
+                },
+                {
+                  "text": "no"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Example descriptions from the Agent Skills spec."
+        }
+      ],
+      "figure": {
+        "src": "images/skill-budget-light.svg",
+        "darkSrc": "images/skill-budget-dark.svg",
+        "alt": "Two bars on the same scale. Forty installed skills at about 100 tokens each come to about 4,000 tokens, always in the context window. If all forty skill bodies were loaded at up to 5,000 tokens each, they could take 200,000 tokens, a whole 200,000-token window. A marker shows Claude Code's listing budget, about 1% of a one-million-token window, roughly 10,000 tokens or a hundred skills.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Descriptions are cheap; bodies load only when they match."
+      }
+    },
+    {
+      "title": "Scripts: code for the steps that must not vary",
+      "summary": "When a step must give the same result every time, put it in a script. The agent runs it, and only its short output enters the context.",
+      "body": [
+        "Some steps must work the same way every time: filling in a form, checking a file, running a database change. Put those in a script inside the skill.",
+        "<mark>The script's code never enters the context; only what it prints does.</mark> A long, tested script costs a line or two of output, not thousands of tokens of code.",
+        "Anthropic's own <b>pdf</b> skill is the classic example: a SKILL.md, two reference documents and eight Python scripts. Its instructions say, in effect, \"to fill in a form, read FORMS.md\", so that file loads only for form tasks.",
+        {
+          "h": "How much freedom?"
+        },
+        "Anthropic compares a task to a path: an open field, where many routes are fine, or a narrow bridge with cliffs on both sides.",
+        "<mark>Give the model freedom where many answers are fine, and an exact script where one mistake breaks things.</mark>",
+        {
+          "note": "Write scripts that fix what they can and print what to do next. \"Field signature_date not found. Available fields: …\" helps the agent; a raw stack trace doesn't.",
+          "kind": "dev"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "step",
+              "cells": [
+                {
+                  "text": "give the agent"
+                }
+              ]
+            },
+            {
+              "head": "review code",
+              "cells": [
+                {
+                  "text": "text instructions (open field)"
+                }
+              ]
+            },
+            {
+              "head": "build a report from a template",
+              "cells": [
+                {
+                  "text": "a script with options"
+                }
+              ]
+            },
+            {
+              "head": "run a database migration",
+              "cells": [
+                {
+                  "text": "an exact script: \"do not modify the command\"",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "From Anthropic's skill-authoring guide."
+        }
+      ],
+      "figure": {
+        "src": "images/skill-scripts-light.svg",
+        "darkSrc": "images/skill-scripts-dark.svg",
+        "alt": "Left, a scale from open field to narrow bridge with three examples: code review needs only text instructions, a report from a template needs a script with options, and a database migration needs one exact script. Right, the pdf skill's folder: SKILL.md, FORMS.md, REFERENCE.md and eight Python scripts shown greyed out, labelled zero tokens until run. When a script runs, only its one-line output, validation passed, enters the context.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Freedom where it's safe, exact scripts where it isn't. Script code costs nothing until it runs."
+      }
+    },
+    {
+      "title": "A verification skill lets the agent check its own work",
+      "summary": "The most valuable skill in many kits proves the work is done by running something real, not by the agent saying so.",
+      "body": [
+        "An agent stops when the work looks done. A <b>verification skill</b> makes it prove the work is done instead: run the tests, open the app, show the output.",
+        "<mark>A claim the agent hasn't run is only a claim; a verification skill makes it show the command and its output.</mark>",
+        "<b>pstack</b>, Lauren Tan's skill pack (released as a Cursor plugin), grades how sure you can be with a five-step ladder, from \"you said so\" up to \"reproduced it in the running app\". The example on the right walks one bug up it.",
+        "The lecture's advice is to keep one verification skill for each project. The agent checks its own work every time, and you can make the check stricter as you learn. pstack even includes skills that create and maintain one.",
+        "Anthropic suggests the same inside any skill: plan, check the plan with a script, act, then verify.",
+        {
+          "more": "Where do tests and review fit?",
+          "text": "Writing the test first, and reviewing what ships, are covered in <i>Skills: from idea to shipped code</i>.",
+          "goto": {
+            "chapter": "skills",
+            "slide": 6
+          },
+          "link": "While building, in Skills: from idea to shipped code"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "how sure?",
+              "cells": [
+                {
+                  "text": "bug: the Export button does nothing"
+                }
+              ]
+            },
+            {
+              "head": "1 · you said so",
+              "cells": [
+                {
+                  "text": "\"I fixed it\""
+                }
+              ]
+            },
+            {
+              "head": "2 · pointed at the line",
+              "cells": [
+                {
+                  "text": "export.ts:42"
+                }
+              ]
+            },
+            {
+              "head": "3 · walked the failure",
+              "cells": [
+                {
+                  "text": "traced the click handler"
+                }
+              ]
+            },
+            {
+              "head": "4 · ran it",
+              "cells": [
+                {
+                  "text": "the unit test passes",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "5 · reproduced it in the app",
+              "cells": [
+                {
+                  "text": "clicked Export on localhost; the file downloaded",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "After pstack's <code>blast-radius</code> skill (paraphrased)."
+        }
+      ],
+      "figure": {
+        "src": "images/skill-verify-light.svg",
+        "darkSrc": "images/skill-verify-dark.svg",
+        "alt": "A five-rung ladder of how sure you can be that a bug is fixed. Rung 1, you said so: I fixed it. Rung 2, pointed at the line: export.ts line 42. Rung 3, walked the failure: traced the click handler. Rung 4, ran it: the unit test passes. Rung 5, reproduced it in the running app: clicked Export on localhost and the file downloaded. Rungs 4 and 5 are shaded as proven by a run.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Only the top two rungs are proven by running something. After pstack by Lauren Tan (poteto)."
+      }
+    },
+    {
+      "title": "Composing skills: routers, building blocks and your own kit",
+      "summary": "Large skill packs work like a team: a few skills you call by name hand work to many small skills the agent reaches for itself.",
+      "body": [
+        "Big skill packs are built from two kinds of skill. Matt Pocock's pack names them: <b>user-invoked</b> skills you type, like <code>/implement</code>, and <b>model-invoked</b> skills the agent may pick on its own, like <code>tdd</code> and <code>code-review</code>.",
+        "<mark>Skills you type orchestrate; skills the agent reaches for hold the discipline, and the first may call the second but not each other.</mark>",
+        "pstack works the same way from one entry point. <code>/poteto-mode</code> matches your task to one of its playbooks and calls <code>tdd</code>, <code>blast-radius</code> or <code>interrogate</code> as each step needs them.",
+        "The two packs disagree on planning: Matt's starts from a written spec, while pstack says \"the best spec is code\". Both work; <i>Advanced context engineering</i> covers when a spec pays off.",
+        "Both install into several agents. The lecture quotes poteto: chefs bring their own knives between kitchens. Your skill kit travels with you from project to project.",
+        "<mark class=\"info\">Installing someone else's skill is installing software: read every file before you trust it.</mark>",
+        {
+          "more": "Why is a skill risky to install?",
+          "text": "A skill is instructions plus code that the agent runs with your permissions. Read its scripts, and anything that fetches a web address, before you install it."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "pstack"
+                },
+                {
+                  "text": "Matt Pocock's skills"
+                }
+              ]
+            },
+            {
+              "head": "start with",
+              "cells": [
+                {
+                  "text": "/poteto-mode"
+                },
+                {
+                  "text": "grill → /to-spec"
+                }
+              ]
+            },
+            {
+              "head": "planning",
+              "cells": [
+                {
+                  "text": "\"the best spec is code\""
+                },
+                {
+                  "text": "spec first"
+                }
+              ]
+            },
+            {
+              "head": "router",
+              "cells": [
+                {
+                  "text": "poteto-mode"
+                },
+                {
+                  "text": "ask-matt"
+                }
+              ]
+            },
+            {
+              "head": "checking",
+              "cells": [
+                {
+                  "text": "prove-it-works, interrogate"
+                },
+                {
+                  "text": "tdd, code-review"
+                }
+              ]
+            },
+            {
+              "head": "size",
+              "cells": [
+                {
+                  "text": "about 60 skills"
+                },
+                {
+                  "text": "about 25 skills"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "From each repository's README, December 2026."
+        }
+      ],
+      "figure": {
+        "src": "images/skill-router-light.svg",
+        "darkSrc": "images/skill-router-dark.svg",
+        "alt": "Two trees. Left, pstack for the task fix a scroll bug: /poteto-mode picks the bug-fix playbook, which calls tdd, then blast-radius, then interrogate, which asks three models via arena, then opens a pull request. Right, Matt Pocock's flow: /implement, which you type, calls tdd and code-review, which the agent can also pick itself. A crossed-out arrow shows one typed skill may not call another typed skill.",
+        "width": 1200,
+        "height": 440,
+        "caption": "A few skills you type, many the agent reaches for. As each repository describes them."
+      }
+    },
+    {
+      "title": "Grow skills from your own sessions",
+      "summary": "The best skills come from your own chat history: every time you corrected the agent, an instruction was missing.",
+      "body": [
+        "<mark>Every correction you type twice is a skill you haven't written yet.</mark>",
+        "The lecture's advice: mine your own transcripts. A skill is just a process written as text, so the places where you stopped the agent and corrected it show where a skill is missing.",
+        {
+          "ul": [
+            "pstack's <code>/automate-me</code> drafts a skill from how you actually work; <code>/reflect</code> turns a long task into a skill edit.",
+            "Matt Pocock's <code>retro</code> suggests improvements to your skills and tools after a session.",
+            "Some agents go further: Lee Robinson's talk describes an always-on agent that saves a task you show it as a new skill."
+          ]
+        },
+        "Then test it. Anthropic's method: run the task without the skill, write the least that fixes what went wrong, and check at least three scenarios with and without it. Claude Code's <code>skill-creator</code> runs that comparison for you.",
+        "<mark class=\"info\">A skill is a request, not a guarantee; a rule that must hold every time belongs in a hook.</mark>",
+        {
+          "more": "What's a hook?",
+          "text": "A small script the agent's harness runs automatically at fixed moments, such as before every command, so it can enforce a rule rather than ask for it. Hooks are covered in <i>Customising your agent and repository</i>."
+        }
+      ],
+      "viz": [
+        {
+          "type": "stages",
+          "items": [
+            {
+              "label": "Spot it",
+              "sub": "the same correction, twice",
+              "tone": "heat"
+            },
+            {
+              "label": "Draft",
+              "sub": "the least that fixes it",
+              "tone": "accent"
+            },
+            {
+              "label": "Test",
+              "sub": "3+ scenarios, with and without",
+              "tone": "accent"
+            },
+            {
+              "label": "Keep, trim or cut",
+              "sub": "based on the results",
+              "tone": "pos"
+            },
+            {
+              "label": "Review",
+              "sub": "after the next session",
+              "tone": "muted"
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/skill-grow-light.svg",
+        "darkSrc": "images/skill-grow-dark.svg",
+        "alt": "A loop with an example. Across three sessions you typed run the linter before committing three times. That becomes a six-line skill draft. An evaluation of three scenarios passes one of three without the skill and three of three with it. The skill is kept, and reviewed after the next session.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Corrections become skills; tests decide which stay. The counts are illustrative."
+      }
+    },
+    {
+      "title": "Web skills: giving the agent a browser",
+      "summary": "A web skill tells the agent how to drive a real browser from the shell: open a page, read its structure, act on an element, then read it again.",
+      "body": [
+        "Front-end work isn't done until it works in a browser. A <b>web skill</b> lets the agent drive one from the shell: open your app, click through it, read the console.",
+        "Browser tools share one loop. The agent takes a <b>snapshot</b>, the page's accessibility tree: a text outline of its buttons, links and fields, each with a short reference like <code>@0-7</code>. It clicks or types by reference, then takes a new snapshot, because references expire when the page changes.",
+        "<mark>Agents read a web page as a text outline of its buttons and fields, act on one by its reference, then read the page again.</mark>",
+        "There are three ways to see a page, cheapest first: its text, its outline, or a screenshot. A full outline of a busy page can run 15,000–19,000 tokens; each screenshot costs about 1,000–1,800, and they pile up over a loop. Lee Robinson's agent ranks them the same way: read the structure, click pixels only when it must, and hand logins, codes and payments to a person.",
+        "<mark>Every page the agent opens is untrusted text, so keep your logged-in browser for tasks you are watching.</mark>",
+        {
+          "more": "How safe are browser agents?",
+          "text": "Anthropic's best published defences still let an adaptive attacker succeed 1.4% of the time against Claude Opus 4.5. Test your own app in a logged-out browser. In Claude Code, a project's settings can't switch on your Chrome.",
+          "goto": {
+            "chapter": "assistant",
+            "slide": 11
+          },
+          "link": "Prompt injection, in Assistant architecture"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "one look at a page",
+              "cells": [
+                {
+                  "text": "tokens"
+                }
+              ]
+            },
+            {
+              "head": "its text",
+              "cells": [
+                {
+                  "text": "fewest",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "full outline of a busy page",
+              "cells": [
+                {
+                  "text": "~15,000–19,000"
+                }
+              ]
+            },
+            {
+              "head": "one screenshot",
+              "cells": [
+                {
+                  "text": "~1,000–1,800"
+                }
+              ]
+            },
+            {
+              "head": "ten screenshots in a loop",
+              "cells": [
+                {
+                  "text": "~10,000–18,000",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Outline sizes from one community test (Playwright MCP); screenshot cost from Anthropic's computer-use docs."
+        }
+      ],
+      "figure": {
+        "src": "images/web-loop-light.svg",
+        "darkSrc": "images/web-loop-dark.svg",
+        "alt": "A loop on one example, checking the Export button on localhost. Open localhost:4200. Snapshot: the outline shows button Export with reference @0-7. Click @0-7. Snapshot again: the outline now shows the message range longer than one year. Done. A side panel compares this text loop with ten screenshots, about 10,000 to 18,000 tokens.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Snapshot, act by reference, snapshot again."
+      }
+    },
+    {
+      "title": "Site skills: notes from earlier runs, saved for the next one",
+      "summary": "browse.sh is a public catalog of skills for individual websites, so the agent doesn't have to rediscover how each site works every time.",
+      "body": [
+        "Every browser agent learns each website from scratch on every run: where the search box is, which parts load later, how fast it may click.",
+        "<b>browse.sh</b>, from Browserbase (launched May 2026), is a public catalog of <b>site skills</b>: one SKILL.md per task on one website, recording its steps, gotchas, hidden data sources and rate limits. It comes with <code>browse</code>, a command-line browser for agents.",
+        "<mark>A site skill is saved experience: the next agent starts from what the last one learned instead of exploring from scratch.</mark>",
+        "The skills are made by running the task live until it works reliably, then saving what worked. Its Craigslist skill, for example, notes that listings come from a hidden data API, that the first number in each result isn't the listing's ID, and to make at most one request a second.",
+        "Browserbase says that skill cut the cost per run from $0.22 to $0.12. That's their own figure, from one task; there's no independent test yet.",
+        {
+          "more": "Can I trust a site skill?",
+          "text": "Treat it like any skill: read it first. The catalog grew quickly (100 skills at launch, 250+ later), most review is manual, and a skill can go stale when the site changes."
+        }
+      ],
+      "viz": [
+        {
+          "type": "stat",
+          "items": [
+            {
+              "value": "$0.22 → $0.12",
+              "label": "cost per run, one Craigslist task"
+            },
+            {
+              "value": "−45%",
+              "label": "Browserbase's own figure"
+            },
+            {
+              "value": "1 / second",
+              "label": "the rate limit the skill records"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Vendor-reported; no independent benchmark."
+        }
+      ],
+      "figure": {
+        "src": "images/site-skill-light.svg",
+        "darkSrc": "images/site-skill-dark.svg",
+        "alt": "Two lanes for the task find two-bedroom apartments under three thousand dollars in San Francisco. Without a site skill: open the page, snapshot, scroll, snapshot, guess, retry. With a site skill: read SKILL.md, call the data route it records, get the listings back as data. Cost per run: 22 cents without, 12 cents with, a 45% saving reported by Browserbase for one task.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Saved experience beats exploring. Vendor-reported cost figures."
+      }
+    },
+    {
+      "title": "Skills, MCP or a CLI tool: which to use",
+      "summary": "MCP gives the agent access to a system, a CLI gives it a command it can run, and a skill teaches it how to use either for one job.",
+      "body": [
+        "There are three ways to give an agent a new ability. <b>MCP</b> connects it to a system through tool definitions. A <b>CLI tool</b> is a command it runs in the shell. A <b>skill</b> teaches it the steps for one job, often using one of the other two.",
+        "<mark>MCP connects, a CLI acts, and a skill teaches the steps; most real setups use a skill with one of the other two.</mark>",
+        "Practitioners favour a CLI when the agent has a shell: models already know the common tools, learn new ones from <code>--help</code>, and can send output to files instead of the context.",
+        "The token argument has narrowed. In late 2025, one browser MCP server loaded 13,700 tokens of tools at the start of every session, against a 225-token README the agent read only when needed. By mid-2026, with tools loaded on demand, one test of a browser task ended at 48–50k tokens with MCP and 45–48k with the CLI.",
+        "<mark class=\"info\">Tool search has narrowed the token gap, so choose by what the agent can reach and who must control it, not by token counts.</mark>",
+        "Lee Robinson's agent adds a rule for each task: try the cheapest option first. What it already knows, then an app's connector, then web search, its own browser, the full desktop, and finally asking you. If a connector is broken, it asks you rather than working around it with the browser.",
+        {
+          "more": "Where are tool search and MCP portals?",
+          "text": "In <i>Advanced context engineering</i>.",
+          "goto": {
+            "chapter": "advanced-context",
+            "slide": 10
+          },
+          "link": "What tools cost the window"
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "you need…",
+              "cells": [
+                {
+                  "text": "pick"
+                }
+              ]
+            },
+            {
+              "head": "know-how for a job",
+              "cells": [
+                {
+                  "text": "a skill",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "a tool on your machine, with a shell",
+              "cells": [
+                {
+                  "text": "CLI + a skill",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "an app with no shell (like a chat app)",
+              "cells": [
+                {
+                  "text": "MCP"
+                }
+              ]
+            },
+            {
+              "head": "a shared service with sign-in and audit",
+              "cells": [
+                {
+                  "text": "MCP"
+                }
+              ]
+            },
+            {
+              "head": "state kept between calls",
+              "cells": [
+                {
+                  "text": "MCP, or a CLI with a background process"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Lecture table plus practitioner guidance; token figures are single-source tests."
+        }
+      ],
+      "figure": {
+        "src": "images/skill-mcp-cli-light.svg",
+        "darkSrc": "images/skill-mcp-cli-dark.svg",
+        "alt": "Left, two pairs of bars with dates. Late 2025, one test: a browser MCP server loaded 13,700 tokens up front, against a 225-token README read on demand. Mid 2026, another test: at the end of one browser task, 48,000 to 50,000 tokens with MCP and 45,000 to 48,000 with the CLI. Right, a six-step ladder, cheapest first: what it already knows, an app connector, web search, its own browser, the full desktop, ask you. Higher steps are slower, costlier and riskier.",
+        "width": 1200,
+        "height": 440,
+        "caption": "The token gap has narrowed; choose by fit. Ladder after Lee Robinson's talk."
+      }
+    },
+    {
+      "title": "The terminal is the agent's toolbox",
+      "summary": "A terminal agent can run every command-line tool you have installed and read anything that prints text, so hand it the evidence directly.",
+      "body": [
+        "<mark>If you can type it, the agent can run it; if it prints text, the agent can read it.</mark>",
+        "So hand it evidence, not descriptions: pipe in the log (<code>cat error.log | claude -p \"what's wrong?\"</code>), attach a file with <code>@</code>, or paste a screenshot. With GitHub's <code>gh</code> tool signed in, the agent opens pull requests and reads review comments on its own. For an unfamiliar tool, pointing it at <code>--help</code> is usually enough.",
+        "The six keys on the right cover most of a day. Two more habits: <code>claude -w name</code> starts a parallel session in its own git worktree (a separate checkout), and after two failed corrections, run <code>/clear</code> and write a better prompt instead of a third.",
+        "Claude Code's terminal sessions now start in <b>auto mode</b>: a separate checker reviews each action and blocks risky ones, like piping a download into bash, force-pushing or deploying to production. It doesn't guarantee safety; permission modes are covered in <i>Customising your agent and repository</i>.",
+        "<mark class=\"info\">Pipe in the log or diff itself instead of describing it.</mark>"
+      ],
+      "viz": [
+        {
+          "type": "chips",
+          "items": [
+            {
+              "text": "Shift+Tab",
+              "sub": "switch permission mode"
+            },
+            {
+              "text": "Esc",
+              "sub": "stop, keep the work so far",
+              "hot": true
+            },
+            {
+              "text": "Esc Esc · /rewind",
+              "sub": "go back"
+            },
+            {
+              "text": "@file",
+              "sub": "attach a file"
+            },
+            {
+              "text": "! command",
+              "sub": "run it yourself, share the output"
+            },
+            {
+              "text": "/clear",
+              "sub": "fresh start between tasks",
+              "hot": true
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Claude Code's keys; Codex has the same shape."
+        }
+      ],
+      "figure": {
+        "src": "images/terminal-loop-light.svg",
+        "darkSrc": "images/terminal-loop-dark.svg",
+        "alt": "Four frames of one terminal session fixing the CSV export. Frame 1: ! npm test, two tests failing. Frame 2: the agent reads the output and starts editing the wrong file. Frame 3: Esc stops it, then @src/export.ts and a one-line steer. Frame 4: ! npm test, zero failing.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Run, read, steer, run again."
+      }
+    },
+    {
+      "title": "Headless: the agent as one command in a script",
+      "summary": "claude -p and codex exec run one task, print the answer and exit with a status code, so the agent fits into scripts, git hooks and CI.",
+      "body": [
+        "<code>claude -p</code> (print mode) and <code>codex exec</code> run one task without the interactive screen: text in, an answer out, then exit with a status code. The agent becomes one more command in a script, a git hook or CI (the checks that run on every pull request).",
+        "<mark>Headless mode turns the agent into a Unix command: text in, text or JSON out, and an exit code for success.</mark>",
+        "Ask for JSON to get the session's ID and a cost estimate, or give a schema to fix the answer's shape.",
+        "The defaults are locked down. <code>claude -p</code> now denies anything that would have needed approval, and <code>codex exec</code> starts read-only. Older tutorials use Codex's <code>--full-auto</code>, which is no longer supported.",
+        "<mark>Scripts get the safest defaults: anything that would have asked for approval is denied unless you allow it.</mark>",
+        {
+          "note": "Without <code>--bare</code>, <code>claude -p</code> still runs the repository's hooks and MCP servers, even in a folder you've never trusted. Use <code>--bare</code> for scripts that run on code you didn't write.",
+          "kind": "warn"
+        },
+        {
+          "more": "What about agents that run on their own, for hours?",
+          "text": "Issue-to-pull-request pipelines and always-on agents are covered in <i>Background agents</i>.",
+          "goto": {
+            "chapter": "background-agents",
+            "slide": 1
+          },
+          "link": "Background agents"
+        }
+      ],
+      "viz": [
+        {
+          "type": "stages",
+          "items": [
+            {
+              "label": "Does it know what done looks like?",
+              "tone": "accent"
+            },
+            {
+              "label": "Can it check its own work?",
+              "tone": "accent"
+            },
+            {
+              "label": "What may it touch?",
+              "tone": "heat"
+            },
+            {
+              "label": "What stops it?",
+              "sub": "for example --max-turns",
+              "tone": "heat"
+            },
+            {
+              "label": "Where does the result go, and who signs off?",
+              "tone": "pos"
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Anthropic's checklist before an unattended run."
+        }
+      ],
+      "figure": {
+        "src": "images/headless-pipe-light.svg",
+        "darkSrc": "images/headless-pipe-dark.svg",
+        "alt": "A pipe: git diff main flows into claude -p with the prompt find typos, report filename and line; out come two report lines and exit code 0, so the script carries on. Below, a loop over three file names, each run with --max-turns 20, as in Claude Code's own examples.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Text in, answer out, exit code for the script."
+      }
     }
   ]
 }

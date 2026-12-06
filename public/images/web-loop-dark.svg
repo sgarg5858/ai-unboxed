@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Snapshot, act, snapshot again</title>
+  <desc id="d">A loop on one example, checking the Export button on localhost. Open localhost:4200. Snapshot: the outline shows button Export with reference @0-7. Click @0-7. Snapshot again: the outline now shows the message range longer than one year. Done. A side panel compares this text loop with ten screenshots, about 10,000 to 18,000 tokens.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Snapshot, act by reference, snapshot again</text>
+  <text x="40" y="78" class="muted" font-size="15">Example: check the Export button on your app. Commands in the style of the browse CLI.</text>
+  <rect class="card" x="40" y="104" width="250" height="60" rx="10"/><text x="56" y="140" class="ink mono" font-size="14" font-weight="700">open localhost:4200</text>
+  <path class="line" d="M292 134 L322 134" marker-end="url(#a)"/>
+  <rect class="hit" x="326" y="104" width="270" height="140" rx="10"/>
+  <text x="342" y="128" class="accink mono" font-size="14" font-weight="700">snapshot</text>
+  <text x="342" y="154" class="muted mono" font-size="12">heading "Reports"</text>
+  <text x="342" y="174" class="muted mono" font-size="12">combobox "Range"   @0-5</text>
+  <text x="342" y="194" class="ink mono" font-size="12" font-weight="700">button "Export"    @0-7</text>
+  <text x="342" y="214" class="muted mono" font-size="12">link "Help"        @0-9</text>
+  <path class="line" d="M598 134 L628 134" marker-end="url(#a)"/>
+  <rect class="heat" x="632" y="104" width="160" height="60" rx="10"/><text x="648" y="140" class="ink mono" font-size="14" font-weight="700">click @0-7</text>
+  <path class="line" d="M794 134 L824 134" marker-end="url(#a)"/>
+  <rect class="hit" x="828" y="104" width="332" height="140" rx="10"/>
+  <text x="844" y="128" class="accink mono" font-size="14" font-weight="700">snapshot again</text>
+  <text x="844" y="154" class="muted mono" font-size="12">heading "Reports"</text>
+  <text x="844" y="174" class="negink mono" font-size="12" font-weight="700">alert "Range longer than one year"</text>
+  <text x="844" y="194" class="muted mono" font-size="12">button "Export"    @1-4</text>
+  <text x="844" y="222" class="muted" font-size="12" font-weight="600">the reference changed: old ones expire</text>
+  <rect class="sunk" x="40" y="270" width="1120" height="120" rx="14"/>
+  <text x="60" y="298" class="muted head" font-size="12">WHAT ONE LOOK COSTS (TOKENS, APPROXIMATE)</text>
+  <text x="60" y="328" class="ink" font-size="14" font-weight="700">page text</text><rect class="pos" x="300" y="314" width="18" height="20" rx="4"/><text x="330" y="330" class="posink" font-size="13" font-weight="700">fewest</text>
+  <text x="60" y="356" class="ink" font-size="14" font-weight="700">full outline, busy page</text><rect class="acc" x="300" y="342" width="190" height="20" rx="4"/><text x="502" y="358" class="accink" font-size="13" font-weight="700">~15,000–19,000</text>
+  <text x="640" y="328" class="ink" font-size="14" font-weight="700">one screenshot</text><rect class="heatfill" x="860" y="314" width="18" height="20" rx="4"/><text x="890" y="330" class="heatink" font-size="13" font-weight="700">~1,000–1,800</text>
+  <text x="640" y="356" class="ink" font-size="14" font-weight="700">ten screenshots</text><rect class="neg" x="860" y="342" width="140" height="20" rx="4"/><text x="1008" y="358" class="negink" font-size="13" font-weight="700">~10,000–18,000</text>
+  <text x="40" y="426" class="muted" font-size="12" font-weight="600">Outline sizes from one community test of Playwright MCP; screenshot cost from Anthropic's computer-use docs. Page and references are a course example.</text>
+</svg>

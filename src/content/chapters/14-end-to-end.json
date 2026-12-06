@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/chapter.schema.json",
   "id": "walkthrough",
-  "name": "End to end: one sentence",
+  "name": "One transformer layer in action",
   "videos": [
     {
       "src": "videos/walkthrough/one_layer_end_to_end.mp4",

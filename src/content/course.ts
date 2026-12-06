@@ -82,22 +82,22 @@ export const SECTIONS: readonly SectionContent[] = [
           name: 'Parameters, depth and experts',
           load: () => json(import('./chapters/06-transformer-block.json')),
         },
+        {
+          id: 'walkthrough',
+          name: 'One transformer layer in action',
+          load: () => json(import('./chapters/14-end-to-end.json')),
+        },
       ],
     },
     {
-      // In reading order: picking the next word (output, then a recap of the whole pass),
-      // running it on GPUs (one GPU, then production), and building with it (context, then caching).
+      // In reading order: picking the next word, running it on GPUs (one GPU, then production),
+      // and building with it (context, then caching).
       name: 'Inference',
       chapters: [
         {
           id: 'output',
           name: 'Output & inference',
           load: () => json(import('./chapters/07-output-inference.json')),
-        },
-        {
-          id: 'walkthrough',
-          name: 'End to end: one sentence',
-          load: () => json(import('./chapters/14-end-to-end.json')),
         },
         {
           id: 'map',
@@ -182,7 +182,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'agent-skills-cli',
           name: 'Agent skills and the CLI',
           load: () => json(import('./chapters/29-agent-skills-cli.json')),
-          soon: true,
         },
         {
           id: 'customising-agents',

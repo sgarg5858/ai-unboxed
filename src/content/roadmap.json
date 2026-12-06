@@ -1122,6 +1122,41 @@
           }
         },
         {
+          "name": "Writing a SKILL.md: frontmatter, scripts and references",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 1
+          }
+        },
+        {
+          "name": "Skill triggering and description budgets",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 2
+          }
+        },
+        {
+          "name": "Verification skills",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 4
+          }
+        },
+        {
+          "name": "Composing skills (router skills)",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 5
+          }
+        },
+        {
+          "name": "Headless agents in scripts and CI",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 11
+          }
+        },
+        {
           "name": "Spec-driven development",
           "goto": {
             "chapter": "advanced-context",
@@ -1143,13 +1178,25 @@
           }
         },
         {
-          "name": "Web skills"
+          "name": "Web skills",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 7
+          }
         },
         {
-          "name": "Skills vs MCP vs CLI tools"
+          "name": "Skills vs MCP vs CLI tools",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 9
+          }
         },
         {
-          "name": "Working from the CLI"
+          "name": "Working from the CLI",
+          "goto": {
+            "chapter": "agent-skills-cli",
+            "slide": 10
+          }
         },
         {
           "name": "CLAUDE.md and AGENTS.md"

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">One bug, in the terminal</title>
+  <desc id="d">Four frames of one terminal session fixing the CSV export. Frame 1: ! npm test, two tests failing. Frame 2: the agent reads the output and starts editing the wrong file. Frame 3: Esc stops it, then @src/export.ts and a one-line steer. Frame 4: ! npm test, zero failing.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Run, read, steer, run again</text>
+  <text x="40" y="78" class="muted" font-size="15">One bug in the CSV export, in four frames. A course example.</text>
+  <g font-size="13">
+    <rect class="card" x="40" y="104" width="260" height="250" rx="12"/>
+    <text x="56" y="130" class="muted head" font-size="12">1 · RUN IT YOURSELF</text>
+    <text x="56" y="162" class="ink mono" font-weight="700">! npm test</text>
+    <text x="56" y="190" class="negink mono">✕ export › csv header</text>
+    <text x="56" y="210" class="negink mono">✕ export › date range</text>
+    <text x="56" y="236" class="negink mono" font-weight="700">2 failing</text>
+    <text x="56" y="330" class="muted" font-weight="600">the output goes into the chat</text>
+    <path class="line" d="M302 230 L326 230" marker-end="url(#a)"/>
+    <rect class="card" x="330" y="104" width="260" height="250" rx="12"/>
+    <text x="346" y="130" class="muted head" font-size="12">2 · IT READS, THEN DRIFTS</text>
+    <text x="346" y="162" class="ink" font-weight="600">"The header comes from</text>
+    <text x="346" y="182" class="ink" font-weight="600">the table component…"</text>
+    <text x="346" y="214" class="heatink mono" font-weight="700">Editing ui/Table.tsx</text>
+    <text x="346" y="330" class="muted" font-weight="600">wrong file</text>
+    <path class="line" d="M592 230 L616 230" marker-end="url(#a)"/>
+    <rect class="heat" x="620" y="104" width="260" height="250" rx="12"/>
+    <text x="636" y="130" class="heatink head" font-size="12">3 · STEER</text>
+    <text x="636" y="162" class="ink mono" font-weight="700">Esc</text>
+    <text x="636" y="182" class="muted" font-weight="600">stops it, keeps the work so far</text>
+    <text x="636" y="214" class="ink mono" font-weight="700">@src/export.ts</text>
+    <text x="636" y="236" class="ink" font-weight="600">"The header is built here;</text>
+    <text x="636" y="256" class="ink" font-weight="600">leave the UI alone."</text>
+    <path class="line" d="M882 230 L906 230" marker-end="url(#a)"/>
+    <rect class="possoft" x="910" y="104" width="250" height="250" rx="12"/>
+    <text x="926" y="130" class="posink head" font-size="12">4 · RUN IT AGAIN</text>
+    <text x="926" y="162" class="ink mono" font-weight="700">! npm test</text>
+    <text x="926" y="190" class="posink mono">✓ export › csv header</text>
+    <text x="926" y="210" class="posink mono">✓ export › date range</text>
+    <text x="926" y="236" class="posink mono" font-weight="700">0 failing</text>
+  </g>
+  <text x="40" y="392" class="ink" font-size="14" font-weight="600">Hand it evidence, not descriptions: the test output, the file, the log.</text>
+  <text x="40" y="420" class="muted" font-size="12" font-weight="600">Keys: ! runs a command yourself and shares its output; Esc stops the agent; @ attaches a file (Claude Code).</text>
+</svg>

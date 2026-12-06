@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Inside a skill folder</title>
+  <desc id="d">An example skill folder called commit-message. Inside: SKILL.md, whose header has name commit-message (matching the folder name, up to 64 characters) and a description of up to 1,024 characters: writes a conventional commit message from the staged changes; use when the user asks for a commit message. Below the header, the steps. Beside it, scripts/staged_summary.sh, and dashed outlines for the optional references and assets folders.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">One folder, one required file</text>
+  <text x="40" y="78" class="muted" font-size="15">A course example in the shared Agent Skills format.</text>
+
+  <rect class="sunk" x="40" y="100" width="760" height="300" rx="14"/>
+  <text x="60" y="130" class="ink mono" font-size="16" font-weight="700">commit-message/</text>
+  <rect class="card" x="60" y="146" width="720" height="236" rx="12"/>
+  <text x="78" y="172" class="accink mono" font-size="14" font-weight="700">SKILL.md</text>
+  <rect class="hit" x="72" y="184" width="696" height="92" rx="8"/>
+  <text x="86" y="206" class="muted mono" font-size="13">---</text>
+  <text x="86" y="226" class="ink mono" font-size="13" font-weight="700">name: <tspan class="accink">commit-message</tspan></text>
+  <text x="86" y="246" class="ink mono" font-size="13" font-weight="700">description: Writes a conventional commit message from the</text>
+  <text x="86" y="264" class="ink mono" font-size="13" font-weight="700">  staged changes. Use when the user asks for a commit message.</text>
+  <text x="86" y="300" class="muted mono" font-size="13">1. Run scripts/staged_summary.sh to list the changes.</text>
+  <text x="86" y="320" class="muted mono" font-size="13">2. Pick a type: feat, fix, docs, refactor, test.</text>
+  <text x="86" y="340" class="muted mono" font-size="13">3. Write one summary line under 72 characters, then why.</text>
+  <text x="86" y="366" class="muted" font-size="12" font-weight="700">THE BODY · steps, examples, edge cases, any format</text>
+
+  <path class="sacc" d="M210 130 C 260 130, 300 214, 300 222" fill="none" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="250" y="126" class="accink" font-size="12" font-weight="700">must match · ≤ 64 chars</text>
+  <text x="560" y="206" class="accink" font-size="12" font-weight="700">≤ 1,024 chars: what + when</text>
+
+  <rect class="possoft" x="830" y="100" width="330" height="80" rx="12"/>
+  <text x="850" y="128" class="posink mono" font-size="14" font-weight="700">scripts/</text>
+  <text x="850" y="150" class="ink mono" font-size="13">staged_summary.sh</text>
+  <text x="850" y="170" class="muted" font-size="12" font-weight="600">code the agent runs</text>
+  <rect class="card dash" x="830" y="196" width="330" height="80" rx="12"/>
+  <text x="850" y="224" class="muted mono" font-size="14" font-weight="700">references/</text>
+  <text x="850" y="248" class="muted" font-size="12" font-weight="600">optional · longer docs, read only when needed</text>
+  <rect class="card dash" x="830" y="292" width="330" height="80" rx="12"/>
+  <text x="850" y="320" class="muted mono" font-size="14" font-weight="700">assets/</text>
+  <text x="850" y="344" class="muted" font-size="12" font-weight="600">optional · templates and data</text>
+  <text x="40" y="426" class="muted" font-size="12" font-weight="600">Modelled on the commit-message helper in Anthropic's skill-authoring guide.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Scripts and degrees of freedom</title>
+  <desc id="d">Left, a scale from open field to narrow bridge with three examples: code review needs only text instructions, a report from a template needs a script with options, and a database migration needs one exact script. Right, the pdf skill's folder: SKILL.md, FORMS.md, REFERENCE.md and eight Python scripts shown greyed out, labelled zero tokens until run. When a script runs, only its one-line output, validation passed, enters the context.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="440" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Freedom where it's safe, scripts where it isn't</text>
+  <text x="40" y="78" class="muted" font-size="15">After Anthropic's skill-authoring guide and its pdf skill.</text>
+
+  <rect class="sunk" x="40" y="100" width="560" height="300" rx="14"/>
+  <text x="60" y="128" class="muted head" font-size="12">HOW MUCH FREEDOM?</text>
+  <rect class="possoft" x="60" y="146" width="520" height="66" rx="10"/>
+  <text x="78" y="172" class="posink" font-size="15" font-weight="700">Open field · review code</text>
+  <text x="78" y="196" class="muted" font-size="13" font-weight="600">many good routes → text instructions</text>
+  <rect class="hit" x="60" y="224" width="520" height="66" rx="10"/>
+  <text x="78" y="250" class="accink" font-size="15" font-weight="700">Path · build a report from a template</text>
+  <text x="78" y="274" class="muted" font-size="13" font-weight="600">a preferred pattern → a script with options</text>
+  <rect class="heat" x="60" y="302" width="520" height="80" rx="10"/>
+  <text x="78" y="328" class="heatink" font-size="15" font-weight="700">Narrow bridge · run a database migration</text>
+  <text x="78" y="352" class="muted" font-size="13" font-weight="600">one wrong step breaks things → an exact script:</text>
+  <text x="78" y="372" class="ink mono" font-size="12" font-weight="700">"Run this. Do not modify the command."</text>
+
+  <rect class="sunk" x="630" y="100" width="530" height="300" rx="14"/>
+  <text x="650" y="128" class="ink mono" font-size="14" font-weight="700">pdf/</text>
+  <text x="670" y="154" class="accink mono" font-size="13" font-weight="700">SKILL.md  <tspan class="muted" font-weight="600">· "to fill a form, read FORMS.md"</tspan></text>
+  <text x="670" y="176" class="muted mono" font-size="13">FORMS.md · REFERENCE.md  <tspan font-size="12">(read only if needed)</tspan></text>
+  <text x="670" y="202" class="muted mono" font-size="13" font-weight="700">scripts/  <tspan class="posink">8 Python scripts · 0 tokens until run</tspan></text>
+  <g class="muted mono" font-size="12">
+    <text x="690" y="224">check_fillable_fields.py</text><text x="900" y="224">extract_form_field_info.py</text>
+    <text x="690" y="244">fill_fillable_fields.py</text><text x="900" y="244">convert_pdf_to_images.py</text>
+    <text x="690" y="264">check_bounding_boxes.py</text><text x="900" y="264">…and three more</text>
+  </g>
+  <text x="650" y="306" class="muted head" font-size="12">WHEN A SCRIPT RUNS, ONLY ITS OUTPUT ENTERS THE CONTEXT</text>
+  <rect class="possoft" x="650" y="318" width="490" height="34" rx="8"/>
+  <text x="666" y="340" class="posink mono" font-size="13" font-weight="700">→ "Validation passed: 12 fields found"</text>
+  <text x="650" y="380" class="muted" font-size="12" font-weight="600">The script's own code never loads into the window.</text>
+  <text x="40" y="426" class="muted" font-size="12" font-weight="600">Script names from anthropics/skills (pdf); the output line is illustrative.</text>
+</svg>

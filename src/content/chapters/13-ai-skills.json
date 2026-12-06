@@ -118,13 +118,13 @@
         },
         {
           "ul": [
-            "<b>Always in context:</b> the name and description of every skill, a few dozen tokens each.",
+            "<b>Always in context:</b> the name and description of every skill, about 100 tokens each.",
             "<b>When a task matches:</b> the agent reads that skill's full instructions. You can also run one yourself by typing <code>/name</code>.",
             "<b>Only if a step needs them:</b> the extra files, such as a script or a checklist."
           ]
         },
         "<mark>Only the descriptions are always loaded, so you can install dozens of skills without filling the context window.</mark>",
-        "This pattern is called <b>progressive disclosure</b>. Anthropic introduced <b>Agent Skills</b> in October 2025 and published the format as an open standard (<a href=\"https://agentskills.io\" target=\"_blank\" rel=\"noopener noreferrer\">agentskills.io</a>) that December. Dozens of tools now read the same folder, including Claude Code, OpenAI Codex, GitHub Copilot, Cursor and Gemini CLI.",
+        "This pattern is called <b>progressive disclosure</b>. Anthropic introduced <b>Agent Skills</b> in October 2025 and published the format as an open standard (<a href=\"https://agentskills.io\" target=\"_blank\" rel=\"noopener noreferrer\">agentskills.io</a>) that December. In October 2026 it was handed to the Linux Foundation, and more than 70 agent platforms now read the same folder, including Claude Code, OpenAI Codex, GitHub Copilot, Cursor and Gemini CLI.",
         {
           "note": "Anthropic's post “<a href=\"https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills\" target=\"_blank\" rel=\"noopener noreferrer\">Equipping agents for the real world with Agent Skills</a>” describes these three levels, and notes that a bundled script can run without its code ever entering the context.",
           "kind": "dev"
