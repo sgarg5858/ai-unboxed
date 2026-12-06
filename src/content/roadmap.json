@@ -870,6 +870,13 @@
           }
         },
         {
+          "name": "CPU vs GPU vs TPU: which chip for which job",
+          "goto": {
+            "chapter": "map",
+            "slide": 7
+          }
+        },
+        {
           "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",

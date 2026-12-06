@@ -177,6 +177,37 @@
           "label": "Why NVIDIA leads"
         }
       ]
+    },
+    {
+      "src": "videos/map/cpu_gpu_tpu.mp4",
+      "title": "How an LLM runs · CPU, GPU and TPU",
+      "description": "What each chip is built for, why memory speed sets the ceiling for writing tokens, and which chip wins for agentic workflows, training and inference.",
+      "slides": [7, 7],
+      "at": {
+        "7": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Three chips"
+        },
+        {
+          "at": 16,
+          "label": "What each is built for"
+        },
+        {
+          "at": 68,
+          "label": "Feeding sets the ceiling"
+        },
+        {
+          "at": 108,
+          "label": "Which chip wins where"
+        },
+        {
+          "at": 163,
+          "label": "In short"
+        }
+      ]
     }
   ],
   "slides": [
@@ -885,6 +916,103 @@
         "width": 1200,
         "height": 460,
         "caption": "Hardware does the maths; kernels tell it what to do."
+      }
+    },
+    {
+      "title": "CPU, GPU and TPU: three kinds of chip",
+      "summary": "A CPU runs complicated programs, a GPU does thousands of simple sums at once, and a TPU is Google's chip built only for the matrix maths of AI.",
+      "body": [
+        {
+          "ul": [
+            "<b>CPU</b> (central processing unit): up to about a hundred powerful cores for complicated, step-by-step work.",
+            "<b>GPU</b> (graphics processing unit): thousands of small cores and tensor cores that multiply blocks of numbers at once, next to very fast memory.",
+            "<b>TPU</b> (tensor processing unit): Google's chip for matrix maths only. Numbers flow through a grid of multipliers and are reused many times. Rented only through Google Cloud."
+          ]
+        },
+        "<mark>An LLM is mostly one operation, multiplying big blocks of numbers, so the best chip is the one that does that fastest and feeds it fastest.</mark>",
+        "Feeding matters most when writing tokens: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
+        "<mark>The model runs on GPUs or TPUs; everything around it, the agent's tools, tests and harness, runs on CPUs.</mark>",
+        {
+          "more": "Why not always use TPUs?",
+          "text": "GPUs run almost every AI framework through NVIDIA's CUDA and can be rented from many clouds. TPUs are programmed through Google's XLA compiler (from JAX or PyTorch) and come only from Google Cloud."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "job",
+              "cells": [
+                {
+                  "text": "best chip"
+                },
+                {
+                  "text": "why"
+                }
+              ]
+            },
+            {
+              "head": "agentic workflows",
+              "cells": [
+                {
+                  "text": "CPU",
+                  "tone": "accent"
+                },
+                {
+                  "text": "tools, tests, browsers and the agent loop are ordinary programs; only the model call needs a GPU or TPU"
+                }
+              ]
+            },
+            {
+              "head": "training",
+              "cells": [
+                {
+                  "text": "GPU or TPU",
+                  "tone": "accent"
+                },
+                {
+                  "text": "trillions of matrix sums, on thousands of chips linked together; Google trains Gemini on TPUs"
+                }
+              ]
+            },
+            {
+              "head": "inference, big models",
+              "cells": [
+                {
+                  "text": "GPU or TPU",
+                  "tone": "accent"
+                },
+                {
+                  "text": "fast memory and batching serve many users at once"
+                }
+              ]
+            },
+            {
+              "head": "inference, small models",
+              "cells": [
+                {
+                  "text": "CPU or laptop chip"
+                },
+                {
+                  "text": "a 4-bit model (~5 GB) fits ordinary memory; fine for one user"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Token ceilings: memory speed ÷ 16 GB, from the makers' peak figures."
+        }
+      ],
+      "figure": {
+        "src": "images/cpu-gpu-tpu-light.svg",
+        "darkSrc": "images/cpu-gpu-tpu-dark.svg",
+        "alt": "Three chips side by side. CPU: a few large cores, each handling complicated branching work, 96 cores on an AMD EPYC 9654. GPU: a dense grid of thousands of small cores plus tensor cores, next to 80 GB of fast memory on an NVIDIA H100. TPU: a square grid of multipliers with numbers flowing in from the left and top and passing from cell to cell, on Google's Ironwood with 192 GB. Below, the decode ceiling for Llama 3 8B at 16 GB per token: about 29 tokens a second on the CPU, 209 on the H100 and 461 on Ironwood.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Built for different jobs. Ceilings are memory speed ÷ 16 GB, from makers' peak figures."
       }
     },
     {
