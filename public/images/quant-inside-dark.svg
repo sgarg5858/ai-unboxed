@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Inside quantization: integers, scales and zero points</title>
+  <desc id="d">Three panels. Symmetric: a number line from −0.8 to 0.8 mapped onto integer levels −7 to 7, with zero at zero; 0.42 rounds to level 4, read back as 0.46. Asymmetric: a range from −1.2 to 4.8 mapped onto levels 0 to 15, with the zero point at level 3. Pulling out the scale: the sum of scale times integer times input equals the scale times the sum of integer times input; integers are multiplied and added in a 32-bit accumulator, and the float scale is applied once.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="480" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Inside quantization</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Scale, maybe a zero point, round, and keep the maths in integers.</text>
+  <rect class="card" x="40" y="100" width="360" height="330" rx="12"/>
+  <text x="58" y="126" text-anchor="start" class="accink head" font-size="12">SYMMETRIC · ZERO STAYS ZERO</text>
+  <path class="line" d="M58 170 H382"/>
+  <text x="58" y="192" text-anchor="start" class="muted" font-size="12" font-weight="600">−0.8</text>
+  <text x="220" y="192" text-anchor="middle" class="muted" font-size="12" font-weight="600">0</text>
+  <text x="382" y="192" text-anchor="end" class="muted" font-size="12" font-weight="600">0.8</text>
+  <circle class="heatfill" cx="305.04999999999995" cy="170" r="6"/>
+  <text x="305.04999999999995" y="160" text-anchor="middle" class="heatink" font-size="12" font-weight="700">0.42</text>
+  <rect class="hit" x="58.0" y="214" width="18.6" height="26" rx="4"/>
+  <text x="67.3" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">-7</text>
+  <rect class="hit" x="79.6" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="101.2" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="122.80000000000001" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="144.4" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="166.0" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="187.60000000000002" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="possoft" x="209.20000000000002" y="214" width="18.6" height="26" rx="4"/>
+  <text x="218.50000000000003" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">0</text>
+  <rect class="hit" x="230.8" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="252.4" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="274.0" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="heat" x="295.6" y="214" width="18.6" height="26" rx="4"/>
+  <text x="304.90000000000003" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">4</text>
+  <rect class="hit" x="317.20000000000005" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="338.8" y="214" width="18.6" height="26" rx="4"/>
+  <rect class="hit" x="360.40000000000003" y="214" width="18.6" height="26" rx="4"/>
+  <text x="369.70000000000005" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">7</text>
+  <text x="58" y="292" text-anchor="start" class="ink mono" font-size="14" font-weight="700">S = 0.8 ÷ 7 ≈ 0.114</text>
+  <text x="58" y="316" text-anchor="start" class="ink mono" font-size="14" font-weight="700">0.42 ÷ S = 3.7 → 4</text>
+  <text x="58" y="340" text-anchor="start" class="ink mono" font-size="14" font-weight="700">4 × S ≈ 0.46 (close)</text>
+  <text x="58" y="404" text-anchor="start" class="accink" font-size="13" font-weight="700">good for weights, centred on 0</text>
+  <rect class="card" x="420" y="100" width="360" height="330" rx="12"/>
+  <text x="438" y="126" text-anchor="start" class="heatink head" font-size="12">ASYMMETRIC · A ZERO POINT</text>
+  <path class="line" d="M438 170 H762"/>
+  <text x="438" y="192" text-anchor="start" class="muted" font-size="12" font-weight="600">−1.2</text>
+  <text x="502.8" y="192" text-anchor="middle" class="muted" font-size="12" font-weight="600">0</text>
+  <text x="762" y="192" text-anchor="end" class="muted" font-size="12" font-weight="600">4.8</text>
+  <rect class="heat" x="438.0" y="214" width="17.25" height="26" rx="4"/>
+  <text x="446.625" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">0</text>
+  <rect class="heat" x="458.25" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="478.5" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="possoft" x="498.75" y="214" width="17.25" height="26" rx="4"/>
+  <text x="507.375" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">3</text>
+  <rect class="heat" x="519.0" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="539.25" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="559.5" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="579.75" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="600.0" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="620.25" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="640.5" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="660.75" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="681.0" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="701.25" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="721.5" y="214" width="17.25" height="26" rx="4"/>
+  <rect class="heat" x="741.75" y="214" width="17.25" height="26" rx="4"/>
+  <text x="750.375" y="256" text-anchor="middle" class="muted" font-size="11" font-weight="700">15</text>
+  <text x="438" y="292" text-anchor="start" class="ink mono" font-size="14" font-weight="700">S = 6 ÷ 15 = 0.4</text>
+  <text x="438" y="316" text-anchor="start" class="ink mono" font-size="14" font-weight="700">Z = round(1.2 ÷ 0.4) = 3</text>
+  <text x="438" y="340" text-anchor="start" class="ink mono" font-size="14" font-weight="700">−1.2 → 0 · 0 → 3 · 4.8 → 15</text>
+  <text x="438" y="404" text-anchor="start" class="heatink" font-size="13" font-weight="700">every level used: good for skewed values</text>
+  <rect class="card" x="800" y="100" width="360" height="330" rx="12"/>
+  <text x="818" y="126" text-anchor="start" class="posink head" font-size="12">PULL THE SCALE OUT OF THE SUM</text>
+  <text x="818" y="170" text-anchor="start" class="ink mono" font-size="18" font-weight="700">Σ (S · qᵢ) · xᵢ</text>
+  <text x="818" y="204" text-anchor="start" class="posink mono" font-size="18" font-weight="700">= S · Σ qᵢ · xᵢ</text>
+  <rect class="possoft" x="818" y="236" width="324" height="44" rx="8"/>
+  <text x="980" y="263" text-anchor="middle" class="posink" font-size="13" font-weight="700">integer × integer, added in 32-bit</text>
+  <path class="line" d="M980 282 L980 302" marker-end="url(#a)"/>
+  <rect class="hit" x="818" y="304" width="324" height="44" rx="8"/>
+  <text x="980" y="331" text-anchor="middle" class="accink" font-size="13" font-weight="700">× S once, at the end</text>
+  <text x="818" y="404" text-anchor="start" class="posink" font-size="13" font-weight="700">almost all maths stays in integers</text>
+  <text x="40" y="462" text-anchor="start" class="muted" font-size="13" font-weight="600">Inference tolerates rounding (errors cancel in each sum); training doesn’t (tiny updates round away).</text>
+</svg>

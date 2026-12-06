@@ -38,6 +38,11 @@ Before calling a task done:
   - Moved slides: inserting, deleting or reordering slides shifts slide numbers, so fix every `goto` in `roadmap.json` that points into that chapter. A test checks each link resolves, not that it lands on the right topic.
   - Tick a topic only when a slide really explains it, not when one sentence mentions it.
   - List each topic once across the whole roadmap: before adding one, check no other area already has it (a test checks names).
+- **Planning content (before writing any slide or script):** find the topic's **central point**, the one or two questions the topic (or the source the user gave) exists to answer, and build around it.
+  - Write the central point down in one sentence first, e.g. "Why not quantize weights on the fly? Because reading memory is the slow part, and you'd still read every 16-bit weight."
+  - Give it the most room: its own slide section (or slide) with a `<mark>`, its own figure, and its own video scene with a worked example and an animation, not one bullet in a list.
+  - Everything else supports it. Cover the remaining topics (a source's every section when the user asks for "all topics"), but shorter, and don't give every topic equal weight.
+  - When adapting a blog, paper or doc, read it for its "why" (usually a question in a heading, or the claim the rest builds up to) before outlining. If unsure which point is central, ask.
 - **Writing slides:** keep them simple and concise, for beginners. Explain every technical term in plain words where it first appears on that slide (or link to the slide that does). Don't repeat what another slide already explains; refer to it by chapter name instead.
   - Keep the prose in `23-roadmap.json` in step (it names what is still to come); never hard-code counts there, the widget computes them.
 

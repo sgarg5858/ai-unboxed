@@ -714,7 +714,7 @@
           ],
           "goto": {
             "chapter": "block",
-            "slide": 7
+            "slide": 8
           },
           "link": "Mixture of experts, in Parameters, depth and experts"
         },

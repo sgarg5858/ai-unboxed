@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Why not quantize the weights on the fly?</title>
+  <desc id="d">Two lanes for one token of a 7B model. Quantize on the fly: read all 16-bit weights, 14 GB, then find ranges, divide and round, then do the maths; and the 16-bit weights still take 14 GB of GPU memory. Quantized ahead of time: read the 4-bit weights, 3.5 GB, then do the maths; 3.5 GB stored. Below, the rule: weights are fixed, so quantize them once, ahead of time; the KV cache is created as the model runs, so quantize each entry as it is written.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Why not quantize the weights on the fly?</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">One token of a 7B model: the slow part is reading memory.</text>
+  <text x="40" y="118" text-anchor="start" class="negink head" font-size="12">QUANTIZE ON THE FLY · EVERY TOKEN</text>
+  <rect class="negsoft" x="40" y="128" width="640.0" height="40" rx="6"/>
+  <text x="360.0" y="153" text-anchor="middle" class="negink" font-size="14" font-weight="700">read 16-bit weights · 14 GB</text>
+  <rect class="heat" x="684.0" y="128" width="150" height="40" rx="6"/>
+  <text x="759.0" y="153" text-anchor="middle" class="heatink" font-size="12" font-weight="700">range · divide · round</text>
+  <rect class="possoft" x="838.0" y="128" width="70" height="40" rx="6"/>
+  <text x="873.0" y="153" text-anchor="middle" class="posink" font-size="12" font-weight="700">maths</text>
+  <text x="40" y="190" text-anchor="start" class="negink" font-size="13" font-weight="600">stores 14 GB · reads 14 GB per token · plus extra work</text>
+  <text x="40" y="232" text-anchor="start" class="posink head" font-size="12">QUANTIZED ONCE, AHEAD OF TIME · EVERY TOKEN</text>
+  <rect class="hit" x="40" y="242" width="160.0" height="40" rx="6"/>
+  <text x="120.0" y="267" text-anchor="middle" class="accink" font-size="13" font-weight="700">read 4-bit · 3.5 GB</text>
+  <rect class="possoft" x="204.0" y="242" width="70" height="40" rx="6"/>
+  <text x="239.0" y="267" text-anchor="middle" class="posink" font-size="12" font-weight="700">maths</text>
+  <text x="40" y="304" text-anchor="start" class="posink" font-size="13" font-weight="600">stores 3.5 GB · reads 3.5 GB per token · scales already stored</text>
+  <rect class="hit" x="40" y="328" width="555" height="64" rx="10"/>
+  <text x="58" y="354" text-anchor="start" class="accink" font-size="12" font-weight="700">FIXED → QUANTIZE ONCE</text>
+  <text x="58" y="378" text-anchor="start" class="ink" font-size="13" font-weight="600">the weights: ahead of time (GPTQ, AWQ: minutes to hours, once)</text>
+  <rect class="possoft" x="605" y="328" width="555" height="64" rx="10"/>
+  <text x="623" y="354" text-anchor="start" class="posink" font-size="12" font-weight="700">CREATED AS YOU GO → ON THE WAY IN</text>
+  <text x="623" y="378" text-anchor="start" class="ink" font-size="13" font-weight="600">the KV cache: each entry quantized as it’s written</text>
+</svg>

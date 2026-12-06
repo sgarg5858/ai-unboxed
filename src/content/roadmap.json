@@ -248,10 +248,17 @@
           }
         },
         {
+          "name": "Quantization in depth: scales, zero points and integer maths",
+          "goto": {
+            "chapter": "block",
+            "slide": 6
+          }
+        },
+        {
           "name": "Mixture of experts: stored vs active parameters",
           "goto": {
             "chapter": "block",
-            "slide": 7
+            "slide": 8
           }
         },
         {

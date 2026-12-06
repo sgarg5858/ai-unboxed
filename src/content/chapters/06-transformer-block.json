@@ -52,12 +52,12 @@
       "src": "videos/block/block_params_depth_experts.mp4",
       "title": "Block 2 · Parameters, depth and experts --IMP",
       "description": "Estimate a model's size from three numbers (12·N·d²), turn parameters into memory, see how 4-bit quantization works (simply), stack N blocks, and see how mixture-of-experts models grow huge while staying cheap to run.",
-      "slides": [4, 7],
+      "slides": [4, 5],
       "at": {
         "4": 10,
         "5": 107,
-        "6": 166,
-        "7": 215
+        "7": 166,
+        "8": 215
       },
       "marks": [
         {
@@ -127,6 +127,129 @@
         {
           "at": 364,
           "label": "Stored vs active: memory vs speed"
+        }
+      ]
+    },
+    {
+      "src": "videos/block/inside_quantization.mp4",
+      "title": "Inside quantization: integers, scales and zero points",
+      "description": "Based on Arpit Bhayani’s “Quantization fundamentals”.",
+      "slides": [6, 6],
+      "at": {
+        "6": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Inside quantization"
+        },
+        {
+          "at": 18,
+          "label": "Memory: 4 bytes per parameter"
+        },
+        {
+          "at": 30,
+          "label": "DeepSeek-R1: 700 GB"
+        },
+        {
+          "at": 51,
+          "label": "Bandwidth: cores waiting for weights"
+        },
+        {
+          "at": 83,
+          "label": "A float: sign, exponent, mantissa"
+        },
+        {
+          "at": 100,
+          "label": "Five steps to add two floats"
+        },
+        {
+          "at": 113,
+          "label": "Integers: about 30× less energy"
+        },
+        {
+          "at": 131,
+          "label": "Snapping to 16 levels"
+        },
+        {
+          "at": 144,
+          "label": "Rounding errors cancel out"
+        },
+        {
+          "at": 158,
+          "label": "Why training needs precision"
+        },
+        {
+          "at": 177,
+          "label": "Quantization-aware training"
+        },
+        {
+          "at": 190,
+          "label": "Post-training: GPTQ, AWQ, llama.cpp"
+        },
+        {
+          "at": 203,
+          "label": "At runtime: the KV cache"
+        },
+        {
+          "at": 214,
+          "label": "Why not quantize weights on the fly?"
+        },
+        {
+          "at": 229,
+          "label": "You still read all 16-bit weights"
+        },
+        {
+          "at": 248,
+          "label": "Extra work, no memory saved"
+        },
+        {
+          "at": 266,
+          "label": "Quantize once, ahead of time"
+        },
+        {
+          "at": 287,
+          "label": "Every token reads a quarter"
+        },
+        {
+          "at": 297,
+          "label": "The KV cache: on the way in"
+        },
+        {
+          "at": 320,
+          "label": "The rule: fixed vs created"
+        },
+        {
+          "at": 335,
+          "label": "Symmetric quantization"
+        },
+        {
+          "at": 352,
+          "label": "The scale: 0.42 → 4 → 0.46"
+        },
+        {
+          "at": 388,
+          "label": "Asymmetric: wasted levels"
+        },
+        {
+          "at": 404,
+          "label": "The zero point"
+        },
+        {
+          "at": 440,
+          "label": "Pull the scale out of the sum"
+        },
+        {
+          "at": 455,
+          "label": "The integer accumulator"
+        },
+        {
+          "at": 475,
+          "label": "Weight-only setups"
+        },
+        {
+          "at": 490,
+          "label": "Recap"
         }
       ]
     }
@@ -427,6 +550,154 @@
         "height": 470,
         "caption": "Round each weight to the nearest of 16 clicks; each group of weights gets its own 16."
       }
+    },
+    {
+      "title": "Inside quantization: integers, scales and zero points",
+      "summary": "Quantization saves memory, saves memory bandwidth and swaps float maths for cheap integer maths. Rounding errors cancel out in inference, and one scale per group, pulled out of the sum, keeps it fast.",
+      "body": [
+        {
+          "h": "Why it matters: three costs of floats"
+        },
+        {
+          "ul": [
+            "<b>Memory</b>: in 32-bit floats each parameter takes 4 bytes, so 1 billion parameters take 4 GB (2 GB in 16 bits, about 0.5 GB at 4 bits). DeepSeek-R1’s 671 billion weights need about 700 GB even in its native 8 bits.",
+            "<b>Bandwidth</b>: writing each token streams every weight from the GPU’s main memory (HBM) to its compute cores, which mostly sit waiting. Fewer bytes per weight means less waiting, for every token.",
+            "<b>Arithmetic</b>: a float is a sign, an exponent and a mantissa. Adding two takes several steps (line up the exponents, shift, add, normalise, round); adding two integers is one simple step. In a well-known chip measurement, an 8-bit integer add used about 30 times less energy than a 32-bit float add."
+          ]
+        },
+        {
+          "h": "Why rounding doesn’t break the model"
+        },
+        "Each output is a sum of thousands of products. Some weights round up, some down, and the small errors mostly cancel out. <mark>Inference tolerates rounding; training doesn’t.</mark> A training update (learning rate × gradient) is often smaller than the gap between two 4-bit levels, so it would round away to nothing. That’s why models are trained in 16 or 32 bits and quantized afterwards.",
+        {
+          "h": "When it happens"
+        },
+        {
+          "ul": [
+            "<b>Quantization-aware training</b> (QAT): rounding noise is added during training, so the weights learn to cope.",
+            "<b>Post-training quantization</b> (PTQ): a finished model is squeezed. GPTQ, AWQ, llama.cpp and Unsloth work this way, and so are most quantized models you download.",
+            "<b>At runtime</b>: the KV cache, quantized as each token’s keys and values are written."
+          ]
+        },
+        {
+          "h": "Why not quantize the weights on the fly?"
+        },
+        "It sounds flexible: keep the weights in 16 bits and quantize them right before each calculation. It would be slower than not quantizing at all:",
+        {
+          "ul": [
+            "<b>No bandwidth saved</b>: to quantize a weight, the GPU first has to read it. Every token would still read all the 16-bit weights, 14 GB for a 7B model, and reading memory is the slow part.",
+            "<b>Extra work</b>: finding each group’s range, dividing and rounding, for billions of weights, on every token.",
+            "<b>No memory saved</b>: the full 16-bit weights would still have to sit in GPU memory."
+          ]
+        },
+        "<mark>So weights are quantized once, ahead of time, and stored small; every token then reads a quarter of the bytes.</mark> That works because weights never change after training, and it leaves time for careful methods like GPTQ and AWQ, which test the model on sample data to pick the best scales, taking minutes to hours: fine once, impossible per token.",
+        "The KV cache is the opposite case: it doesn’t exist ahead of time, so it’s quantized on the way in, as each entry is written, and then read by every later token. The rule: <b>quantize once whatever is fixed; quantize on the way in whatever is created as you go.</b>",
+        {
+          "h": "Symmetric and asymmetric"
+        },
+        {
+          "ul": [
+            "<b>Symmetric</b>: zero stays zero. Scale S = (largest |x|) ÷ 7 at 4 bits, and each weight becomes q = round(x ÷ S). For a group whose largest value is 0.8, S ≈ 0.114, so 0.42 → 3.7 → 4, which reads back as 4 × 0.114 ≈ 0.46. Simple, but it wastes levels when values aren’t centred on zero, like activations after ReLU, which are never negative.",
+            "<b>Asymmetric</b>: a <b>zero point</b> Z maps the real range onto all 16 levels (0 to 15): S = range ÷ 15 and q = round(x ÷ S) + Z. For −1.2 to 4.8, S = 0.4 and Z = 3, so −1.2 → 0, 0 → 3 and 4.8 → 15. Every level is used, but the hardware has to carry Z through the maths."
+          ]
+        },
+        "<mark>The scale is shared by the whole group, so it’s pulled out of the sum: add up integer × input in a 32-bit integer, then multiply by the scale once.</mark> Almost all the arithmetic stays in cheap integers.",
+        {
+          "more": "The formulas",
+          "text": [
+            "Symmetric: S = max(|x_min|, |x_max|) ÷ q_max, q = round(x ÷ S), x ≈ S · q.",
+            "Asymmetric: S = (x_max − x_min) ÷ (q_max − q_min), Z = round(−x_min ÷ S) + q_min, q = round(x ÷ S) + Z, x ≈ S · (q − Z).",
+            "Pulling out the scale: Σ (S · qᵢ) · xᵢ = S · Σ qᵢ · xᵢ, so the inner loop is integer multiply-and-add, and S is applied once per dot product."
+          ]
+        },
+        {
+          "more": "Does every quantized model use integer maths?",
+          "text": "Not always. Many GPU setups for local models quantize only the weights and unpack them to 16 bits just before the maths. The speed-up then comes from reading fewer bytes, not from integer arithmetic, which needs the inputs (activations) to be integers too."
+        },
+        "<i>Further reading: Arpit Bhayani, “Quantization fundamentals: how LLMs run efficiently with reduced memory and fast arithmetic” (2026). The energy figures are from Mark Horowitz, ISSCC 2014.</i>"
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "symmetric"
+                },
+                {
+                  "text": "asymmetric"
+                }
+              ]
+            },
+            {
+              "head": "zero maps to",
+              "cells": [
+                {
+                  "text": "0"
+                },
+                {
+                  "text": "the zero point Z"
+                }
+              ]
+            },
+            {
+              "head": "levels (4-bit)",
+              "cells": [
+                {
+                  "text": "−7 … 7"
+                },
+                {
+                  "text": "0 … 15"
+                }
+              ]
+            },
+            {
+              "head": "example",
+              "cells": [
+                {
+                  "text": "max 0.8 → S ≈ 0.114"
+                },
+                {
+                  "text": "−1.2…4.8 → S = 0.4, Z = 3"
+                }
+              ]
+            },
+            {
+              "head": "good for",
+              "cells": [
+                {
+                  "text": "weights, centred on 0",
+                  "tone": "accent"
+                },
+                {
+                  "text": "skewed values, like after ReLU",
+                  "tone": "heat"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": [
+        {
+          "src": "images/quant-inside-light.svg",
+          "darkSrc": "images/quant-inside-dark.svg",
+          "width": 1200,
+          "height": 480,
+          "alt": "Three panels. Symmetric: a number line from −0.8 to 0.8 mapped onto integer levels −7 to 7, with zero at zero; 0.42 rounds to level 4, read back as 0.46. Asymmetric: a range from −1.2 to 4.8 mapped onto levels 0 to 15, with the zero point at level 3. Pulling out the scale: the sum of scale times integer times input equals the scale times the sum of integer times input; integers are multiplied and added in a 32-bit accumulator, and the float scale is applied once.",
+          "caption": "Pick a scale, maybe a zero point, round, and keep the maths in integers."
+        },
+        {
+          "src": "images/quant-onthefly-light.svg",
+          "darkSrc": "images/quant-onthefly-dark.svg",
+          "width": 1200,
+          "height": 420,
+          "alt": "Two lanes for one token of a 7B model. Quantize on the fly: read all 16-bit weights, 14 GB, then find ranges, divide and round, then do the maths; and the 16-bit weights still take 14 GB of GPU memory. Quantized ahead of time: read the 4-bit weights, 3.5 GB, then do the maths; 3.5 GB stored. Below, the rule: weights are fixed, so quantize them once, ahead of time; the KV cache is created as the model runs, so quantize each entry as it is written.",
+          "caption": "Quantize once what’s fixed; quantize on the way in what’s created as you go."
+        }
+      ]
     },
     {
       "title": "Stack it N times",
