@@ -920,7 +920,7 @@
     },
     {
       "title": "CPU, GPU and TPU: three kinds of chip",
-      "summary": "A CPU runs complicated programs, a GPU does thousands of simple sums at once, and a TPU is Google's chip built only for the matrix maths of AI.",
+      "summary": "Inference is memory-bound: writing each token means reading every weight, so the chip that feeds its maths fastest wins.",
       "body": [
         {
           "ul": [
@@ -930,7 +930,7 @@
           ]
         },
         "<mark>An LLM is mostly one operation, multiplying big blocks of numbers, so the best chip is the one that does that fastest and feeds it fastest.</mark>",
-        "Feeding matters most when writing tokens: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
+        "Writing tokens (decode, see <i>Prefill and decode, step by step</i>) is where it shows: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
         "<mark>The model runs on GPUs or TPUs; everything around it, the agent's tools, tests and harness, runs on CPUs.</mark>",
         {
           "more": "Why not always use TPUs?",
