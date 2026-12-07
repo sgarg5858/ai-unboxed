@@ -159,7 +159,8 @@
           "at": 164,
           "label": "Why NVIDIA leads"
         }
-      ]
+      ],
+      "optional": true
     },
     {
       "src": "videos/map/cpu_gpu_tpu.mp4",

@@ -79,7 +79,7 @@ import { ViewModeState } from '../view-mode';
                       (click)="openChapter(c.id)"
                     >
                       <span class="num">{{ c.number }}</span>
-                      <span class="name">{{ c.name }}</span>
+                      <span class="name" [class.imp-after]="c.important">{{ c.name }}</span>
                       @if (watching()) {
                         @let n = c.videos;
                         <span class="count" [class.vid]="n">
@@ -213,6 +213,7 @@ export class CourseOutline {
         number: chapterNumber(this.nav.sections, si, ci),
         current: c.id === here,
         soon: !!c.soon,
+        important: !!c.important,
         videos: loaded.get(c.id)?.videos?.length ?? 0,
         total: c.soon ? 0 : (loaded.get(c.id)?.slides.length ?? 0),
         read: this.progress.count(c.id),

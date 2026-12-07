@@ -241,24 +241,31 @@
           }
         },
         {
-          "name": "Quantization",
+          "name": "Bits, bytes and number formats (FP32, BF16, FP8, 4-bit)",
           "goto": {
             "chapter": "block",
             "slide": 5
           }
         },
         {
-          "name": "Quantization in depth: scales, zero points and integer maths",
+          "name": "Quantization",
           "goto": {
             "chapter": "block",
             "slide": 6
           }
         },
         {
+          "name": "Quantization in depth: scales, zero points and integer maths",
+          "goto": {
+            "chapter": "block",
+            "slide": 7
+          }
+        },
+        {
           "name": "Mixture of experts: stored vs active parameters",
           "goto": {
             "chapter": "block",
-            "slide": 8
+            "slide": 9
           }
         },
         {

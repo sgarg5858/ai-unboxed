@@ -108,6 +108,7 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'serving',
           name: 'Inference engineering: serving many users',
           load: () => json(import('./chapters/24-serving.json')),
+          important: true,
         },
         {
           id: 'context-window',

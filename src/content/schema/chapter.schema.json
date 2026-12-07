@@ -74,6 +74,10 @@
             },
             "description": "Seconds into the video where a slide's topic starts, keyed by slide number, e.g. { \"7\": 157 }. A slide listed here is covered even outside the slides range (so a video can cover slides 1, 2 and 6), and goes with this video first."
           },
+          "optional": {
+            "type": "boolean",
+            "description": "Extra depth a reader can skip; shown with an \"Optional\" tag in the player and playlist."
+          },
           "marks": {
             "type": "array",
             "description": "Timestamps: ticks on the seek bar and a clickable list under the player.",

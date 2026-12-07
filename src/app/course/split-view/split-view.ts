@@ -99,6 +99,9 @@ function readLayout(): Layout {
             <span class="dot" aria-hidden="true"></span>
             {{ count() > 1 ? 'Video ' + (index() + 1) + ' of ' + count() + ' · ' : ''
             }}{{ v.title }}
+            @if (v.optional) {
+              <span class="opt">Optional</span>
+            }
           </p>
           <ng-container [ngTemplateOutlet]="bar" />
           <!-- keyed by file, so another video gets a fresh player -->
@@ -144,6 +147,9 @@ function readLayout(): Layout {
                     >
                       <span class="at">{{ n + 1 }}</span
                       >{{ pv.title }}
+                      @if (pv.optional) {
+                        <span class="opt">Optional</span>
+                      }
                     </button>
                   </li>
                 }

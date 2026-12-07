@@ -29,6 +29,9 @@ import { ViewModeState } from '../view-mode';
             · {{ chapter.name }}
           </p>
           <h2 tabindex="-1">{{ v.title }}</h2>
+          @if (v.optional) {
+            <p class="opt">Optional · extra depth you can skip</p>
+          }
           @if (v.description) {
             <p class="lede" [innerHTML]="v.description"></p>
           }
@@ -82,7 +85,12 @@ import { ViewModeState } from '../view-mode';
                   (click)="nav.gotoVideo(i)"
                 >
                   <span class="n">{{ i + 1 }}</span>
-                  <span class="t">{{ pv.title }}</span>
+                  <span class="t"
+                    >{{ pv.title }}
+                    @if (pv.optional) {
+                      <span class="opt">Optional</span>
+                    }
+                  </span>
                 </button>
               </li>
             }

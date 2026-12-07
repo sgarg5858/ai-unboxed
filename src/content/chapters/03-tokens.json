@@ -60,9 +60,9 @@
       "description": "Follow one message from Send to answer: the special tokens and chat template the model actually sees, why it all has to fit in the context window, and why every token costs money.",
       "slides": [6, 8],
       "at": {
-        "8": 16,
         "6": 85,
-        "7": 157
+        "7": 157,
+        "8": 16
       },
       "marks": [
         {
@@ -724,7 +724,7 @@
                     },
                     {
                       "label": "Tamil · வணக்கம், இன்று நீங்கள் எப்படி இருக்கிறீர்கள்?",
-                      "value": 1.0,
+                      "value": 1,
                       "display": "60 tokens"
                     }
                   ]

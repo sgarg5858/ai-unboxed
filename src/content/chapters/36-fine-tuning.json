@@ -769,7 +769,7 @@
           "text": "The paper’s best model, Guanaco, trained for 24 hours on one GPU, reached 99.3% of ChatGPT’s score on the Vicuna benchmark (in 2023).",
           "goto": {
             "chapter": "block",
-            "slide": 5
+            "slide": 6
           },
           "link": "4-bit quantization, in Parameters, depth and experts"
         }

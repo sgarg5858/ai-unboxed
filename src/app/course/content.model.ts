@@ -133,6 +133,8 @@ export interface ChapterRef {
   load: () => Promise<ChapterContent>;
   /** A placeholder chapter: marked "soon" in the tabs and outline, left out of progress counts. */
   soon?: boolean;
+  /** A key chapter: tagged "important" in the outline. */
+  important?: boolean;
 }
 
 /** A top-level group of chapters, shown as a heading in the outline. */
@@ -168,6 +170,8 @@ export interface ChapterVideo {
   at?: Record<string, number>;
   /** Timestamps: ticks on the seek bar and a clickable list under the player. */
   marks?: VideoMark[];
+  /** Extra depth a reader can skip; shown with an "Optional" tag. */
+  optional?: boolean;
 }
 
 /** A named point in a video, e.g. { at: 85, label: "The context window" }. */

@@ -1100,7 +1100,7 @@
           ],
           "goto": {
             "chapter": "block",
-            "slide": 5
+            "slide": 6
           },
           "link": "4-bit quantization, in Parameters, depth and experts"
         }

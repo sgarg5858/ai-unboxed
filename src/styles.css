@@ -447,6 +447,39 @@ input[type='range'] {
   line-height: 1.35;
   text-align: center;
 }
+.opt {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 600 11px var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.imp,
+.imp-after::after {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--heat-soft);
+  color: var(--heat-ink);
+  font: 700 10.5px var(--f-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.imp-after::after {
+  content: 'important';
+}
+p.opt {
+  margin: 6px 0 0;
+}
 .chip small {
   display: block;
   font-size: 10.5px;
