@@ -160,13 +160,13 @@
       ]
     },
     {
-      "src": "videos/serving/fit_and_split.mp4",
-      "title": "Will it fit? Memory and multiple GPUs",
-      "description": "Adding up weights, KV cache and working space; quantization; choosing a GPU; tensor parallelism over NVLink, splitting by layers between servers, mixture of experts and racks.",
+      "src": "videos/serving/fit_and_split_gpus.mp4",
+      "title": "Will it fit? Splitting a model across GPUs",
+      "description": "Adding up weights, KV cache and working space; quantization and choosing a GPU; where GPUs live (server, rack, data centre); splitting by layers (pipeline) and every layer (tensor) with the all-reduce; the rule, a 405B example, experts, long prompts and racks.",
       "slides": [4, 5],
       "at": {
         "4": 0,
-        "5": 144
+        "5": 133
       },
       "marks": [
         {
@@ -174,121 +174,75 @@
           "label": "Two questions"
         },
         {
-          "at": 15,
+          "at": 18,
           "label": "The memory budget"
         },
         {
-          "at": 30,
+          "at": 34,
           "label": "The weights"
         },
         {
-          "at": 64,
+          "at": 60,
           "label": "Add the KV cache"
         },
         {
-          "at": 83,
+          "at": 78,
           "label": "Quantization"
         },
         {
-          "at": 118,
+          "at": 108,
           "label": "Choosing a GPU"
         },
         {
-          "at": 144,
-          "label": "Tensor parallelism"
-        },
-        {
-          "at": 180,
-          "label": "More GPUs, faster decode"
-        },
-        {
-          "at": 199,
-          "label": "Between servers"
-        },
-        {
-          "at": 226,
-          "label": "Mixture of experts"
-        },
-        {
-          "at": 252,
-          "label": "Racks"
-        },
-        {
-          "at": 277,
-          "label": "Summary"
-        }
-      ]
-    },
-    {
-      "src": "videos/serving/splitting_across_gpus.mp4",
-      "title": "Splitting a model across GPUs",
-      "slides": [6, 6],
-      "at": {
-        "6": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Why split?"
-        },
-        {
-          "at": 20,
-          "label": "Way 1: split by layers"
-        },
-        {
-          "at": 36,
-          "label": "Follow one token"
-        },
-        {
-          "at": 56,
-          "label": "A slow link is fine"
-        },
-        {
-          "at": 68,
-          "label": "Bubbles"
-        },
-        {
-          "at": 82,
-          "label": "The assembly line"
-        },
-        {
-          "at": 97,
-          "label": "Way 2: split every layer"
-        },
-        {
-          "at": 114,
-          "label": "One table, four column slices"
-        },
-        {
           "at": 133,
-          "label": "Only a partial answer"
+          "label": "Where GPUs live: server, rack, data centre"
         },
         {
-          "at": 149,
-          "label": "Four friends: the all-reduce"
+          "at": 188,
+          "label": "Every cut costs talking"
         },
         {
-          "at": 166,
-          "label": "160 all-reduces per token"
+          "at": 207,
+          "label": "Way 1: split by layers (pipeline)"
         },
         {
-          "at": 186,
+          "at": 244,
+          "label": "Bubbles and the assembly line"
+        },
+        {
+          "at": 271,
+          "label": "Way 2: split every layer (tensor)"
+        },
+        {
+          "at": 317,
+          "label": "The all-reduce"
+        },
+        {
+          "at": 350,
           "label": "The reward: faster tokens"
         },
         {
-          "at": 198,
+          "at": 369,
           "label": "The rule"
         },
         {
-          "at": 217,
-          "label": "Splitting the experts"
+          "at": 382,
+          "label": "Example: Llama 3.1 405B"
         },
         {
-          "at": 234,
-          "label": "Ring attention for long prompts"
+          "at": 404,
+          "label": "Mixture of experts"
         },
         {
-          "at": 251,
+          "at": 445,
+          "label": "Very long prompts"
+        },
+        {
+          "at": 469,
+          "label": "Bigger than a server: a rack"
+        },
+        {
+          "at": 500,
           "label": "Recap"
         }
       ]
@@ -297,9 +251,9 @@
       "src": "videos/serving/decode_faster.mp4",
       "title": "Making decode faster",
       "description": "Speculative decoding (guess, then check), FlashAttention working in on-chip tiles, chunked prefill, and running prefill and decode on separate GPUs.",
-      "slides": [7, 7],
+      "slides": [6, 6],
       "at": {
-        "7": 0
+        "6": 0
       },
       "marks": [
         {
@@ -343,9 +297,9 @@
     {
       "src": "videos/serving/speculative_decoding.mp4",
       "title": "Speculative decoding, in depth",
-      "slides": [8, 8],
+      "slides": [7, 7],
       "at": {
-        "8": 0
+        "7": 0
       },
       "marks": [
         {
@@ -414,10 +368,10 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [9, 10],
+      "slides": [8, 9],
       "at": {
-        "9": 0,
-        "10": 139
+        "8": 0,
+        "9": 139
       },
       "marks": [
         {
@@ -466,9 +420,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [11, 11],
+      "slides": [10, 10],
       "at": {
-        "11": 0
+        "10": 0
       },
       "marks": [
         {
@@ -805,7 +759,7 @@
           "ul": [
             "Each weight is a number. In the usual format (BF16) it takes 2 bytes. Storing it less precisely, called <b>quantization</b>, cuts that to 1 byte (FP8) or about half a byte (4-bit).",
             "Llama 3 8B has 8 billion weights: 16 GB, one GPU. Llama 3 70B (140 GB) needs 2 to 4 GPUs. Llama 3.1 405B in FP8 (405 GB) fits one server of 8 GPUs.",
-            "The KV cache comes on top: about 320 KB per token for 70B (<i>Batching and the KV cache</i>, the slide before, shows how it's counted)."
+            "The KV cache comes on top: about 320 KB per token for 70B (<i>Batching and the KV cache</i>, earlier in this chapter, shows how it's counted)."
           ]
         },
         "<mark>Decode spends most of its time reading weights, so fewer bytes per weight means faster tokens, not just a smaller model.</mark>",
@@ -905,38 +859,21 @@
       }
     },
     {
-      "title": "When one GPU isn't enough",
-      "summary": "Big models are split across the GPUs in a server, which share very fast links.",
-      "body": [
-        "When a model doesn't fit one GPU, each GPU holds a slice of every weight table: <b>tensor parallelism</b>. They work on every token together and swap results after each layer.",
-        {
-          "ul": [
-            "Inside a server, <b>NVLink</b>, NVIDIA's direct GPU-to-GPU connection, moves about 900 GB/s per GPU: fast enough for all that swapping.",
-            "Between servers the network is about 18× slower. So there, big models are split by layers instead: one server runs the first layers, the next runs the rest.",
-            "A bonus: 4 GPUs each read a quarter of the weights at the same time, so decode gets faster too."
-          ]
-        },
-        "<mark>Split by tables where the links are fast, and by layers where they're slow.</mark>",
-        "<b>Mixture of experts</b> (see <i>Parameters, depth and experts</i>): only a few experts run per token, but all of them must be in memory. Mixtral 8x7B holds 47 billion weights and uses about 13 billion per token.",
-        {
-          "more": "Bigger than a server: racks",
-          "text": "A rack is a tall cabinet of servers. NVIDIA's NVL72 rack joins 72 GPUs with NVLink, draws about 120 kW and is cooled with liquid. Power and cooling now limit how many GPUs a data centre can hold."
-        }
-      ],
-      "figure": {
-        "src": "images/serving-multigpu-light.svg",
-        "darkSrc": "images/serving-multigpu-dark.svg",
-        "alt": "Splitting a model across GPUs. Inside one server, tensor parallel: four GPUs each hold a quarter of every weight table, joined by NVLink at about 900 GB per second per GPU; Llama 3 70B in BF16 takes 35 GB on each, and they swap results about twice per layer. Between servers, the network, InfiniBand or Ethernet, gives about 50 GB per second per GPU, about 18 times slower, so across servers models are split by layers, pipeline parallel, not by table. Bottom left, more GPUs means more bandwidth: for 70B in BF16, each decode step takes about 21 ms on 2 GPUs, 10.5 ms on 4 and 5.2 ms on 8, before the time spent swapping. Bottom right, mixture of experts: all 8 experts sit in memory but only 2 are used per token; Mixtral 8x7B holds 47 billion parameters and uses about 13 billion per token.",
-        "width": 1200,
-        "height": 520,
-        "caption": "Fast links inside a server, slower ones between servers: the split follows the speed."
-      }
-    },
-    {
       "title": "Splitting a model across GPUs",
       "summary": "A model too big for one GPU has to be cut up, and every cut makes the GPUs talk to each other. Where you cut depends on how fast they can talk.",
       "body": [
         "Llama 3 70B needs about 140 GB; one H100 holds 80 GB. So the model is cut into pieces and spread over several GPUs. There are two main ways to cut it.",
+        {
+          "h": "Where GPUs live"
+        },
+        {
+          "ul": [
+            "<b>Server</b>: one box of 8 GPUs with its own power and cooling. Inside it, <b>NVLink</b> joins the GPUs at about 900 GB/s each.",
+            "<b>Rack</b>: a tall cabinet holding a few servers, with shared power and cooling.",
+            "<b>Data centre</b>: thousands of servers joined by a network (InfiniBand or Ethernet), about 50 GB/s per GPU: 18× slower than NVLink."
+          ]
+        },
+        "Every cut makes the GPUs talk to each other, so you cut where talking is cheap.",
         {
           "h": "Way 1 · split by layers (pipeline parallel)"
         },
@@ -961,18 +898,26 @@
           "note": "Like four friends each adding up a quarter of the receipts: to get the real total, they add their four subtotals together. The GPUs do the same, swapping partial answers and adding them up. That’s an <b>all-reduce</b>.",
           "kind": "analogy"
         },
-        "It happens twice per layer, after attention and after the MLP: 160 times per token for 80 layers. So tensor parallelism needs a very fast link, NVLink inside one server (about 900 GB/s). The reward: all 4 GPUs work on every token at once, each reading only a quarter of the weights, so each token comes out faster.",
+        "It happens twice per layer, after attention and after the MLP: 160 times per token for 80 layers. So tensor parallelism needs a very fast link, NVLink inside one server (about 900 GB/s). The reward: all 4 GPUs work on every token at once, each reading only a quarter of the weights, so each token comes out faster: for Llama 3 70B, about 21 ms per step on 2 GPUs, 10 on 4 and 5 on 8, before the time spent talking.",
         "<mark>Cut every layer where GPUs talk fast (inside a server), and cut by layers where they talk slowly (between servers). Big deployments use both.</mark>",
+        {
+          "note": "Llama 3.1 405B in BF16 is 810 GB, more than one server of 8 H100s holds (640 GB). So it runs on two servers: inside each, every layer is split 8 ways over NVLink; between them, the layers are split in half. That is about 51 GB per GPU.",
+          "kind": "example"
+        },
         {
           "more": "Two special cases: experts and very long prompts",
           "text": [
-            "<b>Expert parallel</b>: a mixture-of-experts model can give whole experts to different GPUs. Each token travels to the GPU holding its chosen experts and back (an <b>all-to-all</b> exchange). If one expert gets too popular, its GPU becomes a traffic jam, so routers are trained to share the work.",
+            "<b>Expert parallel</b>: a mixture-of-experts model (see <i>Parameters, depth and experts</i>) needs the memory of a big model but the compute of a small one: Mixtral 8x7B holds 47 billion weights and uses about 13 billion per token. Whole experts can go to different GPUs, and each token travels to the GPU holding its chosen experts and back (an <b>all-to-all</b> exchange). If one expert gets too popular, its GPU becomes a traffic jam, so routers are trained to share the work.",
             "<b>Context parallel</b>: for a million-token prompt, each GPU keeps a slice of the text and its KV cache, and keys and values are passed around a ring (<b>ring attention</b>) so every token can still see every other."
           ]
         },
         {
           "more": "How big are the bubbles?",
           "text": "With p pipeline stages and m batches in flight, the idle share is about (p − 1) ÷ (m + p − 1). With 4 stages and 1 batch, GPUs idle 75% of the time; with 16 batches in flight, about 16%."
+        },
+        {
+          "more": "Bigger than a server: racks",
+          "text": "NVIDIA’s NVL72 rack joins 72 GPUs with NVLink switches, so they talk almost as fast as GPUs inside one server and act almost like one giant GPU. It draws about 120 kW and is cooled with liquid. Power and cooling, not chips, now limit how many GPUs a data centre can hold."
         }
       ],
       "viz": [
