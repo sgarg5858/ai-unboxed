@@ -148,7 +148,47 @@
           "text": "Fix the <b>seed</b>, and the same spins happen again. Even then, tiny rounding differences on GPUs can occasionally change a result."
         }
       ],
-      "viz": []
+      "viz": [
+        {
+          "type": "panel",
+          "blocks": [
+            {
+              "type": "caption",
+              "html": "the wheel after “I am learning artificial” (T = 1)"
+            },
+            {
+              "type": "bars",
+              "items": [
+                {
+                  "label": "intelligence",
+                  "value": 0.882,
+                  "display": "88%"
+                },
+                {
+                  "label": "neural nets",
+                  "value": 0.044,
+                  "display": "4.4%"
+                },
+                {
+                  "label": "life",
+                  "value": 0.029,
+                  "display": "2.9%"
+                },
+                {
+                  "label": "languages",
+                  "value": 0.022,
+                  "display": "2.2%"
+                },
+                {
+                  "label": "everything else",
+                  "value": 0.023,
+                  "display": "2.3%"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "title": "Temperature: sharpen or flatten the wheel",
