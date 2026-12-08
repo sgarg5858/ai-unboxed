@@ -248,118 +248,77 @@
       ]
     },
     {
-      "src": "videos/serving/decode_faster.mp4",
+      "src": "videos/serving/decode_faster_spec.mp4",
       "title": "Making decode faster",
-      "description": "Speculative decoding (guess, then check), FlashAttention working in on-chip tiles, chunked prefill, and running prefill and decode on separate GPUs.",
-      "slides": [6, 6],
+      "description": "FlashAttention, chunked prefill and separate prefill and decode GPUs, then speculative decoding in depth: why checking is cheap, the accept rule that keeps the answer exact, acceptance rate, where guesses come from (draft models, Medusa, EAGLE, multi-token prediction, n-grams, trees) and when it doesn’t help.",
+      "slides": [6, 7],
       "at": {
-        "6": 0
+        "6": 0,
+        "7": 127
       },
       "marks": [
         {
           "at": 0,
-          "label": "Three tricks"
+          "label": "The problem: cores wait for memory"
         },
         {
-          "at": 17,
-          "label": "Speculative decoding: the key fact"
-        },
-        {
-          "at": 36,
-          "label": "Guess, then check"
-        },
-        {
-          "at": 62,
-          "label": "Same answer, faster"
-        },
-        {
-          "at": 81,
+          "at": 21,
           "label": "FlashAttention: the problem"
         },
         {
-          "at": 110,
-          "label": "FlashAttention: tiles"
-        },
-        {
-          "at": 142,
-          "label": "Chunked prefill"
-        },
-        {
-          "at": 170,
-          "label": "Separate prefill and decode GPUs"
-        },
-        {
-          "at": 189,
-          "label": "Summary"
-        }
-      ]
-    },
-    {
-      "src": "videos/serving/speculative_decoding.mp4",
-      "title": "Speculative decoding, in depth",
-      "slides": [7, 7],
-      "at": {
-        "7": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Speculative decoding"
-        },
-        {
-          "at": 14,
-          "label": "Why checking is cheap"
-        },
-        {
-          "at": 33,
-          "label": "Guess four tokens"
-        },
-        {
-          "at": 40,
-          "label": "Check in one pass"
-        },
-        {
-          "at": 59,
-          "label": "A free bonus token"
-        },
-        {
-          "at": 69,
-          "label": "Why the answer is the same"
+          "at": 50,
+          "label": "FlashAttention: work in tiles"
         },
         {
           "at": 82,
-          "label": "The accept rule"
+          "label": "Chunked prefill"
         },
         {
-          "at": 98,
-          "label": "Exactly the big model’s distribution"
+          "at": 109,
+          "label": "Separate prefill and decode GPUs"
         },
         {
-          "at": 113,
+          "at": 127,
+          "label": "Speculative decoding: why it works"
+        },
+        {
+          "at": 148,
+          "label": "Guess, check, accept"
+        },
+        {
+          "at": 175,
+          "label": "A free bonus token"
+        },
+        {
+          "at": 185,
+          "label": "Why the answer is exactly the same"
+        },
+        {
+          "at": 229,
           "label": "Acceptance rate"
         },
         {
-          "at": 130,
+          "at": 246,
           "label": "Draft models"
         },
         {
-          "at": 140,
-          "label": "Medusa and EAGLE"
+          "at": 256,
+          "label": "Medusa, EAGLE and DeepSeek"
         },
         {
-          "at": 154,
+          "at": 277,
           "label": "N-gram lookup"
         },
         {
-          "at": 168,
+          "at": 291,
           "label": "Tree verification"
         },
         {
-          "at": 177,
+          "at": 301,
           "label": "When it doesn’t help"
         },
         {
-          "at": 193,
+          "at": 316,
           "label": "Recap"
         }
       ]
@@ -1014,20 +973,20 @@
     },
     {
       "title": "Making decode faster",
-      "summary": "Three common tricks for the same problem: during decode, the cores mostly wait for memory.",
+      "summary": "During decode the cores mostly wait for memory. Three tricks cut that waste here; the biggest one, speculative decoding, gets the next slide.",
       "body": [
         {
           "ul": [
-            "<b>Speculative decoding</b>: a small model guesses the next few tokens, and the big model checks them all in one run. Same answer, typically 2–3× faster.",
             "<b>FlashAttention</b>: attention builds a table of scores, every token against every other. FlashAttention works through it in small tiles that stay on the chip, instead of writing the whole table to GPU memory and reading it back. Same result, much less memory traffic.",
             "<b>Chunked prefill</b>: a long prompt is processed in pieces between other people's decode steps, so nobody's typing freezes."
           ]
         },
-        "<mark>Checking several tokens per trip costs about the same as one, which is why speculative decoding works.</mark>",
+        "<mark>Same results, less waiting: each trick cuts memory traffic or keeps the GPU busy.</mark>",
         {
           "more": "Disaggregation",
           "text": "Some large deployments run prefill and decode on separate GPUs, since one is compute-bound and the other memory-bound, and pass the KV cache between them."
-        }
+        },
+        "The biggest win, <b>speculative decoding</b>, gets several tokens out of one read of the weights. It has the next slide to itself."
       ],
       "figure": {
         "src": "images/serving-speedups-light.svg",
