@@ -4,15 +4,14 @@
   "name": "Choosing the next token",
   "videos": [
     {
-      "src": "videos/output/temperature_context_window.mp4",
-      "title": "Temperature and the context window",
-      "description": "How scores become chances, how the temperature dial sharpens or flattens them (T = 0.2, 1 and 2), how one token is picked, and the context window in architecture terms: the n rows of the token matrix, the three limits on n (trained positions, n² attention, the KV cache), why models are stateless, and why the middle of a long context gets lost.",
+      "src": "videos/output/scores_temperature_sampling.mp4",
+      "title": "Scores, temperature and sampling",
+      "description": "How the model’s raw scores become chances, how the temperature dial sharpens or flattens them (T = 0.2, 1 and 2), and how one token is picked.",
       "slides": [1, 3],
       "at": {
         "1": 0,
         "2": 37,
-        "3": 87,
-        "5": 96
+        "3": 87
       },
       "marks": [
         {
@@ -46,34 +45,6 @@
         {
           "at": 87,
           "label": "Picking one token"
-        },
-        {
-          "at": 96,
-          "label": "The context window: n rows"
-        },
-        {
-          "at": 113,
-          "label": "Every row, every layer"
-        },
-        {
-          "at": 128,
-          "label": "Three limits on n"
-        },
-        {
-          "at": 145,
-          "label": "From 1,024 to a million"
-        },
-        {
-          "at": 162,
-          "label": "Stateless: resend every turn"
-        },
-        {
-          "at": 175,
-          "label": "When the chat outgrows the window"
-        },
-        {
-          "at": 184,
-          "label": "Lost in the middle"
         }
       ]
     }
@@ -254,74 +225,6 @@
         "height": 480,
         "caption": "Mask what breaks the format; send each token as soon as it exists."
       }
-    },
-    {
-      "title": "What the context window really is",
-      "summary": "The context window is everything the model can see at once. It has no other memory.",
-      "body": [
-        "The <b>context window</b> is the most tokens the model can handle at once. Everything it knows about your chat has to fit inside: the system prompt, the chat history, any documents or tool results, and its own reply so far.",
-        {
-          "ul": [
-            "<b>No hidden memory</b>: the model forgets everything between requests. Chat apps send the whole history again every turn. \"Memory\" features work by saving notes and adding them back into the context.",
-            "<b>Longer costs more</b>: more context means more attention work and a bigger KV cache, so long prompts are slower and more expensive.",
-            "<b>Prompt caching</b>: if a request starts with exactly the same tokens as a recent one, the provider can reuse the saved KV cache for that opening part. That's why keeping the same system prompt at the start is cheaper and faster."
-          ]
-        },
-        {
-          "note": "The model has no memory of its own; the context is all it has. <mark>If something isn't in the context, the model doesn't know it, no matter how recently you mentioned it.</mark>",
-          "kind": "key"
-        },
-        {
-          "note": "A big window doesn't mean the model uses all of it well. Details buried in the middle of a very long context are often remembered less reliably than those near the start or end.",
-          "kind": "warn"
-        },
-        {
-          "more": "What limits it, and how to work within it",
-          "text": "Why windows have the size they do, how to budget one, why bigger isn't always better, and how to manage long conversations.",
-          "goto": {
-            "chapter": "serving",
-            "slide": 3
-          },
-          "link": "Context windows and prompt caching"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
-          "blocks": [
-            {
-              "type": "bars",
-              "layout": "stacked",
-              "items": [
-                {
-                  "label": "System prompt",
-                  "display": "cached prefix",
-                  "value": 0.22
-                },
-                {
-                  "label": "Conversation history",
-                  "display": "grows each turn",
-                  "value": 0.38
-                },
-                {
-                  "label": "Retrieved docs / tool output",
-                  "display": "often the biggest",
-                  "value": 0.28
-                },
-                {
-                  "label": "Model's reply so far",
-                  "display": "generated",
-                  "value": 0.12
-                }
-              ]
-            },
-            {
-              "type": "caption",
-              "html": "It's all one long line of tokens. Sizes are just for illustration."
-            }
-          ]
-        }
-      ]
     }
   ]
 }
