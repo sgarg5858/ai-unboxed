@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">Structured outputs and streaming</title>
+<desc id="d">Left, structured output: the model has written {"city": "Paris", "temp": and must continue. Candidate next tokens are 21 (42%), a minus sign (6%), "warm" in quotes (31%), a closing brace (12%) and cold (9%). Only 21 and the minus sign can start a number, so the others are masked to probability 0 and the model samples from what is left. The schema becomes a grammar, and any token that would break it is masked before sampling. Right, streaming: without it, the whole reply arrives at 6 seconds; with it, the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Tokens are sent as server-sent events, and the user can stop early. Values are illustrative; structured output guarantees the format, not that the values are correct.</desc>
+<!--theme-->
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="1200" height="480" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">Structured outputs and streaming</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">Both happen in the loop that picks one token at a time.</text>
+<rect class="sunk" x="40" y="100" width="560" height="330" rx="14"/>
+<text x="58" y="128" class="accink head" font-size="12" font-weight="600" text-anchor="start">STRUCTURED OUTPUT · MASK, THEN SAMPLE</text>
+<rect class="card" x="58" y="146" width="524" height="44" rx="8"/>
+<text x="74" y="174" class="ink mono" font-size="17" font-weight="700" text-anchor="start">{"city": "Paris", "temp": ▮</text>
+<rect class="possoft" x="58" y="210" width="120" height="28" rx="6"/>
+<text x="118" y="229" class="posink mono" font-size="14" font-weight="700" text-anchor="middle">21</text>
+<text x="196" y="229" class="muted" font-size="13" font-weight="700" text-anchor="start">42%</text>
+<text x="250" y="229" class="posink" font-size="13" font-weight="600" text-anchor="start">allowed: a number can start here</text>
+<rect class="possoft" x="58" y="246" width="120" height="28" rx="6"/>
+<text x="118" y="265" class="posink mono" font-size="14" font-weight="700" text-anchor="middle">-</text>
+<text x="196" y="265" class="muted" font-size="13" font-weight="700" text-anchor="start">6%</text>
+<text x="250" y="265" class="posink" font-size="13" font-weight="600" text-anchor="start">allowed</text>
+<rect class="negsoft" x="58" y="282" width="120" height="28" rx="6"/>
+<text x="118" y="301" class="negink mono" font-size="14" font-weight="700" text-anchor="middle">"warm"</text>
+<text x="196" y="301" class="muted" font-size="13" font-weight="700" text-anchor="start">31%</text>
+<text x="250" y="301" class="negink" font-size="13" font-weight="600" text-anchor="start">masked: breaks the schema → probability 0</text>
+<rect class="negsoft" x="58" y="318" width="120" height="28" rx="6"/>
+<text x="118" y="337" class="negink mono" font-size="14" font-weight="700" text-anchor="middle">}</text>
+<text x="196" y="337" class="muted" font-size="13" font-weight="700" text-anchor="start">12%</text>
+<text x="250" y="337" class="negink" font-size="13" font-weight="600" text-anchor="start">masked: breaks the schema → probability 0</text>
+<rect class="negsoft" x="58" y="354" width="120" height="28" rx="6"/>
+<text x="118" y="373" class="negink mono" font-size="14" font-weight="700" text-anchor="middle">cold</text>
+<text x="196" y="373" class="muted" font-size="13" font-weight="700" text-anchor="start">9%</text>
+<text x="250" y="373" class="negink" font-size="13" font-weight="600" text-anchor="start">masked: breaks the schema → probability 0</text>
+<text x="58" y="412" class="muted" font-size="12" font-weight="600" text-anchor="start">The schema becomes a grammar; any token that would break it is masked before sampling.</text>
+<rect class="sunk" x="620" y="100" width="540" height="330" rx="14"/>
+<text x="638" y="128" class="heatink head" font-size="12" font-weight="600" text-anchor="start">STREAMING · SEND EACH TOKEN AS IT IS DECODED</text>
+<text x="638" y="168" class="ink" font-size="14" font-weight="700" text-anchor="start">without streaming</text>
+<rect class="row" x="800" y="152" width="300" height="24" rx="5"/>
+<rect class="heatfill" x="1100" y="152" width="40" height="24" rx="5"/>
+<text x="1100" y="196" class="muted" font-size="12" font-weight="600" text-anchor="middle">all text at 6 s</text>
+<text x="638" y="238" class="ink" font-size="14" font-weight="700" text-anchor="start">with streaming</text>
+<rect class="pos" x="812" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="836" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="860" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="884" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="908" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="932" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="956" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="980" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1004" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1028" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1052" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1076" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1100" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1124" y="222" width="18" height="24" rx="4"/>
+<rect class="heat" x="800" y="222" width="10" height="24" rx="3"/>
+<text x="805" y="268" class="posink" font-size="12" font-weight="700" text-anchor="start">first token at 0.4 s</text>
+<path class="line" d="M800 300 L1140 300"/>
+<text x="800" y="320" class="muted" font-size="12" font-weight="600" text-anchor="start">0 s</text>
+<text x="1140" y="320" class="muted" font-size="12" font-weight="600" text-anchor="end">6 s</text>
+<text x="638" y="360" class="ink" font-size="13" font-weight="700" text-anchor="start">Same total time, but it feels far faster: users notice the first token.</text>
+<text x="638" y="384" class="muted" font-size="12" font-weight="600" text-anchor="start">Sent as server-sent events; the user can stop early and save the remaining tokens.</text>
+<text x="40" y="462" class="muted" font-size="12" font-weight="600" text-anchor="start">Values are illustrative. Structured output guarantees the format, not that the values are correct.</text>
+</svg>

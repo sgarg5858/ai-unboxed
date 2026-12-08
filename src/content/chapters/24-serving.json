@@ -104,9 +104,9 @@
     {
       "src": "videos/serving/throughput_vs_speed.mp4",
       "title": "Throughput vs speed: how big a batch?",
-      "slides": [3, 3],
+      "slides": [4, 4],
       "at": {
-        "3": 0
+        "4": 0
       },
       "marks": [
         {
@@ -163,10 +163,10 @@
       "src": "videos/serving/fit_and_split_gpus.mp4",
       "title": "Will it fit? Splitting a model across GPUs",
       "description": "Adding up weights, KV cache and working space; quantization and choosing a GPU; where GPUs live (server, rack, data centre); splitting by layers (pipeline) and every layer (tensor) with the all-reduce; the rule, a 405B example, experts, long prompts and racks.",
-      "slides": [4, 5],
+      "slides": [5, 6],
       "at": {
-        "4": 0,
-        "5": 133
+        "5": 0,
+        "6": 133
       },
       "marks": [
         {
@@ -251,10 +251,10 @@
       "src": "videos/serving/decode_faster_spec.mp4",
       "title": "Making decode faster",
       "description": "FlashAttention, chunked prefill and separate prefill and decode GPUs, then speculative decoding in depth: why checking is cheap, the accept rule that keeps the answer exact, acceptance rate, where guesses come from (draft models, Medusa, EAGLE, multi-token prediction, n-grams, trees) and when it doesn’t help.",
-      "slides": [6, 7],
+      "slides": [7, 8],
       "at": {
-        "6": 0,
-        "7": 127
+        "7": 0,
+        "8": 127
       },
       "marks": [
         {
@@ -327,10 +327,10 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [8, 9],
+      "slides": [9, 10],
       "at": {
-        "8": 0,
-        "9": 139
+        "9": 0,
+        "10": 139
       },
       "marks": [
         {
@@ -376,12 +376,87 @@
       ]
     },
     {
+      "src": "videos/serving/running_in_production.mp4",
+      "title": "Running it in production",
+      "description": "Why uneven requests break round robin, routing by load and by cache, cascades and fallbacks, rate limits and queues that protect latency promises, batch jobs, load testing to find your limit, and what to watch once it’s live.",
+      "slides": [11, 11],
+      "at": {
+        "11": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Steering the stream"
+        },
+        {
+          "at": 23,
+          "label": "Requests are uneven"
+        },
+        {
+          "at": 37,
+          "label": "Why round robin fails"
+        },
+        {
+          "at": 55,
+          "label": "Route by load"
+        },
+        {
+          "at": 66,
+          "label": "Cache-aware routing"
+        },
+        {
+          "at": 87,
+          "label": "Route to the right model"
+        },
+        {
+          "at": 98,
+          "label": "Cascades"
+        },
+        {
+          "at": 111,
+          "label": "Fallbacks"
+        },
+        {
+          "at": 122,
+          "label": "The latency promise"
+        },
+        {
+          "at": 136,
+          "label": "Rate limits and queues"
+        },
+        {
+          "at": 157,
+          "label": "Batch what can wait"
+        },
+        {
+          "at": 188,
+          "label": "Load testing"
+        },
+        {
+          "at": 203,
+          "label": "Finding the limit"
+        },
+        {
+          "at": 229,
+          "label": "What to watch"
+        },
+        {
+          "at": 244,
+          "label": "Autoscaling"
+        },
+        {
+          "at": 257,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [10, 10],
+      "slides": [12, 12],
       "at": {
-        "10": 0
+        "12": 0
       },
       "marks": [
         {
@@ -580,6 +655,104 @@
         "width": 1200,
         "height": 600,
         "caption": "One copy of the weights, one cache per conversation, and one row per person in every step."
+      }
+    },
+    {
+      "title": "KV cache at scale",
+      "summary": "At scale the KV cache, not the weights, is what runs out. Four levers: reuse it, shrink it, move it, and route requests to it.",
+      "body": [
+        "Every conversation keeps a KV cache, and long contexts make it huge. Llama 3 70B needs about 320 KB per token, so one 128,000-token chat needs 40 GB: half an H100. With many users, the cache runs out long before the weights do.",
+        {
+          "h": "Reuse: prefix caching"
+        },
+        "Requests that start the same way, like an app’s system prompt, produce identical keys and values. The server keeps those blocks and lets later requests reuse them, so their prefill is skipped. vLLM and SGLang do it automatically; API providers sell it as <b>prompt caching</b> (see <i>Prompt caching in Claude Code</i>).",
+        {
+          "h": "Shrink: fewer bytes per token"
+        },
+        {
+          "ul": [
+            "<b>Grouped-query attention (GQA)</b>: several query heads share one set of keys and values. Llama 3 70B keeps 8 sets instead of 64, so its cache is 8× smaller.",
+            "<b>FP8 cache</b>: keys and values stored in 1 byte instead of 2, halving it again.",
+            "<b>Latent attention (MLA)</b>: DeepSeek compresses each token’s keys and values into one small vector.",
+            "<b>Sliding windows</b>: some layers keep only the most recent few thousand tokens."
+          ]
+        },
+        {
+          "h": "Move and route"
+        },
+        {
+          "ul": [
+            "<b>Cache tiers</b>: idle prefixes move from GPU memory to CPU RAM or SSD instead of being dropped, and are copied back on a hit. Reloading a 10,000-token prefix takes a fraction of a second; recomputing it takes seconds.",
+            "<b>Cache-aware routing</b>: a cache only helps if the request reaches the server that holds it. Routers such as llm-d and NVIDIA Dynamo send same-prefix requests to the same server, while still balancing load."
+          ]
+        },
+        "<mark>Reuse what’s identical, shrink what’s stored, move what’s idle, and send each request to where its cache already is.</mark>"
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "Llama 3 70B",
+              "cells": [
+                {
+                  "text": "per token"
+                },
+                {
+                  "text": "128K-token chat"
+                }
+              ]
+            },
+            {
+              "head": "every head its own K, V",
+              "cells": [
+                {
+                  "text": "2.5 MB"
+                },
+                {
+                  "text": "320 GB",
+                  "tone": "heat"
+                }
+              ]
+            },
+            {
+              "head": "GQA (8 K/V heads)",
+              "cells": [
+                {
+                  "text": "320 KB"
+                },
+                {
+                  "text": "40 GB",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "GQA + FP8 cache",
+              "cells": [
+                {
+                  "text": "160 KB"
+                },
+                {
+                  "text": "20 GB",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "2 (keys and values) × 80 layers × K/V heads × 128 numbers × bytes per number."
+        }
+      ],
+      "figure": {
+        "src": "images/kv-at-scale-light.svg",
+        "darkSrc": "images/kv-at-scale-dark.svg",
+        "alt": "Four ways to manage the KV cache at scale, for Llama 3 70B. Reuse: two requests with the same system prompt share cache blocks, so the second skips that prefill. Shrink: 2.5 MB per token if every head kept its own keys and values, 320 KB with grouped-query attention, 160 KB with an FP8 cache; at 128K tokens, 320, 40 and 20 GB. Move: idle prefixes go from GPU memory (about 3 TB/s) to CPU RAM (about 50 GB/s) to SSD (about 10 GB/s); reloading a 10,000-token prefix takes about 0.06 s against 1 to 3 s to recompute. Route: a router sends same-prefix requests to the server that has them cached.",
+        "width": 1200,
+        "height": 560,
+        "caption": "Reuse it, shrink it, move it, route to it."
       }
     },
     {
@@ -1165,6 +1338,49 @@
         "width": 1200,
         "height": 520,
         "caption": "From an API call to the GPUs: the pieces of an inference service."
+      }
+    },
+    {
+      "title": "Running it in production",
+      "summary": "Production is a stream of uneven requests. Route each one well, protect your latency promise, batch what can wait, and find your limit with a load test.",
+      "body": [
+        "One request at a time is easy. Production is thousands at once, and they’re uneven: “hi” next to a 50,000-token contract.",
+        {
+          "h": "Route"
+        },
+        {
+          "ul": [
+            "<b>By load and cache</b>: round robin ignores size, so long requests pile up on one server. LLM routers check each server’s queue and KV cache use, and send same-prefix requests to the server that has them cached.",
+            "<b>By model</b>: a <b>cascade</b> sends easy requests to a small model and hard ones to the big one. If 70% can go to a model that costs a tenth as much, the bill falls to 0.3 + 0.7 × 0.1 = 37%.",
+            "<b>Fallbacks</b>: on errors or overload, retry on another model or provider."
+          ]
+        },
+        {
+          "h": "Protect the promise"
+        },
+        {
+          "ul": [
+            "<b>Rate limits and queues</b>: cap tokens per minute per customer; excess waits or gets a 429 “try again later”. Providers limit you the same way, so back off and retry.",
+            "<b>Batch what can wait</b>: labelling, evals and embeddings run in big batches on idle GPUs. Batch APIs cost about half, with results within 24 hours."
+          ]
+        },
+        {
+          "h": "Prove it"
+        },
+        "A <b>load test</b> replays realistic traffic while raising the number of users at once. Throughput climbs, then flattens; P95 latency stays low, then shoots up. Run just below where it crosses your promise, and size the fleet from that, plus headroom.",
+        "<mark>Route by load and cache, admit only what you can serve well, batch what can wait, and know your limit before your users find it.</mark>",
+        {
+          "more": "What to watch once it’s live",
+          "text": "P95 time to first token and time per output token (not averages), queue length, KV cache use, error rate and cost per million tokens. Add servers before the queue and cache fill; remove them when GPUs sit idle."
+        }
+      ],
+      "figure": {
+        "src": "images/production-light.svg",
+        "darkSrc": "images/production-dark.svg",
+        "alt": "A production pipeline. Requests of uneven sizes pass admission control (rate limits and a queue), then a router that chooses by load, by cache and by model: about 70 percent go to a small model and 30 percent to a big one, with a fallback provider. Batch work that can wait runs in big batches on idle GPUs, and batch APIs charge about half price within 24 hours. Monitoring watches P95 latency, queue length, KV cache use, error rate and cost per million tokens. A load test shows throughput flattening while P95 time per token shoots up past a 50 ms promise at about 32 users per server, so a peak of 2,000 users needs about 63 servers plus headroom. Numbers are illustrative.",
+        "width": 1200,
+        "height": 560,
+        "caption": "Admit, route, serve, and know your limit."
       }
     },
     {

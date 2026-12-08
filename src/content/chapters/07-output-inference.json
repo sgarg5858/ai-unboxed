@@ -12,7 +12,7 @@
         "1": 0,
         "2": 37,
         "3": 87,
-        "4": 96
+        "5": 96
       },
       "marks": [
         {
@@ -222,6 +222,38 @@
           "name": "sampling"
         }
       ]
+    },
+    {
+      "title": "Structured outputs and streaming",
+      "summary": "Two things that happen in the token-picking loop: forcing the reply into a format, and sending it while it's written.",
+      "body": [
+        {
+          "h": "Structured outputs"
+        },
+        "Apps often need JSON that code can parse. Asking nicely works most of the time; <b>constrained decoding</b> makes it certain. The JSON schema is turned into a grammar, and at every step any token that would break it gets probability 0 before sampling.",
+        "After <code>{\"city\": \"Paris\", \"temp\":</code> only a number can come next, so “warm” is masked even if the model liked it.",
+        "<mark>Structured output guarantees the format, not that the values are right.</mark>",
+        {
+          "h": "Streaming"
+        },
+        "Without streaming, the app waits for the whole reply. With <b>streaming</b>, each token is sent the moment it's decoded, usually as server-sent events. The total time is the same, but the first words appear after the time to first token, so it feels far faster, and users can stop a reply early.",
+        {
+          "more": "How is the masking so fast?",
+          "text": "Libraries such as XGrammar, Outlines and llguidance compile the grammar into a state machine ahead of time, so masking costs only microseconds per token. Most APIs offer a strict JSON-schema mode built on this."
+        },
+        {
+          "more": "Logprobs: how sure was the model?",
+          "text": "Many APIs can also return each token's probability (its logprob). It works as a confidence score: useful for classification, for spotting uncertain parts of an answer, and in evals."
+        }
+      ],
+      "figure": {
+        "src": "images/structured-streaming-light.svg",
+        "darkSrc": "images/structured-streaming-dark.svg",
+        "alt": "Left, structured output: after {\"city\": \"Paris\", \"temp\": the candidate next tokens are 21, a minus sign, \"warm\", a closing brace and cold. Only 21 and the minus sign can start a number, so the rest are masked to probability 0 before sampling. Right, streaming: without it the whole reply arrives at 6 seconds; with it the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Values are illustrative.",
+        "width": 1200,
+        "height": 480,
+        "caption": "Mask what breaks the format; send each token as soon as it exists."
+      }
     },
     {
       "title": "What the context window really is",

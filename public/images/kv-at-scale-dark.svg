@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">KV cache at scale</title>
+<desc id="d">Four ways to manage the KV cache at scale, for Llama 3 70B with illustrative numbers. Reuse: two requests that start with the same system prompt share the same cache blocks, so the second skips that prefill (prefix caching, as in vLLM and SGLang, sold by providers as prompt caching). Shrink: per token, the cache would be 2.5 MB if every head kept its own keys and values, 320 KB with grouped-query attention (8 shared key-value heads), and 160 KB with an FP8 cache; at 128K tokens that is 320, 40 and 20 GB, and DeepSeek’s latent attention shrinks it further. Move: idle prefixes move from GPU memory (about 3 TB/s) to CPU RAM (about 50 GB/s over PCIe) to SSD or network storage (about 10 GB/s); reloading a 10,000-token prefix takes about 0.06 s against 1 to 3 s to recompute it. Route: a router sends requests with the same prefix to the server that already has it cached, as llm-d and NVIDIA Dynamo do.</desc>
+<style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="1200" height="560" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">KV cache at scale: reuse it, shrink it, move it, route to it</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">At scale the KV cache, not the weights, is what runs out. Llama 3 70B, illustrative numbers.</text>
+<rect class="sunk" x="40" y="100" width="540" height="210" rx="14"/>
+<text x="58" y="128" class="accink head" font-size="12" font-weight="600" text-anchor="start">REUSE · PREFIX CACHING</text>
+<rect class="sunk" x="620" y="100" width="540" height="210" rx="14"/>
+<text x="638" y="128" class="posink head" font-size="12" font-weight="600" text-anchor="start">SHRINK · FEWER BYTES PER TOKEN</text>
+<rect class="sunk" x="40" y="330" width="540" height="210" rx="14"/>
+<text x="58" y="358" class="heatink head" font-size="12" font-weight="600" text-anchor="start">MOVE · CACHE TIERS</text>
+<rect class="sunk" x="620" y="330" width="540" height="210" rx="14"/>
+<text x="638" y="358" class="accink head" font-size="12" font-weight="600" text-anchor="start">ROUTE · TO WHERE IT IS CACHED</text>
+<text x="58" y="167" class="muted" font-size="13" font-weight="700" text-anchor="start">request 1</text>
+<rect class="hit" x="150" y="150" width="56" height="24" rx="5"/>
+<rect class="hit" x="212" y="150" width="56" height="24" rx="5"/>
+<rect class="hit" x="274" y="150" width="56" height="24" rx="5"/>
+<rect class="hit" x="336" y="150" width="56" height="24" rx="5"/>
+<rect class="possoft" x="398" y="150" width="56" height="24" rx="5"/>
+<rect class="possoft" x="460" y="150" width="56" height="24" rx="5"/>
+<text x="302" y="166" class="accink" font-size="11" font-weight="700" text-anchor="middle">system prompt</text>
+<text x="58" y="217" class="muted" font-size="13" font-weight="700" text-anchor="start">request 2</text>
+<rect class="hit" x="150" y="200" width="56" height="24" rx="5"/>
+<rect class="hit" x="212" y="200" width="56" height="24" rx="5"/>
+<rect class="hit" x="274" y="200" width="56" height="24" rx="5"/>
+<rect class="hit" x="336" y="200" width="56" height="24" rx="5"/>
+<rect class="heat" x="398" y="200" width="56" height="24" rx="5"/>
+<rect class="heat" x="460" y="200" width="56" height="24" rx="5"/>
+<text x="302" y="216" class="accink" font-size="11" font-weight="700" text-anchor="middle">same blocks, reused</text>
+<text x="58" y="268" class="ink" font-size="14" font-weight="700" text-anchor="start">Identical openings share cache blocks, so their prefill is skipped.</text>
+<text x="58" y="290" class="muted" font-size="12" font-weight="600" text-anchor="start">vLLM prefix caching · SGLang RadixAttention · sold as prompt caching</text>
+<text x="638" y="164" class="ink" font-size="13" font-weight="700" text-anchor="start">every head its own K and V</text>
+<rect class="neg" x="860" y="148" width="220" height="22" rx="5"/>
+<text x="1088" y="164" class="ink" font-size="13" font-weight="700" text-anchor="start">2.5 MB</text>
+<text x="638" y="210" class="ink" font-size="13" font-weight="700" text-anchor="start">GQA: 8 shared K/V heads</text>
+<rect class="acc" x="860" y="194" width="31" height="22" rx="5"/>
+<text x="899" y="210" class="ink" font-size="13" font-weight="700" text-anchor="start">320 KB</text>
+<text x="638" y="256" class="ink" font-size="13" font-weight="700" text-anchor="start">GQA + FP8 cache</text>
+<rect class="pos" x="860" y="240" width="15" height="22" rx="5"/>
+<text x="883" y="256" class="ink" font-size="13" font-weight="700" text-anchor="start">160 KB</text>
+<text x="638" y="284" class="muted" font-size="12" font-weight="600" text-anchor="start">Per token. At 128K tokens: 320 GB → 40 GB → 20 GB.</text><text x="638" y="302" class="muted" font-size="12" font-weight="600" text-anchor="start">DeepSeek’s latent attention (MLA) shrinks it further.</text>
+<rect class="hit" x="58" y="372" width="156" height="80" rx="10"/>
+<text x="136" y="404" class="ink" font-size="14" font-weight="700" text-anchor="middle">GPU memory</text>
+<text x="136" y="426" class="muted" font-size="12" font-weight="600" text-anchor="middle">fastest · ~3 TB/s</text>
+<path class="line" d="M216 412 L228 412" marker-end="url(#a)"/>
+<rect class="heat" x="230" y="372" width="156" height="80" rx="10"/>
+<text x="308" y="404" class="ink" font-size="14" font-weight="700" text-anchor="middle">CPU RAM</text>
+<text x="308" y="426" class="muted" font-size="12" font-weight="600" text-anchor="middle">~50 GB/s over PCIe</text>
+<path class="line" d="M388 412 L400 412" marker-end="url(#a)"/>
+<rect class="card" x="402" y="372" width="156" height="80" rx="10"/>
+<text x="480" y="404" class="ink" font-size="14" font-weight="700" text-anchor="middle">SSD / network</text>
+<text x="480" y="426" class="muted" font-size="12" font-weight="600" text-anchor="middle">~10 GB/s · huge</text>
+<text x="58" y="478" class="ink" font-size="14" font-weight="700" text-anchor="start">Idle prefixes move down a tier instead of being dropped.</text>
+<text x="58" y="500" class="muted" font-size="12" font-weight="600" text-anchor="start">Reloading a 10K-token prefix ≈ 0.06 s; recomputing it ≈ 1–3 s.</text>
+<rect class="card" x="640" y="380" width="120" height="60" rx="10"/>
+<text x="700" y="415" class="ink" font-size="14" font-weight="700" text-anchor="middle">router</text>
+<rect class="card" x="840" y="362" width="300" height="32" rx="8"/>
+<text x="856" y="383" class="muted" font-size="13" font-weight="700" text-anchor="start">server 1</text>
+<rect class="possoft" x="840" y="404" width="300" height="32" rx="8"/>
+<text x="856" y="425" class="posink" font-size="13" font-weight="700" text-anchor="start">server 2 · has app A cached</text>
+<rect class="card" x="840" y="446" width="300" height="32" rx="8"/>
+<text x="856" y="467" class="muted" font-size="13" font-weight="700" text-anchor="start">server 3</text>
+<path class="line" d="M762 410 L836 404" marker-end="url(#a)"/>
+<text x="638" y="500" class="ink" font-size="13" font-weight="700" text-anchor="start">Same-prefix requests go to the server that holds it: llm-d, NVIDIA Dynamo.</text>
+</svg>
