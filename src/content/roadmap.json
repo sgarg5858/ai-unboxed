@@ -87,7 +87,7 @@
           "name": "Temperature and top-p",
           "goto": {
             "chapter": "output",
-            "slide": 2
+            "slide": 3
           }
         },
         {
@@ -171,7 +171,7 @@
           "name": "Structured outputs",
           "goto": {
             "chapter": "output",
-            "slide": 4
+            "slide": 5
           }
         },
         {
@@ -471,7 +471,7 @@
           "name": "Logprobs",
           "goto": {
             "chapter": "output",
-            "slide": 4
+            "slide": 5
           }
         },
         {
@@ -516,7 +516,7 @@
           "name": "Streaming responses",
           "goto": {
             "chapter": "output",
-            "slide": 4
+            "slide": 5
           }
         },
         {

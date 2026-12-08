@@ -4,72 +4,80 @@
   "name": "Choosing the next token",
   "videos": [
     {
-      "src": "videos/output/scores_temperature_sampling.mp4",
-      "title": "Scores, temperature and sampling",
-      "description": "How the model’s raw scores become chances, how the temperature dial sharpens or flattens them (T = 0.2, 1 and 2), and how one token is picked.",
-      "slides": [1, 3],
+      "src": "videos/output/choosing_next_token.mp4",
+      "title": "Choosing the next token",
+      "description": "How the model’s scores become a weighted wheel, why greedy decoding gets stuck, random sampling, how temperature sharpens or flattens the wheel, cutting thin slices with top-k and top-p, and seeds.",
+      "slides": [1, 4],
       "at": {
         "1": 0,
-        "2": 37,
-        "3": 87
+        "2": 50,
+        "3": 81,
+        "4": 142
       },
       "marks": [
         {
           "at": 0,
-          "label": "Two things that shape every reply"
+          "label": "The model outputs scores"
         },
         {
-          "at": 12,
-          "label": "Scores become chances"
+          "at": 17,
+          "label": "The scores"
         },
         {
-          "at": 37,
-          "label": "Temperature: a dial"
+          "at": 33,
+          "label": "Greedy: always the top score"
         },
         {
-          "at": 43,
-          "label": "Close to 0: always the top token"
+          "at": 50,
+          "label": "Softmax: scores to shares"
         },
         {
-          "at": 53,
-          "label": "T = 1: what the model learned"
+          "at": 64,
+          "label": "Spin a weighted wheel"
         },
         {
-          "at": 60,
-          "label": "T = 2: flatter, more variety"
+          "at": 81,
+          "label": "Temperature"
         },
         {
-          "at": 73,
-          "label": "Under the hood: scores ÷ T"
+          "at": 91,
+          "label": "Low temperature: sharper"
         },
         {
-          "at": 87,
-          "label": "Picking one token"
+          "at": 106,
+          "label": "High temperature: flatter"
+        },
+        {
+          "at": 128,
+          "label": "Which temperature?"
+        },
+        {
+          "at": 142,
+          "label": "The thin slices add up"
+        },
+        {
+          "at": 157,
+          "label": "Top-k and top-p"
+        },
+        {
+          "at": 176,
+          "label": "Seeds"
+        },
+        {
+          "at": 190,
+          "label": "Recap"
         }
       ]
     }
   ],
   "slides": [
     {
-      "title": "From vectors to scores",
-      "summary": "The last layer turns a token's vector into a score for every token in the vocabulary.",
+      "title": "From scores to a choice",
+      "summary": "The model outputs a score for every token it knows. Picking one is done by ordinary code outside the model, and you control how.",
       "body": [
-        "After the last block, the stream is normalised once more and multiplied by the <b>unembedding</b> matrix (shape <code>[d, V]</code>). That gives one score for every token in the vocabulary. These raw scores are called <b>logits</b>.",
-        "Logits can be any number, positive or negative. Higher means \"more likely to come next\", but they aren't probabilities yet. The next slide turns them into probabilities.",
-        "When generating, only the scores for the <b>last</b> token matter, because that's the one predicting what comes next. During training, every position's scores are used, each one predicting the token after it.",
-        "The bars on the right are the top 8 logits after \"I am learning artificial\".",
-        {
-          "note": "<mark>This list of 100,000+ scores is everything the model outputs.</mark> Picking a token from it is done by normal code outside the model, and you control how. That's the next two slides.",
-          "kind": "key"
-        },
-        {
-          "more": "Deep dive: how LLM inference works",
-          "text": "For an end-to-end look at inference, from your prompt to the streamed answer, read <a href=\"https://arpitbhayani.me/blogs/how-llm-inference-works/\" target=\"_blank\" rel=\"noopener noreferrer\">How LLM inference works, by Arpit Bhayani</a>."
-        }
-      ],
-      "code": [
-        "h = norm(x)[:, -1, :]          # last position: [B, d]",
-        "logits = h @ W_unembed         # [B, V]"
+        "After the last layer, the model gives every token in its vocabulary a score, a <b>logit</b> (see <i>Linear &amp; softmax</i> in <i>Transformer architecture</i>). Higher means more likely to come next.",
+        "<mark>The scores are everything the model outputs. Choosing a token from them is up to the code that runs it.</mark>",
+        "The simplest choice is <b>greedy</b>: always take the top score. It’s predictable, but long answers get bland and can loop. So most chat apps add a little chance, using the next three slides."
       ],
       "viz": [
         {
@@ -126,66 +134,64 @@
             }
           ]
         }
-      ],
-      "figure": {
-        "src": "images/output-inference-light.svg",
-        "darkSrc": "images/output-inference-dark.svg",
-        "alt": "After \"I am learning artificial\", the model outputs raw scores (logits): intelligence 7.6, neural nets 4.6, life 4.2, languages 3.9, sweeteners 3.4. Softmax at temperature 1 turns them into probabilities: 89, 4.4, 3.0, 2.2 and 1.3 percent. Top-p at 0.9 keeps only intelligence and neural nets, rescaled to 95 and 5 percent, and one token is drawn at random: intelligence. For the next step, earlier tokens' keys and values are reused from the KV cache and only the new token's are computed. Everything must fit in the context window: system prompt, chat history, documents and tool results, and the reply so far.",
-        "width": 1200,
-        "height": 650,
-        "caption": "The whole chapter on one page: scores → probabilities → a shortlist → one token, then the cache and the window that make the next step possible. Numbers are illustrative."
-      }
+      ]
     },
     {
-      "title": "Softmax and temperature",
-      "summary": "Softmax turns scores into probabilities, and temperature controls how adventurous the choice is.",
+      "title": "Spin a weighted wheel",
+      "summary": "Softmax turns the scores into shares of 100%. Picture them as slices of a wheel, and spin it.",
       "body": [
-        "<b>Softmax</b>, the same function used inside attention, turns scores into probabilities: raise <code>e</code> to the power of each score, then divide by the total, so everything is positive and adds up to 1.",
-        "<b>Temperature</b> <code>T</code> is applied first: every score is divided by <code>T</code>, so <code>p = exp(z/T) / Σ exp(z/T)</code>. A small <code>T</code> makes the gaps between scores bigger; a large <code>T</code> makes them smaller.",
+        "<b>Softmax</b> turns the scores into shares that add up to 100%: after “I am learning artificial”, “intelligence” gets 88%, “neural nets” 4%, “life” 3%, and the rest share what’s left.",
+        "Picture the shares as slices of a wheel and spin it. Most spins land on “intelligence”, but now and then a smaller slice wins.",
+        "<mark>That’s random sampling: likely tokens win often, unlikely ones win sometimes.</mark>",
         {
-          "ul": [
-            "<b>T near 0</b>: the top token gets almost all the probability. The output is predictable and the same each time, but can get repetitive. <mark>Good for code and factual answers.</mark>",
-            "<b>T = 1</b>: exactly the probabilities the model learned.",
-            "<b>T above 1</b>: flatter, so unlikely tokens get picked more often. More variety, but more mistakes. Useful in small amounts for brainstorming."
-          ]
-        },
-        "Drag the slider and watch \"intelligence\" go from almost certain to just one option among many.",
-        {
-          "note": "This is the <code>temperature</code> setting in every LLM API. Setting it to 0 makes the output almost the same every time, though tiny rounding differences on GPUs can still change it now and then.",
-          "kind": "dev"
+          "more": "Can I get the same answer twice?",
+          "text": "Fix the <b>seed</b>, and the same spins happen again. Even then, tiny rounding differences on GPUs can occasionally change a result."
         }
       ],
-      "code": [
-        "probs = (logits / T).softmax(-1)",
-        "next_id = probs.argmax()            # greedy, same as T -> 0"
+      "viz": []
+    },
+    {
+      "title": "Temperature: sharpen or flatten the wheel",
+      "summary": "Every score is divided by the temperature before softmax. Low temperature sharpens the wheel; high temperature flattens it.",
+      "body": [
+        "Temperature reshapes the wheel before the spin: every score is divided by <b>T</b>, then softmax runs as usual.",
+        {
+          "ul": [
+            "<b>T = 0.5</b> doubles the gaps between scores: “intelligence” grows to 99.6%, so the answer is nearly always the same.",
+            "<b>T = 1</b> keeps the model’s own shares.",
+            "<b>T = 2</b> halves the gaps: “intelligence” drops to 54%, so other tokens win more often, for better or worse.",
+            "<b>T = 0</b> means always take the biggest slice: greedy."
+          ]
+        },
+        "<mark>Use a low temperature for code, facts and extraction; around 1 for chat; a little higher for brainstorming.</mark>"
       ],
       "viz": [
         {
           "type": "widget",
           "name": "temperature"
         }
-      ]
+      ],
+      "figure": {
+        "src": "images/sampling-wheel-light.svg",
+        "darkSrc": "images/sampling-wheel-dark.svg",
+        "alt": "Three wheels for the next token after “I am learning artificial”, at three temperatures; each slice is one token’s probability. At temperature 0.5, “intelligence” takes 99.6% of the wheel. At temperature 1 it takes 88%, with “neural nets” 4.4%, “life” 2.9% and smaller slices. At temperature 2 it drops to 54%, with “neural nets” 12% and “life” 10%.",
+        "width": 1200,
+        "height": 530,
+        "caption": "Divide the scores by T, then softmax: low T sharpens the wheel, high T flattens it."
+      }
     },
     {
-      "title": "Picking the next token",
-      "summary": "Before picking a token at random, the unlikely options are usually cut off, so the model doesn't drift into nonsense.",
+      "title": "Top-k and top-p: cut the thin slices",
+      "summary": "With 100,000 tokens, the tiny slices add up. Cutting them off before the spin keeps the model from drifting into nonsense.",
       "body": [
-        "If you pick from all the options, now and then a very unlikely token gets chosen, and one bad token can ruin the rest of the sentence. So most systems cut off the unlikely options first:",
+        "Each of 100,000 slices is tiny, but together they’re not, so now and then the wheel lands on something absurd, and one bad token can derail the sentence. So the thin slices are cut off first:",
         {
           "ul": [
-            "<b>Top-k</b>: keep only the <code>k</code> most likely tokens.",
-            "<b>Top-p</b> (nucleus sampling): keep the fewest top tokens whose probabilities add up to <code>p</code>. When the model is confident, that's one or two tokens; when it's unsure, many. It adjusts to the situation.",
-            "<b>Greedy</b>: always pick the single most likely token. The same as top-k = 1."
+            "<b>Top-k</b>: keep only the k biggest slices.",
+            "<b>Top-p</b>: keep the fewest slices that together cover p, say 90%. Here that’s just “intelligence” and “neural nets”. When the model is unsure, more slices make the cut."
           ]
         },
-        "<mark>The remaining probabilities are rescaled to add up to 1 again, and one token is picked at random, with likelier tokens more likely to be chosen.</mark>",
-        "Try top-k = 3, then press <i>Sample</i> a few times. Then try top-k = 1."
-      ],
-      "code": [
-        "probs = (logits / T).softmax(-1)",
-        "probs = top_k(probs, k)      # zero all but k largest",
-        "probs = top_p(probs, p)      # keep smallest set with sum >= p",
-        "next_id = torch.multinomial(probs / probs.sum(), 1)"
+        "<mark>The kept slices are stretched to fill the wheel, and then it’s spun.</mark>"
       ],
       "viz": [
         {

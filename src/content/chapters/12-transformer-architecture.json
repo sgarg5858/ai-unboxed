@@ -1322,7 +1322,7 @@
                   "label": "Read more: Softmax and temperature, in Choosing the next token →",
                   "goto": {
                     "chapter": "output",
-                    "slide": 2
+                    "slide": 3
                   }
                 }
               ]

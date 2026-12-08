@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">Temperature reshapes the wheel</title>
+<desc id="d">Three wheels for the next token after “I am learning artificial”, at three temperatures; each slice is one token’s probability. At temperature 0.5 the gaps between scores double and “intelligence” takes 99.6% of the wheel, so it is nearly always picked. At temperature 1 the wheel shows the model’s own shares: “intelligence” 88%, “neural nets” 4.4%, “life” 2.9%, “languages” 2.2% and smaller slices. At temperature 2 the gaps halve and “intelligence” drops to 54%, with “neural nets” 12% and “life” 10%, so other tokens are picked more often.</desc>
+<style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+<rect class="bg" width="1200" height="530" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">Choosing the next token: spin a weighted wheel</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">Softmax turns scores into slices. Temperature divides every score before softmax, reshaping the wheel.</text>
+<rect class="sunk" x="40" y="100" width="360" height="380" rx="14"/>
+<text x="220" y="130" class="accink" font-size="15" font-weight="800" text-anchor="middle">T = 0.5 · sharper</text>
+<path class="acc" d="M220 280 L220.0 160.0 A120 120 0 1 1 216.6 160.0 Z" stroke-width="2"/>
+<path class="pos" d="M220 280 L216.6 160.0 A120 120 0 0 1 218.5 160.0 Z" stroke-width="2"/>
+<path class="heatfill" d="M220 280 L218.5 160.0 A120 120 0 0 1 219.3 160.0 Z" stroke-width="2"/>
+<path class="neg" d="M220 280 L219.3 160.0 A120 120 0 0 1 219.8 160.0 Z" stroke-width="2"/>
+<path class="muted" opacity="0.55" d="M220 280 L219.8 160.0 A120 120 0 0 1 220.0 160.0 Z" stroke-width="2"/>
+<path class="acc" opacity="0.55" d="M220 280 L220.0 160.0 A120 120 0 0 1 220.0 160.0 Z" stroke-width="2"/>
+<path class="pos" opacity="0.55" d="M220 280 L220.0 160.0 A120 120 0 0 1 220.0 160.0 Z" stroke-width="2"/>
+<path class="heatfill" opacity="0.55" d="M220 280 L220.0 160.0 A120 120 0 0 1 220.0 160.0 Z" stroke-width="2"/>
+<path class="ink" d="M210 144 L230 144 L220 164 Z"/>
+<text x="220" y="436" class="ink" font-size="16" font-weight="800" text-anchor="middle">“intelligence” 99.6%</text>
+<text x="220" y="460" class="muted" font-size="13" font-weight="600" text-anchor="middle">gaps doubled: nearly always the same</text>
+<rect class="sunk" x="420" y="100" width="360" height="380" rx="14"/>
+<text x="600" y="130" class="ink" font-size="15" font-weight="800" text-anchor="middle">T = 1 · as learned</text>
+<path class="acc" d="M600 280 L600.0 160.0 A120 120 0 1 1 519.2 191.3 Z" stroke-width="2"/>
+<path class="pos" d="M600 280 L519.2 191.3 A120 120 0 0 1 546.4 172.6 Z" stroke-width="2"/>
+<path class="heatfill" d="M600 280 L546.4 172.6 A120 120 0 0 1 567.1 164.6 Z" stroke-width="2"/>
+<path class="neg" d="M600 280 L567.1 164.6 A120 120 0 0 1 583.1 161.2 Z" stroke-width="2"/>
+<path class="muted" opacity="0.55" d="M600 280 L583.1 161.2 A120 120 0 0 1 593.1 160.2 Z" stroke-width="2"/>
+<path class="acc" opacity="0.55" d="M600 280 L593.1 160.2 A120 120 0 0 1 597.5 160.0 Z" stroke-width="2"/>
+<path class="pos" opacity="0.55" d="M600 280 L597.5 160.0 A120 120 0 0 1 599.2 160.0 Z" stroke-width="2"/>
+<path class="heatfill" opacity="0.55" d="M600 280 L599.2 160.0 A120 120 0 0 1 600.0 160.0 Z" stroke-width="2"/>
+<path class="ink" d="M590 144 L610 144 L600 164 Z"/>
+<text x="600" y="436" class="ink" font-size="16" font-weight="800" text-anchor="middle">“intelligence” 88%</text>
+<text x="600" y="460" class="muted" font-size="13" font-weight="600" text-anchor="middle">the model’s own shares</text>
+<rect class="sunk" x="800" y="100" width="360" height="380" rx="14"/>
+<text x="980" y="130" class="heatink" font-size="15" font-weight="800" text-anchor="middle">T = 2 · flatter</text>
+<path class="acc" d="M980 280 L980.0 160.0 A120 120 0 1 1 950.3 396.3 Z" stroke-width="2"/>
+<path class="pos" d="M980 280 L950.3 396.3 A120 120 0 0 1 878.6 344.1 Z" stroke-width="2"/>
+<path class="heatfill" d="M980 280 L878.6 344.1 A120 120 0 0 1 860.2 273.3 Z" stroke-width="2"/>
+<path class="neg" d="M980 280 L860.2 273.3 A120 120 0 0 1 880.2 213.3 Z" stroke-width="2"/>
+<path class="muted" opacity="0.55" d="M980 280 L880.2 213.3 A120 120 0 0 1 915.6 178.7 Z" stroke-width="2"/>
+<path class="acc" opacity="0.55" d="M980 280 L915.6 178.7 A120 120 0 0 1 945.9 164.9 Z" stroke-width="2"/>
+<path class="pos" opacity="0.55" d="M980 280 L945.9 164.9 A120 120 0 0 1 965.8 160.8 Z" stroke-width="2"/>
+<path class="heatfill" opacity="0.55" d="M980 280 L965.8 160.8 A120 120 0 0 1 980.0 160.0 Z" stroke-width="2"/>
+<path class="ink" d="M970 144 L990 144 L980 164 Z"/>
+<text x="980" y="436" class="ink" font-size="16" font-weight="800" text-anchor="middle">“intelligence” 54.0%</text>
+<text x="980" y="460" class="muted" font-size="13" font-weight="600" text-anchor="middle">gaps halved: more variety, more risk</text>
+<rect class="acc" x="40" y="500" width="14" height="14" rx="3"/>
+<text x="62" y="512" class="muted" font-size="13" font-weight="700" text-anchor="start">intelligence</text>
+<rect class="pos" x="176" y="500" width="14" height="14" rx="3"/>
+<text x="198" y="512" class="muted" font-size="13" font-weight="700" text-anchor="start">neural nets</text>
+<rect class="heatfill" x="304" y="500" width="14" height="14" rx="3"/>
+<text x="326" y="512" class="muted" font-size="13" font-weight="700" text-anchor="start">life</text>
+<rect class="neg" x="376" y="500" width="14" height="14" rx="3"/>
+<text x="398" y="512" class="muted" font-size="13" font-weight="700" text-anchor="start">languages</text>
+<text x="1160" y="512" class="muted" font-size="12" font-weight="600" text-anchor="end">scores after “I am learning artificial”: 7.6, 4.6, 4.2, 3.9 …</text>
+</svg>

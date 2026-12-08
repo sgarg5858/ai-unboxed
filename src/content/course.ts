@@ -87,6 +87,11 @@ export const SECTIONS: readonly SectionContent[] = [
           name: 'One transformer layer in action',
           load: () => json(import('./chapters/14-end-to-end.json')),
         },
+        {
+          id: 'output',
+          name: 'Choosing the next token',
+          load: () => json(import('./chapters/07-output-inference.json')),
+        },
       ],
     },
     {
@@ -94,11 +99,6 @@ export const SECTIONS: readonly SectionContent[] = [
       // and building with it (context, then caching).
       name: 'Inference',
       chapters: [
-        {
-          id: 'output',
-          name: 'Choosing the next token',
-          load: () => json(import('./chapters/07-output-inference.json')),
-        },
         {
           id: 'map',
           name: 'How an LLM runs on one GPU',
