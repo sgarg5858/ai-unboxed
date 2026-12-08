@@ -1234,7 +1234,12 @@
           "text": [
             "A model trained on 8,000 tokens has never seen the turns its slow pairs make at position 100,000, so quality falls apart there.",
             "Because RoPE is just turning, it can be adjusted after training: squeeze positions closer together, or slow the pairs down. Methods such as YaRN combine both with a short fine-tune. Llama 3.1 went from 8,000 to 128,000 tokens this way, together with extra training on long documents."
-          ]
+          ],
+          "goto": {
+            "chapter": "training",
+            "slide": 13
+          },
+          "link": "Stretching the context window, in Training"
         }
       ],
       "viz": [

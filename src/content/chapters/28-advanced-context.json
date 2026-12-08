@@ -193,7 +193,7 @@
       "title": "The context is the only lever",
       "summary": "A coding agent can only work from what's in its context window, so advanced context engineering means choosing what goes in, when, and in what form.",
       "body": [
-        "During a session the model's weights never change. The one thing you control is what it reads: its <b>context window</b>, everything sent to the model at each step of the agent loop (<i>Context windows for AI engineers</i> explains its limits).",
+        "During a session the model's weights never change. The one thing you control is what it reads: its <b>context window</b>, everything sent to the model at each step of the agent loop (<i>Context windows and prompt caching</i> explains its limits).",
         "<mark>Everything in this chapter is a way of deciding what the agent reads next.</mark>",
         {
           "h": "Four ways in"
@@ -749,7 +749,7 @@
         "LangWatch's CTO measured this on 2,451 of his own Claude Code sessions. The tokens spent to reach a given window size grew far faster than the window itself.",
         "<mark>Every step pays for the whole window again, so in one engineer's measurements, doubling the context multiplied the cost by about six.</mark>",
         "Meanwhile the part each step actually drew on stayed at about 8,000 tokens, however big the window grew. The rest was paid for, but not used.",
-        "Prompt caching makes re-reading cheaper (see <i>Prompt caching in Claude Code</i>), but a cached token is still paid for again at every step.",
+        "Prompt caching makes re-reading cheaper (see <i>Context windows and prompt caching</i>), but a cached token is still paid for again at every step.",
         {
           "note": "A forked sub-agent starts with a copy of its parent's chat. In one incident a fork began at 523,000 tokens, so a single <code>pnpm test</code> call cost about 568,000 tokens of input. A fresh sub-agent starts near 30,000.",
           "kind": "example"
@@ -798,7 +798,7 @@
       "title": "When to compact: the tax vs the fog",
       "summary": "Compacting saves tokens but costs memory. Compact at a task boundary, at a moderate size, and keep what the next step needs word for word.",
       "body": [
-        "Compacting replaces the window with a short summary (<i>Context windows for AI engineers</i> covers what it keeps). That cuts the tax, but it has a cost of its own.",
+        "Compacting replaces the window with a short summary (<i>Context windows and prompt caching</i> covers what it keeps). That cuts the tax, but it has a cost of its own.",
         "In the same measurements, the median compaction squeezed 574,875 tokens into a 4,382-token summary: under 1% survived. For about 28 steps afterwards the agent re-read files to rebuild what it had lost, and the user corrected it in 41.9% of messages, up from 17.7%. Call it the <b>fog</b>.",
         "Compact too early and you live in the fog; too late and you pay the tax. His cheapest point was about 220,000 tokens, and letting a 1-million-token window fill cost 2.3 times as much. When unsure, he says, compact later rather than sooner.",
         "Claude Code's default landed nearby: on 1-million-token models it compacts at about 367,000 tokens.",

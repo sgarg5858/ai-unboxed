@@ -70,7 +70,7 @@
       "summary": "Running models in production: speed, cost, reliability and serving many users at once.",
       "body": [
         "A model on its own is not a product. This area covers the engineering around it: which model handles each request, what happens when one fails, how answers stream back quickly, and how to keep the bill under control.",
-        "The serving side is covered in <i>How an LLM runs on one GPU</i> and <i>Inference engineering: serving many users</i> (time to first token, batching, speculative decoding, inference engines, GPU vs API cost), and token budgets and context management in <i>Context windows for AI engineers</i>. The product side (routing, cascades and fallbacks, rate limits, batch jobs and load testing) is on <i>Running it in production</i>, and streaming and structured outputs are in <i>Choosing the next token</i>. Still to come: semantic caching and multi-tenant design."
+        "The serving side is covered in <i>How an LLM runs on one GPU</i> and <i>Inference engineering: serving many users</i> (time to first token, batching, speculative decoding, inference engines, GPU vs API cost), and token budgets and context management in <i>Context windows and prompt caching</i>. The product side (routing, cascades and fallbacks, rate limits, batch jobs and load testing) is on <i>Running it in production</i>, and streaming and structured outputs are in <i>Choosing the next token</i>. Still to come: semantic caching and multi-tenant design."
       ],
       "viz": [
         {
@@ -87,7 +87,7 @@
       "summary": "Models that use tools in a loop: planning, acting, checking their work and remembering.",
       "body": [
         "An agent is a model that calls tools, reads the results and decides what to do next, again and again, until the task is done.",
-        "Tool calling is introduced in Assistant architecture, the agent loop, ReAct and stop conditions in <i>The internals of coding agents</i>, skills in the AI-assisted engineering section, and context compaction in <i>Context windows for AI engineers</i>. The rest, from memory to MCP and multi-agent systems, is coming in the AI agents and Tools & MCP sections."
+        "Tool calling is introduced in Assistant architecture, the agent loop, ReAct and stop conditions in <i>The internals of coding agents</i>, skills in the AI-assisted engineering section, and context compaction in <i>Context windows and prompt caching</i>. The rest, from memory to MCP and multi-agent systems, is coming in the AI agents and Tools & MCP sections."
       ],
       "viz": [
         {

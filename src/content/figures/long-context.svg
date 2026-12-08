@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">Stretching the context window</title>
+<desc id="d">Three panels. Left, squeeze (position interpolation): every pair of the position encoding is slowed 16 times, so all angles are familiar, but neighbouring tokens blur together and word order goes fuzzy close up. Middle, slow only the slow pairs (YaRN, Llama 3.1): fast pairs are untouched, pairs in between are blended, and slow pairs turn 8 times more slowly, so close-up order stays sharp and long distances land on familiar angles. Right, then train in six stages, from 8K to 128K tokens: about 800 billion tokens, roughly 5 percent of the run, on books, reports and code repositories mixed with short text, moving on only when short tasks have recovered and a hidden fact is found anywhere. Bar height shows how far each pair turns per token; values are illustrative.</desc>
+<!--theme-->
+<rect class="bg" width="1200" height="490" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">Stretching the context window</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">Step 1: stretch the position encoding. Step 2: keep training on long documents. Llama 3 (8K) → Llama 3.1 (128K).</text>
+<rect class="sunk" x="40" y="100" width="360" height="340" rx="14"/>
+<text x="58" y="128" class="negink head" font-size="12" font-weight="600" text-anchor="start">SQUEEZE · POSITION INTERPOLATION</text>
+<rect class="sunk" x="420" y="100" width="360" height="340" rx="14"/>
+<text x="438" y="128" class="posink head" font-size="12" font-weight="600" text-anchor="start">SLOW ONLY THE SLOW PAIRS · YaRN</text>
+<rect class="sunk" x="800" y="100" width="360" height="340" rx="14"/>
+<text x="818" y="128" class="accink head" font-size="12" font-weight="600" text-anchor="start">THEN TRAIN, IN 6 STAGES</text>
+<rect class="acc" x="58" y="290.0" width="14" height="40.0" rx="2"/>
+<rect class="acc" x="78" y="292.3" width="14" height="37.7" rx="2"/>
+<rect class="acc" x="98" y="294.7" width="14" height="35.3" rx="2"/>
+<rect class="acc" x="118" y="297.0" width="14" height="33.0" rx="2"/>
+<rect class="acc" x="138" y="299.4" width="14" height="30.6" rx="2"/>
+<rect class="acc" x="158" y="301.7" width="14" height="28.3" rx="2"/>
+<rect class="muted" x="178" y="304.1" width="14" height="25.9" rx="2"/>
+<rect class="muted" x="198" y="306.4" width="14" height="23.6" rx="2"/>
+<rect class="muted" x="218" y="308.8" width="14" height="21.2" rx="2"/>
+<rect class="heatfill" x="238" y="311.1" width="14" height="18.9" rx="2"/>
+<rect class="heatfill" x="258" y="313.4" width="14" height="16.6" rx="2"/>
+<rect class="heatfill" x="278" y="315.8" width="14" height="14.2" rx="2"/>
+<rect class="heatfill" x="298" y="318.1" width="14" height="11.9" rx="2"/>
+<rect class="heatfill" x="318" y="320.5" width="14" height="9.5" rx="2"/>
+<rect class="heatfill" x="338" y="322.8" width="14" height="7.2" rx="2"/>
+<rect class="heatfill" x="358" y="325.2" width="14" height="4.8" rx="2"/>
+<text x="58" y="356" class="negink" font-size="13" font-weight="700" text-anchor="start">every pair slowed ×16</text>
+<text x="58" y="380" class="ink" font-size="13" font-weight="600" text-anchor="start">all angles familiar, but neighbours</text>
+<text x="58" y="398" class="ink" font-size="13" font-weight="600" text-anchor="start">blur together: word order goes fuzzy</text>
+<rect class="acc" x="438" y="170.0" width="14" height="160.0" rx="2"/>
+<rect class="acc" x="458" y="179.4" width="14" height="150.6" rx="2"/>
+<rect class="acc" x="478" y="188.8" width="14" height="141.2" rx="2"/>
+<rect class="acc" x="498" y="198.1" width="14" height="131.9" rx="2"/>
+<rect class="acc" x="518" y="207.5" width="14" height="122.5" rx="2"/>
+<rect class="acc" x="538" y="216.9" width="14" height="113.1" rx="2"/>
+<rect class="muted" x="558" y="241.8" width="14" height="88.2" rx="2"/>
+<rect class="muted" x="578" y="263.9" width="14" height="66.1" rx="2"/>
+<rect class="muted" x="598" y="283.2" width="14" height="46.8" rx="2"/>
+<rect class="heatfill" x="618" y="307.3" width="14" height="22.7" rx="2"/>
+<rect class="heatfill" x="638" y="310.1" width="14" height="19.9" rx="2"/>
+<rect class="heatfill" x="658" y="312.9" width="14" height="17.1" rx="2"/>
+<rect class="heatfill" x="678" y="315.8" width="14" height="14.2" rx="2"/>
+<rect class="heatfill" x="698" y="318.6" width="14" height="11.4" rx="2"/>
+<rect class="heatfill" x="718" y="321.4" width="14" height="8.6" rx="2"/>
+<rect class="heatfill" x="738" y="324.2" width="14" height="5.8" rx="2"/>
+<text x="438" y="356" class="posink" font-size="13" font-weight="700" text-anchor="start">fast: untouched · middle: blend · slow: ×8 slower</text>
+<text x="438" y="380" class="ink" font-size="13" font-weight="600" text-anchor="start">close-up order stays sharp; long</text>
+<text x="438" y="398" class="ink" font-size="13" font-weight="600" text-anchor="start">distances land on familiar angles</text>
+<text x="438" y="150" class="accink" font-size="12" font-weight="700" text-anchor="start">fast pairs</text>
+<text x="700" y="150" class="heatink" font-size="12" font-weight="700" text-anchor="start">slow pairs</text>
+<rect class="hit" x="818" y="300" width="48" height="30" rx="5"/>
+<rect class="hit" x="873" y="270" width="48" height="60" rx="5"/>
+<rect class="hit" x="928" y="240" width="48" height="90" rx="5"/>
+<rect class="hit" x="983" y="210" width="48" height="120" rx="5"/>
+<rect class="hit" x="1038" y="180" width="48" height="150" rx="5"/>
+<rect class="hit" x="1093" y="150" width="48" height="180" rx="5"/>
+<text x="842" y="322" class="accink" font-size="13" font-weight="800" text-anchor="middle">8K</text>
+<text x="1117" y="172" class="accink" font-size="13" font-weight="800" text-anchor="middle">128K</text>
+<text x="818" y="356" class="ink" font-size="13" font-weight="700" text-anchor="start">≈ 800B tokens · ≈ 5% of the run</text>
+<text x="818" y="380" class="muted" font-size="12" font-weight="600" text-anchor="start">books, reports, code repos + short text</text>
+<text x="818" y="402" class="posink" font-size="12" font-weight="700" text-anchor="start">✓ short tasks recovered  ✓ needle found</text>
+<text x="40" y="466" class="muted" font-size="12" font-weight="600" text-anchor="start">Bar height = how far each pair turns per token. Values are illustrative; Llama 3.1 keeps pairs that repeat within 2,048 tokens and slows those slower than 8,192 tokens by 8×.</text>
+</svg>

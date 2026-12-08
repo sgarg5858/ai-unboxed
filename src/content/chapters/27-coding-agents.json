@@ -403,7 +403,7 @@
             "<b>messages</b>: the conversation. Your first message arrives with text the harness added, such as your CLAUDE.md inside a <code>&lt;system-reminder&gt;</code> tag. Tool results are sent back as messages too."
           ]
         },
-        "<mark>You typed one line, but the request carries thousands of tokens before it, and the whole request is sent again on every step of the loop.</mark> Prompt caching keeps that affordable: the unchanged start is reused, not re-processed (see <i>Prompt caching in Claude Code</i>).",
+        "<mark>You typed one line, but the request carries thousands of tokens before it, and the whole request is sent again on every step of the loop.</mark> Prompt caching keeps that affordable: the unchanged start is reused, not re-processed (see <i>Context windows and prompt caching</i>).",
         "In Claude Code, <code>/context</code> shows how much of the window each part takes."
       ],
       "figure": {
@@ -499,12 +499,12 @@
         },
         {
           "more": "More on skills and compaction",
-          "text": "What a skill is and how it loads is in <i>Skills: from idea to shipped code</i>; what compaction keeps and loses is in <i>Context windows for AI engineers</i>.",
+          "text": "What a skill is and how it loads is in <i>Skills: from idea to shipped code</i>; what compaction keeps and loses is in <i>Context windows and prompt caching</i>.",
           "goto": {
             "chapter": "context-window",
-            "slide": 5
+            "slide": 7
           },
-          "link": "Auto-compact in Context windows for AI engineers"
+          "link": "Auto-compact in Context windows and prompt caching"
         }
       ],
       "figure": {

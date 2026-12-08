@@ -123,7 +123,7 @@
       "at": {
         "9": 13,
         "10": 52,
-        "13": 95
+        "14": 95
       },
       "marks": [
         {
@@ -283,12 +283,79 @@
       ]
     },
     {
+      "src": "videos/training/stretching_context.mp4",
+      "title": "Stretching the context window",
+      "description": "Why a model can’t read past its training length, squeezing positions vs slowing only the slow pairs (YaRN, Llama 3.1), training on long documents in stages, how labs check it worked, and how to do it on an open model.",
+      "slides": [13, 13],
+      "at": {
+        "13": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "8K to 128K"
+        },
+        {
+          "at": 20,
+          "label": "Why it breaks past 8K"
+        },
+        {
+          "at": 57,
+          "label": "Why not train long from the start"
+        },
+        {
+          "at": 77,
+          "label": "Idea 1: squeeze positions"
+        },
+        {
+          "at": 94,
+          "label": "The cost: blurry word order"
+        },
+        {
+          "at": 107,
+          "label": "Idea 2: slow only the slow pairs"
+        },
+        {
+          "at": 125,
+          "label": "Llama 3.1 and YaRN"
+        },
+        {
+          "at": 145,
+          "label": "Practise on long documents"
+        },
+        {
+          "at": 178,
+          "label": "Meta’s recipe: 6 stages"
+        },
+        {
+          "at": 210,
+          "label": "Context parallelism"
+        },
+        {
+          "at": 223,
+          "label": "Post-training"
+        },
+        {
+          "at": 238,
+          "label": "Did it work?"
+        },
+        {
+          "at": 268,
+          "label": "Doing it yourself"
+        },
+        {
+          "at": 286,
+          "label": "Recap"
+        }
+      ]
+    },
+    {
       "src": "videos/training/chat_format_training.mp4",
       "title": "Training 6 · How a model learns the chat format",
       "description": "How chat markers become tokens, why pretraining leaves them blank, how masked example chats teach them, how roles get an order of authority, and the serving guard.",
-      "slides": [14, 14],
+      "slides": [15, 15],
       "at": {
-        "14": 0
+        "15": 0
       },
       "marks": [
         {
@@ -1074,6 +1141,106 @@
         "width": 1200,
         "height": 600,
         "caption": "Same loop as always, spread across a whole data centre."
+      }
+    },
+    {
+      "title": "Stretching the context window",
+      "summary": "A model can only read positions it has practised. Labs stretch the position encoding, then keep training on long documents, in stages.",
+      "body": [
+        "Llama 3 read 8,000 tokens; Llama 3.1, three months later, read 128,000. Same architecture: the difference is one extra stage at the end of pretraining.",
+        {
+          "h": "Why it can’t just read further"
+        },
+        "With RoPE, slow pairs turn only a little per token. Trained on 8,000-token texts, they never saw the angles that 32,000 tokens produce, so attention breaks just past the training length (see <i>Position inside attention: RoPE</i>, in <i>Attention</i>).",
+        {
+          "h": "Step 1 · stretch the position encoding"
+        },
+        {
+          "ul": [
+            "<b>Squeeze</b> (position interpolation): divide every position by 16. Every angle becomes familiar, but neighbouring tokens blur together.",
+            "<b>Slow only the slow pairs</b> (YaRN, Llama 3.1): fast pairs stay as they are, slow pairs turn 8× more slowly, and pairs in between blend. Close-up order stays sharp."
+          ]
+        },
+        {
+          "h": "Step 2 · keep training on long documents"
+        },
+        "Books, long reports and whole code repositories, weighted up and mixed with normal short text. Llama 3.1 raised the length in 6 stages, about 800 billion tokens (≈ 5% of the run), moving on only when short-task scores had recovered and it could find a hidden fact anywhere in a long text.",
+        "<mark>Stretching makes long distances look familiar; training on long documents teaches the model to use them.</mark>",
+        {
+          "more": "Why not train long from the start?",
+          "text": "Attention work grows with the square of the length: a text 16× longer needs about 256× the attention work. And most documents are short anyway, so labs train short first and stretch at the end."
+        },
+        {
+          "more": "Does 128K on the box mean 128K?",
+          "text": "Not always. Finding one hidden sentence (needle in a haystack) is easy now, but tests that combine several facts across the text, such as RULER, show many models are reliable only up to a fraction of their advertised window."
+        },
+        {
+          "more": "Doing it on an open model",
+          "text": "Some open models, such as Qwen, let you switch on YaRN in their config (<code>rope_scaling</code>) to run past their trained length, at a small cost on short texts. Stretching and fine-tuning a model yourself often takes just a few hundred training steps."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "Squeeze"
+                },
+                {
+                  "text": "Slow only the slow pairs"
+                }
+              ]
+            },
+            {
+              "head": "fast pairs",
+              "cells": [
+                {
+                  "text": "slowed 16×",
+                  "tone": "heat"
+                },
+                {
+                  "text": "untouched",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "slow pairs",
+              "cells": [
+                {
+                  "text": "slowed 16×"
+                },
+                {
+                  "text": "slowed 8×"
+                }
+              ]
+            },
+            {
+              "head": "close-up order",
+              "cells": [
+                {
+                  "text": "blurred",
+                  "tone": "heat"
+                },
+                {
+                  "text": "sharp",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/long-context-light.svg",
+        "darkSrc": "images/long-context-dark.svg",
+        "alt": "Three panels. Left, squeeze (position interpolation): every pair of the position encoding is slowed 16 times, so all angles are familiar but neighbouring tokens blur together. Middle, slow only the slow pairs (YaRN, Llama 3.1): fast pairs untouched, pairs in between blended, slow pairs turn 8 times more slowly, so close-up order stays sharp and long distances land on familiar angles. Right, then train in six stages from 8K to 128K tokens: about 800 billion tokens, roughly 5 percent of the run, on books, reports and code mixed with short text, moving on only when short tasks have recovered and a hidden fact is found anywhere.",
+        "width": 1200,
+        "height": 490,
+        "caption": "Stretch the slow pairs, keep the fast ones sharp, then practise on long documents."
       }
     },
     {

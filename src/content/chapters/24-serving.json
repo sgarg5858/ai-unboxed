@@ -665,7 +665,7 @@
         {
           "h": "Reuse: prefix caching"
         },
-        "Requests that start the same way, like an app’s system prompt, produce identical keys and values. The server keeps those blocks and lets later requests reuse them, so their prefill is skipped. vLLM and SGLang do it automatically; API providers sell it as <b>prompt caching</b> (see <i>Prompt caching in Claude Code</i>).",
+        "Requests that start the same way, like an app’s system prompt, produce identical keys and values. The server keeps those blocks and lets later requests reuse them, so their prefill is skipped. vLLM and SGLang do it automatically; API providers sell it as <b>prompt caching</b> (see <i>Context windows and prompt caching</i>).",
         {
           "h": "Shrink: fewer bytes per token"
         },
@@ -1397,7 +1397,7 @@
           ]
         },
         "<mark>Input is cheap because the GPU reads it all at once; output is expensive because it's written one token at a time.</mark>",
-        "<b>Cached input</b> is cheaper still: with prompt caching, even the prefill work is skipped (see <i>Prompt caching in Claude Code</i>).",
+        "<b>Cached input</b> is cheaper still: with prompt caching, even the prefill work is skipped (see <i>Context windows and prompt caching</i>).",
         {
           "h": "What this means for you"
         },

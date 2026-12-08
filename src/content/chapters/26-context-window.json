@@ -1,166 +1,94 @@
 {
   "$schema": "../schema/chapter.schema.json",
   "id": "context-window",
-  "name": "Context windows for AI engineers",
+  "name": "Context windows and prompt caching",
   "videos": [
     {
-      "src": "videos/context-window/context_window_engineers.mp4",
-      "title": "Context windows for AI engineers",
-      "description": "What limits the window (training, attention, KV cache), how labs and providers set it, budgeting what fills it, why bigger isn't always better, and how to manage long conversations.",
-      "slides": [1, 4],
+      "src": "videos/context-window/context_and_caching.mp4",
+      "title": "Context windows and prompt caching",
+      "description": "Why every turn re-sends everything, what fills the window, how the prompt cache reuses the start, why bigger isn’t better, what breaks and keeps the cache in Claude Code, how long it lasts and how to check it, and managing long conversations with auto-compact.",
+      "slides": [1, 7],
       "at": {
         "1": 0,
-        "2": 100,
-        "3": 160,
-        "4": 211
+        "2": 51,
+        "3": 93,
+        "4": 121,
+        "5": 168,
+        "6": 197,
+        "7": 220
       },
       "marks": [
         {
           "at": 0,
-          "label": "Three things to know"
+          "label": "Every turn re-sends everything"
         },
         {
-          "at": 16,
-          "label": "Training sets how far it reads"
-        },
-        {
-          "at": 45,
-          "label": "What each extra token costs"
-        },
-        {
-          "at": 78,
-          "label": "Shrinking the cache, and who decides"
-        },
-        {
-          "at": 100,
-          "label": "Budgeting the window"
-        },
-        {
-          "at": 139,
-          "label": "Count before you send"
-        },
-        {
-          "at": 160,
-          "label": "Bigger isn't always better"
-        },
-        {
-          "at": 192,
-          "label": "Placing things well"
-        },
-        {
-          "at": 211,
-          "label": "Managing a long conversation"
-        },
-        {
-          "at": 246,
-          "label": "Summary"
-        }
-      ]
-    },
-    {
-      "src": "videos/context-window/auto_compact.mp4",
-      "title": "When the window fills: auto-compact",
-      "description": "What fills the context window, what Claude Code keeps and forgets when it compacts, what happens to the prompt cache, the same idea in the API, and how to work well with it.",
-      "slides": [5, 5],
-      "at": {
-        "5": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Compacting conversation…"
-        },
-        {
-          "at": 15,
+          "at": 19,
           "label": "What fills the window"
         },
         {
-          "at": 53,
-          "label": "The window nears its limit"
+          "at": 51,
+          "label": "The prompt cache"
         },
         {
-          "at": 73,
-          "label": "What compaction does"
+          "at": 79,
+          "label": "Ordered by how often things change"
         },
         {
-          "at": 117,
-          "label": "What can be lost"
+          "at": 93,
+          "label": "Bigger isn’t better"
         },
         {
-          "at": 141,
-          "label": "What happens to the cache"
+          "at": 121,
+          "label": "What breaks the cache"
         },
         {
-          "at": 189,
-          "label": "The same idea in the Claude API"
+          "at": 142,
+          "label": "What keeps it"
         },
         {
-          "at": 219,
-          "label": "Working well with compaction"
+          "at": 168,
+          "label": "How long it lasts"
         },
         {
-          "at": 267,
-          "label": "In short"
+          "at": 182,
+          "label": "Checking your cache"
+        },
+        {
+          "at": 197,
+          "label": "When the window fills up"
+        },
+        {
+          "at": 220,
+          "label": "Auto-compact"
+        },
+        {
+          "at": 249,
+          "label": "Compaction and the cache"
+        },
+        {
+          "at": 263,
+          "label": "Recap"
         }
       ]
     }
   ],
   "slides": [
     {
-      "title": "What limits the context window",
-      "summary": "The model's makers choose the window, but training, attention and KV cache memory decide how big it can be, and providers decide what you can use.",
+      "title": "Every turn re-sends everything",
+      "summary": "The model remembers nothing between requests, so each turn sends the whole conversation again. Treat the window as a budget.",
       "body": [
-        {
-          "h": "How far a model can read: training"
-        },
+        "The model has no memory between requests. So on every turn, your app, or Claude Code, sends the <b>entire</b> conversation again. Everything shares one window:",
         {
           "ul": [
-            "A model only handles positions it has practised on. Past its longest training texts, its position signals (RoPE) look unfamiliar, and quality falls apart.",
-            "To extend a window, labs stretch the position encoding and keep training on long documents. That's how Llama 3 went from 8,000 tokens to 128,000 in Llama 3.1."
+            "<b>System prompt and tool definitions</b>: sent every turn; dozens of tools can take thousands of tokens.",
+            "<b>The conversation so far</b>: every earlier message and reply.",
+            "<b>Documents and tool results</b>: often the biggest part, and the easiest to let grow.",
+            "<b>Images</b>: for Claude, about width × height ÷ 750 tokens, so a 1,000 × 1,000 screenshot is about 1,300.",
+            "<b>The reply</b>: it comes out of the same window, so leave room for it (<code>max_tokens</code>)."
           ]
         },
-        {
-          "h": "What each extra token costs"
-        },
-        {
-          "ul": [
-            "<b>Attention</b>: every token is compared with every earlier one, so doubling the length quadruples the prefill work. At 128,000 tokens that's about 17 billion scores, per head, per layer.",
-            "<b>KV cache</b>: grows with every token. Llama 3 70B needs about 320 KB per token, so one 128,000-token conversation needs about 40 GB: half an H100.",
-            "<b>Decode</b>: each new token reads the whole cache as well as the weights, so long chats type more slowly."
-          ]
-        },
-        "<mark>Training decides how far a model can read; attention and the KV cache decide what every extra token costs.</mark>",
-        {
-          "more": "How labs shrink the cache",
-          "text": "Sharing keys and values across heads (grouped-query attention: Llama 3 70B keeps 8 sets instead of 64), storing the cache in FP8, letting some layers look only at recent tokens (sliding windows), or compressing keys and values (DeepSeek's latent attention)."
-        },
-        "Providers then choose what to offer. Longer windows mean fewer people per GPU, so some cap the window or charge more for long contexts."
-      ],
-      "figure": {
-        "src": "images/context-limits-light.svg",
-        "darkSrc": "images/context-limits-dark.svg",
-        "alt": "What limits the context window, in three panels. Training: a model practises positions up to its training length, for example 8K tokens, and beyond that positions are unfamiliar; after stretching the position encoding (RoPE scaling) and training on long documents, it handles 128K, as Llama 3 went from 8K to 128K in Llama 3.1; past the trained length, quality falls apart. Attention: each token is compared with every earlier one, a triangle of scores, so doubling the length gives four times the work; 128K tokens means about 17 billion scores per head per layer, which is why long prompts wait before the first word. KV cache: it grows with each token, about 320 KB per token for Llama 3 70B, so 8K tokens need about 2.6 GB, 32K about 10 GB and 128K about 40 GB, half an H100 for one conversation, and decode reads it all for every token. Below: ways to shrink the cache are shared key-value heads, 8 instead of 64, FP8, sliding windows and compression; then providers pick what to offer.",
-        "width": 1200,
-        "height": 480,
-        "caption": "How far a model can read comes from training; what each token costs comes from attention and the KV cache."
-      }
-    },
-    {
-      "title": "Budgeting the window",
-      "summary": "Everything in a request shares one window, including the reply. Know what fills it before you hit the limit.",
-      "body": [
-        "The window has to hold the <b>whole request and the reply</b>:",
-        {
-          "ul": [
-            "<b>System prompt and tool definitions</b>: sent every turn. Each tool's description and parameters cost tokens, so dozens of tools can take thousands.",
-            "<b>Conversation history</b>: every earlier message and reply.",
-            "<b>Documents and tool results</b>: files, search results, command output. Often the biggest part, and the easiest to let grow.",
-            "<b>Images</b>: for Claude, roughly width × height ÷ 750 tokens, so a 1,000 × 1,000 screenshot is about 1,300 tokens.",
-            "<b>The reply</b>: it comes out of the same window. Set a maximum output length (<code>max_tokens</code>) and leave room for it."
-          ]
-        },
-        "<mark>Count before you send: tokenizers and token-counting APIs tell you how big a request is, so you can trim it before it fails.</mark>",
-        "At the limit, the API rejects the request, or the app has to cut something. Give each part a budget, such as a cap on tool output length, so one huge result can't crowd out everything else."
+        "<mark>Treat the window as a budget: count tokens before you send, and cap anything that can grow, like tool output.</mark>"
       ],
       "figure": {
         "src": "images/context-budget-light.svg",
@@ -172,27 +100,56 @@
       }
     },
     {
-      "title": "Bigger isn't always better",
-      "summary": "A longer context costs more, answers more slowly, and is often used less well. Put in what the task needs, not everything you have.",
+      "title": "Prompt caching: reuse the start",
+      "summary": "Most of each request is the same as the last one. The provider reuses the matching start, so each turn is cheaper and faster.",
+      "body": [
+        "New messages go at the end, so most of each request matches the one before. The provider compares the <b>start</b> of the request, the <b>prefix</b>, with what it processed recently. The matching part is read from the cache at a lower price; only the new part is fully processed.",
+        "<mark>The match is exact: change one token near the start, and everything after it is processed again.</mark>",
+        {
+          "h": "So the request is ordered by how often things change"
+        },
+        {
+          "ul": [
+            "<b>System prompt and tools</b>: change rarely.",
+            "<b>Project context</b> (CLAUDE.md, memory, rules): loaded when a session starts.",
+            "<b>The conversation</b>: grows at the end, every turn."
+          ]
+        },
+        {
+          "more": "How does the provider store it?",
+          "text": "As saved KV cache blocks in GPU memory, found by a hash of the prefix, and moved to CPU or SSD when idle.",
+          "goto": {
+            "chapter": "serving",
+            "slide": 3
+          },
+          "link": "KV cache at scale, in Inference engineering"
+        }
+      ],
+      "figure": {
+        "src": "images/prompt-cache-turns-light.svg",
+        "darkSrc": "images/prompt-cache-turns-dark.svg",
+        "alt": "Four turns of a Claude Code conversation, each a bar of three layers: the system prompt, the project context, and the conversation, which grows by one message per turn. Turn 1: everything is processed, then cached. Turns 2 and 3: the earlier part is read from the cache, shown faded, and only the new message is processed. Turn 4: the tools changed, which changes the system prompt at the very start, so the whole request is processed again.",
+        "width": 1200,
+        "height": 480,
+        "caption": "Each turn re-sends everything; only the new part is processed, until something at the start changes."
+      }
+    },
+    {
+      "title": "Bigger isn’t better",
+      "summary": "Even with caching, every token costs money, slows the first word and competes for attention. Put in what the task needs.",
       "body": [
         {
           "ul": [
-            "<b>Cost</b>: every turn pays for all of its input again. Prompt caching makes the repeated part cheaper (see <i>Prompt caching in Claude Code</i>), but it still takes up room.",
-            "<b>Speed</b>: prefill grows with the prompt, so the time to first token rises, and a long context slows every decode step.",
-            "<b>Quality</b>: models use the start and end of a long context best (lost in the middle), and accuracy tends to drop as the window fills with loosely related text, sometimes called context rot."
+            "<b>Cost</b>: every turn pays for all its input; caching makes the repeated part cheaper, but it still takes room.",
+            "<b>Speed</b>: a longer prompt means a longer wait for the first token, and slower decode.",
+            "<b>Quality</b>: models use the start and end of a long context best (lost in the middle), and get worse as it fills with loosely related text (context rot)."
           ]
         },
-        "<mark>More context is not more understanding: irrelevant text competes for the model's attention.</mark>",
+        "<mark>More context is not more understanding: irrelevant text competes for the model’s attention.</mark>",
         {
           "h": "Placing things well"
         },
-        {
-          "ul": [
-            "Put long documents near the top and your question or instructions at the end; Anthropic reports this can noticeably improve answers on long, multi-document inputs.",
-            "Label documents clearly, for example with tags and titles, so the model can tell them apart and refer to them.",
-            "Simple needle-in-a-haystack tests, finding one planted sentence, are easy for modern models. Tasks that combine facts spread across a long text are much harder, so test with your own."
-          ]
-        }
+        "Put long documents near the top and your question at the end, each document clearly labelled. And test with your own tasks: finding one planted sentence is easy; combining facts across a long text is not."
       ],
       "figure": {
         "src": "images/context-bigger-light.svg",
@@ -204,20 +161,140 @@
       }
     },
     {
-      "title": "Managing a long conversation",
-      "summary": "When a conversation outgrows the window, something has to go. Each strategy trades memory for space in a different way.",
+      "title": "What breaks and keeps the cache in Claude Code",
+      "summary": "A few actions change the start of the request and cost one slow, full-price turn. Most everyday actions only add to the end.",
+      "body": [],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "Breaks the cache"
+                },
+                {
+                  "text": "Keeps it"
+                }
+              ]
+            },
+            {
+              "head": "model",
+              "cells": [
+                {
+                  "text": "switching models",
+                  "tone": "heat"
+                },
+                {
+                  "text": "editing files in your project",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "settings",
+              "cells": [
+                {
+                  "text": "changing effort, or fast mode",
+                  "tone": "heat"
+                },
+                {
+                  "text": "permission mode or output style",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "tools",
+              "cells": [
+                {
+                  "text": "connecting an MCP server (unless tool search is on)",
+                  "tone": "heat"
+                },
+                {
+                  "text": "skills, slash commands, plan mode",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "history",
+              "cells": [
+                {
+                  "text": "/compact replaces it",
+                  "tone": "heat"
+                },
+                {
+                  "text": "/rewind goes back to a cached prefix",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "other",
+              "cells": [
+                {
+                  "text": "many images dropped; upgrading Claude Code",
+                  "tone": "heat"
+                },
+                {
+                  "text": "editing CLAUDE.md (applies after a restart)",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "figure": {
+        "src": "images/prompt-cache-breaks-light.svg",
+        "darkSrc": "images/prompt-cache-breaks-dark.svg",
+        "alt": "Six things that break the prompt cache, each costing one slow, full-price turn before the new prefix is cached again: switching models, since each model has its own cache, and Claude Code asks first while the cache is warm; changing the effort level on most models, or turning on fast mode, since each keeps a separate cache; changing the tools, such as connecting an MCP server or denying a whole tool, unless tool search keeps the list fixed; compacting, which replaces the history with a summary; many images, since the oldest are removed at the limit and earlier messages change; and upgrading Claude Code, which brings a new system prompt or tools.",
+        "width": 1200,
+        "height": 460,
+        "caption": "Changes near the start of the request are the costly ones."
+      }
+    },
+    {
+      "title": "How long it lasts, and checking it",
+      "summary": "A cached prefix expires after a quiet spell; every hit resets the timer. Each response tells you how much was read from the cache.",
       "body": [
         {
           "ul": [
-            "<b>Trim</b>: drop the oldest turns (a sliding window). Simple, but the model forgets them completely.",
-            "<b>Summarise</b>: replace old turns with a short summary (compaction). Keeps the gist, loses detail, and changes the start of the conversation, so the prompt cache is rebuilt.",
-            "<b>Clear old tool results</b>: keep the note that a tool ran, but drop its bulky output once it's been used.",
-            "<b>Retrieve</b>: keep facts outside the window, in files, notes or a search index, and bring back only what's relevant (see <i>Retrieval-augmented generation</i>).",
-            "<b>Split the work</b>: hand a subtask to a subagent with its own fresh window, and keep only its short answer."
+            "<b>Lifetime</b>: 5 minutes or 1 hour after the last hit. Claude Code gives the main conversation 1 hour on a subscription, and subagents and API keys 5 minutes (<code>promptCacheTtl</code> lets you choose). After a long break, the first turn back is slower.",
+            "<b>Who shares it</b>: sessions in the same folder on the same machine; a <b>fork</b> reads its parent’s cache, a <b>subagent</b> builds its own."
           ]
         },
-        "<mark>Treat the context as a budget: keep what the next step needs, and store or summarise the rest.</mark>",
-        "Choosing what goes into the window, and when, is called context engineering. It gets its own chapter in the AI agents section."
+        {
+          "h": "Checking it"
+        },
+        "Every response reports <code>cache_creation_input_tokens</code> (written) and <code>cache_read_input_tokens</code> (read). In Claude Code, <code>/usage</code> shows your hit rate and the likely cause of the last miss.",
+        "<mark>Reads should far outnumber writes. If writes stay high turn after turn, something at the start keeps changing.</mark>"
+      ],
+      "figure": {
+        "src": "images/prompt-cache-usage-light.svg",
+        "darkSrc": "images/prompt-cache-usage-dark.svg",
+        "alt": "Checking the prompt cache. Each response reports tokens read from the cache and tokens written to it. Left, a healthy session: turn after turn, reads far exceed writes, after a first turn that writes everything. Right, a session where something keeps changing: writes stay high every turn. Below: in Claude Code, /usage shows a Prompt cache (main) line with the hit ratio, misses and whether the cache is warm or cold, and it can name the likely cause of the last miss, such as changed tool definitions.",
+        "width": 1200,
+        "height": 440,
+        "caption": "Healthy sessions read far more than they write."
+      }
+    },
+    {
+      "title": "When the conversation outgrows the window",
+      "summary": "Something has to go. Each strategy trades memory for space in a different way.",
+      "body": [
+        {
+          "ul": [
+            "<b>Trim</b>: drop the oldest turns. Simple, but they’re forgotten completely.",
+            "<b>Summarise</b> (compaction): keep the gist, lose the detail.",
+            "<b>Clear old tool results</b>: keep the note that a tool ran, drop its bulky output.",
+            "<b>Retrieve</b>: keep facts in files or a search index and bring back what’s relevant (see <i>Retrieval-augmented generation</i>).",
+            "<b>Use a subagent</b>: a fresh window for a subtask; keep only its short answer."
+          ]
+        },
+        "<mark>Keep what the next step needs; store or summarise the rest.</mark>"
       ],
       "figure": {
         "src": "images/context-manage-light.svg",
@@ -229,91 +306,23 @@
       }
     },
     {
-      "title": "When the window fills: auto-compact",
-      "summary": "What Claude Code keeps, reloads and forgets when it compacts a long conversation, and what that does to the prompt cache.",
+      "title": "Auto-compact in Claude Code",
+      "summary": "Before the window fills, Claude Code summarises the work so far and carries on from the summary. Lasting rules belong in CLAUDE.md.",
       "body": [
-        "Every message resends the whole conversation, so a long session slowly fills the window. Before it fills, Claude Code <b>compacts</b>: it asks the model to summarise the conversation so far, then carries on from that summary. On models with a 1-million-token window it does this at about 367,000 tokens by default, to keep long sessions cheaper, rather than waiting for the window to fill.",
+        "On a 1-million-token window, Claude Code compacts at about 367,000 tokens by default. The model writes a summary of the work so far, and the session carries on from it. The system prompt, CLAUDE.md, memory, your plan and up to five recent files are loaded back in.",
+        "<mark>A summary is lossy: rules you only typed in chat, exact wording and ruled-out dead ends can disappear. Put lasting rules in CLAUDE.md.</mark>",
         {
-          "h": "What's kept"
+          "h": "And the cache"
         },
+        "The system prompt still hits, but everything from the summary on is new, so the next turn costs more once. After that the prompt is much shorter, and every turn is cheaper.",
         {
-          "ul": [
-            "<b>The summary</b>: what you asked for, what's been done, key code, and what comes next.",
-            "<b>Reloaded from disk</b>: the system prompt still applies, and your project CLAUDE.md, memory and plan are put back. Skills you've used come back too (the first 5,000 tokens of each). Rules tied to particular folders, and CLAUDE.md files in subfolders, return only when the agent works there again.",
-            "<b>Up to five recent files</b> are read again, so the work can carry on."
-          ]
-        },
-        "<mark>A summary is lossy. Rules you only gave in chat, exact wording and dead ends you'd ruled out can disappear, so put lasting rules in CLAUDE.md.</mark>",
-        {
-          "h": "What happens to the cache"
-        },
-        "The prompt cache is a saved KV cache that only matches a prompt identical from the first token (see <i>Prompt caching</i>). After compaction, the unchanged start, such as the system prompt and tools, still hits the cache, but everything from the summary on is new. So the next turn costs more once; after that the prompt is much shorter, and caching works as before.",
-        {
-          "more": "What happens to the KV cache itself?",
-          "text": [
-            "Compacting is itself a request. Claude Code sends the system prompt, the tools and the whole history being summarised, then an instruction to summarise it. While the cache is warm, that request reads its prefix from the cache, so a mid-session compaction costs a fraction of what its size suggests. After a break longer than the cache lifetime, nothing is left to read, and the whole history is processed again.",
-            "Nothing deletes the old conversation’s KV cache. No request reads it again, so it simply expires when its lifetime runs out (5 minutes or 1 hour, see <i>Prompt caching</i>). From then on, each turn’s KV cache is built from the short summary, so every request processes far fewer tokens and needs far less GPU memory.",
-            "Your project context, such as CLAUDE.md and memory, is cached together with the conversation, so it’s rebuilt too, even if the files haven’t changed."
-          ],
-          "goto": {
-            "chapter": "prompt-caching",
-            "slide": 4
-          },
-          "link": "Cache lifetimes in Prompt caching"
-        },
-        {
-          "more": "When is the best time to compact?",
-          "text": "Too early and the agent forgets too much; too late and every step re-reads a huge window. <i>Advanced context engineering</i> covers the trade-off with one engineer's measurements.",
+          "more": "How compaction fits the 1M window",
+          "text": "Running a session at 1M tokens is possible but slow and costly; compacting early keeps long sessions cheaper. Advanced context engineering covers when to compact by hand.",
           "goto": {
             "chapter": "advanced-context",
             "slide": 8
           },
           "link": "When to compact, in Advanced context engineering"
-        },
-        {
-          "note": "In Claude Code, <code>/compact focus on …</code> compacts now and steers the summary, <code>/clear</code> starts fresh for unrelated work, <code>/context</code> shows what's filling the window, and <code>/autocompact</code> sets when it kicks in (<code>/autocompact 1M</code> waits until the whole window is full). In the Claude API, server-side compaction summarises once the input passes a threshold (150,000 tokens by default) and returns a compaction block that you send back with later requests.",
-          "kind": "dev"
-        }
-      ],
-      "viz": [
-        {
-          "type": "stages",
-          "items": [
-            {
-              "label": "Turns 1 to 84",
-              "sub": "replaced by one summary",
-              "value": "summarised",
-              "tone": "heat"
-            },
-            {
-              "label": "CLAUDE.md, memory, plan",
-              "sub": "read again from disk",
-              "value": "kept",
-              "tone": "pos"
-            },
-            {
-              "label": "Recent files",
-              "sub": "up to five, re-read",
-              "value": "kept",
-              "tone": "pos"
-            },
-            {
-              "label": "Rules given only in chat",
-              "sub": "may not make it into the summary",
-              "value": "at risk",
-              "tone": "neg"
-            },
-            {
-              "label": "Prompt cache",
-              "sub": "hit for the unchanged start, miss from the summary on",
-              "value": "one miss",
-              "tone": "heat"
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Compaction trades detail for room. Anything that must survive belongs in a file, not in the chat."
         }
       ],
       "figure": {

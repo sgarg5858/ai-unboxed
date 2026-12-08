@@ -70,6 +70,13 @@
           }
         },
         {
+          "name": "Extending the context window (RoPE scaling, YaRN)",
+          "goto": {
+            "chapter": "training",
+            "slide": 13
+          }
+        },
+        {
           "name": "KV cache",
           "goto": {
             "chapter": "attention",
@@ -94,7 +101,7 @@
           "name": "Chat templates and special tokens",
           "goto": {
             "chapter": "training",
-            "slide": 14
+            "slide": 15
           }
         },
         {
@@ -170,8 +177,8 @@
         {
           "name": "Prompt caching",
           "goto": {
-            "chapter": "prompt-caching",
-            "slide": 1
+            "chapter": "context-window",
+            "slide": 2
           }
         },
         {
@@ -502,7 +509,7 @@
           "name": "Token budgets",
           "goto": {
             "chapter": "context-window",
-            "slide": 2
+            "slide": 1
           }
         },
         {
@@ -627,7 +634,7 @@
           "name": "Context window management",
           "goto": {
             "chapter": "context-window",
-            "slide": 4
+            "slide": 6
           }
         },
         {
@@ -723,7 +730,7 @@
           "name": "Context compaction",
           "goto": {
             "chapter": "context-window",
-            "slide": 5
+            "slide": 7
           }
         },
         {

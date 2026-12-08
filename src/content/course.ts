@@ -112,13 +112,8 @@ export const SECTIONS: readonly SectionContent[] = [
         },
         {
           id: 'context-window',
-          name: 'Context windows for AI engineers',
+          name: 'Context windows and prompt caching',
           load: () => json(import('./chapters/26-context-window.json')),
-        },
-        {
-          id: 'prompt-caching',
-          name: 'Prompt caching in Claude Code',
-          load: () => json(import('./chapters/25-prompt-caching.json')),
         },
       ],
     },
