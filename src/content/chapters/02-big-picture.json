@@ -192,6 +192,69 @@
           "label": "In short"
         }
       ]
+    },
+    {
+      "src": "videos/map/tpu_vs_gpu.mp4",
+      "title": "TPU vs GPU: why a TPU can be cheaper",
+      "description": "Inside a GPU and a TPU (workshops vs systolic arrays), why Ironwood and B200 are roughly level chip for chip, and the three reasons a TPU can cost less: margin, power and network, plus why not everyone switches.",
+      "slides": [8, 8],
+      "at": {
+        "8": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Chip for chip, not faster"
+        },
+        {
+          "at": 23,
+          "label": "Inside a GPU"
+        },
+        {
+          "at": 60,
+          "label": "Inside a TPU: systolic arrays"
+        },
+        {
+          "at": 84,
+          "label": "How a systolic array works"
+        },
+        {
+          "at": 100,
+          "label": "Load once, reuse"
+        },
+        {
+          "at": 116,
+          "label": "Planned in advance: XLA"
+        },
+        {
+          "at": 135,
+          "label": "Ironwood vs B200"
+        },
+        {
+          "at": 160,
+          "label": "1 · The margin"
+        },
+        {
+          "at": 184,
+          "label": "2 · Power"
+        },
+        {
+          "at": 201,
+          "label": "3 · The network"
+        },
+        {
+          "at": 238,
+          "label": "What it adds up to"
+        },
+        {
+          "at": 262,
+          "label": "Why not everyone switches"
+        },
+        {
+          "at": 300,
+          "label": "Recap"
+        }
+      ]
     }
   ],
   "slides": [
@@ -1045,6 +1108,115 @@
         "width": 1200,
         "height": 460,
         "caption": "Built for different jobs. Ceilings are memory speed ÷ 16 GB, from makers' peak figures."
+      }
+    },
+    {
+      "title": "TPU vs GPU: why a TPU can be cheaper",
+      "summary": "Chip for chip, Google’s newest TPU isn’t faster than a top Nvidia GPU. It’s cheaper: it spends its silicon on matrix maths, avoids Nvidia’s margin, and wires thousands of chips together directly.",
+      "body": [
+        {
+          "h": "Inside the chip"
+        },
+        {
+          "ul": [
+            "<b>GPU</b>: 132 workshops on an H100, each with cores, tensor cores, registers, caches and scheduling logic. Flexible enough for any model, or tomorrow’s new idea.",
+            "<b>TPU</b>: a few huge <b>systolic arrays</b>, grids of 256 × 256 multipliers. Each cell holds a weight; numbers pulse through and partial sums pass cell to cell, so data is loaded once and reused thousands of times. Google’s XLA compiler plans the work in advance."
+          ]
+        },
+        "<mark>Chip for chip they’re roughly level: Ironwood and B200 both have about 192 GB of memory and similar speed. The TPU’s advantage is cost, not speed.</mark>",
+        {
+          "h": "Why it can cost less"
+        },
+        {
+          "ul": [
+            "<b>Margin</b>: Nvidia keeps about 75 cents of gross profit per dollar of sales. Google designs TPUs with Broadcom, which takes a much smaller cut.",
+            "<b>Power</b>: less control logic and data movement means more maths per watt, and electricity and cooling are paid every year.",
+            "<b>Network</b>: an Ironwood pod wires 9,216 chips directly to their neighbours, with optical switches between blocks; Nvidia’s NVLink joins 72 GPUs per rack, and beyond that traffic crosses costly switches."
+          ]
+        },
+        {
+          "more": "How big is the gap?",
+          "text": "Estimates, not prices: SemiAnalysis puts an Ironwood server about 44% cheaper for Google to own than a comparable GB200 system, and one inference benchmark found about 18 cents per million tokens on Ironwood against 22 on a B200. The gap depends on the workload, and Nvidia’s newest systems lead in some latency tests."
+        },
+        {
+          "more": "Why doesn’t everyone switch?",
+          "text": "TPUs are only rented through Google Cloud. Most AI code is written for Nvidia’s CUDA, while TPUs run through XLA (from JAX or PyTorch). And a brand-new kind of layer runs on a GPU on day one, but may need compiler work on a TPU."
+        }
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "",
+              "cells": [
+                {
+                  "text": "Google Ironwood"
+                },
+                {
+                  "text": "Nvidia B200"
+                }
+              ]
+            },
+            {
+              "head": "memory",
+              "cells": [
+                {
+                  "text": "192 GB"
+                },
+                {
+                  "text": "192 GB"
+                }
+              ]
+            },
+            {
+              "head": "memory speed",
+              "cells": [
+                {
+                  "text": "≈ 7.4 TB/s"
+                },
+                {
+                  "text": "≈ 8 TB/s"
+                }
+              ]
+            },
+            {
+              "head": "FP8 compute",
+              "cells": [
+                {
+                  "text": "≈ 4,600 TFLOPS"
+                },
+                {
+                  "text": "≈ 4,500 TFLOPS"
+                }
+              ]
+            },
+            {
+              "head": "joined directly",
+              "cells": [
+                {
+                  "text": "9,216 per pod",
+                  "tone": "accent"
+                },
+                {
+                  "text": "72 per NVLink rack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Makers’ peak figures; B200 compute is dense FP8."
+        }
+      ],
+      "figure": {
+        "src": "images/tpu-vs-gpu-light.svg",
+        "darkSrc": "images/tpu-vs-gpu-dark.svg",
+        "alt": "Left, a GPU: a grid of many flexible workshops; an H100 has 132, each with cores, tensor cores, registers, caches and scheduling logic. Right, a TPU: a few huge systolic arrays, grids of 256 by 256 multipliers, where each cell holds a weight, numbers pulse through and partial sums pass cell to cell, planned in advance by the XLA compiler. Below, three reasons a TPU can cost less: no roughly 75 percent Nvidia margin, more maths per watt, and 9,216 chips wired directly in a pod against 72 per NVLink rack.",
+        "width": 1200,
+        "height": 510,
+        "caption": "Same speed, different bet: flexibility versus matrix maths."
       }
     },
     {

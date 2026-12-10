@@ -992,6 +992,13 @@
           }
         },
         {
+          "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
+          "goto": {
+            "chapter": "map",
+            "slide": 8
+          }
+        },
+        {
           "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">TPU vs GPU</title>
+<desc id="d">Left, a GPU: a grid of many flexible workshops; an H100 has 132, each with cores, tensor cores, registers, caches and scheduling logic, so it runs any model or new idea. Right, a TPU: a few huge systolic arrays, grids of 256 by 256 multipliers; each cell holds a weight, numbers pulse through from the edge, and partial sums pass cell to cell rather than back to memory, with the XLA compiler planning the work in advance. Below, the three reasons a TPU can cost less: no roughly 75 percent Nvidia margin, more maths per watt, and 9,216 chips wired directly in a pod against 72 per NVLink rack.</desc>
+<style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="1200" height="510" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">TPU vs GPU: same speed, different bet</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">A GPU spends silicon on flexibility; a TPU spends it on matrix maths. The cost gap comes from margin, power and network.</text>
+<rect class="sunk" x="40" y="100" width="540" height="300" rx="14"/>
+<text x="58" y="128" class="accink head" font-size="12" font-weight="600" text-anchor="start">GPU · MANY FLEXIBLE WORKSHOPS</text>
+<rect class="card" x="58" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="100" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="142" y="146" width="36" height="24" rx="4"/>
+<rect class="card" x="184" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="226" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="268" y="146" width="36" height="24" rx="4"/>
+<rect class="card" x="310" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="352" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="394" y="146" width="36" height="24" rx="4"/>
+<rect class="card" x="436" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="478" y="146" width="36" height="24" rx="4"/>
+<rect class="hit" x="520" y="146" width="36" height="24" rx="4"/>
+<rect class="card" x="58" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="100" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="142" y="176" width="36" height="24" rx="4"/>
+<rect class="card" x="184" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="226" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="268" y="176" width="36" height="24" rx="4"/>
+<rect class="card" x="310" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="352" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="394" y="176" width="36" height="24" rx="4"/>
+<rect class="card" x="436" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="478" y="176" width="36" height="24" rx="4"/>
+<rect class="hit" x="520" y="176" width="36" height="24" rx="4"/>
+<rect class="card" x="58" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="100" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="142" y="206" width="36" height="24" rx="4"/>
+<rect class="card" x="184" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="226" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="268" y="206" width="36" height="24" rx="4"/>
+<rect class="card" x="310" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="352" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="394" y="206" width="36" height="24" rx="4"/>
+<rect class="card" x="436" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="478" y="206" width="36" height="24" rx="4"/>
+<rect class="hit" x="520" y="206" width="36" height="24" rx="4"/>
+<rect class="card" x="58" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="100" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="142" y="236" width="36" height="24" rx="4"/>
+<rect class="card" x="184" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="226" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="268" y="236" width="36" height="24" rx="4"/>
+<rect class="card" x="310" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="352" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="394" y="236" width="36" height="24" rx="4"/>
+<rect class="card" x="436" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="478" y="236" width="36" height="24" rx="4"/>
+<rect class="hit" x="520" y="236" width="36" height="24" rx="4"/>
+<rect class="card" x="58" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="100" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="142" y="266" width="36" height="24" rx="4"/>
+<rect class="card" x="184" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="226" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="268" y="266" width="36" height="24" rx="4"/>
+<rect class="card" x="310" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="352" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="394" y="266" width="36" height="24" rx="4"/>
+<rect class="card" x="436" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="478" y="266" width="36" height="24" rx="4"/>
+<rect class="hit" x="520" y="266" width="36" height="24" rx="4"/>
+<rect class="card" x="58" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="100" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="142" y="296" width="36" height="24" rx="4"/>
+<rect class="card" x="184" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="226" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="268" y="296" width="36" height="24" rx="4"/>
+<rect class="card" x="310" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="352" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="394" y="296" width="36" height="24" rx="4"/>
+<rect class="card" x="436" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="478" y="296" width="36" height="24" rx="4"/>
+<rect class="hit" x="520" y="296" width="36" height="24" rx="4"/>
+<text x="58" y="348" class="ink" font-size="13" font-weight="700" text-anchor="start">H100: 132 workshops, each with cores, tensor cores,</text>
+<text x="58" y="368" class="ink" font-size="13" font-weight="700" text-anchor="start">registers, caches and scheduling logic</text>
+<text x="58" y="388" class="muted" font-size="12" font-weight="600" text-anchor="start">runs any model, any new idea</text>
+<rect class="sunk" x="620" y="100" width="540" height="300" rx="14"/>
+<text x="638" y="128" class="posink head" font-size="12" font-weight="600" text-anchor="start">TPU · A FEW HUGE SYSTOLIC ARRAYS</text>
+<rect class="possoft" x="700" y="146" width="34" height="24" rx="4"/>
+<rect class="possoft" x="740" y="146" width="34" height="24" rx="4"/>
+<rect class="possoft" x="780" y="146" width="34" height="24" rx="4"/>
+<rect class="possoft" x="820" y="146" width="34" height="24" rx="4"/>
+<rect class="possoft" x="860" y="146" width="34" height="24" rx="4"/>
+<rect class="possoft" x="900" y="146" width="34" height="24" rx="4"/>
+<rect class="possoft" x="700" y="176" width="34" height="24" rx="4"/>
+<rect class="possoft" x="740" y="176" width="34" height="24" rx="4"/>
+<rect class="possoft" x="780" y="176" width="34" height="24" rx="4"/>
+<rect class="possoft" x="820" y="176" width="34" height="24" rx="4"/>
+<rect class="possoft" x="860" y="176" width="34" height="24" rx="4"/>
+<rect class="possoft" x="900" y="176" width="34" height="24" rx="4"/>
+<rect class="possoft" x="700" y="206" width="34" height="24" rx="4"/>
+<rect class="possoft" x="740" y="206" width="34" height="24" rx="4"/>
+<rect class="possoft" x="780" y="206" width="34" height="24" rx="4"/>
+<rect class="possoft" x="820" y="206" width="34" height="24" rx="4"/>
+<rect class="possoft" x="860" y="206" width="34" height="24" rx="4"/>
+<rect class="possoft" x="900" y="206" width="34" height="24" rx="4"/>
+<rect class="possoft" x="700" y="236" width="34" height="24" rx="4"/>
+<rect class="possoft" x="740" y="236" width="34" height="24" rx="4"/>
+<rect class="possoft" x="780" y="236" width="34" height="24" rx="4"/>
+<rect class="possoft" x="820" y="236" width="34" height="24" rx="4"/>
+<rect class="possoft" x="860" y="236" width="34" height="24" rx="4"/>
+<rect class="possoft" x="900" y="236" width="34" height="24" rx="4"/>
+<rect class="possoft" x="700" y="266" width="34" height="24" rx="4"/>
+<rect class="possoft" x="740" y="266" width="34" height="24" rx="4"/>
+<rect class="possoft" x="780" y="266" width="34" height="24" rx="4"/>
+<rect class="possoft" x="820" y="266" width="34" height="24" rx="4"/>
+<rect class="possoft" x="860" y="266" width="34" height="24" rx="4"/>
+<rect class="possoft" x="900" y="266" width="34" height="24" rx="4"/>
+<rect class="possoft" x="700" y="296" width="34" height="24" rx="4"/>
+<rect class="possoft" x="740" y="296" width="34" height="24" rx="4"/>
+<rect class="possoft" x="780" y="296" width="34" height="24" rx="4"/>
+<rect class="possoft" x="820" y="296" width="34" height="24" rx="4"/>
+<rect class="possoft" x="860" y="296" width="34" height="24" rx="4"/>
+<rect class="possoft" x="900" y="296" width="34" height="24" rx="4"/>
+<path class="line" d="M650 158 L692 158" marker-end="url(#a)"/>
+<text x="650" y="150" class="muted" font-size="11" font-weight="700" text-anchor="start">data in</text>
+<path class="line" d="M840 330 L840 342" marker-end="url(#a)"/>
+<text x="850" y="344" class="muted" font-size="11" font-weight="700" text-anchor="start">sums out</text>
+<text x="960" y="180" class="ink" font-size="13" font-weight="700" text-anchor="start">each cell holds a weight</text>
+<text x="960" y="202" class="ink" font-size="13" font-weight="600" text-anchor="start">numbers pulse through;</text>
+<text x="960" y="222" class="ink" font-size="13" font-weight="600" text-anchor="start">partial sums pass cell</text>
+<text x="960" y="242" class="ink" font-size="13" font-weight="600" text-anchor="start">to cell, never to memory</text>
+<text x="638" y="368" class="ink" font-size="13" font-weight="700" text-anchor="start">each grid: 256 × 256 = 65,536 multipliers</text>
+<text x="638" y="388" class="muted" font-size="12" font-weight="600" text-anchor="start">XLA plans the work in advance</text>
+<rect class="heat" x="40" y="420" width="360" height="70" rx="12"/>
+<text x="58" y="446" class="ink head" font-size="12" font-weight="600" text-anchor="start">① MARGIN</text>
+<text x="58" y="472" class="ink" font-size="13" font-weight="700" text-anchor="start">no ~75% Nvidia margin; Broadcom takes less</text>
+<rect class="possoft" x="420" y="420" width="360" height="70" rx="12"/>
+<text x="438" y="446" class="ink head" font-size="12" font-weight="600" text-anchor="start">② POWER</text>
+<text x="438" y="472" class="ink" font-size="13" font-weight="700" text-anchor="start">more maths per watt, every year it runs</text>
+<rect class="hit" x="800" y="420" width="360" height="70" rx="12"/>
+<text x="818" y="446" class="ink head" font-size="12" font-weight="600" text-anchor="start">③ NETWORK</text>
+<text x="818" y="472" class="ink" font-size="13" font-weight="700" text-anchor="start">9,216 chips wired directly vs 72 per NVLink rack</text>
+</svg>
