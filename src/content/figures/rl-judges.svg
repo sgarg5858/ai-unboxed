@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Who checks the answers?</title>
+  <desc id="d">Three judges side by side. A program: checks exact answers, runs tests; fast, cheap, unbiased, but only for checkable tasks. A person: judges taste and expertise; trusted, but slow and costly. Another model, LLM-as-a-judge: scores against a rubric; cheap and fast, but biased towards the first answer, longer answers and its own style.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowacc"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="340" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Three kinds of judge</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15">Use a program when you can, a model when you must, a person to check both.</text>
+  <rect class="possoft" x="40" y="100" width="360" height="220" rx="12"/>
+  <text x="58" y="128" text-anchor="start" class="posink head" font-size="12">A PROGRAM</text>
+  <text x="58" y="164" text-anchor="start" class="ink" font-size="14" font-weight="600">exact answer · unit tests</text>
+  <text x="58" y="188" text-anchor="start" class="ink" font-size="14" font-weight="600">compiler · format check</text>
+  <text x="58" y="240" text-anchor="start" class="posink" font-size="13" font-weight="700">✓ fast, cheap, never biased</text>
+  <text x="58" y="270" text-anchor="start" class="negink" font-size="13" font-weight="700">✕ only for checkable answers</text>
+  <rect class="hit" x="420" y="100" width="360" height="220" rx="12"/>
+  <text x="438" y="128" text-anchor="start" class="accink head" font-size="12">A PERSON</text>
+  <text x="438" y="164" text-anchor="start" class="ink" font-size="14" font-weight="600">reads and judges</text>
+  <text x="438" y="188" text-anchor="start" class="ink" font-size="14" font-weight="600">taste · expert questions</text>
+  <text x="438" y="240" text-anchor="start" class="posink" font-size="13" font-weight="700">✓ trusted for taste</text>
+  <text x="438" y="270" text-anchor="start" class="negink" font-size="13" font-weight="700">✕ slow, costly, inconsistent</text>
+  <rect class="heat" x="800" y="100" width="360" height="220" rx="12"/>
+  <text x="818" y="128" text-anchor="start" class="heatink head" font-size="12">ANOTHER MODEL</text>
+  <text x="818" y="164" text-anchor="start" class="ink" font-size="14" font-weight="600">LLM-as-a-judge</text>
+  <text x="818" y="188" text-anchor="start" class="ink" font-size="14" font-weight="600">scores against a rubric</text>
+  <text x="818" y="240" text-anchor="start" class="posink" font-size="13" font-weight="700">✓ cheap, fast, scales</text>
+  <text x="818" y="270" text-anchor="start" class="negink" font-size="13" font-weight="700">✕ prefers first, longer, own-style answers</text>
+</svg>

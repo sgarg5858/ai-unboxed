@@ -143,6 +143,16 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
     {
+      name: 'Reinforcement learning',
+      chapters: [
+        {
+          id: 'rl',
+          name: 'Reinforcement learning',
+          load: () => json(import('./chapters/38-rl.json')),
+        },
+      ],
+    },
+    {
       name: 'Multimodal LLMs',
       chapters: [
         {

@@ -1266,7 +1266,12 @@
           "text": [
             "<b>RLHF</b> uses human rankings to train a scoring model, then improves the assistant with reinforcement learning. <b>RLAIF</b> uses AI feedback instead, for example judging answers against written principles, as in Anthropic's Constitutional AI. <b>DPO</b> skips the scoring model and learns from the pairs directly.",
             "Reinforcement learning on checkable tasks is also what creates <i>Reasoning models</i>, the next chapter."
-          ]
+          ],
+          "goto": {
+            "chapter": "rl",
+            "slide": 2
+          },
+          "link": "RLHF step by step, in Reinforcement learning"
         }
       ],
       "viz": [

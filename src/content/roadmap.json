@@ -133,6 +133,41 @@
           }
         },
         {
+          "name": "What reinforcement learning is",
+          "goto": {
+            "chapter": "rl",
+            "slide": 1
+          }
+        },
+        {
+          "name": "RLHF and reward models",
+          "goto": {
+            "chapter": "rl",
+            "slide": 2
+          }
+        },
+        {
+          "name": "Reward hacking and Goodhart’s law",
+          "goto": {
+            "chapter": "rl",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Sycophancy",
+          "goto": {
+            "chapter": "rl",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Programs, people and model judges",
+          "goto": {
+            "chapter": "rl",
+            "slide": 4
+          }
+        },
+        {
           "name": "How reasoning models learn to think (reinforcement learning)",
           "goto": {
             "chapter": "reasoning",

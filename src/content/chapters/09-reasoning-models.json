@@ -278,7 +278,12 @@
             "<b>Cold start:</b> DeepSeek's RL-only model, R1-Zero, thought in ways that were hard to read and mixed languages. For R1, they first trained it on a few thousand examples of clear, long thinking, then ran RL.",
             "<b>No checkable answer?</b> For writing or advice, labs score answers with reward models or model-graded rubrics, which are easier to fool. Even test-based rewards can be gamed: a model may special-case the tests instead of fixing the code (<b>reward hacking</b>).",
             "<b>Distillation:</b> a small model trained to copy a big reasoning model's thinking. For a 32-billion-parameter model, DeepSeek found this beat running RL on the small model directly."
-          ]
+          ],
+          "goto": {
+            "chapter": "rl",
+            "slide": 3
+          },
+          "link": "Reward hacking and Goodhart’s law, in Reinforcement learning"
         }
       ],
       "viz": [

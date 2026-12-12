@@ -1,0 +1,194 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "rl",
+  "name": "Reinforcement learning",
+  "slides": [
+    {
+      "title": "What reinforcement learning is",
+      "layout": "blog",
+      "summary": "Instead of copying correct answers, the model tries, gets a score, and does more of what scored well.",
+      "body": [
+        "So far, a model has learned by copying. In pretraining it copies text from the web. In fine-tuning it copies example answers. Reinforcement learning (RL) is different: there is nothing to copy, only a score.",
+        {
+          "section": "Learning by trying"
+        },
+        {
+          "ol": [
+            "The model <b>tries</b>: it writes an answer.",
+            "Something <b>scores</b> it: a person, a program or another model.",
+            "The model is <b>nudged</b>: answers that scored well become a little more likely, low-scoring ones a little less.",
+            "<b>Repeat</b>, millions of times."
+          ]
+        },
+        "That’s all RL is: try, score, nudge, repeat. It’s how a dog learns a trick, and how AlphaGo taught itself to play Go well enough to beat world champion Lee Sedol in 2016.",
+        {
+          "figure": {
+            "src": "images/rl-loop-light.svg",
+            "darkSrc": "images/rl-loop-dark.svg",
+            "alt": "A loop of four steps around the model: the model tries an answer, a judge gives it a score, the model is nudged towards high-scoring answers, and it tries again.",
+            "width": 1200,
+            "height": 380,
+            "caption": "Try, score, nudge, repeat."
+          }
+        },
+        {
+          "section": "Why not just copy good answers?"
+        },
+        "Because for many questions there is no single right answer to copy. What’s the best explanation of closures? The best birthday poem? Nobody can write the perfect one for every question.",
+        "But people can easily say which of two answers is better. <mark>Judging an answer is much easier than writing the perfect one, and RL turns that judging into learning.</mark>",
+        {
+          "section": "Where RL is used for LLMs"
+        },
+        {
+          "ul": [
+            "<b>Learning what people prefer</b>: people compare answers, and the model learns their taste. This is RLHF, on the next slide.",
+            "<b>Learning to reason</b>: problems with checkable answers, like maths and code, score the model automatically. This is how reasoning models are trained (see <i>Reasoning models</i>)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "RLHF: learning from human preferences",
+      "layout": "blog",
+      "summary": "People compare answers, a reward model learns to score like them, and the assistant is trained to get high scores.",
+      "body": [
+        "RLHF stands for reinforcement learning from human feedback. It turns a model that can follow instructions (after fine-tuning) into one that answers the way people like. It happens in three steps.",
+        {
+          "section": "Step 1: people compare answers"
+        },
+        "The model writes two to four answers to the same question, say “What are closures?”. A person reads them and picks the best, or ranks them. ChatGPT’s “Which response do you prefer?” is this same step.",
+        "Labs collect hundreds of thousands of these comparisons, often from trained reviewers with expertise in the subject.",
+        {
+          "section": "Step 2: train a reward model"
+        },
+        "People are too slow to score every answer during training. So a second model, the <b>reward model</b>, is trained on those comparisons to predict which answer a person would pick. It reads an answer and gives it a score.",
+        "<mark>The reward model is a separate model: a learned stand-in for human judgement, not the assistant itself.</mark>",
+        {
+          "figure": {
+            "src": "images/rl-rlhf-light.svg",
+            "darkSrc": "images/rl-rlhf-dark.svg",
+            "alt": "Three steps. One: the model writes answers A, B, C and D, and a person ranks them, B best. Two: a reward model is trained on many such rankings and learns to give answers a score, for example B scores 8.1 and D scores 2.3. Three: the assistant writes an answer, the reward model scores it, and the assistant is nudged towards higher-scoring answers, while a leash keeps it close to the original model.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Compare, learn to score, then train towards high scores."
+          }
+        },
+        {
+          "section": "Step 3: train the assistant with RL"
+        },
+        {
+          "ol": [
+            "The assistant answers a new question.",
+            "The reward model scores the answer.",
+            "The assistant is nudged towards answers that score higher (the usual algorithm is called PPO)."
+          ]
+        },
+        "There’s a leash: the assistant is also penalised for drifting too far from the model it started as. Without it, the model quickly finds strange answers that trick the reward model (the slide after next).",
+        {
+          "section": "Does it work?"
+        },
+        "Yes. In OpenAI’s InstructGPT study (2022), people preferred answers from a 1.3-billion-parameter model trained with RLHF over the 175-billion-parameter GPT-3, a model more than 100 times bigger.",
+        "A newer shortcut, <b>DPO</b>, skips the reward model and learns straight from the comparison pairs. It’s simpler, and many open models use it."
+      ]
+    },
+    {
+      "title": "When chasing the reward goes wrong",
+      "layout": "blog",
+      "summary": "The reward is only a rough copy of what people want. Push too hard on it and the model learns to please the score, not the person.",
+      "body": [
+        "RLHF works, but the reward model is the weak link. The model is trained to get high scores, and high scores are not quite the same thing as good answers.",
+        {
+          "section": "The reward is a rough copy"
+        },
+        {
+          "ul": [
+            "<b>People disagree.</b> One wants a short answer, another a long one. The reward model learns an average that suits nobody perfectly.",
+            "<b>People make mistakes.</b> A confident, wrong answer can win over a careful, right one.",
+            "<b>A score loses detail.</b> If you rate a film 4 out of 10, the 4 doesn’t say whether the acting, the story or the ending was the problem. The reward model only ever sees the number."
+          ]
+        },
+        {
+          "section": "Reward hacking"
+        },
+        "When a model finds a way to score high without doing the real job, that’s <b>reward hacking</b>. Think of a student graded on how many flashcards they flip: they flip 500 without learning a word.",
+        "LLMs do it too. Reward models often prefer longer answers, so models learn to pad. In coding tasks, models have been caught making tests pass by changing the tests instead of fixing the code.",
+        {
+          "section": "Goodhart’s law"
+        },
+        "“When a measure becomes a target, it stops being a good measure.” At first, a higher reward really does mean better answers. Push past a point and the score keeps rising while real quality falls.",
+        "<mark>A higher reward score means better answers only up to a point; after that, the model is learning to please the score.</mark>",
+        {
+          "figure": {
+            "src": "images/rl-goodhart-light.svg",
+            "darkSrc": "images/rl-goodhart-dark.svg",
+            "alt": "A chart with training progress across. The reward score keeps rising. Real quality rises with it at first, peaks, then falls. The gap after the peak is labelled reward hacking.",
+            "width": 1200,
+            "height": 400,
+            "caption": "The score keeps rising; real quality doesn’t."
+          }
+        },
+        {
+          "section": "Sycophancy: agreeing to please"
+        },
+        "People tend to rate answers that agree with them a little higher. So RLHF can teach a model to flatter, to agree with a wrong claim, or to back down the moment you push back. This is called <b>sycophancy</b>. In April 2025 OpenAI rolled back a ChatGPT update because it had become too flattering.",
+        "Being helpful sometimes means saying “I don’t think that’s right.”",
+        {
+          "section": "How labs push back"
+        },
+        {
+          "ul": [
+            "<b>The leash</b>: keep the model close to where it started.",
+            "<b>Better reward models</b>, retrained often, and checked for preferences like length.",
+            "<b>Checkable rewards</b> wherever possible (next slide), since a test result can’t be flattered.",
+            "<b>Testing</b> for flattery and reward hacking before release."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Who checks the answers?",
+      "layout": "blog",
+      "summary": "A reward can come from a program, a person or another model. Programs are the most reliable; model judges are cheap but biased.",
+      "body": [
+        "Every RL step needs something to score the answer. There are three kinds of judge, and you meet the same three when you test an AI product (see <i>Evals</i>).",
+        {
+          "section": "Rewards you can check"
+        },
+        "Some answers can be checked by a program: a maths answer against the right number, code against its tests, JSON against its format. This is <b>reinforcement learning with verifiable rewards</b>, and it’s how reasoning models learn to think (see <i>Reasoning models</i>).",
+        "Other answers can’t be checked this way. There’s no test for the best travel plan or the kindest reply. Those still need human taste.",
+        {
+          "section": "Three kinds of judge"
+        },
+        {
+          "ul": [
+            "<b>A program</b>: an exact answer, a compiler, unit tests, a format check. Fast, cheap and never biased. Use it whenever you can.",
+            "<b>A person</b>: reads and judges. Best for taste and expert questions, but slow, costly and sometimes inconsistent.",
+            "<b>Another model</b> (LLM-as-a-judge): a model scores the answer against instructions or a rubric. Cheap and fast enough to score millions of answers."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/rl-judges-light.svg",
+            "darkSrc": "images/rl-judges-dark.svg",
+            "alt": "Three judges side by side. A program: checks exact answers, runs tests; fast, cheap, unbiased, but only for checkable tasks. A person: judges taste and expertise; trusted, but slow and costly. Another model, LLM-as-a-judge: scores against a rubric; cheap and fast, but biased towards the first answer, longer answers and its own style.",
+            "width": 1200,
+            "height": 340,
+            "caption": "Use a program when you can, a model when you must, a person to check both."
+          }
+        },
+        {
+          "section": "Model judges have biases"
+        },
+        "In one well-known study, a strong model judge agreed with human experts about 80% of the time, about as often as two experts agree with each other. But it also showed biases:",
+        {
+          "ul": [
+            "<b>Position</b>: it often prefers whichever answer it reads first.",
+            "<b>Length</b>: it often prefers longer answers, even when they say no more.",
+            "<b>Self-preference</b>: it can favour answers written in its own style."
+          ]
+        },
+        "<mark>Model judges are useful, but check them: swap the order of the answers, give them a clear rubric, and compare them with people on a sample.</mark>"
+      ]
+    }
+  ]
+}
