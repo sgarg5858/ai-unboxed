@@ -99,6 +99,45 @@
       ]
     },
     {
+      "src": "videos/map/inside_a_gpu.mp4",
+      "title": "Inside a GPU: CPU vs GPU, SMs, tensor cores and memory",
+      "description": "What a CPU and a GPU are each built for, the SM that the GPU repeats 132 times, and its two ceilings: tensor cores for maths and memory for bandwidth.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "What we’ll look at"
+        },
+        {
+          "at": 19,
+          "label": "What a CPU is built for"
+        },
+        {
+          "at": 54,
+          "label": "What a GPU is built for"
+        },
+        {
+          "at": 97,
+          "label": "One SM, stamped out 132 times"
+        },
+        {
+          "at": 167,
+          "label": "Tensor cores: the compute ceiling"
+        },
+        {
+          "at": 213,
+          "label": "Memory: the bandwidth ceiling"
+        },
+        {
+          "at": 266,
+          "label": "The two ceilings together"
+        }
+      ]
+    },
+    {
       "src": "videos/map/what_goes_in_each_step.mp4",
       "title": "What goes in on each step",
       "slides": [2, 2],
@@ -146,56 +185,48 @@
     },
     {
       "src": "videos/map/gpu_chip_cuda_kernels.mp4",
-      "title": "Inside the chip: tensor cores, CUDA and kernels",
-      "description": "What’s on a GPU chip (SMs, CUDA cores, tensor cores, warps), what a kernel is, what CUDA is, and how PyTorch uses them.",
-      "slides": [4, 4],
+      "title": "Kernels and CUDA: how software drives the chip",
+      "description": "What a kernel is, what CUDA is, how PyTorch and vLLM call ready-made kernels, and why FlashAttention, lower precision and CUDA’s lead follow from them.",
+      "slides": [5, 5],
       "at": {
-        "4": 0
+        "5": 0
       },
       "marks": [
         {
           "at": 0,
-          "label": "What’s really on the chip"
+          "label": "From hardware to software"
         },
         {
-          "at": 16,
-          "label": "132 SMs: small workshops"
-        },
-        {
-          "at": 32,
-          "label": "CUDA cores vs tensor cores"
-        },
-        {
-          "at": 48,
-          "label": "Where an LLM’s maths runs"
-        },
-        {
-          "at": 65,
-          "label": "Warps: 32 in lockstep"
-        },
-        {
-          "at": 80,
+          "at": 14,
           "label": "Kernels"
         },
         {
-          "at": 98,
+          "at": 30,
           "label": "What CUDA is"
         },
         {
-          "at": 114,
+          "at": 46,
           "label": "PyTorch calls the kernels"
         },
         {
-          "at": 137,
+          "at": 61,
+          "label": "CUDA programs the GPU"
+        },
+        {
+          "at": 69,
           "label": "FlashAttention is a kernel"
         },
         {
-          "at": 152,
+          "at": 84,
           "label": "Why 8 bits is faster"
         },
         {
-          "at": 164,
+          "at": 96,
           "label": "Why NVIDIA leads"
+        },
+        {
+          "at": 113,
+          "label": "Recap"
         }
       ],
       "optional": true
@@ -204,9 +235,9 @@
       "src": "videos/map/cpu_gpu_tpu.mp4",
       "title": "CPU, GPU and TPU",
       "description": "What each chip is built for, why memory speed sets the ceiling for writing tokens, and which chip wins for agentic workflows, training and inference.",
-      "slides": [5, 5],
+      "slides": [6, 6],
       "at": {
-        "5": 0
+        "6": 0
       },
       "marks": [
         {
@@ -235,9 +266,9 @@
       "src": "videos/map/tpu_vs_gpu.mp4",
       "title": "TPU vs GPU: why a TPU can be cheaper",
       "description": "Inside a GPU and a TPU (workshops vs systolic arrays), why Ironwood and B200 are roughly level chip for chip, and the three reasons a TPU can cost less: margin, power and network, plus why not everyone switches.",
-      "slides": [5, 5],
+      "slides": [6, 6],
       "at": {
-        "5": 0
+        "6": 0
       },
       "marks": [
         {
@@ -298,9 +329,9 @@
       "src": "videos/block/bits_bytes_formats.mp4",
       "title": "Bits, bytes and number formats",
       "description": "What a bit and a byte are, how whole numbers and floats are stored, and FP32, BF16, FP16, FP8 and 4-bit compared on one weight: what each keeps, what it costs, and why fewer bits means faster tokens. Plus why training can use BF16: same range, fewer digits.",
-      "slides": [6, 6],
+      "slides": [7, 7],
       "at": {
-        "6": 0
+        "7": 0
       },
       "marks": [
         {
@@ -1031,7 +1062,7 @@
               "sub": "GPUs and TPUs, generation by generation",
               "goto": {
                 "chapter": "map",
-                "slide": 5
+                "slide": 6
               }
             },
             {
@@ -1039,7 +1070,7 @@
               "sub": "Inside the chip: tensor cores, CUDA and kernels",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 5
               }
             },
             {
@@ -1047,7 +1078,7 @@
               "sub": "Bits, bytes and number formats",
               "goto": {
                 "chapter": "map",
-                "slide": 6
+                "slide": 7
               }
             },
             {
@@ -1095,24 +1126,90 @@
       ]
     },
     {
-      "title": "Inside the chip: tensor cores, CUDA and kernels",
-      "summary": "What the “compute cores” really are, and how a program like PyTorch gets them working.",
+      "title": "Inside a GPU: CPU vs GPU, SMs, tensor cores and memory",
+      "layout": "blog",
+      "summary": "A CPU spends its silicon on anticipation, a GPU on arithmetic. Inside the GPU, the SM is the repeated unit, and tensor cores and memory bandwidth are the two ceilings.",
       "body": [
-        "<i>Inside a GPU</i>, earlier in this chapter, called the compute cores “thousands of small calculators”. Here’s what’s actually on an H100’s chip, and how software drives it.",
+        "A GPU looks nothing like the CPU in your laptop. This post covers what each chip is built for, the GPU’s building block (the SM), and the two limits that decide how fast an LLM runs: tensor cores for maths, and memory for bandwidth.",
         {
-          "h": "The hardware"
+          "section": "CPU vs GPU: two different bets"
         },
         {
           "ul": [
-            "The chip is split into <b>132 streaming multiprocessors (SMs)</b>: small workshops, all working at the same time, each with its own scratch memory.",
-            "Each SM has <b>128 CUDA cores</b>, plain calculators that do one multiply-add at a time, and <b>4 tensor cores</b>, which multiply a whole small tile of numbers by another tile in one step.",
-            "An LLM is almost all matrix multiplication, so almost all its maths runs on the tensor cores: about 1,000 trillion operations a second in 16 bits, roughly 15 times what the CUDA cores manage.",
-            "Workers move in teams of 32, called <b>warps</b>, all running the same instruction on different numbers. That’s why GPUs love big, regular blocks of work."
+            "<b>A CPU</b> rushes one thread through as fast as it can, even when that thread keeps taking unpredictable turns. So most of its silicon is <b>anticipation</b>, not arithmetic: a branch predictor guesses what the thread does next, and a prefetcher and caches line up data before it is asked for. It runs only a few tens of fast threads.",
+            "<b>A GPU</b> bets on one kind of work: the same few operations, mostly matrix multiplication, over billions of numbers. So it spends its silicon on arithmetic. An H100 has 132 identical units, each holding up to 2,048 threads: 270,336 threads in flight. None is fast on its own."
           ]
         },
         {
-          "h": "The software"
+          "figure": {
+            "src": "images/cpu-vs-gpu-silicon-light.svg",
+            "darkSrc": "images/cpu-vs-gpu-silicon-dark.svg",
+            "alt": "Left, a CPU core: a small arithmetic unit, a large branch predictor and a large prefetcher and cache area; a few tens of fast threads. Right, an H100 GPU drawn as a grid of 132 streaming multiprocessors, each holding up to 2,048 threads: 270,336 threads in flight.",
+            "width": 1200,
+            "height": 420,
+            "caption": "Where the silicon goes."
+          }
         },
+        "<mark>When the job is one operation over billions of numbers, 100,000 slow threads in parallel beat a handful of fast ones by orders of magnitude.</mark>",
+        {
+          "section": "The SM: one unit, stamped out 132 times"
+        },
+        "Understand one <b>streaming multiprocessor (SM)</b> and you understand the GPU. Each one holds:",
+        {
+          "ul": [
+            "<b>128 CUDA cores</b>, each doing one multiply-add per cycle, and <b>4 tensor cores</b> that work on whole tiles of numbers at once.",
+            "The fastest memory on the chip: a <b>256 KB register file</b> and <b>256 KB of on-chip memory</b> (228 KB shared plus 28 KB L1 cache).",
+            "<b>4 schedulers</b>. Each cycle, each picks a group of 32 threads, called a <b>warp</b>, and issues its next instruction.",
+            "A <b>TMA</b> (Tensor Memory Accelerator) that streams blocks from main memory into on-chip memory in the background, so threads never spend their own time on the copy."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/sm-inside-light.svg",
+            "darkSrc": "images/sm-inside-dark.svg",
+            "alt": "One H100 SM: four schedulers, 128 CUDA cores, 4 tensor cores, a 256 KB register file, 256 KB of on-chip memory (228 KB shared plus 28 KB L1), and a TMA streaming blocks from main memory. 132 of these make the chip.",
+            "width": 1200,
+            "height": 470,
+            "caption": "One SM. The chip is 132 of these."
+          }
+        },
+        "<mark>Everything else in the SM exists to keep the arithmetic units fed, because a maths unit waiting for data does nothing.</mark>",
+        {
+          "section": "Tensor cores: the compute ceiling"
+        },
+        {
+          "ul": [
+            "A CUDA core is a <b>scalar</b>: it multiplies two numbers and adds a third, once a cycle. A tensor core multiplies two small matrices and adds a third, so it produces <b>a whole tile of results at once</b>.",
+            "On an H100, nearly all of the roughly 1,000 trillion operations a second come from the tensor cores, not the CUDA cores beside them.",
+            "Fewer bits per number means more numbers through the tensor cores each second. Every generation has added a lower precision: <b>16-bit</b> on Volta (2017), <b>8-bit</b> on Hopper (2022), <b>4-bit</b> on Blackwell (2024), each roughly doubling the rate."
+          ]
+        },
+        {
+          "section": "Memory: the bandwidth ceiling"
+        },
+        "GPU memory is a ladder of four steps. Each step away from the cores trades speed for size:",
+        {
+          "figure": {
+            "src": "images/gpu-memory-ladder-light.svg",
+            "darkSrc": "images/gpu-memory-ladder-dark.svg",
+            "alt": "Four memory levels from the cores outward: registers, 256 KB per SM, about 1 cycle; shared memory plus L1, up to 228 KB per SM, a few dozen cycles; L2 cache, 50 MB shared by all SMs, over 100 cycles; HBM, 80 GB at 3.35 TB per second, hundreds of cycles.",
+            "width": 1200,
+            "height": 420,
+            "caption": "Each step is bigger, and slower."
+          }
+        },
+        "<mark>HBM sounds enormous at 3.35 TB/s, but a trip there still costs hundreds of cycles, so how fast memory can feed the cores often matters more than how fast they calculate.</mark>",
+        {
+          "section": "The two ceilings together"
+        },
+        "These are the two lines of the roofline in <i>Prefill, decode and the roofline: how a GPU serves an LLM</i>. The tensor cores set the flat roof, about 989 trillion operations a second. Memory bandwidth sets the slope, 3.35 TB/s. Prefill is held up by the first, decode by the second. The next slide shows how software like PyTorch drives all of this, with kernels and CUDA."
+      ]
+    },
+    {
+      "title": "Kernels and CUDA: how software drives the chip",
+      "summary": "A kernel is a small program the GPU runs as thousands of copies at once. CUDA is how you write one.",
+      "body": [
+        "The previous post showed the hardware: SMs, tensor cores and memory. Here’s how a program like PyTorch gets all of that working.",
         {
           "ul": [
             "A <b>kernel</b> is a small program the GPU runs as thousands of copies at once, one per tile of data: one kernel for matrix multiplication, one for attention, one for softmax.",
@@ -1130,70 +1227,13 @@
           ]
         }
       ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "part (H100)",
-              "cells": [
-                {
-                  "text": "how many"
-                },
-                {
-                  "text": "does"
-                }
-              ]
-            },
-            {
-              "head": "SMs",
-              "cells": [
-                {
-                  "text": "132"
-                },
-                {
-                  "text": "run kernels, each with its own scratch memory"
-                }
-              ]
-            },
-            {
-              "head": "CUDA cores",
-              "cells": [
-                {
-                  "text": "16,896"
-                },
-                {
-                  "text": "one multiply-add at a time · ≈ 67 trillion/s"
-                }
-              ]
-            },
-            {
-              "head": "tensor cores",
-              "cells": [
-                {
-                  "text": "528",
-                  "tone": "heat"
-                },
-                {
-                  "text": "a tile × a tile in one step · ≈ 1,000 trillion/s",
-                  "tone": "heat"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Speeds are for 16-bit numbers; 8-bit (FP8) runs about twice as fast on the tensor cores."
-        }
-      ],
       "figure": {
-        "src": "images/gpu-chip-light.svg",
-        "darkSrc": "images/gpu-chip-dark.svg",
-        "alt": "Left, an H100 chip split into 132 streaming multiprocessors (SMs), drawn as a grid of small squares with one highlighted. Middle, a zoom into that one SM: 128 CUDA cores that each do one multiply-add at a time, and 4 tensor cores that each multiply a whole tile of numbers in one step. Right, the software stack from top to bottom: PyTorch or vLLM calls kernels (matrix multiplication, attention, softmax); kernels are written in CUDA, which compiles them to GPU machine code; that code runs as thousands of copies on the SMs.",
+        "src": "images/kernel-stack-light.svg",
+        "darkSrc": "images/kernel-stack-dark.svg",
+        "alt": "PyTorch or vLLM calls a kernel such as matrix multiplication, attention or softmax. Kernels are written in CUDA, which a compiler turns into GPU machine code. That code runs as thousands of copies on the SMs, one per tile of data.",
         "width": 1200,
-        "height": 460,
-        "caption": "Hardware does the maths; kernels tell it what to do."
+        "height": 340,
+        "caption": "You rarely write CUDA yourself: the framework calls kernels that experts already wrote."
       }
     },
     {
