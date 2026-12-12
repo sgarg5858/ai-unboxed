@@ -47,6 +47,7 @@ Before calling a task done:
 - **Writing slides:** the goal is to be easy to follow. Use very simple, everyday words and short sentences.
   - **Match the detail to the idea.** Explain the hard or central idea fully: step by step, with a concrete example and real numbers. Keep easy or side points to one line, and skip what a beginner doesn't need. Never pad a simple point; never rush a hard one.
   - Typical shape: a one-line summary, a short lead-in, a few bullets (bold name, plain meaning, an example where it helps) and at most one `<mark>`. Let the figure carry what words would make heavy.
+  - **Show each fact once (when creating a new slide).** This is a rule for writing new slides; don't rework existing slides for it unless asked. Before adding text, a table or a snippet beside a figure, check what the figure already shows. If the figure shows it, don't repeat it in words. The text adds only what the figure can't, such as the "so what" or advice. Don't add a table when a figure or a few bullets already cover it, and don't repeat what the next slide covers.
   - Prefer plain words over jargon and units ("quadrillion operations a second", not "PFLOPS"). Explain any technical term you must use, in a few words, where it first appears.
   - No "more" accordions, long tables or source notes unless the user asks. Cut anything a beginner doesn't need.
   - Don't repeat what another slide already explains; refer to it by chapter name instead.

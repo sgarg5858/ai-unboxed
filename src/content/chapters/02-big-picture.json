@@ -1026,6 +1026,19 @@
             "<b>TPUs</b> are Google’s chips. Older ones are small, so Google links thousands of them together. The newest, Ironwood, is as big as Nvidia’s best."
           ]
         },
+        {
+          "h": "Smaller numbers, more maths"
+        },
+        "A chip does more operations when each number is smaller. On a B200, every halving of the number size doubles the maths:",
+        {
+          "ul": [
+            "<b>16-bit (BF16)</b>: 2.25 quadrillion operations a second.",
+            "<b>8-bit (FP8)</b>: 4.5 quadrillion, twice as many.",
+            "<b>4-bit (FP4)</b>: 9 quadrillion, four times as many."
+          ]
+        },
+        "Why? A circuit that multiplies small numbers is smaller, so more of them fit on the chip. Smaller numbers also take less memory, so each token reads fewer bytes and comes out faster.",
+        "The catch: 4 bits allow only 16 different values, so answers can get a little worse. See <i>Bits, bytes and number formats</i> in <i>Parameters, depth and experts</i>.",
         "<mark>For chat, memory speed matters most: it decides how fast the answer appears.</mark>"
       ],
       "figure": {
