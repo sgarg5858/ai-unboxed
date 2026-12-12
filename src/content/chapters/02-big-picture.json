@@ -1237,10 +1237,10 @@
           "figure": {
             "src": "images/nvidia-gpus-light.svg",
             "darkSrc": "images/nvidia-gpus-dark.svg",
-            "alt": "Three bar charts comparing nine chips. Nvidia GPUs: H100 (2022) 80 GB, 3.35 TB/s, 0.99 quadrillion BF16 operations a second; H200 (2024) 141 GB, 4.8 TB/s, 0.99; B200 (2025) 180 GB, 8 TB/s, 2.25; B300 (2025) 288 GB, 8 TB/s, 2.25; Rubin (2026) 288 GB of HBM4, 19.2 TB/s, BF16 not yet published. Google TPUs: v5e (2023) 16 GB, 0.82 TB/s, 0.197; v5p (2023) 95 GB, 2.76 TB/s, 0.459; Trillium v6e (2024) 32 GB, 1.64 TB/s, 0.918; Ironwood (2025) 192 GB, about 7.4 TB/s, about 2.3.",
+            "alt": "Four bar charts comparing nine chips. Nvidia GPUs: H100 (2022) 80 GB, 3.35 TB/s, 0.99 quadrillion BF16 operations a second; H200 (2024) 141 GB, 4.8 TB/s, 0.99; B200 (2025) 180 GB, 8 TB/s, 2.25; B300 (2025) 288 GB, 8 TB/s, 2.25; Rubin (2026) 288 GB of HBM4, 19.2 TB/s, BF16 not yet published. Google TPUs: v5e (2023) 16 GB, 0.82 TB/s, 0.197; v5p (2023) 95 GB, 2.76 TB/s, 0.459; Trillium v6e (2024) 32 GB, 1.64 TB/s, 0.918; Ironwood (2025) 192 GB, about 7.4 TB/s, about 2.3. Decode speed for Llama 3 70B (140 GB in 16-bit) on one chip: H200 about 34 tokens a second, B200 and B300 about 57, Rubin about 137, Ironwood about 53; the H100, TPU v5e, v5p and Trillium cannot hold it.",
             "width": 1200,
-            "height": 601,
-            "caption": "Memory, memory speed and arithmetic, per chip."
+            "height": 606,
+            "caption": "Memory, memory speed, arithmetic and the decode speed they give, per chip."
           }
         },
         {
