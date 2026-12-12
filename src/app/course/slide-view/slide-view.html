@@ -89,8 +89,8 @@
       @for (p of groups().intro; track $index) {
         <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: p }" />
       }
-      @for (g of groups().sections; track g.id; let first = $first; let last = $last) {
-        <details class="sec" [id]="g.id" [open]="first">
+      @for (g of groups().sections; track g.id; let last = $last) {
+        <details class="sec" [id]="g.id">
           <summary>{{ g.title }}</summary>
           @for (p of g.items; track $index) {
             <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: p }" />

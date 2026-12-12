@@ -988,14 +988,14 @@
           "name": "CPU vs GPU vs TPU: which chip for which job",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 5
           }
         },
         {
           "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
           "goto": {
             "chapter": "map",
-            "slide": 7
+            "slide": 5
           }
         },
         {

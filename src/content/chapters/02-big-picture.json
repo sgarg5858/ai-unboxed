@@ -219,9 +219,9 @@
       "src": "videos/map/cpu_gpu_tpu.mp4",
       "title": "CPU, GPU and TPU",
       "description": "What each chip is built for, why memory speed sets the ceiling for writing tokens, and which chip wins for agentic workflows, training and inference.",
-      "slides": [6, 6],
+      "slides": [5, 5],
       "at": {
-        "6": 0
+        "5": 0
       },
       "marks": [
         {
@@ -250,9 +250,9 @@
       "src": "videos/map/tpu_vs_gpu.mp4",
       "title": "TPU vs GPU: why a TPU can be cheaper",
       "description": "Inside a GPU and a TPU (workshops vs systolic arrays), why Ironwood and B200 are roughly level chip for chip, and the three reasons a TPU can cost less: margin, power and network, plus why not everyone switches.",
-      "slides": [7, 7],
+      "slides": [5, 5],
       "at": {
-        "7": 0
+        "5": 0
       },
       "marks": [
         {
@@ -1269,9 +1269,112 @@
       }
     },
     {
-      "title": "GPUs and TPUs, generation by generation",
-      "summary": "Three numbers tell you what a chip can do for an LLM: how much it holds, how fast it reads, and how fast it calculates.",
+      "title": "GPUs, TPUs and CPUs: which chip runs an LLM, and why",
+      "layout": "blog",
+      "summary": "Writing each token means reading every weight, so the chip that feeds its maths fastest wins. Three kinds of chip, how they have grown, and why a TPU can be cheaper.",
       "body": [
+        "Every LLM runs on a chip, and the chip decides how fast the answer appears and what it costs. This post compares the three kinds of chip, shows how GPUs and TPUs have grown year by year, and explains why Google's TPU can cost less than an Nvidia GPU.",
+        {
+          "section": "Three kinds of chip"
+        },
+        {
+          "ul": [
+            "<b>CPU</b> (central processing unit): up to about a hundred powerful cores for complicated, step-by-step work.",
+            "<b>GPU</b> (graphics processing unit): thousands of small cores and tensor cores that multiply blocks of numbers at once, next to very fast memory.",
+            "<b>TPU</b> (tensor processing unit): Google's chip for matrix maths only. Numbers flow through a grid of multipliers and are reused many times. Rented only through Google Cloud."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/cpu-gpu-tpu-light.svg",
+            "darkSrc": "images/cpu-gpu-tpu-dark.svg",
+            "alt": "Three chips side by side. CPU: a few large cores, each handling complicated branching work, 96 cores on an AMD EPYC 9654. GPU: a dense grid of thousands of small cores plus tensor cores, next to 80 GB of fast memory on an NVIDIA H100. TPU: a square grid of multipliers with numbers flowing in from the left and top and passing from cell to cell, on Google's Ironwood with 192 GB. Below, the decode ceiling for Llama 3 8B at 16 GB per token: about 29 tokens a second on the CPU, 209 on the H100 and 461 on Ironwood.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Built for different jobs. Ceilings are memory speed ÷ 16 GB, from makers' peak figures."
+          }
+        },
+        "<mark>An LLM is mostly one operation, multiplying big blocks of numbers, so the best chip is the one that does that fastest and feeds it fastest.</mark>",
+        "Writing tokens (decode, see <i>Prefill, decode and the roofline: how a GPU serves an LLM</i>) is where it shows: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
+        "<mark>The model runs on GPUs or TPUs; everything around it, the agent's tools, tests and harness, runs on CPUs.</mark>",
+        {
+          "blocks": [
+            {
+              "type": "table",
+              "rows": [
+                {
+                  "head": "job",
+                  "cells": [
+                    {
+                      "text": "best chip"
+                    },
+                    {
+                      "text": "why"
+                    }
+                  ]
+                },
+                {
+                  "head": "agentic workflows",
+                  "cells": [
+                    {
+                      "text": "CPU",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "tools, tests, browsers and the agent loop are ordinary programs; only the model call needs a GPU or TPU"
+                    }
+                  ]
+                },
+                {
+                  "head": "training",
+                  "cells": [
+                    {
+                      "text": "GPU or TPU",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "trillions of matrix sums, on thousands of chips linked together; Google trains Gemini on TPUs"
+                    }
+                  ]
+                },
+                {
+                  "head": "inference, big models",
+                  "cells": [
+                    {
+                      "text": "GPU or TPU",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "fast memory and batching serve many users at once"
+                    }
+                  ]
+                },
+                {
+                  "head": "inference, small models",
+                  "cells": [
+                    {
+                      "text": "CPU or laptop chip"
+                    },
+                    {
+                      "text": "a 4-bit model (~5 GB) fits ordinary memory; fine for one user"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "html": "Token ceilings: memory speed ÷ 16 GB, from the makers' peak figures."
+            }
+          ]
+        },
+        {
+          "more": "Why not always use TPUs?",
+          "text": "GPUs run almost every AI framework through NVIDIA's CUDA and can be rented from many clouds. TPUs are programmed through Google's XLA compiler (from JAX or PyTorch) and come only from Google Cloud."
+        },
+        {
+          "section": "GPUs and TPUs, generation by generation"
+        },
         "Every year or two, Nvidia and Google release a new chip. Each one is better in three ways:",
         {
           "ul": [
@@ -1280,6 +1383,16 @@
             "<b>Maths speed: how fast it calculates.</b> This matters when reading a long prompt, and for training. A B200 does about twice the maths of an H100.",
             "<b>TPUs</b> are Google’s chips. Older ones are small, so Google links thousands of them together. The newest, Ironwood, is as big as Nvidia’s best."
           ]
+        },
+        {
+          "figure": {
+            "src": "images/nvidia-gpus-light.svg",
+            "darkSrc": "images/nvidia-gpus-dark.svg",
+            "alt": "Three bar charts comparing nine chips. Nvidia GPUs: H100 (2022) 80 GB, 3.35 TB/s, 0.99 quadrillion BF16 operations a second; H200 (2024) 141 GB, 4.8 TB/s, 0.99; B200 (2025) 180 GB, 8 TB/s, 2.25; B300 (2025) 288 GB, 8 TB/s, 2.25; Rubin (2026) 288 GB of HBM4, 19.2 TB/s, BF16 not yet published. Google TPUs: v5e (2023) 16 GB, 0.82 TB/s, 0.197; v5p (2023) 95 GB, 2.76 TB/s, 0.459; Trillium v6e (2024) 32 GB, 1.64 TB/s, 0.918; Ironwood (2025) 192 GB, about 7.4 TB/s, about 2.3.",
+            "width": 1200,
+            "height": 601,
+            "caption": "Memory, memory speed and arithmetic, per chip."
+          }
         },
         {
           "h": "Smaller numbers, more maths"
@@ -1294,118 +1407,10 @@
         },
         "Why? A circuit that multiplies small numbers is smaller, so more of them fit on the chip. Smaller numbers also take less memory, so each token reads fewer bytes and comes out faster.",
         "The catch: 4 bits allow only 16 different values, so answers can get a little worse. See <i>Bits, bytes and number formats</i> in <i>Parameters, depth and experts</i>.",
-        "<mark>For chat, memory speed matters most: it decides how fast the answer appears.</mark>"
-      ],
-      "figure": {
-        "src": "images/nvidia-gpus-light.svg",
-        "darkSrc": "images/nvidia-gpus-dark.svg",
-        "alt": "Three bar charts comparing nine chips. Nvidia GPUs: H100 (2022) 80 GB, 3.35 TB/s, 0.99 quadrillion BF16 operations a second; H200 (2024) 141 GB, 4.8 TB/s, 0.99; B200 (2025) 180 GB, 8 TB/s, 2.25; B300 (2025) 288 GB, 8 TB/s, 2.25; Rubin (2026) 288 GB of HBM4, 19.2 TB/s, BF16 not yet published. Google TPUs: v5e (2023) 16 GB, 0.82 TB/s, 0.197; v5p (2023) 95 GB, 2.76 TB/s, 0.459; Trillium v6e (2024) 32 GB, 1.64 TB/s, 0.918; Ironwood (2025) 192 GB, about 7.4 TB/s, about 2.3.",
-        "width": 1200,
-        "height": 601,
-        "caption": "Memory, memory speed and arithmetic, per chip."
-      }
-    },
-    {
-      "title": "CPU, GPU and TPU: three kinds of chip",
-      "summary": "Inference is memory-bound: writing each token means reading every weight, so the chip that feeds its maths fastest wins.",
-      "body": [
+        "<mark>For chat, memory speed matters most: it decides how fast the answer appears.</mark>",
         {
-          "ul": [
-            "<b>CPU</b> (central processing unit): up to about a hundred powerful cores for complicated, step-by-step work.",
-            "<b>GPU</b> (graphics processing unit): thousands of small cores and tensor cores that multiply blocks of numbers at once, next to very fast memory.",
-            "<b>TPU</b> (tensor processing unit): Google's chip for matrix maths only. Numbers flow through a grid of multipliers and are reused many times. Rented only through Google Cloud."
-          ]
+          "section": "Why a TPU can be cheaper"
         },
-        "<mark>An LLM is mostly one operation, multiplying big blocks of numbers, so the best chip is the one that does that fastest and feeds it fastest.</mark>",
-        "Writing tokens (decode, see <i>Prefill, decode and the roofline: how a GPU serves an LLM</i>) is where it shows: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
-        "<mark>The model runs on GPUs or TPUs; everything around it, the agent's tools, tests and harness, runs on CPUs.</mark>",
-        {
-          "more": "Why not always use TPUs?",
-          "text": "GPUs run almost every AI framework through NVIDIA's CUDA and can be rented from many clouds. TPUs are programmed through Google's XLA compiler (from JAX or PyTorch) and come only from Google Cloud."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "job",
-              "cells": [
-                {
-                  "text": "best chip"
-                },
-                {
-                  "text": "why"
-                }
-              ]
-            },
-            {
-              "head": "agentic workflows",
-              "cells": [
-                {
-                  "text": "CPU",
-                  "tone": "accent"
-                },
-                {
-                  "text": "tools, tests, browsers and the agent loop are ordinary programs; only the model call needs a GPU or TPU"
-                }
-              ]
-            },
-            {
-              "head": "training",
-              "cells": [
-                {
-                  "text": "GPU or TPU",
-                  "tone": "accent"
-                },
-                {
-                  "text": "trillions of matrix sums, on thousands of chips linked together; Google trains Gemini on TPUs"
-                }
-              ]
-            },
-            {
-              "head": "inference, big models",
-              "cells": [
-                {
-                  "text": "GPU or TPU",
-                  "tone": "accent"
-                },
-                {
-                  "text": "fast memory and batching serve many users at once"
-                }
-              ]
-            },
-            {
-              "head": "inference, small models",
-              "cells": [
-                {
-                  "text": "CPU or laptop chip"
-                },
-                {
-                  "text": "a 4-bit model (~5 GB) fits ordinary memory; fine for one user"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Token ceilings: memory speed ÷ 16 GB, from the makers' peak figures."
-        }
-      ],
-      "figure": {
-        "src": "images/cpu-gpu-tpu-light.svg",
-        "darkSrc": "images/cpu-gpu-tpu-dark.svg",
-        "alt": "Three chips side by side. CPU: a few large cores, each handling complicated branching work, 96 cores on an AMD EPYC 9654. GPU: a dense grid of thousands of small cores plus tensor cores, next to 80 GB of fast memory on an NVIDIA H100. TPU: a square grid of multipliers with numbers flowing in from the left and top and passing from cell to cell, on Google's Ironwood with 192 GB. Below, the decode ceiling for Llama 3 8B at 16 GB per token: about 29 tokens a second on the CPU, 209 on the H100 and 461 on Ironwood.",
-        "width": 1200,
-        "height": 460,
-        "caption": "Built for different jobs. Ceilings are memory speed ÷ 16 GB, from makers' peak figures."
-      }
-    },
-    {
-      "title": "TPU vs GPU: why a TPU can be cheaper",
-      "summary": "Chip for chip, Google’s newest TPU isn’t faster than a top Nvidia GPU. It’s cheaper: it spends its silicon on matrix maths, avoids Nvidia’s margin, and wires thousands of chips together directly.",
-      "body": [
         {
           "h": "Inside the chip"
         },
@@ -1415,7 +1420,86 @@
             "<b>TPU</b>: a few huge <b>systolic arrays</b>, grids of 256 × 256 multipliers. Each cell holds a weight; numbers pulse through and partial sums pass cell to cell, so data is loaded once and reused thousands of times. Google’s XLA compiler plans the work in advance."
           ]
         },
+        {
+          "figure": {
+            "src": "images/tpu-vs-gpu-light.svg",
+            "darkSrc": "images/tpu-vs-gpu-dark.svg",
+            "alt": "Left, a GPU: a grid of many flexible workshops; an H100 has 132, each with cores, tensor cores, registers, caches and scheduling logic. Right, a TPU: a few huge systolic arrays, grids of 256 by 256 multipliers, where each cell holds a weight, numbers pulse through and partial sums pass cell to cell, planned in advance by the XLA compiler. Below, three reasons a TPU can cost less: no roughly 75 percent Nvidia margin, more maths per watt, and 9,216 chips wired directly in a pod against 72 per NVLink rack.",
+            "width": 1200,
+            "height": 510,
+            "caption": "Same speed, different bet: flexibility versus matrix maths."
+          }
+        },
         "<mark>Chip for chip they’re roughly level: Ironwood and B200 both have about 192 GB of memory and similar speed. The TPU’s advantage is cost, not speed.</mark>",
+        {
+          "blocks": [
+            {
+              "type": "table",
+              "rows": [
+                {
+                  "head": "",
+                  "cells": [
+                    {
+                      "text": "Google Ironwood"
+                    },
+                    {
+                      "text": "Nvidia B200"
+                    }
+                  ]
+                },
+                {
+                  "head": "memory",
+                  "cells": [
+                    {
+                      "text": "192 GB"
+                    },
+                    {
+                      "text": "192 GB"
+                    }
+                  ]
+                },
+                {
+                  "head": "memory speed",
+                  "cells": [
+                    {
+                      "text": "≈ 7.4 TB/s"
+                    },
+                    {
+                      "text": "≈ 8 TB/s"
+                    }
+                  ]
+                },
+                {
+                  "head": "FP8, quadrillion ops/s",
+                  "cells": [
+                    {
+                      "text": "≈ 4.6"
+                    },
+                    {
+                      "text": "≈ 4.5"
+                    }
+                  ]
+                },
+                {
+                  "head": "joined directly",
+                  "cells": [
+                    {
+                      "text": "9,216 per pod",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "72 per NVLink rack"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "html": "Makers’ peak figures; B200 compute is dense FP8."
+            }
+          ]
+        },
         {
           "h": "Why it can cost less"
         },
@@ -1434,82 +1518,7 @@
           "more": "Why doesn’t everyone switch?",
           "text": "TPUs are only rented through Google Cloud. Most AI code is written for Nvidia’s CUDA, while TPUs run through XLA (from JAX or PyTorch). And a brand-new kind of layer runs on a GPU on day one, but may need compiler work on a TPU."
         }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "",
-              "cells": [
-                {
-                  "text": "Google Ironwood"
-                },
-                {
-                  "text": "Nvidia B200"
-                }
-              ]
-            },
-            {
-              "head": "memory",
-              "cells": [
-                {
-                  "text": "192 GB"
-                },
-                {
-                  "text": "192 GB"
-                }
-              ]
-            },
-            {
-              "head": "memory speed",
-              "cells": [
-                {
-                  "text": "≈ 7.4 TB/s"
-                },
-                {
-                  "text": "≈ 8 TB/s"
-                }
-              ]
-            },
-            {
-              "head": "FP8, quadrillion ops/s",
-              "cells": [
-                {
-                  "text": "≈ 4.6"
-                },
-                {
-                  "text": "≈ 4.5"
-                }
-              ]
-            },
-            {
-              "head": "joined directly",
-              "cells": [
-                {
-                  "text": "9,216 per pod",
-                  "tone": "accent"
-                },
-                {
-                  "text": "72 per NVLink rack"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Makers’ peak figures; B200 compute is dense FP8."
-        }
-      ],
-      "figure": {
-        "src": "images/tpu-vs-gpu-light.svg",
-        "darkSrc": "images/tpu-vs-gpu-dark.svg",
-        "alt": "Left, a GPU: a grid of many flexible workshops; an H100 has 132, each with cores, tensor cores, registers, caches and scheduling logic. Right, a TPU: a few huge systolic arrays, grids of 256 by 256 multipliers, where each cell holds a weight, numbers pulse through and partial sums pass cell to cell, planned in advance by the XLA compiler. Below, three reasons a TPU can cost less: no roughly 75 percent Nvidia margin, more maths per watt, and 9,216 chips wired directly in a pod against 72 per NVLink rack.",
-        "width": 1200,
-        "height": 510,
-        "caption": "Same speed, different bet: flexibility versus matrix maths."
-      }
+      ]
     },
     {
       "title": "A short glossary",
