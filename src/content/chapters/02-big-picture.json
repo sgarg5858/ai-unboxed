@@ -293,6 +293,85 @@
           "label": "Recap"
         }
       ]
+    },
+    {
+      "src": "videos/block/bits_bytes_formats.mp4",
+      "title": "Bits, bytes and number formats",
+      "description": "What a bit and a byte are, how whole numbers and floats are stored, and FP32, BF16, FP16, FP8 and 4-bit compared on one weight: what each keeps, what it costs, and why fewer bits means faster tokens. Plus why training can use BF16: same range, fewer digits.",
+      "slides": [6, 6],
+      "at": {
+        "6": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Inside a 16 GB file"
+        },
+        {
+          "at": 18,
+          "label": "A bit: a switch"
+        },
+        {
+          "at": 26,
+          "label": "Every bit doubles the patterns"
+        },
+        {
+          "at": 45,
+          "label": "Bytes, KB, MB, GB"
+        },
+        {
+          "at": 54,
+          "label": "n bits → 2ⁿ values"
+        },
+        {
+          "at": 68,
+          "label": "Whole numbers in binary"
+        },
+        {
+          "at": 108,
+          "label": "Floats: sign, exponent, mantissa"
+        },
+        {
+          "at": 135,
+          "label": "0.3 as a float"
+        },
+        {
+          "at": 160,
+          "label": "FP32"
+        },
+        {
+          "at": 182,
+          "label": "BF16"
+        },
+        {
+          "at": 198,
+          "label": "FP16, and why BF16 won"
+        },
+        {
+          "at": 221,
+          "label": "FP8: E4M3 and E5M2"
+        },
+        {
+          "at": 243,
+          "label": "4-bit"
+        },
+        {
+          "at": 254,
+          "label": "Why training can use BF16"
+        },
+        {
+          "at": 306,
+          "label": "4-bit needs a scale"
+        },
+        {
+          "at": 353,
+          "label": "Smaller and faster"
+        },
+        {
+          "at": 402,
+          "label": "Recap"
+        }
+      ]
     }
   ],
   "slides": [
@@ -967,8 +1046,8 @@
               "label": "<b>Quantization</b>",
               "sub": "Bits, bytes and number formats",
               "goto": {
-                "chapter": "block",
-                "slide": 5
+                "chapter": "map",
+                "slide": 6
               }
             },
             {
@@ -984,7 +1063,7 @@
               "sub": "Mixture of experts",
               "goto": {
                 "chapter": "block",
-                "slide": 9
+                "slide": 8
               }
             },
             {
@@ -1255,7 +1334,7 @@
           ]
         },
         "Why? A circuit that multiplies small numbers is smaller, so more of them fit on the chip. Smaller numbers also take less memory, so each token reads fewer bytes and comes out faster.",
-        "The catch: 4 bits allow only 16 different values, so answers can get a little worse. See <i>Bits, bytes and number formats</i> in <i>Parameters, depth and experts</i>.",
+        "The catch: 4 bits allow only 16 different values, so answers can get a little worse. See <i>Bits, bytes and number formats: how a weight is stored</i> in this chapter.",
         "<mark>For chat, memory speed matters most: it decides how fast the answer appears.</mark>",
         {
           "section": "Why a TPU can be cheaper"
@@ -1366,6 +1445,156 @@
         {
           "more": "Why doesn’t everyone switch?",
           "text": "TPUs are only rented through Google Cloud. Most AI code is written for Nvidia’s CUDA, while TPUs run through XLA (from JAX or PyTorch). And a brand-new kind of layer runs on a GPU on day one, but may need compiler work on a TPU."
+        }
+      ]
+    },
+    {
+      "title": "Bits, bytes and number formats: how a weight is stored",
+      "layout": "blog",
+      "summary": "A weight is a pattern of bits. The format decides how many values it can take, how finely it is written, and how many bytes every token must read.",
+      "body": [
+        "Llama 3 8B is a 16 GB file: 8 billion weights, 2 bytes each. This post looks inside those bytes. It shows the number formats (FP32, BF16, FP8, 4-bit), why training can use BF16 without noticing, and why fewer bits means faster tokens.",
+        {
+          "section": "Bits and bytes"
+        },
+        "A <b>bit</b> is a switch: 0 or 1. Every extra bit doubles the patterns: 4 bits give 16, 8 bits (one <b>byte</b>) give 256, and 16 bits give 65,536. Whole numbers use place values that double: 1011 is 8 + 2 + 1 = 11.",
+        "<mark>A format with n bits can hold only 2ⁿ different numbers. Fewer bits means fewer numbers to choose from.</mark>",
+        {
+          "section": "Numbers with a point"
+        },
+        "Weights are small numbers like 0.3, so they are stored as <b>floating point</b>: scientific notation in base 2. A <b>sign</b>, an <b>exponent</b> that sets how big the number is (its range), and a <b>mantissa</b> that holds the digits (its precision). 0.3 is +1.2 × 2⁻².",
+        {
+          "section": "The formats"
+        },
+        {
+          "ul": [
+            "<b>FP32</b> (1 + 8 + 23 bits): a huge range and about 7 digits. The classic float.",
+            "<b>BF16</b> (1 + 8 + 7): FP32’s range with only 2–3 digits. The usual format for training and serving.",
+            "<b>FP16</b> (1 + 5 + 10): more digits than BF16, but nothing above 65,504, so large values overflow.",
+            "<b>FP8</b>: E4M3 (up to 448, about 1 digit) for weights and activations; E5M2 (more range, fewer digits) for gradients.",
+            "<b>4-bit</b>: just 16 integers, −8 to 7, plus one shared scale for each group of weights. FP4 (E2M1) is a 4-bit float with 8 values, run natively on NVIDIA Blackwell."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/number-formats-light.svg",
+            "darkSrc": "images/number-formats-dark.svg",
+            "alt": "Bits, bytes and number formats. Every extra bit doubles the patterns: 1 bit gives 2, 2 bits 4, 4 bits 16, 8 bits (one byte) 256, 16 bits 65,536. In binary, 1011 is 8 + 2 + 1 = 11, and 4 bits hold 0 to 15 or −8 to 7. A float is a sign, an exponent and a mantissa: 0.3 is +1.2 × 2 to the −2. One weight, 0.3, in five formats with the bits drawn to scale: FP32 (1, 8, 23 bits) stores 0.30000001 and Llama 3 8B takes 32 GB; BF16 (1, 8, 7) stores 0.30078, 16 GB; FP16 (1, 5, 10) stores 0.30005 but tops out at 65,504, 16 GB; FP8 E4M3 (1, 4, 3) stores 0.3125 and tops out at 448, 8 GB; 4-bit has 16 integer levels times a shared scale, about 0.321, about 4.5 GB.",
+            "width": 1200,
+            "height": 720,
+            "caption": "Fewer bits: fewer possible values, a smaller model, faster tokens, and a little more rounding."
+          }
+        },
+        {
+          "section": "Why training can use BF16"
+        },
+        "Split the bits into two jobs, and the switch from FP32 to BF16 makes sense:",
+        {
+          "ol": [
+            "A floating point number splits into an <b>exponent</b>, which sets its range, and a <b>mantissa</b>, which sets its fine precision.",
+            "BF16 keeps all 8 exponent bits, so the range is identical. It trims the mantissa from 23 bits to 7.",
+            "Deep learning leans on range while staying forgiving about precision. Train the same model in both formats and the loss curves lie on top of each other."
+          ]
+        },
+        "<mark>Training barely notices the switch from FP32 to BF16, because it needs the range and can live with fewer digits.</mark>",
+        {
+          "figure": {
+            "src": "images/bf16-vs-fp32-light.svg",
+            "darkSrc": "images/bf16-vs-fp32-dark.svg",
+            "alt": "FP32 has 1 sign bit, 8 exponent bits (the range) and 23 mantissa bits (the fine precision). BF16 has the same sign and 8 exponent bits, so the range is identical, and only 7 mantissa bits, which is fine to trim. Below, the training loss of the same model in FP32 and in BF16 falls along nearly the same curve.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Same exponent, same range. The trimmed mantissa barely changes training."
+          }
+        },
+        "FP16 splits its bits the other way: more digits, but only 5 exponent bits. Gradients and activations can get very large or very small, so FP16 overflows above 65,504 and loses tiny values, and FP16 training needed tricks such as loss scaling. BF16 never runs out of range.",
+        {
+          "section": "4-bit needs a scale"
+        },
+        "A weight like 0.3 is not between −8 and 7 in any useful way. So each group of 32 weights shares one scale, stored in 16 bits. With a largest weight of 0.45, the scale is 0.45 ÷ 7 ≈ 0.064; 0.3 ÷ 0.064 = 4.67 rounds to 5, and reads back as 5 × 0.064 ≈ 0.321. The scale adds half a bit per weight, so 4-bit costs about 4.5 bits in total. The next slides show how quantization keeps that rounding error small.",
+        {
+          "section": "Why it matters"
+        },
+        "<mark>Each new token reads every weight once, so fewer bits means a smaller model and faster tokens. The price is rounding.</mark>"
+      ],
+      "viz": [
+        {
+          "type": "table",
+          "rows": [
+            {
+              "head": "0.3 stored as",
+              "cells": [
+                {
+                  "text": "Value"
+                },
+                {
+                  "text": "Llama 3 8B"
+                }
+              ]
+            },
+            {
+              "head": "FP32",
+              "cells": [
+                {
+                  "text": "0.30000001"
+                },
+                {
+                  "text": "32 GB"
+                }
+              ]
+            },
+            {
+              "head": "BF16",
+              "cells": [
+                {
+                  "text": "0.30078"
+                },
+                {
+                  "text": "16 GB",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "FP16",
+              "cells": [
+                {
+                  "text": "0.30005"
+                },
+                {
+                  "text": "16 GB"
+                }
+              ]
+            },
+            {
+              "head": "FP8 (E4M3)",
+              "cells": [
+                {
+                  "text": "0.3125"
+                },
+                {
+                  "text": "8 GB",
+                  "tone": "accent"
+                }
+              ]
+            },
+            {
+              "head": "4-bit",
+              "cells": [
+                {
+                  "text": "≈ 0.321"
+                },
+                {
+                  "text": "≈ 4.5 GB",
+                  "tone": "accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "caption",
+          "html": "Llama 3 8B has about 8 billion weights. The 4-bit value uses a group scale of 0.45 ÷ 7, and its size includes one 16-bit scale per 32 weights."
         }
       ]
     },

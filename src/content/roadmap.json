@@ -289,29 +289,36 @@
         {
           "name": "Bits, bytes and number formats (FP32, BF16, FP8, 4-bit)",
           "goto": {
-            "chapter": "block",
-            "slide": 5
+            "chapter": "map",
+            "slide": 6
+          }
+        },
+        {
+          "name": "Why training can use BF16: same range, fewer digits",
+          "goto": {
+            "chapter": "map",
+            "slide": 6
           }
         },
         {
           "name": "Quantization",
           "goto": {
             "chapter": "block",
-            "slide": 6
+            "slide": 5
           }
         },
         {
           "name": "Quantization in depth: scales, zero points and integer maths",
           "goto": {
             "chapter": "block",
-            "slide": 7
+            "slide": 6
           }
         },
         {
           "name": "Mixture of experts: stored vs active parameters",
           "goto": {
             "chapter": "block",
-            "slide": 9
+            "slide": 8
           }
         },
         {

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">FP32 and BF16: the same range, fewer digits</title>
+<desc id="d">FP32 has 1 sign bit, 8 exponent bits (the range) and 23 mantissa bits (the fine precision). BF16 has 1 sign bit, the same 8 exponent bits, and only 7 mantissa bits. The range is identical, and trimming the mantissa from 23 to 7 bits is fine for deep learning. Below, the training loss of the same model trained in FP32 and in BF16 falls along nearly the same curve, so training barely notices the switch.</desc>
+<style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="1200" height="500" rx="18"/>
+<text x="40" y="50" class="ink" font-size="24" font-weight="700">FP32 and BF16: the same range, fewer digits</text>
+<text x="40" y="76" class="muted" font-size="15" font-weight="600">Same exponent, so the same range. Only the mantissa is trimmed, from 23 bits to 7.</text>
+<text x="40" y="150" class="ink" font-size="20" font-weight="800" text-anchor="start">FP32</text>
+<text x="40" y="258" class="ink" font-size="20" font-weight="800" text-anchor="start">BF16</text>
+<rect class="neg" x="130" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="158" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="186" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="214" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="242" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="270" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="298" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="326" y="126" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="354" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="382" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="410" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="438" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="466" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="494" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="522" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="550" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="578" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="606" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="634" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="662" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="690" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="718" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="746" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="774" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="802" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="830" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="858" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="886" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="914" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="942" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="970" y="126" width="24" height="32" rx="5"/>
+<rect class="acc" x="998" y="126" width="24" height="32" rx="5"/>
+<rect class="neg" x="130" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="158" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="186" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="214" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="242" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="270" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="298" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="326" y="234" width="24" height="32" rx="5"/>
+<rect class="heatfill" x="354" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="382" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="410" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="438" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="466" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="494" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="522" y="234" width="24" height="32" rx="5"/>
+<rect class="acc" x="550" y="234" width="24" height="32" rx="5"/>
+<path class="sheat" d="M158 116 v-8 h220 v8"/>
+<text x="268" y="98" class="heatink head" font-size="13" font-weight="700" text-anchor="middle">EXPONENT · RANGE</text>
+<path class="sacc" d="M382 172 v8 H1022 v-8"/>
+<text x="702" y="202" class="accink head" font-size="13" font-weight="700" text-anchor="middle">MANTISSA · FINE PRECISION · 23 bits</text>
+<rect x="152" y="114" width="232" height="164" rx="10" fill="none" class="dash"/>
+<text x="268" y="206" class="heatink" font-size="15" font-weight="800" text-anchor="middle">range identical</text>
+<path class="sacc" d="M382 278 v8 H574 v-8"/>
+<text x="478" y="306" class="accink head" font-size="13" font-weight="700" text-anchor="middle">7 bits</text>
+<rect class="possoft" x="634" y="236" width="190" height="30" rx="15"/>
+<text x="729" y="257" class="posink" font-size="15" font-weight="800" text-anchor="middle">OK to trim</text>
+<path class="line" d="M130 334 V460 H690"/>
+<text x="130" y="330" class="muted head" font-size="12" font-weight="600" text-anchor="start">TRAINING LOSS</text>
+<path class="sacc" d="M140.0 344.0 L149.0 351.2 L158.0 357.8 L167.0 364.1 L176.0 369.9 L185.0 375.3 L194.0 380.4 L203.0 385.1 L212.0 389.5 L221.0 393.5 L230.0 397.4 L239.0 400.9 L248.0 404.2 L257.0 407.3 L266.0 410.2 L275.0 412.9 L284.0 415.4 L293.0 417.8 L302.0 419.9 L311.0 422.0 L320.0 423.9 L329.0 425.6 L338.0 427.3 L347.0 428.8 L356.0 430.2 L365.0 431.6 L374.0 432.8 L383.0 434.0 L392.0 435.1 L401.0 436.1 L410.0 437.0 L419.0 437.9 L428.0 438.7 L437.0 439.5 L446.0 440.2 L455.0 440.9 L464.0 441.5 L473.0 442.0 L482.0 442.6 L491.0 443.1 L500.0 443.6 L509.0 444.0 L518.0 444.4 L527.0 444.8 L536.0 445.1 L545.0 445.5 L554.0 445.8 L563.0 446.1 L572.0 446.3 L581.0 446.6 L590.0 446.8 L599.0 447.0 L608.0 447.2 L617.0 447.4 L626.0 447.6 L635.0 447.7 L644.0 447.9 L653.0 448.0 L662.0 448.2 L671.0 448.3 L680.0 448.4" stroke-width="5" stroke-linecap="round"/>
+<path class="spos" d="M140.0 344.0 L149.0 351.9 L158.0 359.0 L167.0 365.2 L176.0 370.4 L185.0 375.1 L194.0 379.4 L203.0 383.9 L212.0 388.5 L221.0 393.2 L230.0 397.8 L239.0 402.0 L248.0 405.4 L257.0 408.2 L266.0 410.3 L275.0 412.3 L284.0 414.3 L293.0 416.6 L302.0 419.3 L311.0 422.1 L320.0 424.7 L329.0 426.8 L338.0 428.3 L347.0 429.3 L356.0 429.9 L365.0 430.6 L374.0 431.6 L383.0 433.1 L392.0 434.9 L401.0 436.6 L410.0 438.1 L419.0 439.1 L428.0 439.4 L437.0 439.5 L446.0 439.4 L455.0 439.7 L464.0 440.4 L473.0 441.5 L482.0 442.8 L491.0 444.0 L500.0 444.8 L509.0 445.0 L518.0 444.7 L527.0 444.3 L536.0 444.1 L545.0 444.3 L554.0 444.9 L563.0 446.0 L572.0 447.0 L581.0 447.7 L590.0 447.9 L599.0 447.7 L608.0 447.1 L617.0 446.6 L626.0 446.4 L635.0 446.7 L644.0 447.5 L653.0 448.4 L662.0 449.2 L671.0 449.5 L680.0 449.3" stroke-width="3" stroke-linecap="round"/>
+<text x="704" y="430" class="accink" font-size="15" font-weight="800" text-anchor="start">FP32</text>
+<text x="704" y="450" class="posink" font-size="15" font-weight="800" text-anchor="start">BF16</text>
+<circle class="pos" cx="850" cy="430" r="18"/><path d="M841 430 l6 7 l12 -14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="880" y="436" class="ink" font-size="16" font-weight="800" text-anchor="start">barely notices</text>
+</svg>
