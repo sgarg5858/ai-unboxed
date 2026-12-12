@@ -4,9 +4,9 @@
   "name": "How an LLM runs on one GPU",
   "videos": [
     {
-      "src": "videos/map/prefill_decode.mp4",
-      "title": "Prefill and decode on a GPU",
-      "description": "Where the weights, memory and compute cores live, how weights stream to the chip in tiles, why they can't stay there, and why prefill is compute-bound while decode waits on memory.",
+      "src": "videos/map/prefill_decode_roofline.mp4",
+      "title": "Prefill, decode and the roofline: how a GPU serves an LLM",
+      "description": "Where the weights, memory and compute cores live, why prefill is compute-bound and decode waits on memory, then the roofline, batching and the metrics that matter.",
       "slides": [3, 3],
       "at": {
         "3": 0
@@ -53,62 +53,47 @@
           "label": "Batching and the KV cache"
         },
         {
-          "at": 459,
-          "label": "Summary"
-        }
-      ]
-    },
-    {
-      "src": "videos/map/roofline_metrics.mp4",
-      "title": "Prefill, decode and the roofline: how a GPU serves an LLM",
-      "description": "Why decode waits on memory and prefill does not, drawn on the H100's roofline, and the four numbers used to measure serving.",
-      "slides": [3, 3],
-      "at": {
-        "3": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Why numbers matter now"
+          "at": 458,
+          "label": "Putting numbers on it"
         },
         {
-          "at": 25,
+          "at": 483,
           "label": "The KV cache takes memory too"
         },
         {
-          "at": 88,
+          "at": 546,
           "label": "Bits, bytes and units"
         },
         {
-          "at": 113,
+          "at": 570,
           "label": "Arithmetic intensity"
         },
         {
-          "at": 156,
+          "at": 614,
           "label": "The ridge point"
         },
         {
-          "at": 196,
+          "at": 654,
           "label": "The roofline"
         },
         {
-          "at": 245,
+          "at": 703,
           "label": "Why batching works"
         },
         {
-          "at": 269,
+          "at": 727,
           "label": "The speed ceiling"
         },
         {
-          "at": 298,
+          "at": 755,
           "label": "Three ways to go faster"
         },
         {
-          "at": 323,
+          "at": 781,
           "label": "The metrics that matter"
         },
         {
-          "at": 386,
+          "at": 844,
           "label": "What comes next"
         }
       ]
@@ -318,11 +303,11 @@
         "You've now met every part: tokens, embeddings, attention, the MLP and the output. Here they are together on one screen, and next, how they actually run on a GPU.",
         "An LLM does one simple job: it reads some text and guesses the next word.",
         "Give it “The cat sat on the”. It gives every possible next word a score: “mat” scores high, “moon” scores low.",
-        "<mark>To write a full answer, it repeats that job: guess one word, add it to the text, guess again.</mark> The next slide shows this loop.",
+        "<mark>To write a full answer, it repeats that job: guess one word, add it to the text, guess again.</mark> The next slide shows what goes in on each step.",
         {
           "h": "How to read the shapes"
         },
-        "Each stage on the right turns one block of numbers into another. A block of numbers with several dimensions is called a <b>tensor</b>, and its <b>shape</b> lists how big each dimension is. Following the shapes is the quickest way to understand how the model works. Four letters come up everywhere:",
+        "Each stage in the picture turns one block of numbers into another. A block of numbers with several dimensions is called a <b>tensor</b>, and its <b>shape</b> lists how big each dimension is. Following the shapes is the quickest way to understand how the model works. Four letters come up everywhere:",
         {
           "ul": [
             "<code>B</code>, batch size: how many separate texts are handled at once.",
@@ -330,74 +315,6 @@
             "<code>d</code>, model width: how many numbers describe each token. Usually 4,096 or more.",
             "<code>V</code>, vocabulary size: how many different tokens the model knows. Often 100,000 or more."
           ]
-        },
-        "Click a stage on the right to jump to its chapter."
-      ],
-      "viz": [
-        {
-          "type": "stages",
-          "items": [
-            {
-              "label": "Text",
-              "value": "string",
-              "goto": {
-                "chapter": "tokens"
-              }
-            },
-            {
-              "label": "Tokenizer",
-              "value": "[B, n] int ids",
-              "goto": {
-                "chapter": "tokens"
-              }
-            },
-            {
-              "label": "Embeddings + position",
-              "value": "[B, n, d]",
-              "goto": {
-                "chapter": "embeddings"
-              }
-            },
-            {
-              "label": "Transformer block × N",
-              "value": "[B, n, d] → [B, n, d]",
-              "goto": {
-                "chapter": "attention"
-              }
-            },
-            {
-              "label": "  · attention",
-              "value": "mixes across tokens",
-              "goto": {
-                "chapter": "attention"
-              }
-            },
-            {
-              "label": "  · MLP",
-              "value": "thinks per token",
-              "goto": {
-                "chapter": "block"
-              }
-            },
-            {
-              "label": "Final norm + unembed",
-              "value": "[B, n, V] logits",
-              "goto": {
-                "chapter": "output"
-              }
-            },
-            {
-              "label": "Softmax + sampling",
-              "value": "1 next token id",
-              "goto": {
-                "chapter": "output"
-              }
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Typical sizes: d = 4,096, N = 32 layers, V = 128,000. When generating, only the scores for the last token matter."
         }
       ],
       "figure": {
@@ -411,89 +328,21 @@
     },
     {
       "title": "What goes in on each step",
-      "summary": "After prefill, each step feeds the model just one token: the one it has just predicted, plus its position. Everything else it knows about the text comes in through attention, reading the KV cache.",
+      "summary": "After the first pass, each step feeds the model one new token and its position. Everything else it knows about the text is read from the KV cache.",
       "body": [
         "It’s easy to picture the model re-reading the whole conversation for every new word. It doesn’t.",
         {
           "ul": [
-            "<b>Prefill</b>: the whole prompt, say 1,000 tokens, goes in at once, a table of 1,000 rows. Every layer saves each token’s key and value in its KV cache. Only the last row’s output is used: it predicts token 1,001.",
-            "<b>Each decode step</b>: the input is just <b>one token</b>, the one just predicted, plus its <b>position number</b> (the next one after the text so far). A table of one row, not the whole text.",
-            "<b>Inside each layer</b>, that one token computes its own query, key and value. Its key and value are added to the cache; its query is compared with every key in the cache and blends their values. That’s how it “sees” the whole text without the text being fed in again.",
-            "<b>Everything else</b>, the norms and the MLP, works on that single row, and the one output vector predicts the next token. Then the loop repeats with that token alone."
+            "<b>Prefill</b>: the whole prompt (say 1,000 tokens) goes in at once. Each layer saves every token’s <b>key</b> and <b>value</b> (from attention) in a store called the <b>KV cache</b>. Only the last row of output is used, to predict token 1,001.",
+            "<b>Each decode step</b>: only the new token goes in, with its <b>position</b> (its place in the text). Its own key and value join the cache, and its <b>query</b> reads every key and value saved so far. That is how it still sees the whole text."
           ]
         },
-        "<mark>After prefill, the model’s input is one token and its position; the rest of the text lives in the KV cache, and only attention reads it.</mark>",
-        "Without the cache, every step would have to take the whole sequence again and recompute every key and value, then use only the last row: the same output, far slower. In Hugging Face, <code>use_cache=False</code> does exactly that.",
-        "It’s also why decode is limited by memory: every step reads all the weights from GPU memory just to process one row. The next slides show where that time goes, and batching (in <i>Inference engineering</i>) shows how servers fill the other rows with other people.",
+        "<mark>After prefill, the input is one token and its position; the rest of the text lives in the KV cache.</mark>",
+        "Without the cache, every step would recompute the keys and values of the whole text and use only the last row: the same answer, far slower. In Hugging Face, <code>use_cache=False</code> does exactly that.",
+        "It’s also why decode waits on memory: each step reads all the weights just to process one row. The next slide shows where that time goes.",
         {
           "more": "What exactly is the position number for?",
           "text": "The model has no other way to know where the new token sits. Models with RoPE (such as Llama) use the position to rotate the token’s query and key, so attention scores depend on how far apart tokens are; the cached keys were rotated with their own positions when they were saved. See <i>RoPE inside attention</i> in <i>Attention</i>."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "run",
-              "cells": [
-                {
-                  "text": "input rows"
-                },
-                {
-                  "text": "from the cache"
-                },
-                {
-                  "text": "output used"
-                }
-              ]
-            },
-            {
-              "head": "prefill",
-              "cells": [
-                {
-                  "text": "1,000 (the prompt)"
-                },
-                {
-                  "text": "none; fills it",
-                  "tone": "accent"
-                },
-                {
-                  "text": "last row → token 1,001"
-                }
-              ]
-            },
-            {
-              "head": "step 1",
-              "cells": [
-                {
-                  "text": "1 (token 1,001)"
-                },
-                {
-                  "text": "reads 1,000 K,V; adds 1",
-                  "tone": "heat"
-                },
-                {
-                  "text": "→ token 1,002"
-                }
-              ]
-            },
-            {
-              "head": "step 2",
-              "cells": [
-                {
-                  "text": "1 (token 1,002)"
-                },
-                {
-                  "text": "reads 1,001 K,V; adds 1",
-                  "tone": "heat"
-                },
-                {
-                  "text": "→ token 1,003"
-                }
-              ]
-            }
-          ]
         }
       ],
       "figure": {
