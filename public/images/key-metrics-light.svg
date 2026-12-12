@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">The four metrics that matter</title>
+<desc id="d">Four cards. TTFT, time to first token: the wait before the first word; set by prefill, limited by calculation speed. TPOT, time per output token or inter-token latency: the gap between words, how fast the answer reads; set by decode, limited by memory speed. Throughput: tokens a second across all users together; how providers check the economics, but by itself it can mislead. Goodput: tokens delivered within the latency promise; what users actually feel; it falls if too many users are batched.</desc>
+<style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="880" height="470" rx="18"/>
+<text x="40" y="44" class="ink" font-size="24" font-weight="700" text-anchor="start">Four numbers that matter</text>
+<text x="40" y="70" class="muted" font-size="16" font-weight="600" text-anchor="start">Two are about waiting; two are about the whole system.</text>
+<rect class="hit" x="40" y="92" width="390" height="160" rx="14"/>
+<text x="60" y="134" class="accink" font-size="32" font-weight="800" text-anchor="start">TTFT</text>
+<text x="60" y="160" class="muted" font-size="15" font-weight="700" text-anchor="start">time to first token</text>
+<text x="60" y="194" class="ink" font-size="17" font-weight="700" text-anchor="start">the wait before the first word</text>
+<text x="60" y="222" class="muted" font-size="15" font-weight="600" text-anchor="start">set by prefill · limit: calculation speed</text>
+<rect class="heat" x="450" y="92" width="390" height="160" rx="14"/>
+<text x="470" y="134" class="heatink" font-size="32" font-weight="800" text-anchor="start">TPOT</text>
+<text x="470" y="160" class="muted" font-size="15" font-weight="700" text-anchor="start">time per output token (inter-token latency)</text>
+<text x="470" y="194" class="ink" font-size="17" font-weight="700" text-anchor="start">the gap between words: how fast it reads</text>
+<text x="470" y="222" class="muted" font-size="15" font-weight="600" text-anchor="start">set by decode · limit: memory speed</text>
+<rect class="card" x="40" y="270" width="390" height="160" rx="14"/>
+<text x="60" y="312" class="ink" font-size="32" font-weight="800" text-anchor="start">Throughput</text>
+<text x="60" y="338" class="muted" font-size="15" font-weight="700" text-anchor="start">tokens a second, all users together</text>
+<text x="60" y="372" class="ink" font-size="17" font-weight="700" text-anchor="start">how providers check the economics</text>
+<text x="60" y="400" class="muted" font-size="15" font-weight="600" text-anchor="start">by itself it can mislead</text>
+<rect class="possoft" x="450" y="270" width="390" height="160" rx="14"/>
+<text x="470" y="312" class="posink" font-size="32" font-weight="800" text-anchor="start">Goodput</text>
+<text x="470" y="338" class="muted" font-size="15" font-weight="700" text-anchor="start">tokens delivered within the latency promise</text>
+<text x="470" y="372" class="ink" font-size="17" font-weight="700" text-anchor="start">what users actually feel</text>
+<text x="470" y="400" class="muted" font-size="15" font-weight="600" text-anchor="start">batch too many users and it falls</text>
+</svg>

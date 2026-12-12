@@ -1,6 +1,7 @@
 import { ChapterVideo } from './content.model';
 import {
   coveredSlides,
+  sharesFirstSlide,
   slideAtTime,
   slidesLabel,
   startFor,
@@ -15,6 +16,27 @@ const B: ChapterVideo = {
   slides: [6, 8],
   at: { '8': 16, '6': 85 },
 };
+
+describe('a page with two videos', () => {
+  const one: ChapterVideo = { src: 'videos/1.mp4', title: 'One', slides: [1, 2], at: { '2': 17 } };
+  const two: ChapterVideo = { src: 'videos/2.mp4', title: 'Two', slides: [2, 2], at: { '2': 0 } };
+
+  it('shows the first video by default and the preferred one when it covers the slide', () => {
+    expect(videoCovering([one, two], 1, 5)?.title).toBe('One');
+    expect(videoCovering([one, two], 1, 5, 1)?.title).toBe('Two');
+    expect(videoIndexAt([one, two], 1, 5, 1)).toBe(1);
+  });
+
+  it('ignores a preferred video that does not cover the slide', () => {
+    expect(videoCovering([one, two], 0, 5, 1)?.title).toBe('One');
+    expect(videoIndexAt([one, two], 3, 5, 5)).toBe(1);
+  });
+
+  it('knows when a video shares its first slide with another', () => {
+    expect(sharesFirstSlide([one, two], 1, 5)).toBe(true);
+    expect(sharesFirstSlide([one, { ...two, slides: [4, 4], at: { '4': 0 } }], 1, 5)).toBe(false);
+  });
+});
 
 describe('chapter videos', () => {
   it('picks the video whose slide range covers the slide', () => {

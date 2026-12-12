@@ -6,7 +6,56 @@
     <p class="lead" [innerHTML]="slide.summary"></p>
   }
 </ng-template>
-<article class="slide" [class.solo]="!slide.viz?.length">
+<ng-template #item let-p>
+  @switch (kindOf(p)) {
+    @case ('ol') {
+      <ol class="steps">
+        @for (li of $any(p).ol; track $index) {
+          <li [innerHTML]="li"></li>
+        }
+      </ol>
+    }
+    @case ('figure') {
+      <app-slide-figure class="inline" [figure]="$any(p).figure" [fit]="true" [zoom]="true" />
+    }
+    @case ('blocks') {
+      <app-blocks class="inline-blocks" [blocks]="$any(p).blocks" />
+    }
+    @case ('ul') {
+      <ul>
+        @for (li of $any(p).ul; track $index) {
+          <li [innerHTML]="li"></li>
+        }
+      </ul>
+    }
+    @case ('h') {
+      <h3>{{ $any(p).h }}</h3>
+    }
+    @case ('more') {
+      <details class="more">
+        <summary [innerHTML]="$any(p).more"></summary>
+        @for (para of paragraphsOf(p); track $index) {
+          <p [innerHTML]="para"></p>
+        }
+        @if ($any(p).goto; as g) {
+          <button type="button" class="more-link" (click)="go(g)">
+            {{ $any(p).link ?? 'Read more' }} →
+          </button>
+        }
+      </details>
+    }
+    @case ('note') {
+      <aside class="note" [attr.data-kind]="$any(p).kind">
+        <span class="note-label">{{ noteLabelOf(p) }}</span>
+        <span [innerHTML]="$any(p).note"></span>
+      </aside>
+    }
+    @default {
+      <p [innerHTML]="p"></p>
+    }
+  }
+</ng-template>
+<article class="slide" [class.solo]="!slide.viz?.length || blog()" [class.blog]="blog()">
   @if (tops.length) {
     <!-- A top figure spans both columns, so the title moves above it. -->
     <header class="wide prose">
@@ -20,47 +69,47 @@
     @if (!tops.length) {
       <ng-container [ngTemplateOutlet]="head" />
     }
-    @for (p of slide.body; track $index) {
-      @switch (kindOf(p)) {
-        @case ('ul') {
-          <ul>
-            @for (li of $any(p).ul; track $index) {
-              <li [innerHTML]="li"></li>
-            }
-          </ul>
-        }
-        @case ('h') {
-          <h3>{{ $any(p).h }}</h3>
-        }
-        @case ('more') {
-          <details class="more">
-            <summary [innerHTML]="$any(p).more"></summary>
-            @for (para of paragraphsOf(p); track $index) {
-              <p [innerHTML]="para"></p>
-            }
-            @if ($any(p).goto; as g) {
-              <button type="button" class="more-link" (click)="go(g)">
-                {{ $any(p).link ?? 'Read more' }} →
-              </button>
-            }
-          </details>
-        }
-        @case ('note') {
-          <aside class="note" [attr.data-kind]="$any(p).kind">
-            <span class="note-label">{{ noteLabelOf(p) }}</span>
-            <span [innerHTML]="$any(p).note"></span>
-          </aside>
-        }
-        @default {
-          <p [innerHTML]="p"></p>
-        }
+    @if (blog() && sections().length) {
+      <nav class="toc" aria-label="In this post">
+        <span class="toc-label">In this post</span>
+        <span class="toc-all">
+          <button type="button" (click)="setAll(true)">Expand all</button>
+          <button type="button" (click)="setAll(false)">Collapse all</button>
+        </span>
+        <ol>
+          @for (s of sections(); track s.id) {
+            <li>
+              <button type="button" (click)="jump(s.id)">{{ s.title }}</button>
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+    @if (blog()) {
+      @for (p of groups().intro; track $index) {
+        <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: p }" />
+      }
+      @for (g of groups().sections; track g.id; let first = $first; let last = $last) {
+        <details class="sec" [id]="g.id" [open]="first">
+          <summary>{{ g.title }}</summary>
+          @for (p of g.items; track $index) {
+            <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: p }" />
+          }
+          @if (last && slide.viz?.length) {
+            <app-blocks [blocks]="slide.viz!" />
+          }
+        </details>
+      }
+    } @else {
+      @for (p of slide.body; track $index) {
+        <ng-container [ngTemplateOutlet]="item" [ngTemplateOutletContext]="{ $implicit: p }" />
       }
     }
     @if (slide.code) {
       <app-code-block [source]="slide.code.join('\n')" />
     }
   </div>
-  @if (slide.viz?.length) {
+  @if (slide.viz?.length && !blog()) {
     <div class="viz">
       <!-- track by slide identity so widget state resets when the slide changes -->
       @for (v of [slide]; track v) {

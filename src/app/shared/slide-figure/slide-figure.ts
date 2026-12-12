@@ -25,14 +25,48 @@ const prefersStill = () =>
 @Component({
   selector: 'app-slide-figure',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { style: 'display:block' },
+  host: { style: 'display:block', '[class.fit]': 'fit()' },
   styles: `
     figure {
       margin: 0;
     }
     .frame {
+      position: relative;
       overflow-x: auto;
       border-radius: 12px;
+    }
+    .enlarge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .enlarge:hover {
+      border-color: var(--accent);
+    }
+    dialog {
+      max-width: 96vw;
+      max-height: 96vh;
+      padding: 10px;
+      overflow: auto;
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    dialog::backdrop {
+      background: rgb(0 0 0 / 0.72);
+    }
+    dialog img {
+      width: min(1300px, 92vw);
+      min-width: 0;
     }
     img,
     object {
@@ -45,6 +79,11 @@ const prefersStill = () =>
     }
     object {
       pointer-events: none;
+    }
+    /* A figure drawn for a narrow column: fit the column instead of scrolling sideways. */
+    :host(.fit) img,
+    :host(.fit) object {
+      min-width: 0;
     }
     .play {
       margin-top: 8px;
@@ -77,7 +116,22 @@ const prefersStill = () =>
             decoding="async"
           />
         }
+        @if (zoom()) {
+          <button
+            type="button"
+            class="enlarge"
+            [attr.aria-label]="'Enlarge figure: ' + f.alt"
+            (click)="open()"
+          >
+            ⤢ Enlarge
+          </button>
+        }
       </div>
+      @if (zoom()) {
+        <dialog #dlg aria-label="Enlarged figure" (click)="close()">
+          <img [src]="src()" [alt]="f.alt" />
+        </dialog>
+      }
       @if (f.animated) {
         <button type="button" class="btn play" [attr.aria-pressed]="playing()" (click)="toggle()">
           {{ playing() ? '❚❚ Pause animation' : '▶ Play animation' }}
@@ -91,9 +145,14 @@ const prefersStill = () =>
 })
 export class SlideFigure {
   readonly figure = input.required<Figure>();
+  /** Shrink to the column rather than scroll: for figures drawn narrow, with large text. */
+  readonly fit = input(false);
+  /** Show an Enlarge button that opens the figure full size, for figures too detailed for a narrow column. */
+  readonly zoom = input(false);
   private readonly theme = inject(Theme);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly anim = viewChild<ElementRef<HTMLObjectElement>>('anim');
+  private readonly dlg = viewChild<ElementRef<HTMLDialogElement>>('dlg');
 
   protected readonly src = computed(() => {
     const f = this.figure();
@@ -116,6 +175,14 @@ export class SlideFigure {
       root?.classList.toggle('play', playing);
       root?.classList.toggle('paused', !playing);
     });
+  }
+
+  protected open() {
+    this.dlg()?.nativeElement.showModal?.();
+  }
+
+  protected close() {
+    this.dlg()?.nativeElement.close?.();
   }
 
   protected toggle() {

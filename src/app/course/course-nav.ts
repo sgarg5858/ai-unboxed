@@ -4,7 +4,7 @@ import { NavigationEnd, NavigationExtras, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { SECTIONS } from '../../content/course';
 import { COURSE_CHAPTERS, ChapterStore } from './chapter-store';
-import { coveredSlides, videoIndexAt } from './chapter-videos';
+import { coveredSlides, sharesFirstSlide, videoIndexAt } from './chapter-videos';
 import { ChapterContent, SectionContent } from './content.model';
 import { Position, chapterNumber, resolvePosition, step, toPath } from './course-position';
 
@@ -59,8 +59,18 @@ export class CourseNav {
   readonly slide = computed(() => this.chapter().slides[this.position().slide]);
   /** The chapter's videos, and (in Watch mode) the one that goes with the current slide. */
   readonly videos = computed(() => this.chapter().videos ?? []);
+  /** `?video=2` in the URL: which video to show when a page has two (0-based, -1 if not set). */
+  readonly videoPreference = computed(() => {
+    const n = Number(this.router.parseUrl(this.url()).queryParams['video']);
+    return Number.isInteger(n) && n > 0 ? n - 1 : -1;
+  });
   readonly videoIndex = computed(() =>
-    videoIndexAt(this.videos(), this.position().slide, this.chapter().slides.length),
+    videoIndexAt(
+      this.videos(),
+      this.position().slide,
+      this.chapter().slides.length,
+      this.videoPreference(),
+    ),
   );
   readonly video = computed(() => this.videos()[this.videoIndex()] ?? null);
   /** The next video in this chapter, if there is one. */
@@ -77,8 +87,9 @@ export class CourseNav {
 
   /** Switch Watch/Combined on the current slide, replacing the history entry. */
   setMode(mode: ViewMode) {
+    const video = this.videoPreference() >= 0 ? this.videoPreference() + 1 : undefined;
     return this.go(toPath(this.chapters, this.position()), {
-      queryParams: { mode },
+      queryParams: { mode, video },
       replaceUrl: true,
     });
   }
@@ -110,16 +121,18 @@ export class CourseNav {
   stepVideo(dir: 1 | -1) {
     const i = this.videoIndex();
     const target = i >= 0 ? this.videos()[i + dir] : undefined;
-    if (target) return this.gotoSlide(coveredSlides(target, this.chapter().slides.length)[0]);
+    if (target) return this.gotoVideo(i + dir);
     return this.stepChapter(dir);
   }
 
   /** Open a video of this chapter: go to the first slide it covers. */
   gotoVideo(i: number) {
     const v = this.videos()[i];
-    return v
-      ? this.gotoSlide(coveredSlides(v, this.chapter().slides.length)[0])
-      : Promise.resolve(false);
+    if (!v) return Promise.resolve(false);
+    const n = this.chapter().slides.length;
+    // When two videos cover the same slide (a blog page), say which one in the URL.
+    const queryParams = sharesFirstSlide(this.videos(), i, n) ? { video: i + 1 } : undefined;
+    return this.gotoSlide(coveredSlides(v, n)[0], { queryParams });
   }
 
   /** Go to slide 1 of the previous or next chapter; past the last one, back to the start. */

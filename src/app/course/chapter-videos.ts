@@ -28,16 +28,31 @@ export function coveredSlides(v: ChapterVideo, slideCount: number): number[] {
   return [...all].sort((x, y) => x - y);
 }
 
-/** The index of the video for this slide: one that lists it in `at`, else one whose range has it. */
-function coveringIndex(videos: readonly ChapterVideo[], slide: number, slideCount: number) {
+/**
+ * The index of the video for this slide: the `prefer`red one if it covers it (a page with two videos,
+ * picked with `?video=` in the URL), else one that lists it in `at`, else one whose range has it.
+ */
+function coveringIndex(
+  videos: readonly ChapterVideo[],
+  slide: number,
+  slideCount: number,
+  prefer = -1,
+) {
+  const p = videos[prefer];
+  if (p && (listed(p, slide) || inRange(p, slide, slideCount))) return prefer;
   const byAt = videos.findIndex((v) => listed(v, slide));
   return byAt >= 0 ? byAt : videos.findIndex((v) => inRange(v, slide, slideCount));
 }
 
 /** The video that covers a slide; if none does, the closest one before it, else the first. */
-export function videoIndexAt(videos: readonly ChapterVideo[], slide: number, slideCount: number) {
+export function videoIndexAt(
+  videos: readonly ChapterVideo[],
+  slide: number,
+  slideCount: number,
+  prefer = -1,
+) {
   if (!videos.length) return -1;
-  const covering = coveringIndex(videos, slide, slideCount);
+  const covering = coveringIndex(videos, slide, slideCount, prefer);
   if (covering >= 0) return covering;
   let before = 0;
   videos.forEach((v, i) => {
@@ -47,8 +62,19 @@ export function videoIndexAt(videos: readonly ChapterVideo[], slide: number, sli
 }
 
 /** The video covering exactly this slide, or null. */
-export function videoCovering(videos: readonly ChapterVideo[], slide: number, slideCount: number) {
-  return videos[coveringIndex(videos, slide, slideCount)] ?? null;
+export function videoCovering(
+  videos: readonly ChapterVideo[],
+  slide: number,
+  slideCount: number,
+  prefer = -1,
+) {
+  return videos[coveringIndex(videos, slide, slideCount, prefer)] ?? null;
+}
+
+/** True if another video covers the first slide of video `i` too (a page with two videos). */
+export function sharesFirstSlide(videos: readonly ChapterVideo[], i: number, slideCount: number) {
+  const first = coveredSlides(videos[i], slideCount)[0];
+  return videos.some((v, j) => j !== i && coveredSlides(v, slideCount).includes(first));
 }
 
 /** Seconds into the video where this slide's topic starts (0 if not given). */

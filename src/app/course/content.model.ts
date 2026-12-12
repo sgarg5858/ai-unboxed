@@ -14,11 +14,17 @@ export type NoteKind = 'key' | 'analogy' | 'dev' | 'warn' | 'example';
  * - { note, kind } is a callout box (Key idea, Analogy, For developers, Watch out, Worked example)
  * - { more, text, goto?, link? } is a collapsed accordion: `more` is the label, `text` (one paragraph or a list) shows when
  *   expanded, and an optional `goto` adds a `link` button to a slide that covers it in full
+ * - { ol } is a numbered list (steps in order); { section } is a big, numbered section heading and { figure } is an
+ *   image placed right there in the text; { blocks } places widgets or other blocks (e.g. a stepper) there. These are for blog slides (`layout: 'blog'`), one long page per video.
  */
 export type Prose =
   | string
   | { ul: string[] }
+  | { ol: string[] }
   | { h: string }
+  | { section: string }
+  | { figure: Figure }
+  | { blocks: Block[] }
   | { note: string; kind: NoteKind }
   | { more: string; text: string | string[]; goto?: Goto; link?: string };
 
@@ -116,6 +122,8 @@ export interface Figure {
 
 export interface SlideContent {
   title: string;
+  /** "blog": one long, readable page (numbered sections, inline figures, a contents list) for a whole video. */
+  layout?: 'blog';
   /** One-sentence takeaway shown under the title. */
   summary?: string;
   body: Prose[];

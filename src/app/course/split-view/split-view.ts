@@ -181,7 +181,12 @@ export class SplitView {
 
   /** The video that covers this slide, if any. */
   protected readonly video = computed(() =>
-    videoCovering(this.nav.videos(), this.nav.position().slide, this.slideCount()),
+    videoCovering(
+      this.nav.videos(),
+      this.nav.position().slide,
+      this.slideCount(),
+      this.nav.videoPreference(),
+    ),
   );
   /** Side by side, a large video with the text below, or hidden (paused; the text gets the width). */
   protected readonly layout = signal<Layout>(readLayout());
@@ -223,8 +228,10 @@ export class SplitView {
         last = target;
         if (target === null || !crossed || target === this.nav.position().slide) return;
         // Another video goes with that slide first: let the reader move there themselves.
-        if (videoCovering(this.nav.videos(), target, this.slideCount()) !== v) return;
-        this.nav.gotoSlide(target, { replaceUrl: true }).then(() => this.keepInView());
+        const at = this.nav.videos().indexOf(v);
+        if (videoCovering(this.nav.videos(), target, this.slideCount(), at) !== v) return;
+        const queryParams = at > 0 ? { video: at + 1 } : undefined;
+        this.nav.gotoSlide(target, { replaceUrl: true, queryParams }).then(() => this.keepInView());
       });
     });
 

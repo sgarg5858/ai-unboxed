@@ -7,11 +7,9 @@
       "src": "videos/map/prefill_decode.mp4",
       "title": "Prefill and decode on a GPU",
       "description": "Where the weights, memory and compute cores live, how weights stream to the chip in tiles, why they can't stay there, and why prefill is compute-bound while decode waits on memory.",
-      "slides": [2, 2],
+      "slides": [3, 3],
       "at": {
-        "2": 0,
-        "4": 17,
-        "5": 219
+        "3": 0
       },
       "marks": [
         {
@@ -61,11 +59,66 @@
       ]
     },
     {
-      "src": "videos/map/what_goes_in_each_step.mp4",
-      "title": "What goes in on each step",
+      "src": "videos/map/roofline_metrics.mp4",
+      "title": "Prefill, decode and the roofline: how a GPU serves an LLM",
+      "description": "Why decode waits on memory and prefill does not, drawn on the H100's roofline, and the four numbers used to measure serving.",
       "slides": [3, 3],
       "at": {
         "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Why numbers matter now"
+        },
+        {
+          "at": 25,
+          "label": "The KV cache takes memory too"
+        },
+        {
+          "at": 88,
+          "label": "Bits, bytes and units"
+        },
+        {
+          "at": 113,
+          "label": "Arithmetic intensity"
+        },
+        {
+          "at": 156,
+          "label": "The ridge point"
+        },
+        {
+          "at": 196,
+          "label": "The roofline"
+        },
+        {
+          "at": 245,
+          "label": "Why batching works"
+        },
+        {
+          "at": 269,
+          "label": "The speed ceiling"
+        },
+        {
+          "at": 298,
+          "label": "Three ways to go faster"
+        },
+        {
+          "at": 323,
+          "label": "The metrics that matter"
+        },
+        {
+          "at": 386,
+          "label": "What comes next"
+        }
+      ]
+    },
+    {
+      "src": "videos/map/what_goes_in_each_step.mp4",
+      "title": "What goes in on each step",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
       },
       "marks": [
         {
@@ -110,9 +163,9 @@
       "src": "videos/map/gpu_chip_cuda_kernels.mp4",
       "title": "Inside the chip: tensor cores, CUDA and kernels",
       "description": "What’s on a GPU chip (SMs, CUDA cores, tensor cores, warps), what a kernel is, what CUDA is, and how PyTorch uses them.",
-      "slides": [6, 6],
+      "slides": [4, 4],
       "at": {
-        "6": 0
+        "4": 0
       },
       "marks": [
         {
@@ -166,9 +219,9 @@
       "src": "videos/map/cpu_gpu_tpu.mp4",
       "title": "CPU, GPU and TPU",
       "description": "What each chip is built for, why memory speed sets the ceiling for writing tokens, and which chip wins for agentic workflows, training and inference.",
-      "slides": [8, 8],
+      "slides": [6, 6],
       "at": {
-        "8": 0
+        "6": 0
       },
       "marks": [
         {
@@ -197,9 +250,9 @@
       "src": "videos/map/tpu_vs_gpu.mp4",
       "title": "TPU vs GPU: why a TPU can be cheaper",
       "description": "Inside a GPU and a TPU (workshops vs systolic arrays), why Ironwood and B200 are roughly level chip for chip, and the three reasons a TPU can cost less: margin, power and network, plus why not everyone switches.",
-      "slides": [9, 9],
+      "slides": [7, 7],
       "at": {
-        "9": 0
+        "7": 0
       },
       "marks": [
         {
@@ -357,379 +410,6 @@
       }
     },
     {
-      "title": "The loop, in two stages",
-      "summary": "You've seen the loop: one token per run, fed back in. On real hardware it has two very different stages, prefill and decode.",
-      "body": [
-        "A quick recap from <i>Transformer architecture</i>: the model writes one token per run, and the new token becomes the input to the next run, until the end token wins. This is <b>autoregressive decoding</b>. Press <i>Run one step</i> to watch it.",
-        {
-          "h": "Two stages"
-        },
-        {
-          "ul": [
-            "<b>Prefill</b>: the whole prompt is processed in one go, all its tokens together. You see it as the short pause before the first word: the <b>time to first token</b>.",
-            "<b>Decode</b>: then one token per run, each waiting for the one before. You see it as the steady word-by-word typing."
-          ]
-        },
-        "<mark>The two stages use the GPU in completely different ways.</mark> The next two slides show where everything lives on a GPU, and why prefill keeps it busy while decode mostly waits."
-      ],
-      "viz": [
-        {
-          "type": "stepper",
-          "steps": [
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Just the prompt. Step 1 processes all 3 tokens at once (prefill)."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 2 done. The text is now 4 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 3 done. The text is now 5 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣and",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 4 done. The text is now 6 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣and",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣it",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 5 done. The text is now 7 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣and",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣it",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣is",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 6 done. The text is now 8 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣and",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣it",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣is",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣fun",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 7 done. The text is now 9 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣and",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣it",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣is",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣fun",
-                      "hot": false
-                    },
-                    {
-                      "text": ".",
-                      "hot": true
-                    },
-                    {
-                      "text": "?",
-                      "dim": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "Run 8 done. The text is now 10 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
-            },
-            {
-              "blocks": [
-                {
-                  "type": "chips",
-                  "items": [
-                    {
-                      "text": "I"
-                    },
-                    {
-                      "text": "␣am"
-                    },
-                    {
-                      "text": "␣learning"
-                    },
-                    {
-                      "text": "␣artificial",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣intelligence",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣and",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣it",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣is",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣fun",
-                      "hot": false
-                    },
-                    {
-                      "text": ".",
-                      "hot": false
-                    },
-                    {
-                      "text": "␣<eos>",
-                      "hot": true
-                    }
-                  ]
-                }
-              ],
-              "caption": "It wrote the end token &lt;eos&gt;, so it stops."
-            }
-          ],
-          "nextLabel": "Run one step",
-          "restartLabel": "Start over"
-        }
-      ]
-    },
-    {
       "title": "What goes in on each step",
       "summary": "After prefill, each step feeds the model just one token: the one it has just predicted, plus its position. Everything else it knows about the text comes in through attention, reading the KV cache.",
       "body": [
@@ -826,90 +506,665 @@
       }
     },
     {
-      "title": "Inside a GPU: where the maths happens",
-      "summary": "A GPU keeps the model's weights in its own memory and does the maths in thousands of cores on its chip. The weights stream between the two, a tile at a time.",
+      "title": "Prefill, decode and the roofline: how a GPU serves an LLM",
+      "layout": "blog",
+      "summary": "Why an answer starts with a pause and then arrives word by word: two phases on one GPU, with very different needs.",
       "body": [
-        "The model runs on GPUs, inside a server in a data centre. The server also has a CPU, main memory and a disk, but they only run the program and store files. The model's maths happens on the GPUs.",
+        "When you send a prompt, there's a short pause. Then the answer appears word by word. Those are two separate phases, and they use the GPU in very different ways. Let's see how.",
         {
-          "h": "Three parts of one GPU"
+          "section": "The server in a data centre"
         },
         {
-          "ul": [
-            "<b>GPU memory</b>: 80 GB on an NVIDIA H100. This is where the weights live. Llama 3 8B takes about 16 GB; it's copied in once and stays there.",
-            "<b>Compute cores</b>, on the GPU's main chip: thousands of small calculators working side by side, about 1,000 trillion calculations a second. They can only work on numbers in the tiny <b>on-chip memory</b> next to them: on an H100, a 50 MB cache plus small scratch areas by each group of cores, tens of megabytes in total.",
-            "<b>The link</b> between memory and chip: about 3.3 TB a second."
+          "ol": [
+            "Your prompt travels to a server in a data centre.",
+            "The model's weights live on the server's disk. They are copied once into the GPU's memory, and stay there for every request."
           ]
         },
+        "The server also has a CPU (it runs the program) and main memory (a loading area), but the model's maths happens on the GPUs.",
+        {
+          "section": "Inside one GPU"
+        },
+        "Take an NVIDIA H100 running Llama 3 8B. Three parts matter:",
+        {
+          "ul": [
+            "<b>GPU memory</b>: 80 GB, where the weights live. Llama 3 8B takes about 16 GB (2 bytes for each of its 8 billion weights).",
+            "<b>Compute cores</b>: thousands of small calculators that together do about 1,000 trillion calculations a second.",
+            "<b>The link</b> between the two: it moves about 3.3 TB a second."
+          ]
+        },
+        "There's a catch. The cores can only work on numbers that sit right next to them, in a tiny <b>on-chip memory</b>. So the weights have to flow from GPU memory to the cores, over the link.",
         {
           "note": "Think of a factory. GPU memory is the warehouse, the link is the conveyor belt, and the cores are very fast workers.",
           "kind": "analogy"
         },
+        "<mark>For every stage, ask one question: are the workers busy, or waiting for weights?</mark>",
         {
-          "h": "How the weights reach the cores"
+          "figure": {
+            "src": "images/gpu-architecture-light.svg",
+            "darkSrc": "images/gpu-architecture-dark.svg",
+            "alt": "A server holds a CPU, main memory and a disk, plus 8 GPUs. Zooming into one GPU: 80 GB of GPU memory holding 16 GB of Llama 3 8B weights, a link of about 3.3 TB per second, and a GPU chip with a tiny on-chip memory and thousands of compute cores that do about 1,000 trillion calculations a second. Below: one layer is cut into tiles that are copied into on-chip memory one at a time, and why the weights can't all stay on the chip.",
+            "width": 1200,
+            "height": 640,
+            "caption": "The server, one GPU, and the path the weights take."
+          }
+        },
+        {
+          "h": "How do the weights reach the cores?"
+        },
+        {
+          "ol": [
+            "The model runs layer by layer. One layer of Llama 3 8B holds about 218 million weights, which is about 436 MB.",
+            "The on-chip memory is tiny, only tens of megabytes. It can't even hold one layer.",
+            "So each weight table is cut into <b>tiles</b>: small blocks of numbers, often 128 × 64. A tile is copied across the link into the on-chip memory, the cores use it, and then the next tile overwrites it.",
+            "Tile after tile, table after table, layer after layer. <mark>Every time the model runs, all 16 GB of weights stream across the link, one tile at a time.</mark>"
+          ]
+        },
+        {
+          "h": "Why not build a much bigger on-chip memory?"
+        },
+        "Because it's expensive. On-chip memory (SRAM) needs about 6 transistors for every bit, and it sits on the main chip, the costliest silicon there is. GPU memory (HBM) needs just 1 transistor and 1 tiny capacitor per bit, and is stacked in layers beside the chip. That's why the chip holds tens of megabytes and GPU memory holds 80 GB. Memory can be big, or fast and close, but never both.",
+        "Some companies take the other path. Groq and Cerebras keep the weights on the chip. Decoding is very fast, but you need hundreds of chips, or one chip the size of a whole wafer.",
+        {
+          "section": "Prefill: reading your prompt"
+        },
+        "The first phase processes the whole input prompt at once.",
+        {
+          "ol": [
+            "Say your prompt is 1,000 tokens long. By now, each token is a vector of 4,096 numbers, so you have a table of 1,000 × 4,096.",
+            "Each tile of weights crosses the link once, and while it's on the chip, it's used 1,000 times: once for every token.",
+            "While the cores work through that, the next tiles are already arriving. So the cores never wait.",
+            "The only limit is how fast they can calculate. That's what <b>compute-bound</b> means.",
+            "For our model, that's about 16 trillion calculations, which take at least 16 ms."
+          ]
+        },
+        {
+          "note": "You see this as the pause before the first word: the <b>time to first token</b>.",
+          "kind": "key"
+        },
+        {
+          "section": "Decode: writing one token at a time"
+        },
+        "Press <i>Run one step</i> to watch the loop: the answer grows one token at a time, and each new token goes back in as the next input.",
+        {
+          "blocks": [
+            {
+              "type": "stepper",
+              "steps": [
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Just the prompt. Step 1 processes all 3 tokens at once (prefill)."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 2 done. The text is now 4 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 3 done. The text is now 5 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣and",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 4 done. The text is now 6 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣and",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣it",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 5 done. The text is now 7 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣and",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣it",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣is",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 6 done. The text is now 8 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣and",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣it",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣is",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣fun",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 7 done. The text is now 9 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣and",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣it",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣is",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣fun",
+                          "hot": false
+                        },
+                        {
+                          "text": ".",
+                          "hot": true
+                        },
+                        {
+                          "text": "?",
+                          "dim": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "Run 8 done. The text is now 10 tokens long; only the newest token goes in; the earlier ones come from the KV cache."
+                },
+                {
+                  "blocks": [
+                    {
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "I"
+                        },
+                        {
+                          "text": "␣am"
+                        },
+                        {
+                          "text": "␣learning"
+                        },
+                        {
+                          "text": "␣artificial",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣intelligence",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣and",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣it",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣is",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣fun",
+                          "hot": false
+                        },
+                        {
+                          "text": ".",
+                          "hot": false
+                        },
+                        {
+                          "text": "␣<eos>",
+                          "hot": true
+                        }
+                      ]
+                    }
+                  ],
+                  "caption": "It wrote the end token &lt;eos&gt;, so it stops."
+                }
+              ],
+              "nextLabel": "Run one step",
+              "restartLabel": "Start over"
+            }
+          ]
+        },
+        {
+          "ol": [
+            "Token 1,001 isn't known until the model has predicted it, and token 1,002 depends on token 1,001. A model can only write one token at a time.",
+            "The new token (1 × 4,096) still goes through every layer, so the same weights are used: all 16 GB.",
+            "The work is still shared across all the cores, but each one gets only a sliver: one row instead of a thousand. Most of their calculating power goes unused.",
+            "And every tile of weights still has to cross the link: all 16 GB, for every single token.",
+            "Each tile arrives, is used for just one token, and is overwritten by the next."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/prefill-decode-light.svg",
+            "darkSrc": "images/prefill-decode-dark.svg",
+            "alt": "Prefill: 1,000 tokens (1,000 × 4,096) are multiplied by a 4,096 × 4,096 weight table in one go. Each tile of weights crosses the link once and is used 1,000 times, so all the compute cores are busy: compute-bound, about 16 trillion calculations, at least 16 ms, the time to first token. Decode: one new token (1 × 4,096) is multiplied by the same weights. Every tile still crosses the link, all 16 GB, but each core gets only a sliver of work: memory-bound, about 0.02 ms of maths against about 5 ms of reading, at most about 200 tokens a second.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Prefill uses each tile 1,000 times. Decode uses it once."
+          }
+        },
+        {
+          "note": "The maths takes about 0.02 ms. Reading the weights takes about 5 ms, which caps one user at about 200 tokens a second. The cores mostly wait for weights to arrive. That's what <b>memory-bound</b> means.",
+          "kind": "key"
+        },
+        {
+          "section": "Batching and the KV cache"
+        },
+        "Same GPU, two very different jobs. In prefill, one delivery of weights does 1,000 jobs, and the limit is how fast the cores calculate. In decode, one delivery does 1 job, and the limit is how fast memory can be read.",
+        {
+          "ol": [
+            "This is why servers <b>batch</b> independent requests together.",
+            "If 64 people are being answered at once, each delivery of weights produces 64 tokens instead of one, in almost the same time.",
+            "The <b>KV cache</b> matters too. It keeps the keys and values already worked out for earlier tokens, so each decode step only processes the newest token, instead of the whole text again.",
+            "Memory and compute both limit how many people can be batched together. In practice, it's mainly memory."
+          ]
+        },
+        {
+          "section": "How big is the KV cache?"
+        },
+        "The cache lives in GPU memory beside the weights, and it grows with every token. For Llama 3 8B, each token needs:",
+        {
+          "ol": [
+            "2 vectors: a key and a value",
+            "8 key-value heads",
+            "32 layers",
+            "128 numbers per head",
+            "2 bytes per number (16-bit)"
+          ]
+        },
+        "Multiply them: 2 × 8 × 32 × 128 × 2 = 131,072 bytes, about <b>128 KB per token</b>. (A 70B model has 80 layers, so it needs 320 KB.)",
+        {
+          "ul": [
+            "1,000 tokens: about 130 MB",
+            "10,000 tokens: about 1.3 GB",
+            "100,000 tokens: about 13 GB"
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/kv-link-light.svg",
+            "darkSrc": "images/kv-link-dark.svg",
+            "alt": "GPU memory of 80 GB holds the 16 GB of weights and a KV cache that grows with every token. One link at 3.35 TB per second carries both to the compute cores on every decode step. Bytes per token equals weights plus KV cache, and the fastest possible token rate is memory speed divided by that. For Llama 3 8B the cache takes 128 KB per token: about 130 MB for 1,000 tokens and 13 GB for 100,000.",
+            "width": 880,
+            "height": 430,
+            "caption": "One link, two loads: the weights and the cache."
+          }
+        },
+        "The cache and the weights live in the same memory and travel over the same link, so <mark>every decode step reads both: bytes per token = weights + KV cache.</mark> The fastest a chip can write is its memory speed divided by that.",
+        {
+          "section": "The roofline model"
+        },
+        {
+          "h": "A quick note on units"
+        },
+        "A <b>bit</b> stores a 0 or a 1. A <b>byte</b> is 8 bits, which gives 256 possible values. 1 KB is a thousand bytes, 1 MB a million, 1 GB a billion and 1 TB a trillion. In 16-bit precision each parameter takes 2 bytes, so 8 billion parameters take 16 GB (and 70 billion take 140 GB). More in <i>Bits, bytes and number formats</i>.",
+        {
+          "h": "Arithmetic intensity"
+        },
+        "<b>Arithmetic intensity</b> is the number of operations the chip does for every byte it moves from memory.",
+        {
+          "ul": [
+            "<b>High intensity</b>: each loaded byte is used many times over. That's prefill.",
+            "<b>Low intensity</b>: the chip loads a byte, does almost nothing with it, and immediately needs another. That's decode."
+          ]
+        },
+        "Take a 2,000-token prompt. Each weight is used for all 2,000 tokens, so prefill does about <b>2,000 operations per byte</b>. A decode step uses each weight once: about <b>1 operation per byte</b>. <mark>That's 2,000 to 1: the structural fact behind LLM inference.</mark>",
+        {
+          "h": "The H100's real numbers"
+        },
+        {
+          "ol": [
+            "<b>Compute:</b> 989 trillion 16-bit operations a second. That's just under a quadrillion.",
+            "<b>Memory speed:</b> 3.35 trillion bytes a second.",
+            "The <b>ridge point</b> is where the two meet: 989 ÷ 3.35 ≈ <b>295 operations per byte</b>.",
+            "Below 295, the chip is memory-bound. Above 295, it's compute-bound."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/roofline-light.svg",
+            "darkSrc": "images/roofline-dark.svg",
+            "alt": "A roofline chart for an H100, on log scales. Horizontal axis: operations per byte moved, from 0.1 to 10,000. Vertical axis: trillion operations a second. A line rises with a slope set by the 3.35 TB per second memory speed until the ridge point at about 295 operations per byte, then runs flat at the chip's peak of 989 trillion a second. Left of the ridge is memory-bound, right is compute-bound. Decode sits at 1 operation per byte on the slope; a batch of 64 sits at 64; prefill of a 2,000-token prompt sits at about 2,000, on the flat roof.",
+            "width": 880,
+            "height": 570,
+            "caption": "Decode is far down the slope. Prefill is on the roof."
+          }
+        },
+        "Prefill, at about 2,000, sits far above the ridge, on the flat roof: the cores are fully busy. Decode, at about 1, sits far down the slope: the cores are almost idle. For our 8B model, a 2,000-token prefill is about 32 trillion operations, which takes at least 32 ms. Reading the weights for one decode step takes about 5 ms, and the maths takes almost nothing.",
+        {
+          "note": "Batching moves a dot to the right. With 64 people at once, each byte does 64 operations instead of 1. You'd need about 300 people to reach the ridge, but in practice memory (the KV cache) runs out first.",
+          "kind": "key"
+        },
+        {
+          "h": "The speed limit"
+        },
+        "Tokens a second ≈ memory speed ÷ bytes read per token. For Llama 3 8B on an H100, that's 3.35 TB/s ÷ about 16 GB ≈ <b>200 tokens a second</b>, for one person. <mark>This is the physical ceiling: how fast the memory can deliver the weights.</mark> A model ten times bigger reads ten times more for each token, so it gets about a tenth of the speed.",
+        {
+          "section": "Three ways to go faster"
+        },
+        {
+          "ol": [
+            "<b>Raise the memory speed</b> by moving to a different chip. An H200 reads at 4.8 TB/s and a B200 at 8 TB/s (see <i>GPUs and TPUs, generation by generation</i>).",
+            "<b>Shrink the bytes</b> by storing the model in lower precision. 8-bit halves what each token reads, and 4-bit cuts it to a quarter.",
+            "<b>Batch</b> many requests, so one delivery of weights makes many tokens: for example, 64 users at once."
+          ]
+        },
+        {
+          "section": "The four metrics that matter"
+        },
+        {
+          "figure": {
+            "src": "images/key-metrics-light.svg",
+            "darkSrc": "images/key-metrics-dark.svg",
+            "alt": "Four cards. TTFT, time to first token: the wait before the first word; set by prefill, limited by calculation speed. TPOT, time per output token or inter-token latency: the gap between words, how fast the answer reads; set by decode, limited by memory speed. Throughput: tokens a second across all users together; how providers check the economics, but by itself it can mislead. Goodput: tokens delivered within the latency promise; what users actually feel; it falls if too many users are batched.",
+            "width": 880,
+            "height": 470,
+            "caption": "Two numbers about waiting, two about the whole system."
+          }
         },
         {
           "ul": [
-            "The model runs <b>layer by layer</b>. One layer of Llama 3 8B holds about 218 million weights (its attention and MLP tables), about 436 MB. Not even one layer fits on the chip.",
-            "So each weight table is cut into <b>tiles</b>, often 128 × 64 numbers. A tile is copied across the link into on-chip memory, used by the cores, then overwritten by the next one: tile after tile, table after table, layer after layer."
+            "<b>TTFT</b>, time to first token: the wait before the first word appears. Prefill sets it, so the limit is calculation speed. To cut it, keep the calculators fed.",
+            "<b>TPOT</b>, time per output token (also called inter-token latency, or ITL): the gap between one token and the next. It controls how fast the answer reads. Decode sets it, so the limit is memory speed. To cut it, read fewer bytes per token, or share each read across more tokens.",
+            "<b>Throughput</b>: total tokens a second, for all users together. Providers pay for the chip by the hour and sell tokens, so throughput is how they check the economics work. On its own it can mislead.",
+            "<b>Goodput</b>: only the tokens delivered within the promised latency. If you batch too many users, throughput can rise while goodput falls, and the experience gets worse."
           ]
         },
-        "<mark>Every run through the model streams all 16 GB of weights across the link, one tile at a time.</mark>",
         {
-          "more": "Why not keep all the weights on the chip?",
-          "text": [
-            "On-chip memory (SRAM) needs about 6 transistors per bit, built on the main chip, the most expensive silicon there is. GPU memory (HBM) stores a bit with 1 transistor and a tiny capacitor, in stacks beside the chip. That's why the chip holds tens of megabytes and GPU memory holds 80 GB.",
-            "Every computer has the same ladder: registers, on-chip cache, GPU or main memory, then disk. Each step is bigger, but slower and further from the cores. Memory can be big, or fast and close, but not both.",
-            "A few companies take the other path. Groq and Cerebras build chips with far more on-chip memory and keep the weights there. Decode is very fast, but a big model needs hundreds of Groq chips, or Cerebras's chip the size of a whole silicon wafer."
-          ]
+          "section": "What's next"
         },
-        "<mark>For any job, ask one question: are the cores busy calculating, or waiting for the next tile to arrive?</mark> <i>Prefill and decode, step by step</i>, two slides on, answers it."
+        "That's the foundation. Each piece below goes deeper."
       ],
-      "figure": {
-        "src": "images/gpu-architecture-light.svg",
-        "darkSrc": "images/gpu-architecture-dark.svg",
-        "alt": "One GPU inside a server, running Llama 3 8B on an NVIDIA H100; numbers are approximate. Left, a server: a CPU that runs the program, main memory as a loading area, a disk that stores files, and 8 GPUs. One GPU is enlarged on the right. It has three parts. First, GPU memory, 80 GB, where the weights live: Llama 3 8B takes 16 GB, the rest is free space. This is the warehouse. Second, the link from GPU memory to the chip, about 3.3 terabytes per second; weights stream across it every time they are used. This is the conveyor belt. Third, the GPU chip itself: a tiny on-chip memory of a few tens of megabytes, and thousands of compute cores doing about 1,000 trillion calculations a second. These are the workers. Below left, how the weights reach the cores: one layer, about 436 MB, is cut into tiles of about 128 by 64 numbers; each tile is copied into on-chip memory one at a time, used by the cores, then replaced by the next, so each run streams all 16 GB across the link. Below right, why the weights are not kept on the chip: on-chip memory (SRAM) needs 6 transistors per bit on costly chip area, so it holds tens of megabytes and is very fast; GPU memory (HBM) needs 1 transistor and 1 capacitor per bit, stacked beside the chip, so it holds 80 GB but is slower to reach.",
-        "width": 1200,
-        "height": 640,
-        "caption": "One GPU: weights in memory, maths in the cores, and tiles of weights streaming across the link between them."
-      }
-    },
-    {
-      "title": "Prefill and decode, step by step",
-      "summary": "Prefill multiplies a whole table of prompt tokens by each tile of weights; decode multiplies a single row. Same weights, very different use of the GPU.",
-      "body": [
-        "Each token is a vector of 4,096 numbers. 4,096 is the model's <b>dimension</b>: how many numbers it uses to describe each token.",
+      "viz": [
         {
-          "h": "Prefill: the whole prompt at once"
-        },
-        {
-          "ul": [
-            "All the prompt tokens are already known, so nothing has to wait. Say there are 1,000: they're stacked into one table, 1,000 × 4,096.",
-            "In each layer, that table is multiplied by each weight table, for example the 4,096 × 4,096 one that makes the queries. One big multiplication, not 1,000 small ones.",
-            "The work is cut into tiles, and every group of cores takes some at the same time. The result, again 1,000 × 4,096, goes on to the next layer, 32 times in all. Attention works the same way, since every earlier token is already there.",
-            "Each tile of weights crosses the link once and is used 1,000 times while it's on the chip, so the cores never wait. The limit is how fast they calculate: <b>compute-bound</b>. That's about 16 trillion calculations, at least 16 ms: the <b>time to first token</b>."
+          "type": "stages",
+          "items": [
+            {
+              "label": "<b>The hardware</b>",
+              "sub": "GPUs and TPUs, generation by generation",
+              "goto": {
+                "chapter": "map",
+                "slide": 5
+              }
+            },
+            {
+              "label": "<b>Kernels</b>",
+              "sub": "Inside the chip: tensor cores, CUDA and kernels",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "label": "<b>Quantization</b>",
+              "sub": "Bits, bytes and number formats",
+              "goto": {
+                "chapter": "block",
+                "slide": 5
+              }
+            },
+            {
+              "label": "<b>Parallelism</b>",
+              "sub": "Splitting a model across GPUs",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            },
+            {
+              "label": "<b>Sparse activation</b>",
+              "sub": "Mixture of experts",
+              "goto": {
+                "chapter": "block",
+                "slide": 9
+              }
+            },
+            {
+              "label": "<b>Production serving</b>",
+              "sub": "Running it in production",
+              "goto": {
+                "chapter": "serving",
+                "slide": 11
+              }
+            },
+            {
+              "label": "<b>Speculation</b>",
+              "sub": "Speculative decoding, in depth",
+              "goto": {
+                "chapter": "serving",
+                "slide": 8
+              }
+            },
+            {
+              "label": "<b>End-to-end trace</b>",
+              "sub": "One transformer layer in action",
+              "goto": {
+                "chapter": "walkthrough",
+                "slide": 1
+              }
+            }
           ]
-        },
-        {
-          "h": "Decode: one token at a time"
-        },
-        {
-          "ul": [
-            "Token 1,001 isn't known until it's predicted, and token 1,002 depends on it. So each step has just one new token: a table 1 × 4,096.",
-            "The same weight tables are used, and the work is still shared across the cores, but each gets only a sliver: one row instead of 1,000. Most of the calculating power goes unused.",
-            "Yet every tile of weights must still cross the link: all 16 GB, for one token. The maths takes about 0.02 ms; reading takes about 5 ms. The limit is memory speed: <b>memory-bound</b>, at most about 200 tokens a second."
-          ]
-        },
-        "<mark>Prefill uses each tile of weights 1,000 times; decode uses it once. That single difference makes prefill compute-bound and decode memory-bound.</mark>",
-        "Servers fight decode's waste by <b>batching</b>: answering many people at once, so each tile does work for many tokens per trip. The KV cache (see <i>Choosing the next token</i>) saves redoing earlier tokens."
-      ],
-      "figure": {
-        "src": "images/prefill-decode-light.svg",
-        "darkSrc": "images/prefill-decode-dark.svg",
-        "alt": "Prefill and decode, step by step, for one layer's query table in Llama 3 8B, whose dimension is 4,096. Top, prefill: the whole prompt of 1,000 tokens is a table of 1,000 by 4,096, multiplied by the 4,096 by 4,096 query weights to give a result of 1,000 by 4,096, cut into tiles. All compute cores are lit. Each tile of weights crosses the link once and is then used 1,000 times on the chip, and every group of cores works at the same time. It is compute-bound: the cores never wait; about 16 trillion calculations, at least 16 milliseconds, the time to first token. Bottom, decode: one new token is a single row, 1 by 4,096, times the same 4,096 by 4,096 weights, giving a single row. The cores are only dimly lit. Every tile still crosses the link, all 16 GB, used for just 1 token; each core gets a sliver of work, 1 row instead of 1,000. It is memory-bound: the cores mostly wait, about 0.02 milliseconds of maths against about 5 milliseconds of reading, at most about 200 tokens a second.",
-        "width": 1200,
-        "height": 600,
-        "caption": "The same weight tiles: used 1,000 times per trip in prefill, once per trip in decode."
-      }
+        }
+      ]
     },
     {
       "title": "Inside the chip: tensor cores, CUDA and kernels",
@@ -1062,7 +1317,7 @@
           ]
         },
         "<mark>An LLM is mostly one operation, multiplying big blocks of numbers, so the best chip is the one that does that fastest and feeds it fastest.</mark>",
-        "Writing tokens (decode, see <i>Prefill and decode, step by step</i>) is where it shows: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
+        "Writing tokens (decode, see <i>Prefill, decode and the roofline: how a GPU serves an LLM</i>) is where it shows: each new token reads every weight once. For Llama 3 8B (16 GB), that caps one user at about 29 tokens a second on a big CPU, 209 on an H100 and 461 on Google's Ironwood TPU.",
         "<mark>The model runs on GPUs or TPUs; everything around it, the agent's tools, tests and harness, runs on CPUs.</mark>",
         {
           "more": "Why not always use TPUs?",

@@ -613,7 +613,7 @@
       "title": "Batching and the KV cache",
       "summary": "An inference server keeps one copy of the weights and one KV cache per conversation, and puts one row per person into every decode step. Rows never mix, and attention reads only each person's own cache.",
       "body": [
-        "Decode leaves most of the GPU waiting (see <i>Prefill and decode, step by step</i> in <i>How an LLM runs on one GPU</i>). Inference servers fix that with two tools: the <b>KV cache</b> and <b>batching</b>, answering many people at once.",
+        "Decode leaves most of the GPU waiting (see <i>Prefill, decode and the roofline: how a GPU serves an LLM</i> in <i>How an LLM runs on one GPU</i>). Inference servers fix that with two tools: the <b>KV cache</b> and <b>batching</b>, answering many people at once.",
         {
           "h": "The KV cache"
         },

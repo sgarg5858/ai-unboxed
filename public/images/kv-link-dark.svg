@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">Weights and the KV cache share one link</title>
+<desc id="d">Left, the GPU’s compute cores. Right, GPU memory of 80 GB holding Llama 3 8B’s 16 GB of weights and a KV cache that grows with every token. Between them one link at 3.35 TB per second carries both the weights and the KV cache on every decode step. Bytes per token equals weights plus KV cache, and the fastest possible token rate is memory speed divided by that. For Llama 3 8B the cache takes 128 KB per token: about 130 MB for 1,000 tokens and 13 GB for 100,000.</desc>
+<style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="880" height="430" rx="18"/>
+<text x="40" y="44" class="ink" font-size="24" font-weight="700" text-anchor="start">Weights and the KV cache share one link</text>
+<text x="40" y="70" class="muted" font-size="16" font-weight="600" text-anchor="start">Llama 3 8B on an H100. Every decode step reads both.</text>
+<rect class="hit" x="40" y="96" width="200" height="250" rx="14"/>
+<text x="140" y="130" class="accink" font-size="17" font-weight="800" text-anchor="middle">compute cores</text>
+<text x="140" y="152" class="muted" font-size="14" font-weight="700" text-anchor="middle">989 trillion ops/s</text>
+<rect class="acc" x="62" y="172" width="22" height="22" rx="4"/>
+<rect class="acc" x="90" y="172" width="22" height="22" rx="4"/>
+<rect class="acc" x="118" y="172" width="22" height="22" rx="4"/>
+<rect class="acc" x="146" y="172" width="22" height="22" rx="4"/>
+<rect class="acc" x="174" y="172" width="22" height="22" rx="4"/>
+<rect class="acc" x="202" y="172" width="22" height="22" rx="4"/>
+<rect class="acc" x="62" y="200" width="22" height="22" rx="4"/>
+<rect class="acc" x="90" y="200" width="22" height="22" rx="4"/>
+<rect class="acc" x="118" y="200" width="22" height="22" rx="4"/>
+<rect class="acc" x="146" y="200" width="22" height="22" rx="4"/>
+<rect class="acc" x="174" y="200" width="22" height="22" rx="4"/>
+<rect class="acc" x="202" y="200" width="22" height="22" rx="4"/>
+<rect class="acc" x="62" y="228" width="22" height="22" rx="4"/>
+<rect class="acc" x="90" y="228" width="22" height="22" rx="4"/>
+<rect class="acc" x="118" y="228" width="22" height="22" rx="4"/>
+<rect class="acc" x="146" y="228" width="22" height="22" rx="4"/>
+<rect class="acc" x="174" y="228" width="22" height="22" rx="4"/>
+<rect class="acc" x="202" y="228" width="22" height="22" rx="4"/>
+<rect class="acc" x="62" y="256" width="22" height="22" rx="4"/>
+<rect class="acc" x="90" y="256" width="22" height="22" rx="4"/>
+<rect class="acc" x="118" y="256" width="22" height="22" rx="4"/>
+<rect class="acc" x="146" y="256" width="22" height="22" rx="4"/>
+<rect class="acc" x="174" y="256" width="22" height="22" rx="4"/>
+<rect class="acc" x="202" y="256" width="22" height="22" rx="4"/>
+<rect class="acc" x="62" y="284" width="22" height="22" rx="4"/>
+<rect class="acc" x="90" y="284" width="22" height="22" rx="4"/>
+<rect class="acc" x="118" y="284" width="22" height="22" rx="4"/>
+<rect class="acc" x="146" y="284" width="22" height="22" rx="4"/>
+<rect class="acc" x="174" y="284" width="22" height="22" rx="4"/>
+<rect class="acc" x="202" y="284" width="22" height="22" rx="4"/>
+<rect class="heat" x="430" y="96" width="410" height="250" rx="14"/>
+<text x="450" y="124" class="heatink" font-size="17" font-weight="800" text-anchor="start">GPU memory · 80 GB</text>
+<rect class="heatfill" x="450" y="146" width="230" height="170" rx="10"/>
+<text x="565" y="222" class="ink" font-size="20" font-weight="800" text-anchor="middle">weights</text>
+<text x="565" y="248" class="ink" font-size="17" font-weight="700" text-anchor="middle">16 GB</text>
+<text x="760" y="154" class="accink" font-size="16" font-weight="800" text-anchor="middle">KV cache</text>
+<rect class="acc" x="700" y="288" width="120" height="20" rx="4"/>
+<rect class="acc" x="700" y="262" width="120" height="20" rx="4"/>
+<rect class="acc" x="700" y="236" width="120" height="20" rx="4"/>
+<rect class="acc" x="700" y="210" width="120" height="20" rx="4"/>
+<rect class="acc" x="700" y="184" width="120" height="20" rx="4"/>
+<text x="760" y="330" class="muted" font-size="13" font-weight="700" text-anchor="middle">grows with every token</text>
+<path class="line" d="M250 200 L420 200" marker-end="url(#a)"/><path class="line" d="M250 250 L420 250" marker-end="url(#a)"/>
+<text x="335" y="190" class="heatink" font-size="15" font-weight="800" text-anchor="middle">weights</text>
+<text x="335" y="272" class="accink" font-size="15" font-weight="800" text-anchor="middle">KV cache</text>
+<text x="335" y="305" class="ink" font-size="16" font-weight="800" text-anchor="middle">3.35 TB/s</text>
+<rect class="sunk" x="40" y="364" width="800" height="50" rx="12"/>
+<text x="60" y="386" class="ink" font-size="17" font-weight="800" text-anchor="start">bytes per token = weights + KV cache</text>
+<text x="60" y="406" class="muted" font-size="15" font-weight="700" text-anchor="start">fastest possible = memory speed ÷ bytes per token</text>
+<text x="820" y="386" class="accink" font-size="16" font-weight="800" text-anchor="end">8B: 128 KB per token</text>
+<text x="820" y="406" class="muted" font-size="14" font-weight="700" text-anchor="end">1,000 tokens ≈ 130 MB · 100,000 ≈ 13 GB</text>
+</svg>

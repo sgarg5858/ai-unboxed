@@ -523,7 +523,7 @@
           "name": "Time to first token",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 3
           }
         },
         {
@@ -974,56 +974,70 @@
           "name": "GPU memory, cores and the link",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 3
           }
         },
         {
           "name": "On-chip memory (SRAM vs HBM)",
           "goto": {
             "chapter": "map",
-            "slide": 4
+            "slide": 3
           }
         },
         {
           "name": "CPU vs GPU vs TPU: which chip for which job",
           "goto": {
             "chapter": "map",
-            "slide": 8
+            "slide": 6
           }
         },
         {
           "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
           "goto": {
             "chapter": "map",
-            "slide": 9
+            "slide": 7
           }
         },
         {
           "name": "Tensor cores and SMs",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 4
           }
         },
         {
           "name": "CUDA and kernels",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 4
           }
         },
         {
           "name": "Prefill vs decode",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 3
           }
         },
         {
           "name": "Compute-bound vs memory-bound",
           "goto": {
             "chapter": "map",
-            "slide": 5
+            "slide": 3
+          }
+        },
+        {
+          "name": "KV cache size per token",
+          "goto": {
+            "chapter": "map",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Tokens a second: the memory-speed ceiling",
+          "goto": {
+            "chapter": "map",
+            "slide": 3
           }
         },
         {
@@ -1051,7 +1065,7 @@
           "name": "GPU and TPU generations: memory, bandwidth and compute",
           "goto": {
             "chapter": "map",
-            "slide": 7
+            "slide": 5
           }
         },
         {

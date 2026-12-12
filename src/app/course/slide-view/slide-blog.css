@@ -1,0 +1,182 @@
+/* Blog slides (`layout: 'blog'`): one long, readable page for a whole video. */
+.slide.blog {
+  grid-template-columns: minmax(0, 1fr) !important;
+  padding: 26px 26px 34px;
+}
+.blog .prose {
+  counter-reset: sec;
+}
+.blog .prose p,
+.blog .prose ul,
+.blog .prose ol {
+  font-size: 16.5px;
+  line-height: 1.7;
+  max-width: 68ch;
+}
+.blog .prose li {
+  margin-bottom: 8px;
+}
+/* Contents list */
+.toc {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toc-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.toc-all {
+  float: right;
+  display: flex;
+  gap: 12px;
+}
+.toc-all button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  clear: both;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+.toc li {
+  margin: 0;
+  counter-increment: toc;
+}
+.toc ol button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toc ol button::before {
+  content: counter(toc) '  ';
+  font-family: var(--f-mono);
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+.toc ol button:hover {
+  border-color: var(--accent);
+}
+/* Collapsible sections: a number chip, the title, and a chevron */
+details.sec {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+details.sec > summary {
+  counter-increment: sec;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+details.sec > summary::-webkit-details-marker {
+  display: none;
+}
+details.sec > summary::before {
+  content: counter(sec);
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-family: var(--f-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+details.sec > summary::after {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 3px auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+details.sec[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+details.sec > summary:hover {
+  color: var(--accent-ink);
+}
+details.sec[open] {
+  padding-bottom: 10px;
+}
+.blog .prose h3 {
+  margin: 26px 0 8px;
+  font-size: 18px;
+}
+/* Numbered steps */
+.blog ol.steps {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.blog ol.steps li {
+  position: relative;
+  padding-left: 38px;
+  counter-increment: step;
+}
+.blog ol.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.18em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+/* Figures placed in the text */
+.blog app-slide-figure.inline {
+  margin: 20px 0 26px;
+  padding: 10px;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.blog .note {
+  max-width: 68ch;
+  font-size: 16px;
+}

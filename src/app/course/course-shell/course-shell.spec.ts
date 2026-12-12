@@ -45,7 +45,14 @@ describe('CourseShell', () => {
         const { el } = await open(`/${chapter.id}/${i + 1}`);
         expect(el.querySelector('article h2')?.textContent).toBe(slide.title);
         expect(el.textContent).not.toContain('Unknown widget');
-        if (slide.viz?.length) expect(el.querySelector('.viz')!.children.length).toBeGreaterThan(0);
+        if (slide.viz?.length) {
+          // Blog slides render their viz blocks inside the last section, not in the side panel.
+          const host =
+            slide.layout === 'blog'
+              ? el.querySelector('details.sec:last-of-type')
+              : el.querySelector('.viz');
+          expect(host!.children.length).toBeGreaterThan(0);
+        }
       });
     });
   }
