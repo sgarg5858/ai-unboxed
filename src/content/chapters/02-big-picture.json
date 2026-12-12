@@ -166,9 +166,9 @@
       "src": "videos/map/cpu_gpu_tpu.mp4",
       "title": "CPU, GPU and TPU",
       "description": "What each chip is built for, why memory speed sets the ceiling for writing tokens, and which chip wins for agentic workflows, training and inference.",
-      "slides": [7, 7],
+      "slides": [8, 8],
       "at": {
-        "7": 0
+        "8": 0
       },
       "marks": [
         {
@@ -197,9 +197,9 @@
       "src": "videos/map/tpu_vs_gpu.mp4",
       "title": "TPU vs GPU: why a TPU can be cheaper",
       "description": "Inside a GPU and a TPU (workshops vs systolic arrays), why Ironwood and B200 are roughly level chip for chip, and the three reasons a TPU can cost less: margin, power and network, plus why not everyone switches.",
-      "slides": [8, 8],
+      "slides": [9, 9],
       "at": {
-        "8": 0
+        "9": 0
       },
       "marks": [
         {
@@ -1014,6 +1014,30 @@
       }
     },
     {
+      "title": "GPUs and TPUs, generation by generation",
+      "summary": "Three numbers tell you what a chip can do for an LLM: how much it holds, how fast it reads, and how fast it calculates.",
+      "body": [
+        "Every year or two, Nvidia and Google release a new chip. Each one is better in three ways:",
+        {
+          "ul": [
+            "<b>Memory: how much it holds.</b> The whole model has to fit. A 70B model needs 140 GB: too big for an H100 (80 GB), but it fits on a B300 (288 GB).",
+            "<b>Memory speed: how fast it reads.</b> Every new token means reading the whole model once. So faster memory means faster answers: an 8B model writes about 200 tokens a second on an H100, and about 500 on a B200.",
+            "<b>Maths speed: how fast it calculates.</b> This matters when reading a long prompt, and for training. A B200 does about twice the maths of an H100.",
+            "<b>TPUs</b> are Google’s chips. Older ones are small, so Google links thousands of them together. The newest, Ironwood, is as big as Nvidia’s best."
+          ]
+        },
+        "<mark>For chat, memory speed matters most: it decides how fast the answer appears.</mark>"
+      ],
+      "figure": {
+        "src": "images/nvidia-gpus-light.svg",
+        "darkSrc": "images/nvidia-gpus-dark.svg",
+        "alt": "Three bar charts comparing nine chips. Nvidia GPUs: H100 (2022) 80 GB, 3.35 TB/s, 0.99 quadrillion BF16 operations a second; H200 (2024) 141 GB, 4.8 TB/s, 0.99; B200 (2025) 180 GB, 8 TB/s, 2.25; B300 (2025) 288 GB, 8 TB/s, 2.25; Rubin (2026) 288 GB of HBM4, 19.2 TB/s, BF16 not yet published. Google TPUs: v5e (2023) 16 GB, 0.82 TB/s, 0.197; v5p (2023) 95 GB, 2.76 TB/s, 0.459; Trillium v6e (2024) 32 GB, 1.64 TB/s, 0.918; Ironwood (2025) 192 GB, about 7.4 TB/s, about 2.3.",
+        "width": 1200,
+        "height": 601,
+        "caption": "Memory, memory speed and arithmetic, per chip."
+      }
+    },
+    {
       "title": "CPU, GPU and TPU: three kinds of chip",
       "summary": "Inference is memory-bound: writing each token means reading every weight, so the chip that feeds its maths fastest wins.",
       "body": [
@@ -1181,13 +1205,13 @@
               ]
             },
             {
-              "head": "FP8 compute",
+              "head": "FP8, quadrillion ops/s",
               "cells": [
                 {
-                  "text": "≈ 4,600 TFLOPS"
+                  "text": "≈ 4.6"
                 },
                 {
-                  "text": "≈ 4,500 TFLOPS"
+                  "text": "≈ 4.5"
                 }
               ]
             },

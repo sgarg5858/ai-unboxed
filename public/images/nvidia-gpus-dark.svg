@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 601" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">GPUs and TPUs by generation</title>
+<desc id="d">Three bar charts comparing nine chips. Nvidia GPUs: H100 (2022) 80 GB, 3.35 TB/s, 0.99 quadrillion BF16 operations a second; H200 (2024) 141 GB, 4.8 TB/s, 0.99; B200 (2025) 180 GB, 8 TB/s, 2.25; B300 (2025) 288 GB, 8 TB/s, 2.25; Rubin (2026) 288 GB of HBM4, 19.2 TB/s, BF16 not yet published. Google TPUs: v5e (2023) 16 GB, 0.82 TB/s, 0.197; v5p (2023) 95 GB, 2.76 TB/s, 0.459; Trillium v6e (2024) 32 GB, 1.64 TB/s, 0.918; Ironwood (2025) 192 GB, about 7.4 TB/s, about 2.3.</desc>
+<style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+<rect class="bg" width="1200" height="601" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">GPUs and TPUs, generation by generation</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">Per chip: memory, memory speed and BF16 arithmetic. Nvidia GPUs in blue tones, Google TPUs in green.</text>
+<rect class="sunk" x="40" y="100" width="360" height="456" rx="14"/>
+<text x="58" y="128" class="muted head" font-size="12" font-weight="600" text-anchor="start">MEMORY (GB)</text>
+<text x="58" y="164" class="ink" font-size="13" font-weight="800" text-anchor="start">H100</text>
+<text x="58" y="179" class="muted" font-size="10" font-weight="600" text-anchor="start">2022</text>
+<rect class="acc" x="160" y="151" width="45" height="22" rx="4"/>
+<text x="211" y="167" class="ink" font-size="12" font-weight="700" text-anchor="start">80 GB</text>
+<text x="58" y="208" class="ink" font-size="13" font-weight="800" text-anchor="start">H200</text>
+<text x="58" y="223" class="muted" font-size="10" font-weight="600" text-anchor="start">2024</text>
+<rect class="acc" x="160" y="195" width="79" height="22" rx="4"/>
+<text x="245" y="211" class="ink" font-size="12" font-weight="700" text-anchor="start">141 GB</text>
+<text x="58" y="252" class="ink" font-size="13" font-weight="800" text-anchor="start">B200</text>
+<text x="58" y="267" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="acc" x="160" y="239" width="102" height="22" rx="4"/>
+<text x="268" y="255" class="ink" font-size="12" font-weight="700" text-anchor="start">180 GB</text>
+<text x="58" y="296" class="ink" font-size="13" font-weight="800" text-anchor="start">B300</text>
+<text x="58" y="311" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="acc" x="160" y="283" width="163" height="22" rx="4"/>
+<text x="329" y="299" class="ink" font-size="12" font-weight="700" text-anchor="start">288 GB</text>
+<text x="58" y="340" class="ink" font-size="13" font-weight="800" text-anchor="start">Rubin</text>
+<text x="58" y="355" class="muted" font-size="10" font-weight="600" text-anchor="start">2026</text>
+<rect class="acc" x="160" y="327" width="163" height="22" rx="4"/>
+<text x="329" y="343" class="ink" font-size="12" font-weight="700" text-anchor="start">288 GB</text>
+<text x="58" y="394" class="ink" font-size="13" font-weight="800" text-anchor="start">TPU v5e</text>
+<text x="58" y="409" class="muted" font-size="10" font-weight="600" text-anchor="start">2023</text>
+<rect class="pos" x="160" y="381" width="9" height="22" rx="4"/>
+<text x="175" y="397" class="ink" font-size="12" font-weight="700" text-anchor="start">16 GB</text>
+<text x="58" y="438" class="ink" font-size="13" font-weight="800" text-anchor="start">TPU v5p</text>
+<text x="58" y="453" class="muted" font-size="10" font-weight="600" text-anchor="start">2023</text>
+<rect class="pos" x="160" y="425" width="53" height="22" rx="4"/>
+<text x="219" y="441" class="ink" font-size="12" font-weight="700" text-anchor="start">95 GB</text>
+<text x="58" y="482" class="ink" font-size="13" font-weight="800" text-anchor="start">Trillium v6e</text>
+<text x="58" y="497" class="muted" font-size="10" font-weight="600" text-anchor="start">2024</text>
+<rect class="pos" x="160" y="469" width="18" height="22" rx="4"/>
+<text x="184" y="485" class="ink" font-size="12" font-weight="700" text-anchor="start">32 GB</text>
+<text x="58" y="526" class="ink" font-size="13" font-weight="800" text-anchor="start">Ironwood</text>
+<text x="58" y="541" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="pos" x="160" y="513" width="108" height="22" rx="4"/>
+<text x="274" y="529" class="ink" font-size="12" font-weight="700" text-anchor="start">192 GB</text>
+<rect class="sunk" x="420" y="100" width="360" height="456" rx="14"/>
+<text x="438" y="128" class="muted head" font-size="12" font-weight="600" text-anchor="start">MEMORY SPEED (TB/s)</text>
+<text x="438" y="164" class="ink" font-size="13" font-weight="800" text-anchor="start">H100</text>
+<text x="438" y="179" class="muted" font-size="10" font-weight="600" text-anchor="start">2022</text>
+<rect class="acc" x="540" y="151" width="28" height="22" rx="4"/>
+<text x="574" y="167" class="ink" font-size="12" font-weight="700" text-anchor="start">3.35 TB/s</text>
+<text x="438" y="208" class="ink" font-size="13" font-weight="800" text-anchor="start">H200</text>
+<text x="438" y="223" class="muted" font-size="10" font-weight="600" text-anchor="start">2024</text>
+<rect class="acc" x="540" y="195" width="40" height="22" rx="4"/>
+<text x="586" y="211" class="ink" font-size="12" font-weight="700" text-anchor="start">4.8 TB/s</text>
+<text x="438" y="252" class="ink" font-size="13" font-weight="800" text-anchor="start">B200</text>
+<text x="438" y="267" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="acc" x="540" y="239" width="68" height="22" rx="4"/>
+<text x="614" y="255" class="ink" font-size="12" font-weight="700" text-anchor="start">8 TB/s</text>
+<text x="438" y="296" class="ink" font-size="13" font-weight="800" text-anchor="start">B300</text>
+<text x="438" y="311" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="acc" x="540" y="283" width="68" height="22" rx="4"/>
+<text x="614" y="299" class="ink" font-size="12" font-weight="700" text-anchor="start">8 TB/s</text>
+<text x="438" y="340" class="ink" font-size="13" font-weight="800" text-anchor="start">Rubin</text>
+<text x="438" y="355" class="muted" font-size="10" font-weight="600" text-anchor="start">2026</text>
+<rect class="acc" x="540" y="327" width="163" height="22" rx="4"/>
+<text x="709" y="343" class="ink" font-size="12" font-weight="700" text-anchor="start">19.2 TB/s</text>
+<text x="438" y="394" class="ink" font-size="13" font-weight="800" text-anchor="start">TPU v5e</text>
+<text x="438" y="409" class="muted" font-size="10" font-weight="600" text-anchor="start">2023</text>
+<rect class="pos" x="540" y="381" width="6" height="22" rx="4"/>
+<text x="552" y="397" class="ink" font-size="12" font-weight="700" text-anchor="start">0.82 TB/s</text>
+<text x="438" y="438" class="ink" font-size="13" font-weight="800" text-anchor="start">TPU v5p</text>
+<text x="438" y="453" class="muted" font-size="10" font-weight="600" text-anchor="start">2023</text>
+<rect class="pos" x="540" y="425" width="23" height="22" rx="4"/>
+<text x="569" y="441" class="ink" font-size="12" font-weight="700" text-anchor="start">2.76 TB/s</text>
+<text x="438" y="482" class="ink" font-size="13" font-weight="800" text-anchor="start">Trillium v6e</text>
+<text x="438" y="497" class="muted" font-size="10" font-weight="600" text-anchor="start">2024</text>
+<rect class="pos" x="540" y="469" width="13" height="22" rx="4"/>
+<text x="559" y="485" class="ink" font-size="12" font-weight="700" text-anchor="start">1.64 TB/s</text>
+<text x="438" y="526" class="ink" font-size="13" font-weight="800" text-anchor="start">Ironwood</text>
+<text x="438" y="541" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="pos" x="540" y="513" width="62" height="22" rx="4"/>
+<text x="608" y="529" class="ink" font-size="12" font-weight="700" text-anchor="start">7.4 TB/s</text>
+<rect class="sunk" x="800" y="100" width="360" height="456" rx="14"/>
+<text x="818" y="128" class="muted head" font-size="12" font-weight="600" text-anchor="start">BF16 · QUADRILLION OPS PER SECOND</text>
+<text x="818" y="164" class="ink" font-size="13" font-weight="800" text-anchor="start">H100</text>
+<text x="818" y="179" class="muted" font-size="10" font-weight="600" text-anchor="start">2022</text>
+<rect class="acc" x="920" y="151" width="67" height="22" rx="4"/>
+<text x="993" y="167" class="ink" font-size="12" font-weight="700" text-anchor="start">0.99</text>
+<text x="818" y="208" class="ink" font-size="13" font-weight="800" text-anchor="start">H200</text>
+<text x="818" y="223" class="muted" font-size="10" font-weight="600" text-anchor="start">2024</text>
+<rect class="acc" x="920" y="195" width="67" height="22" rx="4"/>
+<text x="993" y="211" class="ink" font-size="12" font-weight="700" text-anchor="start">0.99</text>
+<text x="818" y="252" class="ink" font-size="13" font-weight="800" text-anchor="start">B200</text>
+<text x="818" y="267" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="acc" x="920" y="239" width="153" height="22" rx="4"/>
+<text x="1079" y="255" class="ink" font-size="12" font-weight="700" text-anchor="start">2.25</text>
+<text x="818" y="296" class="ink" font-size="13" font-weight="800" text-anchor="start">B300</text>
+<text x="818" y="311" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="acc" x="920" y="283" width="153" height="22" rx="4"/>
+<text x="1079" y="299" class="ink" font-size="12" font-weight="700" text-anchor="start">2.25</text>
+<text x="818" y="340" class="ink" font-size="13" font-weight="800" text-anchor="start">Rubin</text>
+<text x="818" y="355" class="muted" font-size="10" font-weight="600" text-anchor="start">2026</text>
+<text x="920" y="343" class="muted" font-size="11" font-weight="600" text-anchor="start">not yet published</text>
+<text x="818" y="394" class="ink" font-size="13" font-weight="800" text-anchor="start">TPU v5e</text>
+<text x="818" y="409" class="muted" font-size="10" font-weight="600" text-anchor="start">2023</text>
+<rect class="pos" x="920" y="381" width="13" height="22" rx="4"/>
+<text x="939" y="397" class="ink" font-size="12" font-weight="700" text-anchor="start">0.197</text>
+<text x="818" y="438" class="ink" font-size="13" font-weight="800" text-anchor="start">TPU v5p</text>
+<text x="818" y="453" class="muted" font-size="10" font-weight="600" text-anchor="start">2023</text>
+<rect class="pos" x="920" y="425" width="31" height="22" rx="4"/>
+<text x="957" y="441" class="ink" font-size="12" font-weight="700" text-anchor="start">0.459</text>
+<text x="818" y="482" class="ink" font-size="13" font-weight="800" text-anchor="start">Trillium v6e</text>
+<text x="818" y="497" class="muted" font-size="10" font-weight="600" text-anchor="start">2024</text>
+<rect class="pos" x="920" y="469" width="62" height="22" rx="4"/>
+<text x="988" y="485" class="ink" font-size="12" font-weight="700" text-anchor="start">0.918</text>
+<text x="818" y="526" class="ink" font-size="13" font-weight="800" text-anchor="start">Ironwood</text>
+<text x="818" y="541" class="muted" font-size="10" font-weight="600" text-anchor="start">2025</text>
+<rect class="pos" x="920" y="513" width="156" height="22" rx="4"/>
+<text x="1082" y="529" class="ink" font-size="12" font-weight="700" text-anchor="start">2.3</text>
+<text x="40" y="584" class="muted" font-size="12" font-weight="600" text-anchor="start">Per chip, makers’ figures, dense. B200: usable 180 GB. Rubin bandwidth as revised (22 TB/s first announced); Rubin is quoted in FP4, about 35 quadrillion ops/s.</text>
+</svg>

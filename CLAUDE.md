@@ -44,7 +44,12 @@ Before calling a task done:
   - Everything else supports it. Cover the remaining topics (a source's every section when the user asks for "all topics"), but shorter, and don't give every topic equal weight.
   - When adapting a blog, paper or doc, read it for its "why" (usually a question in a heading, or the claim the rest builds up to) before outlining. If unsure which point is central, ask.
   - **Close the loop on simplifications.** When an earlier slide or video teaches a simplified picture that a later one changes (e.g. "each run takes the whole text" vs the KV cache, where only the new token goes in), say so explicitly in *both* places, in the slides **and** the videos: the earlier one flags it ("for now… later, X changes this"), and the later one names the old picture and states what's different now ("Remember… with X, that's no longer needed: …"). Before adding content, search the course for earlier statements it contradicts or refines (`grep` the chapters and the video scripts) and fix or flag every one.
-- **Writing slides:** keep them simple and concise, for beginners. Explain every technical term in plain words where it first appears on that slide (or link to the slide that does). Don't repeat what another slide already explains; refer to it by chapter name instead.
+- **Writing slides:** the goal is to be easy to follow. Use very simple, everyday words and short sentences.
+  - **Match the detail to the idea.** Explain the hard or central idea fully: step by step, with a concrete example and real numbers. Keep easy or side points to one line, and skip what a beginner doesn't need. Never pad a simple point; never rush a hard one.
+  - Typical shape: a one-line summary, a short lead-in, a few bullets (bold name, plain meaning, an example where it helps) and at most one `<mark>`. Let the figure carry what words would make heavy.
+  - Prefer plain words over jargon and units ("quadrillion operations a second", not "PFLOPS"). Explain any technical term you must use, in a few words, where it first appears.
+  - No "more" accordions, long tables or source notes unless the user asks. Cut anything a beginner doesn't need.
+  - Don't repeat what another slide already explains; refer to it by chapter name instead.
   - Keep the prose in `23-roadmap.json` in step (it names what is still to come); never hard-code counts there, the widget computes them.
 
 ## Angular 21 conventions (follow strictly)
