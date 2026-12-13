@@ -311,7 +311,7 @@
           "name": "Quantization in depth: scales, zero points and integer maths",
           "goto": {
             "chapter": "map",
-            "slide": 7
+            "slide": 6
           }
         },
         {
