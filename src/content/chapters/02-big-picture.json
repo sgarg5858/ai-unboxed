@@ -346,14 +346,22 @@
         },
         {
           "at": 306,
+          "label": "Why fewer digits are enough"
+        },
+        {
+          "at": 358,
+          "label": "Why the exponent matters, and digits don’t"
+        },
+        {
+          "at": 394,
           "label": "4-bit needs a scale"
         },
         {
-          "at": 353,
+          "at": 441,
           "label": "Smaller and faster"
         },
         {
-          "at": 402,
+          "at": 490,
           "label": "Recap"
         }
       ]
@@ -1615,6 +1623,26 @@
           }
         },
         "FP16 splits its bits the other way: more digits, but only 5 exponent bits. Gradients and activations can get very large or very small, so FP16 overflows above 65,504 and loses tiny values, and FP16 training needed tricks such as loss scaling. BF16 never runs out of range.",
+        {
+          "section": "Why fewer digits are enough"
+        },
+        "BF16 stores 0.3 as 0.30078, off by about 0.26%. Yet the model barely notices, for three reasons:",
+        {
+          "ul": [
+            "<b>Rounding errors cancel.</b> Each output is a sum of thousands of products. Some weights round up and some round down, at random, so the errors mostly cancel. Add up 4,096 of them and the total is off by only a few thousandths of a percent, even though every weight is slightly wrong.",
+            "<b>The meaning is in the pattern.</b> One weight carries almost no information on its own, and models have a lot of redundancy.",
+            "<b>Training is noisy.</b> The model settles on solutions where tiny changes don’t matter."
+          ]
+        },
+        "<mark>The digits only set how exactly a number is stored, a small percentage that cancels out. The exponent sets how big the number is, so getting it wrong is a big error.</mark>",
+        {
+          "ul": [
+            "<b>Digits off:</b> 0.3 becomes 0.30078. A tiny error, and it cancels.",
+            "<b>Exponent off by one step:</b> the value doubles or halves, 0.3 becomes 0.6 or 0.15.",
+            "<b>Out of range:</b> a big number overflows to infinity, and a tiny one, like a small gradient, rounds to zero, so the signal is lost."
+          ]
+        },
+        "So BF16 keeps all 8 exponent bits and trims only the digits, and the chip still adds the products in more bits (usually FP32), so the total doesn’t drift.",
         {
           "section": "4-bit needs a scale"
         },
