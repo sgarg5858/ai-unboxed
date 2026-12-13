@@ -397,94 +397,98 @@
         },
         {
           "at": 100,
+          "label": "Integers vs floats: place values vs a recipe"
+        },
+        {
+          "at": 127,
           "label": "Five steps to add two floats"
         },
         {
-          "at": 113,
+          "at": 140,
           "label": "Integers: about 30× less energy"
         },
         {
-          "at": 131,
+          "at": 158,
           "label": "Snapping to 16 levels"
         },
         {
-          "at": 144,
+          "at": 171,
           "label": "Rounding errors cancel out"
         },
         {
-          "at": 158,
+          "at": 184,
           "label": "Why training needs precision"
         },
         {
-          "at": 177,
+          "at": 205,
           "label": "Quantization-aware training"
         },
         {
-          "at": 190,
+          "at": 216,
           "label": "Post-training: GPTQ, AWQ, llama.cpp"
         },
         {
-          "at": 203,
+          "at": 230,
           "label": "At runtime: the KV cache"
         },
         {
-          "at": 214,
+          "at": 241,
           "label": "Why not quantize weights on the fly?"
         },
         {
-          "at": 229,
+          "at": 255,
           "label": "You still read all 16-bit weights"
         },
         {
-          "at": 248,
+          "at": 275,
           "label": "Extra work, no memory saved"
         },
         {
-          "at": 266,
+          "at": 292,
           "label": "Quantize once, ahead of time"
         },
         {
-          "at": 287,
+          "at": 313,
           "label": "Every token reads a quarter"
         },
         {
-          "at": 297,
+          "at": 324,
           "label": "The KV cache: on the way in"
         },
         {
-          "at": 320,
+          "at": 346,
           "label": "The rule: fixed vs created"
         },
         {
-          "at": 335,
+          "at": 363,
           "label": "Symmetric quantization"
         },
         {
-          "at": 352,
+          "at": 378,
           "label": "The scale: 0.42 → 4 → 0.46"
         },
         {
-          "at": 388,
+          "at": 416,
           "label": "Asymmetric: wasted levels"
         },
         {
-          "at": 404,
+          "at": 430,
           "label": "The zero point"
         },
         {
-          "at": 440,
+          "at": 467,
           "label": "Pull the scale out of the sum"
         },
         {
-          "at": 455,
+          "at": 482,
           "label": "The integer accumulator"
         },
         {
-          "at": 475,
+          "at": 502,
           "label": "Weight-only setups"
         },
         {
-          "at": 490,
+          "at": 517,
           "label": "Recap"
         }
       ]
@@ -1744,7 +1748,7 @@
           "ul": [
             "<b>Memory</b>: in 32-bit floats each parameter takes 4 bytes, so 1 billion parameters take 4 GB (2 GB in 16 bits, about 0.5 GB at 4 bits). DeepSeek-R1’s 671 billion weights need about 700 GB even in its native 8 bits.",
             "<b>Bandwidth</b>: writing each token streams every weight from the GPU’s main memory (HBM) to its compute cores, which mostly sit waiting. Fewer bytes per weight means less waiting, for every token.",
-            "<b>Arithmetic</b>: a float is a sign, an exponent and a mantissa. Adding two takes several steps (line up the exponents, shift, add, normalise, round); adding two integers is one simple step. In a well-known chip measurement, an 8-bit integer add used about 30 times less energy than a 32-bit float add."
+            "<b>Arithmetic</b>: an integer is just place values (3 is <code>00000011</code>, a 2 plus a 1). A float is a recipe: a sign, an exponent and a mantissa (BF16 stores 3 as 1.5 × 2¹). Adding two floats takes several steps (line up the exponents, shift, add, normalise, round); adding two integers is one simple step. In a well-known chip measurement, an 8-bit integer add used about 30 times less energy than a 32-bit float add."
           ]
         },
         {
