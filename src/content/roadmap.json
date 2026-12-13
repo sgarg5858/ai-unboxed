@@ -94,7 +94,7 @@
           "name": "System prompts",
           "goto": {
             "chapter": "assistant",
-            "slide": 5
+            "slide": 3
           }
         },
         {
@@ -693,7 +693,7 @@
           "name": "Tool calling",
           "goto": {
             "chapter": "assistant",
-            "slide": 9
+            "slide": 5
           }
         },
         {
@@ -883,28 +883,28 @@
           "name": "Prompt injection",
           "goto": {
             "chapter": "assistant",
-            "slide": 11
+            "slide": 5
           }
         },
         {
           "name": "Indirect prompt injection",
           "goto": {
             "chapter": "assistant",
-            "slide": 11
+            "slide": 5
           }
         },
         {
           "name": "Jailbreaks",
           "goto": {
             "chapter": "assistant",
-            "slide": 8
+            "slide": 4
           }
         },
         {
           "name": "Instruction hierarchy",
           "goto": {
             "chapter": "assistant",
-            "slide": 6
+            "slide": 4
           }
         },
         {
@@ -914,7 +914,7 @@
           "name": "Input guardrails",
           "goto": {
             "chapter": "assistant",
-            "slide": 8
+            "slide": 4
           }
         },
         {
@@ -934,7 +934,7 @@
           "name": "Least-privilege tools",
           "goto": {
             "chapter": "assistant",
-            "slide": 11
+            "slide": 5
           }
         },
         {
@@ -961,14 +961,14 @@
           "name": "Human approval for actions",
           "goto": {
             "chapter": "assistant",
-            "slide": 11
+            "slide": 5
           }
         },
         {
           "name": "Content moderation",
           "goto": {
             "chapter": "assistant",
-            "slide": 8
+            "slide": 4
           }
         },
         {
@@ -995,7 +995,7 @@
           "name": "Red teaming",
           "goto": {
             "chapter": "assistant",
-            "slide": 12
+            "slide": 5
           }
         },
         {

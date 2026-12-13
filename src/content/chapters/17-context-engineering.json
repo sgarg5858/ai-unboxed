@@ -139,7 +139,7 @@
           "text": "Examples are one more piece the system glues into the text the model reads, next to the system prompt, the chat history and tool results.",
           "goto": {
             "chapter": "assistant",
-            "slide": 5
+            "slide": 3
           },
           "link": "Building the prompt, in Assistant architecture"
         }

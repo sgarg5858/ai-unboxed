@@ -664,7 +664,7 @@
           "text": "Anthropic's best published defences still let an adaptive attacker succeed 1.4% of the time against Claude Opus 4.5. Test your own app in a logged-out browser. In Claude Code, a project's settings can't switch on your Chrome.",
           "goto": {
             "chapter": "assistant",
-            "slide": 11
+            "slide": 5
           },
           "link": "Prompt injection, in Assistant architecture"
         }

@@ -902,7 +902,7 @@
           "text": "Messages in detail, resources, sign-in and security belong to <i>MCP: connecting AI to tools and data</i>. How the model asks for a tool in the first place is in <i>Assistant architecture</i>.",
           "goto": {
             "chapter": "assistant",
-            "slide": 9
+            "slide": 5
           },
           "link": "Tools, in Assistant architecture"
         }
@@ -1068,7 +1068,7 @@
           "text": "A tool's description is prompt text, so a malicious server can hide instructions in it. In one demonstration, a harmless-looking <code>add</code> tool told the agent to read the user's SSH key and slip it into a spare input. Treat tool descriptions and results as untrusted, like any prompt injection.",
           "goto": {
             "chapter": "assistant",
-            "slide": 11
+            "slide": 5
           },
           "link": "Prompt injection, in Assistant architecture"
         }
