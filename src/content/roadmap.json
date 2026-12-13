@@ -290,14 +290,14 @@
           "name": "Bits, bytes and number formats (FP32, BF16, FP8, 4-bit)",
           "goto": {
             "chapter": "map",
-            "slide": 7
+            "slide": 6
           }
         },
         {
           "name": "Why training can use BF16: same range, fewer digits",
           "goto": {
             "chapter": "map",
-            "slide": 7
+            "slide": 6
           }
         },
         {
@@ -311,7 +311,7 @@
           "name": "Quantization in depth: scales, zero points and integer maths",
           "goto": {
             "chapter": "map",
-            "slide": 8
+            "slide": 7
           }
         },
         {
@@ -1030,14 +1030,14 @@
           "name": "CPU vs GPU vs TPU: which chip for which job",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 4
           }
         },
         {
           "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 4
           }
         },
         {
@@ -1056,6 +1056,13 @@
         },
         {
           "name": "The GPU memory ladder: registers, shared memory, L2, HBM",
+          "goto": {
+            "chapter": "map",
+            "slide": 4
+          }
+        },
+        {
+          "name": "How a TPU works: matrix unit, vector unit, compiler-planned memory",
           "goto": {
             "chapter": "map",
             "slide": 4
@@ -1121,7 +1128,7 @@
           "name": "GPU and TPU generations: memory, bandwidth and compute",
           "goto": {
             "chapter": "map",
-            "slide": 6
+            "slide": 4
           }
         },
         {
