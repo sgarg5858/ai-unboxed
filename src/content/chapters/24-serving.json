@@ -488,6 +488,88 @@
           "label": "Summary"
         }
       ]
+    },
+    {
+      "src": "videos/serving/context_parallelism.mp4",
+      "title": "Context parallelism: one prompt across many GPUs",
+      "description": "Why a million-token prompt needs more than one server, ring attention step by step, zig-zag load balancing, Meta’s results, and why decode moves to separate machines.",
+      "slides": [13, 13],
+      "at": {
+        "13": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "One prompt, many GPUs"
+        },
+        {
+          "at": 17,
+          "label": "Why one server isn’t enough"
+        },
+        {
+          "at": 60,
+          "label": "Split the tokens"
+        },
+        {
+          "at": 85,
+          "label": "Ring attention"
+        },
+        {
+          "at": 135,
+          "label": "Exact, and mostly hidden"
+        },
+        {
+          "at": 156,
+          "label": "Balance the work"
+        },
+        {
+          "at": 178,
+          "label": "How well it works"
+        },
+        {
+          "at": 218,
+          "label": "The catch: decode"
+        },
+        {
+          "at": 240,
+          "label": "Next: a production system"
+        }
+      ]
+    },
+    {
+      "src": "videos/serving/production_inference_system.mp4",
+      "title": "Putting it together: a production inference system",
+      "description": "Sizing one server with quantization, tensor parallelism, PagedAttention and continuous batching, following one request from gateway to stream, why prefill and decode run apart, and the metrics that matter.",
+      "slides": [14, 14],
+      "at": {
+        "14": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Putting it together"
+        },
+        {
+          "at": 13,
+          "label": "Size one server"
+        },
+        {
+          "at": 95,
+          "label": "Follow one request"
+        },
+        {
+          "at": 151,
+          "label": "Why prefill and decode run apart"
+        },
+        {
+          "at": 190,
+          "label": "Measure the right things"
+        },
+        {
+          "at": 216,
+          "label": "Recap"
+        }
+      ]
     }
   ],
   "slides": [
@@ -1040,7 +1122,7 @@
           "more": "Two special cases: experts and very long prompts",
           "text": [
             "<b>Expert parallel</b>: a mixture-of-experts model (see <i>Parameters, depth and experts</i>) needs the memory of a big model but the compute of a small one: Mixtral 8x7B holds 47 billion weights and uses about 13 billion per token. Whole experts can go to different GPUs, and each token travels to the GPU holding its chosen experts and back (an <b>all-to-all</b> exchange). If one expert gets too popular, its GPU becomes a traffic jam, so routers are trained to share the work.",
-            "<b>Context parallel</b>: for a million-token prompt, each GPU keeps a slice of the text and its KV cache, and keys and values are passed around a ring (<b>ring attention</b>) so every token can still see every other."
+            "<b>Context parallel</b>: for a million-token prompt, each GPU keeps a slice of the text and its KV cache, and keys and values are passed around a ring (<b>ring attention</b>) so every token can still see every other. The full story is in <i>Context parallelism</i>, at the end of this chapter."
           ]
         },
         {
@@ -1417,6 +1499,135 @@
         "height": 420,
         "caption": "Rough upper limits for Llama 3 8B on one H100; real numbers are lower, but the gap is the point."
       }
+    },
+    {
+      "title": "Context parallelism: one prompt across many GPUs",
+      "layout": "blog",
+      "summary": "A million-token prompt is too big and too slow for one server. Context parallelism gives each GPU a slice of the tokens, and passes keys and values around a ring so attention stays exact.",
+      "body": [
+        "The other ways to split a model (earlier in this chapter) split the weights or the layers. This post covers the special case they don't solve: a single prompt so long that its own KV cache and attention work won't fit.",
+        {
+          "section": "Why one server isn't enough"
+        },
+        {
+          "figure": {
+            "src": "images/cp-why-light.svg",
+            "darkSrc": "images/cp-why-dark.svg",
+            "alt": "Llama 3.1 405B with a one-million-token prompt. One server of 8 H100s has 640 GB; FP8 weights take about 405 GB, leaving about 235 GB, but the KV cache needs about 500 KB per token, about 500 GB for a million tokens. Attention work grows with the square of the length: 10 times longer means about 100 times more attention work.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Both memory and compute run out."
+          }
+        },
+        {
+          "ul": [
+            "<b>Memory</b>: Llama 3.1 405B needs about 500 KB of KV cache per token (see <i>Will it fit?</i>, earlier in this chapter). A million tokens is about 500 GB, more than twice what's left on an 8-GPU server after the weights.",
+            "<b>Work</b>: during prefill, every token is compared with every earlier token, so attention grows with the square of the length. Ten times longer means about a hundred times more attention work."
+          ]
+        },
+        "Tensor parallelism doesn't help here: it splits the weights, but every GPU still sees every token. We need to split the <b>tokens</b>.",
+        {
+          "section": "Split the tokens, pass the keys and values"
+        },
+        "<b>Context parallelism</b> gives each GPU a slice of the prompt. Most of a transformer works token by token, so each GPU handles its own slice with no help. Only attention needs tokens to see each other. <b>Ring attention</b> handles that:",
+        {
+          "figure": {
+            "src": "images/cp-ring-light.svg",
+            "darkSrc": "images/cp-ring-dark.svg",
+            "alt": "Four GPUs each keep their own queries. In each of four steps, every GPU computes attention with the key and value block it holds and passes that block to the next GPU in the ring. After four steps every query has seen every block, so attention is exact. Sending overlaps with computing. To balance work, the prompt is cut into 8 pieces and each GPU takes one early and one late piece.",
+            "width": 1200,
+            "height": 540,
+            "caption": "Queries stay put; key and value blocks travel around the ring."
+          }
+        },
+        {
+          "ol": [
+            "Each GPU keeps the <b>queries</b> for its own slice, and starts with that slice's <b>keys and values</b>.",
+            "It computes attention between its queries and the block it holds, and at the same time sends that block to the next GPU in the ring.",
+            "After as many steps as there are GPUs, every query has seen every block. The partial results are combined with the same trick FlashAttention uses (see <i>Attention</i>), so the answer is <b>exact</b>, identical to one GPU."
+          ]
+        },
+        "<mark>Context parallelism splits the prompt, not the model: each GPU holds a slice of the tokens, and keys and values travel around a ring so every token still sees every earlier one, exactly.</mark>",
+        "Sending the next block happens while the GPU computes on the current one, so the link is mostly hidden. One more detail: with a causal mask, later tokens look back over more text, so a plain split would give the last GPU most of the work. Cutting the prompt into twice as many pieces and giving each GPU one early and one late piece (a <b>zig-zag</b> split) balances it.",
+        {
+          "section": "How well it works"
+        },
+        "Meta's 2024 paper on context parallelism for inference ran Llama 3 405B on up to 128 H100 GPUs across 16 servers. A <b>one-million-token prefill took 77 seconds</b>, and a 128,000-token prefill took 3.8 seconds, with about 93% parallel efficiency. It scaled even over ordinary data-centre networks, because so much of the sending is hidden behind compute.",
+        "A choice inside the ring: normally the keys and values travel. But when most of the prompt is already cached (see <i>KV cache at scale</i>) and only a few new tokens arrive, it's cheaper to send the few new <b>queries</b> around instead. Meta's system picks whichever is smaller.",
+        {
+          "section": "The catch: decode"
+        },
+        "Context parallelism makes <b>prefill</b> faster, but <b>decode</b> slower: each new token is one tiny query that now has to visit every GPU's slice of the cache. So long-context systems usually run prefill and decode on <b>separate</b> machines, each set up for its own job. The next post puts that, and everything else in this chapter, into one production system."
+      ]
+    },
+    {
+      "title": "Putting it together: a production inference system",
+      "layout": "blog",
+      "summary": "Follow one request through a real serving stack: routing, prefill, KV transfer and decode, with batching, PagedAttention, quantization and parallelism each doing its job.",
+      "body": [
+        "This chapter covered the pieces one at a time. This post puts them in one system, sizes one server with real numbers, and follows a single request from start to finish.",
+        {
+          "section": "Size one server"
+        },
+        "Say we serve Llama 3.1 70B on a server with two H100 GPUs (160 GB together). How many people can it serve at once?",
+        {
+          "figure": {
+            "src": "images/prod-budget-light.svg",
+            "darkSrc": "images/prod-budget-dark.svg",
+            "alt": "Two H100s, 160 GB. In BF16 the weights take 140 GB, leaving about 10 GB of KV cache at 320 KB per token: about 31,000 tokens, or 8 conversations of 4,000 tokens. In FP8 the weights take 70 GB, leaving about 80 GB of KV cache at 160 KB per token: about 500,000 tokens, or about 120 conversations. About 15 times more people on the same GPUs.",
+            "width": 1200,
+            "height": 440,
+            "caption": "Quantization buys room for the cache, and the cache is what limits how many people you serve."
+          }
+        },
+        {
+          "ol": [
+            "<b>Quantization</b>: in BF16 the weights take 140 GB, leaving only about 10 GB for the KV cache, about 8 conversations of 4,000 tokens. In FP8, the weights take 70 GB and each token's KV cache halves to about 160 KB, so about 80 GB of cache holds around 500,000 tokens: roughly 120 conversations.",
+            "<b>Tensor parallelism</b> splits each layer across the two GPUs, over NVLink inside the server, so they work as one bigger GPU (see <i>Splitting a model across GPUs</i>).",
+            "<b>PagedAttention</b> stores each conversation's cache in small blocks, so almost none of those 80 GB is wasted on reserved space (see <i>Batching and the KV cache</i>).",
+            "<b>Continuous batching</b> keeps that cache full: each decode step, finished conversations leave and new ones join."
+          ]
+        },
+        "<mark>The same two GPUs serve about 15 times more people, not because any one trick is big, but because each one removes the next bottleneck.</mark>",
+        {
+          "section": "Follow one request"
+        },
+        {
+          "figure": {
+            "src": "images/prod-journey-light.svg",
+            "darkSrc": "images/prod-journey-dark.svg",
+            "alt": "A request passes the gateway (API key, rate limits), a prefix-aware router, a prefill pool (chunked prefill, prefix cache hits skip the system prompt, very long prompts use context parallelism), a KV transfer over a fast network, and a decode server running continuous batching, PagedAttention, FP8 weights and KV, tensor parallelism and speculative decoding. Tokens stream back. Measured: time to first token, time between tokens, goodput; prefill and decode pools scale separately.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Each technique sits where its bottleneck is."
+          }
+        },
+        {
+          "ol": [
+            "<b>Gateway</b>: checks the API key and rate limits before any GPU work (see <i>Assistant architecture</i>).",
+            "<b>Router</b>: sends the request to a replica that already has its prefix, such as the system prompt, cached, as long as that replica isn't overloaded (see <i>KV cache at scale</i>).",
+            "<b>Prefill</b>: a prefill machine processes the prompt. Cached blocks are reused, so only the new part is computed, in chunks. A very long prompt can be spread over several machines with context parallelism (previous post).",
+            "<b>KV transfer</b>: the finished KV cache is copied over a fast network to a decode machine.",
+            "<b>Decode</b>: the request joins the running batch at the next step. Its cache lives in paged blocks in FP8, tensor parallelism splits each layer across the GPUs, and speculative decoding proposes several tokens per step (see <i>Making decode faster</i>).",
+            "<b>Stream</b>: tokens go back to the user as they're made."
+          ]
+        },
+        {
+          "section": "Why prefill and decode run apart"
+        },
+        "Prefill is compute-bound: one big burst of maths. Decode is memory-bound: many small steps, each reading all the weights (see <i>Throughput vs speed</i>). On the same GPUs they get in each other's way: a long prefill stalls everyone's next token. Running them on separate pools, called <b>disaggregation</b>, lets each be tuned for its own job: prefill machines for raw compute, decode machines for big batches and lots of KV memory. Each pool also scales on its own. Open-source stacks such as NVIDIA Dynamo and llm-d are built around this split, and the DistServe research system reported serving up to 7.4 times more requests within the same latency targets.",
+        {
+          "section": "Measure the right things"
+        },
+        {
+          "ul": [
+            "<b>Time to first token</b>: how long until the answer starts. Set by routing, prefix caching and prefill.",
+            "<b>Time between tokens</b>: how fast it then streams. Set by decode: batch size, quantization, speculative decoding.",
+            "<b>Goodput</b>: the share of requests that meet both targets. Raw throughput can look great while many users wait too long; goodput is the number to scale on."
+          ]
+        },
+        "Every technique in this chapter is a lever on one of those numbers, and a production system pulls all of them at once."
+      ]
     }
   ]
 }

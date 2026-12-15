@@ -2,37 +2,307 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "software-factory",
   "name": "The software factory",
+  "videos": [
+    {
+      "src": "videos/software-factory/what_a_software_factory_is.mp4",
+      "title": "The software factory 1 · What a factory is",
+      "description": "From in the loop to on the loop, the three parts of a factory, one issue followed from triage to monitoring, and Ona’s factory built in public.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "From agents to a system"
+        },
+        {
+          "at": 15,
+          "label": "In the loop, on the loop"
+        },
+        {
+          "at": 36,
+          "label": "Three parts"
+        },
+        {
+          "at": 78,
+          "label": "One issue through the factory"
+        },
+        {
+          "at": 138,
+          "label": "A factory built in public"
+        },
+        {
+          "at": 177,
+          "label": "Next: improving itself"
+        }
+      ]
+    },
+    {
+      "src": "videos/software-factory/judges_benchmarks_metrics.mp4",
+      "title": "The software factory 2 · Judges, benchmarks and metrics",
+      "description": "Spotify’s verifiers and LLM judge, turning every miss into a fix, Warp’s benchmark on its own past tasks, and the metrics that matter.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Checks and misses"
+        },
+        {
+          "at": 14,
+          "label": "Check every run"
+        },
+        {
+          "at": 59,
+          "label": "Turn every miss into a fix"
+        },
+        {
+          "at": 84,
+          "label": "Benchmark on your own history"
+        },
+        {
+          "at": 136,
+          "label": "Measure what ships"
+        },
+        {
+          "at": 157,
+          "label": "Next: crawl, walk, run"
+        }
+      ]
+    },
+    {
+      "src": "videos/software-factory/crawl_walk_run.mp4",
+      "title": "The software factory 3 · Crawl, walk, run",
+      "description": "Single automations, one full factory on a simple product, complex repos, factory as code, rolling it out, and what people do.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Building one"
+        },
+        {
+          "at": 13,
+          "label": "Crawl: single automations"
+        },
+        {
+          "at": 49,
+          "label": "Walk: one full factory"
+        },
+        {
+          "at": 67,
+          "label": "Run: complex repos"
+        },
+        {
+          "at": 83,
+          "label": "Stitched or as code"
+        },
+        {
+          "at": 104,
+          "label": "Rolling it out"
+        },
+        {
+          "at": 133,
+          "label": "What people do"
+        },
+        {
+          "at": 156,
+          "label": "Recap"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: The software factory",
-      "summary": "Agents as a production line: issues go in, tested pull requests come out, and the system improves itself. This chapter is on its way.",
+      "title": "What a software factory is",
+      "layout": "blog",
+      "summary": "A software factory is a production line of agents, with quality control on every change and a feedback loop that fixes the factory itself. People move from doing the work to steering it.",
       "body": [
-        "The <b>software factory</b> is a way of working where agents do most of the routine building, testing and fixing, and people decide what to build and check the results.",
+        "The last chapter ran many background agents. A <b>software factory</b> turns them into a system: work flows in, agents build and check it, and the system gets better each time something goes wrong. This post covers what one is, and what one looks like.",
         {
-          "h": "What this chapter will cover"
+          "section": "From in the loop to on the loop"
+        },
+        "Coding agents are now good enough that most routine software work follows a predictable path: understand the issue, change the code, check it, ship it. Stanford's CS146S describes the shift as people moving from <b>in the loop</b> (doing or approving every step) to <b>on the loop</b> (designing the system, setting standards and judging results).",
+        {
+          "section": "Three parts"
+        },
+        {
+          "ol": [
+            "<b>A production line</b>: a fleet of cloud agents takes work from wherever it starts, such as an issue, a Slack thread, a Sentry alert or a schedule, does it in an isolated environment, and returns a pull request.",
+            "<b>Quality control</b>: CI, static analysis, tests and an AI reviewer check every change against the same standard, whoever or whatever asked for it.",
+            "<b>A feedback loop</b>: when a defect gets through, the system records why and turns it into a doc, a skill, a lint rule or a tool, so the same mistake gets less likely."
+          ]
+        },
+        "<mark>The feedback loop is what makes it a factory rather than a crowd of agents: every miss becomes a permanent fix, so the defect rate falls over time.</mark>",
+        {
+          "section": "Before you build one"
+        },
+        "Eric Zakariasson of Cursor names three prerequisites, which match <i>Agent-ready codebases</i>:",
+        {
+          "ul": [
+            "<b>Runnable</b>: can an agent start your development environment with no person involved? Then you can run many on separate machines.",
+            "<b>Accessible</b>: can it reach the tools and context the task needs, like tickets, logs and docs?",
+            "<b>Verifiable</b>: can it check its own changes? He suggests teams spend much more time building systems that can be verified."
+          ]
+        },
+        {
+          "section": "Anatomy of a factory"
+        },
+        {
+          "figure": {
+            "src": "images/sf-anatomy-light.svg",
+            "darkSrc": "images/sf-anatomy-dark.svg",
+            "alt": "Work arrives from Slack, Linear, GitHub issues, schedules or Sentry alerts, then flows through triage, spec, implement, review, verify, CI and CD, ship and monitor. Clear tasks skip the spec. A person approves specs, reviews risky changes by tier, and does a product check. Monitoring files new issues back into triage. The factory is defined in code: skills, rules and AGENTS.md, automation config, a sandbox per agent; telemetry lets observer agents propose changes that people merge.",
+            "width": 1200,
+            "height": 540,
+            "caption": "Agents in sandboxes do the steps; people sit at three gates."
+          }
+        },
+        "Follow one issue through Warp's version of the loop:",
+        {
+          "ol": [
+            "<b>Triage</b>: an agent tries to understand and reproduce the issue. Clear tasks go straight to implementation; unclear scope goes to a spec agent; anything too ambiguous goes back to a person, or is parked.",
+            "<b>Spec</b> (if needed): an agent writes a spec, and <b>a person approves it</b>.",
+            "<b>Implement, review, verify</b>: one agent writes the code, another reviews it, and a third checks it works, for example by clicking through the app.",
+            "<b>A person reviews</b> the code and the verification, sending it back a step if needed.",
+            "<b>CI/CD and ship</b>, then a <b>monitoring agent</b> watches production and files new issues, which closes the loop."
+          ]
+        },
+        "The factory itself is defined in code: skills, rules and <code>AGENTS.md</code> files, and the automation config. Observer agents watch metrics like cost per PR and propose changes to that definition, which people review and merge.",
+        {
+          "section": "A factory built in public"
+        },
+        "Ona ran a public experiment at software-factory.dev: a Notion-style notes app built with no human-written code, over ten livestreams. By the finale, 16 automations chained together, from a feature planner and builder to a bug fixer, PR reviewer and incident responder, had merged 375 pull requests, 87% of them with no human help, with a median of 4.9 minutes from PR to merge. The site now reports over 680.",
+        "Its lessons were as useful as its numbers. The factory fixed crashes it saw in Sentry by itself, but a person testing the app found a different set of bugs, mostly visual ones. Its design came out generic (\"it looks like a Notion clone\") until people pushed hard on taste. And it shipped faster than people could steer it, which made the quality of the spec matter more than ever."
+      ]
+    },
+    {
+      "title": "A factory that improves itself: judges, benchmarks and metrics",
+      "layout": "blog",
+      "summary": "Every run is checked by verifiers and an AI judge, every miss becomes a fix to the factory, and changes are tested on your own past work and measured per shipped change.",
+      "body": [
+        "A factory is only as good as its checks, and only improves if it learns from its misses. This post covers how factories check every run, turn failures into fixes, and prove that a change to the factory helped.",
+        {
+          "section": "Check every run"
+        },
+        "Spotify's background agent, Honk (see <i>Background agents</i>), runs two kinds of check before any pull request opens:",
+        {
+          "ul": [
+            "<b>Verifiers</b>: format, build and test steps that switch on by themselves, for example a Maven verifier when the code has a <code>pom.xml</code>. The agent doesn't know how they work; it just calls them and gets back a short pass, or only the most relevant error lines. That keeps its context clean. In Claude Code, Spotify runs them from a stop hook, so a failing check blocks the pull request.",
+            "<b>An LLM judge</b>: it compares the diff with the original prompt. Some agents were too ambitious, refactoring code or disabling flaky tests they weren't asked to touch."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/sf-quality-light.svg",
+            "darkSrc": "images/sf-quality-dark.svg",
+            "alt": "Left: Spotify's checks. Verifiers for format, build and test switch on by themselves and give the agent one short line. An LLM judge compares the diff with the prompt: it vetoes about 25 percent of sessions, and about half of those then fix themselves; the top reason is going outside the prompt. Right: the feedback loop: a defect gets through, the factory captures why, the fix goes into the factory as a doc, a skill, a lint rule or a tool, and every later run gets it, so the defect rate falls.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Catch it once with a check, then stop it for good with a fix to the factory."
+          }
+        },
+        "Across thousands of sessions, Spotify's judge vetoes about a quarter, and after a veto the agent corrects itself about half the time. The most common reason is the agent going beyond what the prompt asked.",
+        {
+          "section": "Turn every miss into a fix"
+        },
+        "Checks catch defects; the feedback loop stops them coming back. When something gets through, ask why, then change the factory: add a line to a skill, a lint rule, a doc, or a new tool. Every later run gets the fix for free.",
+        "<mark>An agent going off the rails isn't just a bad run to throw away: it's a signal to improve the factory, so no agent makes that mistake again.</mark>",
+        {
+          "section": "Benchmark on your own history"
+        },
+        "How do you know a change to the factory, such as a new model, skill or prompt, actually helped? Public benchmarks like SWE-bench are a poor guide: their tasks have leaked into models' training data, and they don't look like your work. Instead, <b>replay your own past tasks</b>.",
+        {
+          "figure": {
+            "src": "images/sf-bench-light.svg",
+            "darkSrc": "images/sf-bench-dark.svg",
+            "alt": "WarpBench: 30 past tasks, sizes S to XL, replayed with the same code and factory configuration across several models, scored by LLM judges. One run took 3 hours 46 minutes and cost about 2,130 dollars. After switching the default model on the evidence, cost per completed PR fell from 80 to 30 dollars, task compliance rose from 69 to 87 percent, and the merge rate was unchanged. Factory metrics: cost per PR, cycle time, human touches per PR, share of merged PRs via the factory; not lines of code or tokens.",
+            "width": 1200,
+            "height": 480,
+            "caption": "Company-reported by Warp, September 2026."
+          }
+        },
+        "Warp built <b>WarpBench</b> this way. An agent picked 30 representative past tasks, from small to extra large, across its server and client code. Each was replayed in a sandbox with the original code and factory configuration, which works because the factory is defined in code. LLM judges scored every run.",
+        "One full run took under four hours and cost about $2,130, so it's worth rerunning when a new model comes out or the factory changes a lot, not every day. Acting on the results, Warp switched its default implementation model: cost per completed pull request fell from about $80 to $30, task compliance scores rose from 69% to 87%, and the merge rate didn't drop.",
+        {
+          "section": "Measure what ships"
+        },
+        "The metrics CS146S recommends are all per shipped change:",
+        {
+          "ul": [
+            "<b>Cost per pull request</b> and <b>cycle time</b> (from request to merge).",
+            "<b>Human touches per pull request</b>: how often a person had to step in.",
+            "<b>Adoption</b>: the share of merged pull requests that went through the factory. Warp tracks this first, then throughput, cycle time and cost."
+          ]
+        },
+        "Not lines of code, and not tokens spent. Warp's advice: celebrate shipped work, not token use."
+      ]
+    },
+    {
+      "title": "Building one: crawl, walk, run",
+      "layout": "blog",
+      "summary": "Start with small automations for chores, then one full factory on a simple product, then scale. Define the factory in code, meet people where they work, and keep humans accountable.",
+      "body": [
+        "No one builds a whole factory on day one. This post covers the usual path, from single automations to a full factory, how to roll it out to a team, and what people do once it's running.",
+        {
+          "section": "Crawl, walk, run"
+        },
+        {
+          "figure": {
+            "src": "images/sf-crawl-light.svg",
+            "darkSrc": "images/sf-crawl-dark.svg",
+            "alt": "Crawl: point automations, each a trigger and an agent: new issue to triage, PR opened to AI review, Sentry crash to fix, CI broken to self-heal, weekly docs and changelog, browser verification; their limits are no shared context, no overall measure, and setup and security work for each. Walk: one end-to-end factory on a simple surface such as a marketing site; about 75 percent of changes to warp.dev go through Warp's factory. Run: complex repos, with harder dev environments, higher cost, security and audit needs, and more people to coordinate.",
+            "width": 1200,
+            "height": 480,
+            "caption": "Dial in a simple loop before scaling up."
+          }
         },
         {
           "ul": [
-            "The software factory as a way of working",
-            "From issue to pull request with no one typing code",
-            "Self-improving systems: agents that fix and tune themselves",
-            "Measuring coding agents with benchmarks",
-            "Running and securing agents after deployment"
+            "<b>Crawl</b>: start with single automations, each a trigger and an agent. When an issue is filed, an agent reproduces and labels it. When a pull request opens, an agent reviews it. When Sentry reports a crash, an agent tries a fix. When CI breaks, an agent heals it. These are low-risk chores: if the agent is wrong, ignore the output.",
+            "<b>Walk</b>: patchwork automations hit limits. They don't share context, there's no overall measure of whether they help, and each one adds setup and security work. So build <b>one end-to-end factory on a simple product</b>, like a marketing site or an internal app. Warp's factory now handles about 75% of changes to its marketing site, from a request in Slack to a shipped feature.",
+            "<b>Run</b>: only then take on complex repositories. Development environments get harder, costs rise with stronger models and longer runs, security and audit trails matter more, and more people need to sign off."
           ]
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "The software factory",
-            "orbit": ["Issues", "Agents", "Tests", "Benchmarks", "Feedback"],
-            "status": ["Building the factory", "Drafting slides"],
-            "progress": 0.05
-          }
-        }
+          "section": "Two ways to build it"
+        },
+        {
+          "ul": [
+            "<b>Stitched together</b> (CS146S calls it \"Frankenstein\"): join up tools you already have, such as Claude Code automations, a code-review agent and a background agent.",
+            "<b>Infrastructure as code</b>: the whole factory definition lives in the repository, like Terraform for your development process. You can diff it, review it and roll it back like any other code. That's also what makes benchmarking possible, since you can replay a past task with the factory exactly as it was."
+          ]
+        },
+        "Either way, expect to build the parts specific to your organisation yourself: skills tuned to your codebase, and MCP servers for your internal tools. Warp's rule of thumb: build what's specific to you, not what every company needs.",
+        {
+          "section": "Rolling it out to a team"
+        },
+        {
+          "ol": [
+            "<b>Start with chores</b> in repositories with good tests, where agents are likely to be right first time. Don't start by pointing agents at the whole backlog: unreviewed pull requests pile up, and the team decides the factory is a \"slop cannon\".",
+            "<b>Meet people where they work</b>: let them ask the factory from Slack, Linear or GitHub, not a new portal.",
+            "<b>Encourage it, don't require it</b>, and celebrate shipped work, not token spend.",
+            "<b>Route review by risk</b>: low-risk changes can be approved automatically; high-risk ones go to people."
+          ]
+        },
+        {
+          "section": "What people do"
+        },
+        "<mark>In a factory, people stop typing most of the code and start running the system: they plan, set the standards, review by risk, and stay accountable for what ships.</mark>",
+        {
+          "ul": [
+            "<b>From worker to manager</b>: plan with agents synchronously, let them execute asynchronously.",
+            "<b>Own the risky parts</b>: people review anything touching security, data or payments.",
+            "<b>Treat failures as factory bugs</b>: when an agent goes off the rails, improve the factory, not just the pull request.",
+            "<b>Stay accountable</b>: the factory writes the code, but people answer for what ships."
+          ]
+        },
+        "Running agents unattended at this scale also raises the stakes for the defences in <i>Security for coding agents</i>: sandboxes, least-privilege credentials and full audit trails of what every agent did."
       ]
     }
   ]

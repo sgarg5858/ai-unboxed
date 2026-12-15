@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Crawl, walk, run</title>
+  <desc id="d">Three stages for adopting a software factory. Crawl: point automations, each a trigger and an agent: triage new issues, review pull requests, fix Sentry crashes, heal broken CI, update docs and changelogs, verify changes in a browser, fix simple bugs; run them in standardized repos with good tests. Their limits: they don't share context, there's no overall measure, and each adds setup and security work. Walk: one end-to-end factory on a simple product surface, such as a marketing site or internal app; at Warp, a factory automates about 75 percent of changes to its marketing site. Run: complex repos, where dev environments, cost, security and coordination get harder.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="480" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Crawl, walk, run</text>
+  <text x="40" y="78" class="muted" font-size="15">Start with chores in repos with good tests. Scale only once a simple loop works.</text>
+
+  <g font-size="14">
+    <rect class="accsoft" x="40" y="104" width="360" height="346" rx="14"/>
+    <text x="60" y="136" class="accink" font-size="20" font-weight="800">Crawl</text>
+    <text x="60" y="158" class="muted" font-size="13" font-weight="700">point automations: trigger → agent</text>
+    <g class="ink" font-weight="600">
+      <text x="60" y="190">new issue → triage + reproduce</text>
+      <text x="60" y="214">PR opened → AI review</text>
+      <text x="60" y="238">Sentry crash → fix</text>
+      <text x="60" y="262">CI broken → self-heal</text>
+      <text x="60" y="286">weekly → docs + changelog</text>
+      <text x="60" y="310">change → browser verification</text>
+    </g>
+    <text x="60" y="350" class="negink" font-size="13" font-weight="700">limits: no shared context,</text>
+    <text x="60" y="370" class="negink" font-size="13" font-weight="700">no overall measure, setup and</text>
+    <text x="60" y="390" class="negink" font-size="13" font-weight="700">security work for each</text>
+
+    <rect class="heat" x="420" y="104" width="360" height="346" rx="14"/>
+    <text x="440" y="136" class="heatink" font-size="20" font-weight="800">Walk</text>
+    <text x="440" y="158" class="muted" font-size="13" font-weight="700">one end-to-end factory, simple surface</text>
+    <text x="440" y="196" class="ink" font-weight="600">triage → spec → implement →</text>
+    <text x="440" y="218" class="ink" font-weight="600">review → verify → monitor</text>
+    <text x="440" y="256" class="ink" font-weight="600">on a marketing site or internal app</text>
+    <text x="440" y="306" class="posink" font-size="34" font-weight="800">~75%</text>
+    <text x="440" y="330" class="ink" font-weight="600">of changes to warp.dev, Warp's</text>
+    <text x="440" y="350" class="ink" font-weight="600">marketing site, go through its factory</text>
+
+    <rect class="possoft" x="800" y="104" width="360" height="346" rx="14"/>
+    <text x="820" y="136" class="posink" font-size="20" font-weight="800">Run</text>
+    <text x="820" y="158" class="muted" font-size="13" font-weight="700">complex repos</text>
+    <g class="ink" font-weight="600">
+      <text x="820" y="196">harder: dev environments for big,</text>
+      <text x="820" y="218">many-service projects</text>
+      <text x="820" y="252">cost: stronger models, longer runs,</text>
+      <text x="820" y="274">so model routing matters</text>
+      <text x="820" y="308">security and audit trails for</text>
+      <text x="820" y="330">user-facing, critical apps</text>
+      <text x="820" y="364">more people to coordinate</text>
+      <text x="820" y="386">and sign off</text>
+    </g>
+  </g>
+  <g class="line"><path d="M400 277 H416"/><path d="M780 277 H796"/></g>
+</svg>

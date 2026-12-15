@@ -1156,7 +1156,7 @@
           "name": "Context parallelism and ring attention",
           "goto": {
             "chapter": "serving",
-            "slide": 6
+            "slide": 13
           }
         },
         {
@@ -1191,7 +1191,7 @@
           "name": "Chunked prefill and disaggregation",
           "goto": {
             "chapter": "serving",
-            "slide": 7
+            "slide": 14
           }
         },
         {
@@ -1555,13 +1555,25 @@
           }
         },
         {
-          "name": "The software factory"
+          "name": "The software factory",
+          "goto": {
+            "chapter": "software-factory",
+            "slide": 1
+          }
         },
         {
-          "name": "Self-improving software"
+          "name": "Self-improving software",
+          "goto": {
+            "chapter": "software-factory",
+            "slide": 2
+          }
         },
         {
-          "name": "Coding agent benchmarks"
+          "name": "Coding agent benchmarks",
+          "goto": {
+            "chapter": "software-factory",
+            "slide": 2
+          }
         },
         {
           "name": "MCP portals",

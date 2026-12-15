@@ -228,7 +228,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'software-factory',
           name: 'The software factory',
           load: () => json(import('./chapters/34-software-factory.json')),
-          soon: true,
         },
         {
           id: 'ai-native-team',
