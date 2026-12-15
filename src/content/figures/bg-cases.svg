@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Three companies' background agents</title>
+  <desc id="d">Three in-house background agents. Spotify's Honk extends its Fleet Management system: instead of 20,000-line migration scripts, an agent applies a change described in a prompt across thousands of repositories; more than 1,500 merged pull requests, and 60 to 90 percent of the time saved on migrations; an LLM judges each diff, and its own CLI lets Spotify swap agents and models. Stripe's Minions start from a Slack message and run in pre-warmed devboxes; over 1,000 merged pull requests a week. Ramp's Inspect runs each session in a Modal sandbox with the full stack, including Postgres and Redis, from snapshots rebuilt every 30 minutes; it proves its work with tests, telemetry, feature flags and before-and-after screenshots from a real browser; it starts over half of Ramp's merged pull requests.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Three in-house background agents</text>
+  <text x="40" y="78" class="muted" font-size="15">Different starting points, same recipe: an isolated environment, real tools, and proof before review.</text>
+
+  <g font-size="14">
+    <rect class="card" x="40" y="100" width="360" height="370" rx="14"/>
+    <text x="60" y="132" class="accink" font-size="20" font-weight="800">Spotify · Honk</text>
+    <text x="60" y="156" class="muted" font-size="13" font-weight="700">fleet-wide migrations</text>
+    <text x="60" y="196" class="posink" font-size="34" font-weight="800">1,500+</text>
+    <text x="60" y="218" class="ink" font-weight="600">merged PRs</text>
+    <text x="60" y="256" class="ink" font-weight="600">a prompt replaces 20,000-line</text>
+    <text x="60" y="276" class="ink" font-weight="600">migration scripts, across</text>
+    <text x="60" y="296" class="ink" font-weight="600">thousands of repos</text>
+    <text x="60" y="334" class="posink" font-weight="700">60–90% of migration time saved</text>
+    <text x="60" y="372" class="muted" font-weight="600">an LLM judges each diff; its own</text>
+    <text x="60" y="392" class="muted" font-weight="600">CLI swaps agents and models</text>
+
+    <rect class="card" x="420" y="100" width="360" height="370" rx="14"/>
+    <text x="440" y="132" class="accink" font-size="20" font-weight="800">Stripe · Minions</text>
+    <text x="440" y="156" class="muted" font-size="13" font-weight="700">one-shot tasks from Slack</text>
+    <text x="440" y="196" class="posink" font-size="34" font-weight="800">1,000+</text>
+    <text x="440" y="218" class="ink" font-weight="600">merged PRs a week</text>
+    <text x="440" y="256" class="ink" font-weight="600">pre-warmed devboxes, 10 s</text>
+    <text x="440" y="276" class="ink" font-weight="600">lint &lt; 5 s, at most 2 CI rounds</text>
+    <text x="440" y="296" class="ink" font-weight="600">400+ tools through one MCP server</text>
+    <text x="440" y="334" class="posink" font-weight="700">no human-written code</text>
+    <text x="440" y="372" class="muted" font-weight="600">hundreds of millions of lines,</text>
+    <text x="440" y="392" class="muted" font-weight="600">Ruby + Sorbet, in-house libraries</text>
+
+    <rect class="card" x="800" y="100" width="360" height="370" rx="14"/>
+    <text x="820" y="132" class="accink" font-size="20" font-weight="800">Ramp · Inspect</text>
+    <text x="820" y="156" class="muted" font-size="13" font-weight="700">proves its own work</text>
+    <text x="820" y="196" class="posink" font-size="34" font-weight="800">&gt; 50%</text>
+    <text x="820" y="218" class="ink" font-weight="600">of merged PRs start here</text>
+    <text x="820" y="256" class="ink" font-weight="600">full stack in a sandbox:</text>
+    <text x="820" y="276" class="ink" font-weight="600">Postgres, Redis, services</text>
+    <text x="820" y="296" class="ink" font-weight="600">snapshots rebuilt every 30 min</text>
+    <text x="820" y="334" class="posink" font-weight="700">tests · telemetry · screenshots</text>
+    <text x="820" y="372" class="muted" font-weight="600">usable from Slack, the web, a</text>
+    <text x="820" y="392" class="muted" font-weight="600">Chrome extension; PMs use it too</text>
+  </g>
+  <text x="40" y="492" class="muted" font-size="12" font-weight="600">Company-reported figures: Spotify (Nov 2025), Stripe (Feb 2026), Ramp via Modal (2026).</text>
+</svg>

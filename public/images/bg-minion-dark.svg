@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">One Stripe minion run, from Slack to pull request</title>
+  <desc id="d">A Stripe minion run in six stages. One: an engineer tags the minion in a Slack thread; the whole thread and its links become context, and linked tickets and docs are fetched through MCP before the run starts. Two: a pre-warmed devbox, the same kind of machine engineers use, is ready in about 10 seconds, isolated from production and the internet, so no permission prompts are needed. Three: the agent loop, a fork of Block's goose, edits code, interleaved with fixed steps that always run, like git operations and linters. Four: on each push, selected lints run locally in under 5 seconds. Five: CI runs selected tests from more than 3 million; failures with autofixes are fixed automatically, the rest go back to the minion, with at most two rounds of CI. Six: a pull request following Stripe's template, ready for a human reviewer. Over a thousand merged pull requests a week are written entirely by minions and reviewed by people.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">One minion run: a Slack message in, a review-ready PR out</text>
+  <text x="40" y="78" class="muted" font-size="15">Stripe's unattended coding agents. No human interaction in between, no human-written code in the PR.</text>
+
+  <g font-size="14">
+    <rect class="accsoft" x="40" y="104" width="176" height="230" rx="12"/>
+    <text x="56" y="130" class="accink" font-size="12" font-weight="700" letter-spacing=".08em">1 · TRIGGER</text>
+    <text x="56" y="158" class="ink" font-weight="700">a Slack thread</text>
+    <text x="56" y="182" class="muted" font-weight="600">thread + links</text>
+    <text x="56" y="202" class="muted" font-weight="600">become context;</text>
+    <text x="56" y="222" class="muted" font-weight="600">tickets and docs</text>
+    <text x="56" y="242" class="muted" font-weight="600">fetched via MCP</text>
+    <text x="56" y="262" class="muted" font-weight="600">before it starts</text>
+
+    <rect class="card" x="230" y="104" width="176" height="230" rx="12"/>
+    <text x="246" y="130" class="accink" font-size="12" font-weight="700" letter-spacing=".08em">2 · DEVBOX</text>
+    <text x="246" y="166" class="posink" font-size="30" font-weight="800">10 s</text>
+    <text x="246" y="194" class="muted" font-weight="600">pre-warmed, code</text>
+    <text x="246" y="214" class="muted" font-weight="600">and services loaded</text>
+    <text x="246" y="242" class="muted" font-weight="600">no production, no</text>
+    <text x="246" y="262" class="muted" font-weight="600">internet → no</text>
+    <text x="246" y="282" class="muted" font-weight="600">permission prompts</text>
+
+    <rect class="card" x="420" y="104" width="176" height="230" rx="12"/>
+    <text x="436" y="130" class="accink" font-size="12" font-weight="700" letter-spacing=".08em">3 · AGENT LOOP</text>
+    <text x="436" y="158" class="ink" font-weight="700">edits the code</text>
+    <text x="436" y="182" class="muted" font-weight="600">a fork of goose,</text>
+    <text x="436" y="202" class="muted" font-weight="600">mixed with fixed</text>
+    <text x="436" y="222" class="muted" font-weight="600">steps that always</text>
+    <text x="436" y="242" class="muted" font-weight="600">run: git, linters</text>
+    <text x="436" y="270" class="muted" font-weight="600">400+ MCP tools</text>
+    <text x="436" y="290" class="muted" font-weight="600">via "Toolshed"</text>
+
+    <rect class="heat" x="610" y="104" width="176" height="230" rx="12"/>
+    <text x="626" y="130" class="heatink" font-size="12" font-weight="700" letter-spacing=".08em">4 · LOCAL LINT</text>
+    <text x="626" y="166" class="heatink" font-size="30" font-weight="800">&lt; 5 s</text>
+    <text x="626" y="194" class="ink" font-weight="600">selected lints</text>
+    <text x="626" y="214" class="ink" font-weight="600">on every push</text>
+    <text x="626" y="242" class="muted" font-weight="600">"shift feedback</text>
+    <text x="626" y="262" class="muted" font-weight="600">left"</text>
+
+    <rect class="heat" x="800" y="104" width="176" height="230" rx="12"/>
+    <text x="816" y="130" class="heatink" font-size="12" font-weight="700" letter-spacing=".08em">5 · CI</text>
+    <text x="816" y="158" class="ink" font-weight="700">selected tests</text>
+    <text x="816" y="178" class="ink" font-weight="700">from 3M+</text>
+    <text x="816" y="206" class="muted" font-weight="600">autofixes applied;</text>
+    <text x="816" y="226" class="muted" font-weight="600">other failures go</text>
+    <text x="816" y="246" class="muted" font-weight="600">back to the minion</text>
+    <text x="816" y="278" class="negink" font-weight="800">max 2 rounds</text>
+
+    <rect class="possoft" x="990" y="104" width="170" height="230" rx="12"/>
+    <text x="1006" y="130" class="posink" font-size="12" font-weight="700" letter-spacing=".08em">6 · PULL REQUEST</text>
+    <text x="1006" y="158" class="ink" font-weight="700">passes CI,</text>
+    <text x="1006" y="178" class="ink" font-weight="700">Stripe template</text>
+    <text x="1006" y="206" class="muted" font-weight="600">a person reviews</text>
+    <text x="1006" y="226" class="muted" font-weight="600">it, or asks the</text>
+    <text x="1006" y="246" class="muted" font-weight="600">minion for more</text>
+  </g>
+  <g class="line"><path d="M216 219 H226"/><path d="M406 219 H416"/><path d="M596 219 H606"/><path d="M786 219 H796"/><path d="M976 219 H986"/></g>
+  <path class="dash" d="M893 334 C893 380 508 380 508 338"/>
+  <text x="700" y="392" class="accink" font-size="13" font-weight="700" text-anchor="middle">failures go back to the loop</text>
+
+  <rect class="sunk" x="40" y="412" width="1120" height="80" rx="12"/>
+  <text x="60" y="444" class="ink" font-size="16" font-weight="700">1,000+ merged PRs a week are minion-written.</text>
+  <text x="60" y="470" class="muted" font-size="14" font-weight="600">Same tools as human engineers: "if it's good for humans, it's good for LLMs, too." Engineers often run several minions in parallel, e.g. on call.</text>
+</svg>

@@ -2,37 +2,276 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "background-agents",
   "name": "Background agents",
+  "videos": [
+    {
+      "src": "videos/background-agents/why_background_agents.mp4",
+      "title": "Background agents 1 · From watching to reviewing",
+      "description": "Why attention is the scarce resource, the end of localhost, parallel agents with worktrees, and cloud agents that keep going after you close the laptop.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Agents that work on their own"
+        },
+        {
+          "at": 17,
+          "label": "Three steps"
+        },
+        {
+          "at": 40,
+          "label": "One morning, two ways"
+        },
+        {
+          "at": 83,
+          "label": "The end of localhost"
+        },
+        {
+          "at": 101,
+          "label": "Worktrees"
+        },
+        {
+          "at": 127,
+          "label": "Cloud agents"
+        },
+        {
+          "at": 152,
+          "label": "Next: inside one"
+        }
+      ]
+    },
+    {
+      "src": "videos/background-agents/from_slack_message_to_pr.mp4",
+      "title": "Background agents 2 · From Slack message to PR",
+      "description": "What a platform needs, one Stripe minion run step by step, Ramp Inspect proving its work, Spotify Honk, and LangChain Robin.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Inside a background agent"
+        },
+        {
+          "at": 10,
+          "label": "What a platform needs"
+        },
+        {
+          "at": 46,
+          "label": "One run: Stripe’s minions"
+        },
+        {
+          "at": 130,
+          "label": "Proving the work: Ramp"
+        },
+        {
+          "at": 168,
+          "label": "Spotify, and Robin"
+        },
+        {
+          "at": 206,
+          "label": "Next: running a fleet"
+        }
+      ]
+    },
+    {
+      "src": "videos/background-agents/running_a_fleet.mp4",
+      "title": "Background agents 3 · Running a fleet",
+      "description": "Agent teams, generator and verifier, a primary model with a smart friend, habits for running many agents, and review as the new bottleneck.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Many agents"
+        },
+        {
+          "at": 12,
+          "label": "Agent team"
+        },
+        {
+          "at": 48,
+          "label": "Generator and verifier"
+        },
+        {
+          "at": 67,
+          "label": "Primary with a smart friend"
+        },
+        {
+          "at": 89,
+          "label": "Fleet habits"
+        },
+        {
+          "at": 117,
+          "label": "The new bottleneck: review"
+        },
+        {
+          "at": 147,
+          "label": "Recap"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: Background agents",
-      "summary": "Agents that work in the cloud while you do something else, from a Slack message to a review-ready pull request. This chapter is on its way.",
+      "title": "Why background agents: from watching to reviewing",
+      "layout": "blog",
+      "summary": "A background agent runs somewhere else while you get on with your day. Your job changes from watching it work to reviewing what it hands back.",
       "body": [
-        "A <b>background agent</b> runs on a remote machine instead of your laptop. You hand it a task, carry on with your day, and come back to a pull request.",
+        "So far in this course, you work alongside the agent: you watch it run, approve steps and answer questions. A <b>background agent</b> works on its own, on another machine, and comes back with a pull request. This post covers why that matters, and the ways to run one.",
         {
-          "h": "What this chapter will cover"
+          "section": "Attention is the scarce resource"
+        },
+        "Stanford's CS146S describes three steps in how agents help developers, each with a rough productivity gain: <b>tab completion</b> (about 15%), <b>synchronous agents</b> that do one task while you watch (about 25–35%), and <b>background agents</b> running many tasks at once (2× or more).",
+        {
+          "figure": {
+            "src": "images/bg-shift-light.svg",
+            "darkSrc": "images/bg-shift-dark.svg",
+            "alt": "Two mornings. Synchronous: the engineer watches one agent from 9 to 12, approving and answering, and ends with one pull request. Background: the engineer sends four tasks in a few minutes, does their own work while four agents run in cloud boxes, then reviews four pull requests. Reported gains: tab completion about 15 percent, synchronous agents about 25 to 35 percent, background agents 2 times or more.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Same morning, four times the finished work, if the PRs are worth reviewing."
+          }
+        },
+        "A synchronous agent waits every time you look away. <mark>A background agent turns \"watch it work\" into \"review what it hands back\", so one engineer can run many tasks at once.</mark> Stripe puts it plainly: developer attention is one of its most limited resources, and unattended agents let engineers spend it on many tasks in parallel.",
+        {
+          "section": "The end of localhost"
+        },
+        "Running agents off your laptop also fixes old problems. Every agent gets a fresh, reproducible environment, so no more \"it works on my machine\". Tests run on dedicated machines, not yours. And you can start as many as you can afford.",
+        {
+          "section": "Parallel on your laptop: worktrees"
+        },
+        "The simplest way to run several agents is on your own machine, each in its own <b>git worktree</b>: a separate folder with its own files and branch, sharing the same repository history. In Claude Code, <code>claude --worktree feature-auth</code> starts a session in a new worktree, so two agents never edit the same files.",
+        "The catch: worktrees separate files, not everything else. Agents still share your database, ports and machine, and they stop when your laptop sleeps. Tools like Conductor or Cursor's parallel agents manage the worktrees for you, with the same limits.",
+        {
+          "section": "In the cloud: agents that keep going"
+        },
+        "Cloud agents run each task in its own remote machine and keep going after you close your laptop. Claude Code on the web (or <code>claude --cloud</code> from the terminal), OpenAI's Codex cloud tasks and Cursor's Cloud Agents all work this way: you start a task, it works on a branch, and you get back a pull request.",
+        "You can start them from wherever the work already is: a browser, your phone, a Slack message, a GitHub issue or a Linear ticket. The next post looks inside one, using the agents Stripe, Ramp and Spotify built for themselves."
+      ]
+    },
+    {
+      "title": "Inside a background agent: from Slack message to PR",
+      "layout": "blog",
+      "summary": "A background agent platform takes a task, spins up a production-like environment, proves the change works, and returns a review-ready pull request. Stripe, Ramp and Spotify built their own.",
+      "body": [
+        "Many companies now run their own background agent platforms, some shipping over a thousand agent-written pull requests a week. This post follows one run from start to finish, then compares three companies' agents.",
+        {
+          "section": "What a platform needs"
+        },
+        "A background agent platform takes a task, sets up a production-like development environment, does the whole job, and returns a pull request. The parts, from CS146S:",
+        {
+          "ul": [
+            "<b>An isolated, throwaway environment</b> that starts fast and is the same every time.",
+            "<b>Everything an engineer would have</b>: the full codebase, services, build system, docs, code search, logs and metrics.",
+            "<b>Steps that always run</b>: building, linting, testing and pushing happen automatically, not when the agent remembers.",
+            "<b>A trigger</b> where people already work: Slack, GitHub, Linear, a web page."
+          ]
+        },
+        "Off-the-shelf sandboxes, such as Coder, Modal, E2B, Daytona and Vercel Sandbox, handle the environment part.",
+        {
+          "section": "One run: Stripe's minions"
+        },
+        "Stripe's <b>minions</b> are fully unattended. A run starts with a Slack message and ends with a pull request that passes CI, with no human interaction in between:",
+        {
+          "figure": {
+            "src": "images/bg-minion-light.svg",
+            "darkSrc": "images/bg-minion-dark.svg",
+            "alt": "Six stages: a Slack thread whose links and tickets become context; a pre-warmed devbox ready in 10 seconds, cut off from production and the internet; the agent loop, a fork of goose, mixed with fixed steps like git and linters, with 400 plus MCP tools; selected lints on every push in under 5 seconds; CI running selected tests from more than 3 million, at most two rounds; and a pull request ready for a human. Failures go back to the loop. Over 1,000 merged PRs a week are minion-written.",
+            "width": 1200,
+            "height": 520,
+            "caption": "Fast checks first, slow checks at most twice, a person last."
+          }
+        },
+        {
+          "ol": [
+            "<b>Trigger</b>: an engineer tags the minion in a Slack thread. The thread, its links, and tickets or docs fetched through MCP become the context.",
+            "<b>Devbox</b>: a pre-warmed machine, the same kind engineers use, is ready in about 10 seconds. It has no access to production or the internet, so the minion can run without permission prompts.",
+            "<b>Agent loop, plus fixed steps</b>: the agent edits code, but git operations and linters are ordinary code that always runs.",
+            "<b>Fast feedback</b>: selected lints run on every push in under 5 seconds.",
+            "<b>CI</b>: selected tests from over 3 million run. Failures with automatic fixes are fixed; the rest go back to the minion, for at most two rounds of CI.",
+            "<b>Pull request</b>: it follows Stripe's template, and an engineer reviews it or sends the minion back with more instructions."
+          ]
+        },
+        "Over 1,000 pull requests merged at Stripe each week are written entirely by minions, and reviewed by people. <mark>The agent is only half of it: the environment, the fast checks and the fixed steps are what make an unattended run trustworthy.</mark> Stripe's rule of thumb: if a tool is good for human engineers, it's good for agents too.",
+        {
+          "section": "Proving the work: Ramp's Inspect"
+        },
+        "Ramp built <b>Inspect</b> because, in its view, many agents leave the real checking to the reviewer. Inspect proves its own work before anyone looks:",
+        {
+          "ul": [
+            "Each session runs in a sandbox with the full stack, databases included, started from a snapshot rebuilt every 30 minutes, so it starts fast and close to current.",
+            "For backend changes it runs tests, reads telemetry and checks feature flags.",
+            "For frontend changes it opens the app in a real browser and takes before-and-after screenshots."
+          ]
+        },
+        "Ramp reports that Inspect now starts over half of its merged pull requests, and product managers and designers use it too, from Slack, the web or a Chrome extension.",
+        {
+          "section": "Three companies, one recipe"
+        },
+        {
+          "figure": {
+            "src": "images/bg-cases-light.svg",
+            "darkSrc": "images/bg-cases-dark.svg",
+            "alt": "Spotify's Honk: over 1,500 merged PRs, prompts replace 20,000-line migration scripts across thousands of repos, 60 to 90 percent of migration time saved, an LLM judges each diff. Stripe's Minions: over 1,000 merged PRs a week, devboxes in 10 seconds, fast lints, at most two CI rounds, no human-written code. Ramp's Inspect: over half of merged PRs, full stack in a sandbox, snapshots every 30 minutes, tests, telemetry and screenshots.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Company-reported numbers."
+          }
+        },
+        "<b>Spotify's Honk</b> started with migrations. Spotify already changed thousands of repositories with scripts, but one dependency updater had grown to over 20,000 lines. Now a prompt describes the change, an agent applies it, and an LLM checks each diff. Over 1,500 agent pull requests have merged, saving 60–90% of the time. Its own small CLI lets Spotify swap agents and models as they improve.",
+        "Want one without building it? LangChain's open-source <b>Robin</b> (first released as Open SWE) takes issues, chats or schedules, works in an isolated sandbox, and delivers a pull request."
+      ]
+    },
+    {
+      "title": "Running a fleet: patterns and the new bottleneck",
+      "layout": "blog",
+      "summary": "Many agents can split one job, check each other, or ask a stronger model for help. The hard part moves to choosing tasks and reviewing results.",
+      "body": [
+        "Once you can start agents in the background, you can start many. This post covers how several agents can work on one problem, the habits that make a fleet useful, and the new bottleneck.",
+        {
+          "section": "Three ways to make agents work together"
+        },
+        {
+          "figure": {
+            "src": "images/bg-patterns-light.svg",
+            "darkSrc": "images/bg-patterns-dark.svg",
+            "alt": "Agent team: a lead assigns work to teammates such as security, performance and test reviewers, who message each other, for example five teammates testing competing theories about a bug. Generator and verifier: one agent writes, another checks against tests and sends it back until it passes. Primary and smart friend: a fast model does most of the work and asks a stronger model only when stuck.",
+            "width": 1200,
+            "height": 480,
+            "caption": "Split the work so no single context has to hold all of it."
+          }
         },
         {
           "ul": [
-            "Running agents in the cloud, and why",
-            "From an issue or Slack message to a review-ready pull request",
-            "Running many agents in parallel, and keeping track of them",
-            "How agents prove their work: tests, screenshots and logs",
-            "Case studies: Spotify, Stripe and Ramp"
+            "<b>Agent team</b>: in Claude Code, one session is the team lead. It assigns tasks to teammates, each in its own context window, and teammates can message each other directly. Two examples from CS146S: five teammates investigating different theories about a bug and trying to disprove each other, or three reviewers checking a pull request for security, performance and test coverage.",
+            "<b>Generator and verifier</b>: one agent writes, a second checks the result against tests or criteria and sends it back until it passes. The checker never saw the writer's reasoning, so it judges only the result.",
+            "<b>Primary with a smart friend</b>: a fast, cheaper model does most of the work and asks a stronger model for advice only when it gets stuck."
           ]
-        }
-      ],
-      "viz": [
+        },
+        "Teams cost more than a single agent, since each teammate is a full session. For most tasks, one agent or a few sub-agents (see <i>Customising your agent and repository</i>) is enough. Save teams for work that really benefits from parallel exploration.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Background agents",
-            "orbit": ["Cloud", "Fleets", "Issues", "Pull requests", "Proof"],
-            "status": ["Starting agents in the background", "Drafting slides"],
-            "progress": 0.05
-          }
-        }
+          "section": "Habits for running a fleet"
+        },
+        "CS146S lists the \"meta skills\" that matter more as you run more agents:",
+        {
+          "ol": [
+            "<b>Scope before you start</b>: decide how hard a task is before handing it off. Small, well-defined tasks run unattended; fuzzy ones need a planning session with you first.",
+            "<b>Separate planning from quick tasks</b>: keep one window for careful planning and others for small, fast jobs.",
+            "<b>Keep control of context</b>: each agent needs everything in its task description, because it can't see your head or your other chats.",
+            "<b>Grow gradually</b>: start with one background agent, then two, and add more only when reviewing keeps up."
+          ]
+        },
+        {
+          "section": "The new bottleneck: review"
+        },
+        "<mark>When agents write the code in parallel, the bottleneck moves to the person who has to read it.</mark> That's why the platforms in the last post work so hard to make each pull request arrive already proven, with tests passing, screenshots attached and a clear description. The reviewing side, including AI review in layers, is covered in <i>Agentic code review</i>.",
+        "Two more limits. A fleet is only as good as the codebase it runs in: fast tests, clear instructions and one-command setup matter even more when no one is watching (see <i>Agent-ready codebases</i>). And every background agent holds credentials and runs code unattended, so the defences in <i>Security for coding agents</i>, such as least privilege, isolation and no access to production, aren't optional."
       ]
     }
   ]

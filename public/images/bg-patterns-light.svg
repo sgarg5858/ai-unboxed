@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Three ways to make agents work together</title>
+  <desc id="d">Three multi-agent patterns. Agent team: a lead session assigns work to teammates, each in its own context window, who message each other directly, for example five teammates testing competing theories about a bug and trying to disprove each other, or three reviewers checking a pull request for security, performance and test coverage. Generator and verifier: one agent writes, a second checks the result against tests or criteria and sends it back until it passes. Primary model with a smart friend: a fast, cheaper model does most of the work and asks a stronger model for advice only when it gets stuck.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="480" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Three ways to make agents work together</text>
+  <text x="40" y="78" class="muted" font-size="15">Each splits the work so that no single context window has to hold all of it.</text>
+
+  <rect class="sunk" x="40" y="100" width="360" height="350" rx="14"/>
+  <text x="60" y="130" class="accink" font-size="18" font-weight="800">Agent team</text>
+  <rect class="accsoft" x="150" y="150" width="140" height="44" rx="10"/><text x="220" y="177" class="accink" font-size="14" font-weight="700" text-anchor="middle">team lead</text>
+  <g class="line"><path d="M180 194 L100 236"/><path d="M220 194 L220 236"/><path d="M260 194 L340 236"/></g>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect class="card" x="50" y="238" width="100" height="40" rx="8"/><text x="100" y="263" class="ink">security</text>
+    <rect class="card" x="170" y="238" width="100" height="40" rx="8"/><text x="220" y="263" class="ink">performance</text>
+    <rect class="card" x="290" y="238" width="100" height="40" rx="8"/><text x="340" y="263" class="ink">tests</text>
+  </g>
+  <path class="dash" d="M150 290 C180 310 260 310 290 290"/>
+  <text x="220" y="326" class="accink" font-size="12" font-weight="700" text-anchor="middle">teammates message each other</text>
+  <text x="60" y="366" class="ink" font-size="13" font-weight="600">e.g. 5 teammates test competing</text>
+  <text x="60" y="386" class="ink" font-size="13" font-weight="600">theories about a bug and try to</text>
+  <text x="60" y="406" class="ink" font-size="13" font-weight="600">disprove each other</text>
+
+  <rect class="sunk" x="420" y="100" width="360" height="350" rx="14"/>
+  <text x="440" y="130" class="accink" font-size="18" font-weight="800">Generator + verifier</text>
+  <rect class="accsoft" x="450" y="170" width="130" height="56" rx="10"/><text x="515" y="204" class="accink" font-size="15" font-weight="700" text-anchor="middle">generator</text>
+  <rect class="possoft" x="620" y="170" width="130" height="56" rx="10"/><text x="685" y="204" class="posink" font-size="15" font-weight="700" text-anchor="middle">verifier</text>
+  <path class="sacc" d="M580 190 H616"/><path class="sneg" d="M620 214 H584"/>
+  <text x="600" y="250" class="muted" font-size="12" font-weight="700" text-anchor="middle">draft → · ← "fails test 3"</text>
+  <text x="440" y="300" class="ink" font-size="13" font-weight="600">one writes, another checks against</text>
+  <text x="440" y="320" class="ink" font-size="13" font-weight="600">tests or criteria, and sends it back</text>
+  <text x="440" y="340" class="ink" font-size="13" font-weight="600">until it passes</text>
+  <text x="440" y="386" class="muted" font-size="13" font-weight="600">the checker never saw the writer's</text>
+  <text x="440" y="406" class="muted" font-size="13" font-weight="600">reasoning, so it judges the result</text>
+
+  <rect class="sunk" x="800" y="100" width="360" height="350" rx="14"/>
+  <text x="820" y="130" class="accink" font-size="18" font-weight="800">Primary + smart friend</text>
+  <rect class="card" x="830" y="170" width="150" height="56" rx="10"/><text x="905" y="196" class="ink" font-size="14" font-weight="700" text-anchor="middle">primary</text><text x="905" y="214" class="muted" font-size="12" font-weight="600" text-anchor="middle">fast, cheaper</text>
+  <rect class="heat" x="1010" y="170" width="130" height="56" rx="10"/><text x="1075" y="196" class="heatink" font-size="14" font-weight="700" text-anchor="middle">smart friend</text><text x="1075" y="214" class="muted" font-size="12" font-weight="600" text-anchor="middle">stronger model</text>
+  <path class="dash" d="M980 186 H1006"/>
+  <text x="995" y="250" class="muted" font-size="12" font-weight="700" text-anchor="middle">"I'm stuck: what am I missing?"</text>
+  <text x="820" y="300" class="ink" font-size="13" font-weight="600">does most of the work itself, and</text>
+  <text x="820" y="320" class="ink" font-size="13" font-weight="600">asks the stronger model only when</text>
+  <text x="820" y="340" class="ink" font-size="13" font-weight="600">it gets stuck</text>
+  <text x="820" y="386" class="muted" font-size="13" font-weight="600">keeps the expensive model for the</text>
+  <text x="820" y="406" class="muted" font-size="13" font-weight="600">hard moments</text>
+</svg>

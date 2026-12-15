@@ -223,7 +223,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'background-agents',
           name: 'Background agents',
           load: () => json(import('./chapters/33-background-agents.json')),
-          soon: true,
         },
         {
           id: 'software-factory',

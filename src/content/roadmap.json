@@ -1534,13 +1534,25 @@
           }
         },
         {
-          "name": "Background agents"
+          "name": "Background agents",
+          "goto": {
+            "chapter": "background-agents",
+            "slide": 1
+          }
         },
         {
-          "name": "Parallel agent fleets"
+          "name": "Parallel agent fleets",
+          "goto": {
+            "chapter": "background-agents",
+            "slide": 3
+          }
         },
         {
-          "name": "Issue-to-PR pipelines"
+          "name": "Issue-to-PR pipelines",
+          "goto": {
+            "chapter": "background-agents",
+            "slide": 2
+          }
         },
         {
           "name": "The software factory"
