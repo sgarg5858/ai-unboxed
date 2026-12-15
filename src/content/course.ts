@@ -193,7 +193,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'customising-agents',
           name: 'Customising your agent and repository',
           load: () => json(import('./chapters/30-customising-agents.json')),
-          soon: true,
         },
         {
           id: 'agent-ready',

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Hooks fire at fixed moments in the loop</title>
+  <desc id="d">The agent loop as a row of events: SessionStart, UserPromptSubmit, PreToolUse, the tool runs, PostToolUse, then back to the model, and finally Stop. Three hooks are attached. A guardrail on PreToolUse sees a Bash call to rm -rf, exits with code 2, and the call is blocked with the reason shown to Claude. A lint gate on PostToolUse runs the formatter and linter after every edit and shows any errors to Claude. A test run on Stop runs the tests when Claude wants to finish; if they fail it exits with code 2 and Claude keeps working.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Hooks: code the harness runs at fixed moments</text>
+  <text x="40" y="78" class="muted" font-size="15">The model doesn't decide whether they run. Exit code 2 means "stop, don't do this", and the reason goes back to Claude.</text>
+
+  <!-- event row -->
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect class="card" x="40" y="110" width="150" height="54" rx="10"/><text x="115" y="142" class="ink">SessionStart</text>
+    <rect class="card" x="214" y="110" width="170" height="54" rx="10"/><text x="299" y="142" class="ink">UserPromptSubmit</text>
+    <rect class="heat" x="408" y="110" width="150" height="54" rx="10"/><text x="483" y="142" class="heatink">PreToolUse</text>
+    <rect class="sunk" x="582" y="110" width="130" height="54" rx="10"/><text x="647" y="134" class="muted">tool runs</text><text x="647" y="152" class="muted" font-size="11" font-weight="600">Edit, Bash…</text>
+    <rect class="accsoft" x="736" y="110" width="150" height="54" rx="10"/><text x="811" y="142" class="accink">PostToolUse</text>
+    <rect class="possoft" x="1010" y="110" width="150" height="54" rx="10"/><text x="1085" y="142" class="posink">Stop</text>
+  </g>
+  <g class="line">
+    <path d="M190 137 H210"/><path d="M384 137 H404"/><path d="M558 137 H578"/><path d="M712 137 H732"/><path d="M886 137 H1006"/>
+  </g>
+  <path class="dash" d="M811 110 C811 101 483 101 483 108"/>
+  <text x="647" y="96" class="accink" font-size="12" font-weight="700" text-anchor="middle">next tool call: the loop repeats</text>
+  <text x="948" y="128" class="muted" font-size="12" font-weight="600" text-anchor="middle">model replies</text>
+  <text x="948" y="146" class="muted" font-size="12" font-weight="600" text-anchor="middle">with text only</text>
+
+  <!-- three hooks -->
+  <path class="sheat" d="M483 164 V196"/>
+  <rect class="heat" x="320" y="200" width="300" height="250" rx="14"/>
+  <text x="340" y="230" class="heatink" font-size="13" font-weight="700" letter-spacing=".08em">GUARDRAIL</text>
+  <text x="340" y="256" class="ink" font-size="15" font-weight="700">Block risky commands</text>
+  <rect class="card" x="340" y="270" width="260" height="34" rx="6"/>
+  <text x="352" y="292" class="mono ink" font-size="13">Bash: rm -rf build/ ~</text>
+  <text x="340" y="330" class="ink" font-size="13" font-weight="600">script matches "rm -rf"</text>
+  <text x="340" y="352" class="negink" font-size="13" font-weight="700">exit 2 → the call never runs</text>
+  <text x="340" y="384" class="muted" font-size="12" font-weight="600">Claude sees the reason and</text>
+  <text x="340" y="402" class="muted" font-size="12" font-weight="600">picks a safer step.</text>
+
+  <path class="sacc" d="M811 164 V196"/>
+  <rect class="accsoft" x="650" y="200" width="250" height="250" rx="14"/>
+  <text x="670" y="230" class="accink" font-size="13" font-weight="700" letter-spacing=".08em">LINT GATE</text>
+  <text x="670" y="256" class="ink" font-size="15" font-weight="700">After every edit</text>
+  <rect class="card" x="670" y="270" width="210" height="34" rx="6"/>
+  <text x="682" y="292" class="mono ink" font-size="13">prettier · eslint</text>
+  <text x="670" y="330" class="ink" font-size="13" font-weight="600">format fixed automatically</text>
+  <text x="670" y="352" class="accink" font-size="13" font-weight="700">errors → shown to Claude</text>
+  <text x="670" y="384" class="muted" font-size="12" font-weight="600">The edit already happened,</text>
+  <text x="670" y="402" class="muted" font-size="12" font-weight="600">so this one can't block it.</text>
+
+  <path class="spos" d="M1085 164 V196"/>
+  <rect class="possoft" x="930" y="200" width="230" height="250" rx="14"/>
+  <text x="950" y="230" class="posink" font-size="13" font-weight="700" letter-spacing=".08em">TEST RUN</text>
+  <text x="950" y="256" class="ink" font-size="15" font-weight="700">Before it says "done"</text>
+  <rect class="card" x="950" y="270" width="190" height="34" rx="6"/>
+  <text x="962" y="292" class="mono ink" font-size="13">npm test → 2 failed</text>
+  <text x="950" y="330" class="ink" font-size="13" font-weight="600">tests fail</text>
+  <text x="950" y="352" class="posink" font-size="13" font-weight="700">exit 2 → keep working</text>
+  <text x="950" y="384" class="muted" font-size="12" font-weight="600">It can't stop until</text>
+  <text x="950" y="402" class="muted" font-size="12" font-weight="600">the tests pass.</text>
+
+  <text x="40" y="236" class="ink" font-size="14" font-weight="700">Set up in</text>
+  <text x="40" y="258" class="mono accink" font-size="13">.claude/settings.json</text>
+  <text x="40" y="290" class="muted" font-size="13" font-weight="600">event + matcher + command.</text>
+  <text x="40" y="312" class="muted" font-size="13" font-weight="600">Committed to git, so the</text>
+  <text x="40" y="334" class="muted" font-size="13" font-weight="600">whole team gets them.</text>
+  <text x="40" y="378" class="ink" font-size="14" font-weight="700">Context cost: ~0</text>
+  <text x="40" y="400" class="muted" font-size="13" font-weight="600">Only a blocking reason</text>
+  <text x="40" y="422" class="muted" font-size="13" font-weight="600">reaches the model.</text>
+</svg>

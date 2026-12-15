@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Seven places to put an instruction</title>
+  <desc id="d">Seven ways to steer Claude Code, each with when it loads, what it costs in context, and how strong it is. Root CLAUDE.md: loaded every session, high cost, guidance; use for commands, layout and team norms. Nested CLAUDE.md and path-scoped rules: load when Claude touches matching files, low cost, guidance. Skills: only a name and description until used, low cost, guidance; use for procedures. Sub-agents: run in their own window and only the final answer comes back, low cost; use for side tasks. Output styles: replace part of the system prompt, high cost, the strongest guidance. Appending to the system prompt: this run only, moderate cost. Hooks and permission rules: run as code, near zero cost, a guarantee; use for anything that must always or never happen.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="540" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Seven places to put an instruction</text>
+  <text x="40" y="78" class="muted" font-size="15">They differ in when they load, what they cost on every request, and whether they're a suggestion or a rule.</text>
+
+  <g class="head muted"><text x="60" y="114">WHERE</text><text x="380" y="114">LOADS WHEN</text><text x="660" y="114">CONTEXT COST</text><text x="840" y="114">STRENGTH · USE FOR</text></g>
+
+  <g font-size="14">
+    <rect class="card" x="40" y="126" width="1120" height="50" rx="10"/>
+    <text x="60" y="157" class="ink" font-weight="700">Root CLAUDE.md / AGENTS.md</text>
+    <text x="380" y="157" class="ink" font-weight="600">every session, all of it</text>
+    <g class="negsoft"><rect x="660" y="143" width="22" height="16" rx="3"/><rect x="686" y="143" width="22" height="16" rx="3"/><rect x="712" y="143" width="22" height="16" rx="3"/></g>
+    <text x="840" y="157" class="ink" font-weight="600">guidance · commands, map, norms</text>
+
+    <rect class="card" x="40" y="184" width="1120" height="50" rx="10"/>
+    <text x="60" y="215" class="ink" font-weight="700">Nested CLAUDE.md · path rules</text>
+    <text x="380" y="215" class="ink" font-weight="600">when it touches those files</text>
+    <g class="heat"><rect x="660" y="201" width="22" height="16" rx="3"/></g>
+    <text x="840" y="215" class="ink" font-weight="600">guidance · one folder's conventions</text>
+
+    <rect class="card" x="40" y="242" width="1120" height="50" rx="10"/>
+    <text x="60" y="273" class="ink" font-weight="700">Skills</text>
+    <text x="380" y="273" class="ink" font-weight="600">one line; full text when used</text>
+    <g class="heat"><rect x="660" y="259" width="22" height="16" rx="3"/></g>
+    <text x="840" y="273" class="ink" font-weight="600">guidance · procedures, checklists</text>
+
+    <rect class="card" x="40" y="300" width="1120" height="50" rx="10"/>
+    <text x="60" y="331" class="ink" font-weight="700">Sub-agents</text>
+    <text x="380" y="331" class="ink" font-weight="600">own window; only the answer returns</text>
+    <g class="heat"><rect x="660" y="317" width="22" height="16" rx="3"/></g>
+    <text x="840" y="331" class="ink" font-weight="600">guidance · side tasks, fresh eyes</text>
+
+    <rect class="card" x="40" y="358" width="1120" height="50" rx="10"/>
+    <text x="60" y="389" class="ink" font-weight="700">Output style</text>
+    <text x="380" y="389" class="ink" font-weight="600">replaces part of the system prompt</text>
+    <g class="negsoft"><rect x="660" y="375" width="22" height="16" rx="3"/><rect x="686" y="375" width="22" height="16" rx="3"/><rect x="712" y="375" width="22" height="16" rx="3"/></g>
+    <text x="840" y="389" class="ink" font-weight="600">strongest guidance · a new role</text>
+
+    <rect class="card" x="40" y="416" width="1120" height="50" rx="10"/>
+    <text x="60" y="447" class="ink" font-weight="700">--append-system-prompt</text>
+    <text x="380" y="447" class="ink" font-weight="600">this one run only</text>
+    <g class="heat"><rect x="660" y="433" width="22" height="16" rx="3"/><rect x="686" y="433" width="22" height="16" rx="3"/></g>
+    <text x="840" y="447" class="ink" font-weight="600">guidance · tone, format</text>
+
+    <rect class="possoft" x="40" y="474" width="1120" height="50" rx="10"/>
+    <text x="60" y="505" class="posink" font-weight="700">Hooks · permission rules</text>
+    <text x="380" y="505" class="ink" font-weight="600">at fixed events, as code</text>
+    <text x="660" y="505" class="posink" font-weight="700">~0</text>
+    <text x="840" y="505" class="posink" font-weight="700">guarantee · always / never</text>
+  </g>
+</svg>

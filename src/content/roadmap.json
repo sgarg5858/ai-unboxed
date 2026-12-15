@@ -1433,16 +1433,28 @@
           }
         },
         {
-          "name": "CLAUDE.md and AGENTS.md"
+          "name": "CLAUDE.md and AGENTS.md",
+          "goto": {
+            "chapter": "customising-agents",
+            "slide": 1
+          }
         },
         {
-          "name": "Hooks"
+          "name": "Hooks",
+          "goto": {
+            "chapter": "customising-agents",
+            "slide": 2
+          }
         },
         {
           "name": "Permission modes"
         },
         {
-          "name": "Custom sub-agents"
+          "name": "Custom sub-agents",
+          "goto": {
+            "chapter": "customising-agents",
+            "slide": 3
+          }
         },
         {
           "name": "Plugins"

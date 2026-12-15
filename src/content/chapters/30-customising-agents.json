@@ -2,38 +2,329 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "customising-agents",
   "name": "Customising your agent and repository",
+  "videos": [
+    {
+      "src": "videos/customising-agents/claude_md_agents_md.mp4",
+      "title": "Customising your agent 1 · CLAUDE.md and AGENTS.md",
+      "description": "What goes in the one file the agent reads every session, the instruction budget, pointing to details, and what to leave out.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Every session starts blank"
+        },
+        {
+          "at": 17,
+          "label": "One briefing, every session"
+        },
+        {
+          "at": 45,
+          "label": "Why, what, how, done"
+        },
+        {
+          "at": 78,
+          "label": "The instruction budget"
+        },
+        {
+          "at": 137,
+          "label": "Point to details"
+        },
+        {
+          "at": 164,
+          "label": "What to leave out"
+        },
+        {
+          "at": 194,
+          "label": "Next: hooks"
+        }
+      ]
+    },
+    {
+      "src": "videos/customising-agents/hooks_rules_that_always_run.mp4",
+      "title": "Customising your agent 2 · Hooks: rules that always run",
+      "description": "Guidance vs guarantee, how a hook works (event, matcher, exit code 2), and a guardrail, lint gate and test run in one task.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Where the important rules go"
+        },
+        {
+          "at": 13,
+          "label": "Guidance or guarantee?"
+        },
+        {
+          "at": 60,
+          "label": "How a hook works"
+        },
+        {
+          "at": 105,
+          "label": "Three hooks in one task"
+        },
+        {
+          "at": 169,
+          "label": "Costs and cautions"
+        },
+        {
+          "at": 202,
+          "label": "Next: seven places"
+        }
+      ]
+    },
+    {
+      "src": "videos/customising-agents/where_each_instruction_belongs.mp4",
+      "title": "Customising your agent 3 · Where each instruction belongs",
+      "description": "Seven places to steer an agent, sorting five real instructions, custom sub-agents (planner, implementer, reviewer), and skills vs MCP.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Seven places"
+        },
+        {
+          "at": 16,
+          "label": "When each loads, and its cost"
+        },
+        {
+          "at": 65,
+          "label": "Sorting five instructions"
+        },
+        {
+          "at": 107,
+          "label": "Custom sub-agents"
+        },
+        {
+          "at": 133,
+          "label": "Planner, implementer, reviewer"
+        },
+        {
+          "at": 184,
+          "label": "Skill or MCP?"
+        },
+        {
+          "at": 212,
+          "label": "Plugins, and what's next"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: Customising your agent and repository",
-      "summary": "Instruction files, hooks, permissions and custom sub-agents: shaping how an agent works in your project. This chapter is on its way.",
+      "title": "CLAUDE.md and AGENTS.md: what to put where",
+      "layout": "blog",
+      "summary": "The agent starts every session knowing nothing about your project. One short file fixes that, and shorter works better.",
       "body": [
-        "Every project has its own commands, conventions and no-go areas. You tell the agent about them in files the harness reads, and you enforce the hard rules in code.",
+        "A coding agent remembers nothing between sessions: its weights are fixed, and it only knows what's in its context. So every project needs a briefing the harness loads at the start of every session. This post covers what goes in it, and why less works better.",
         {
-          "h": "What this chapter will cover"
+          "section": "One file, loaded every session"
+        },
+        "Claude Code reads <code>CLAUDE.md</code>. Most other agents, such as Codex, Cursor and Factory's Droid, read <code>AGENTS.md</code>, an open format with the same idea. Claude Code also reads <code>AGENTS.md</code> when a project has no <code>CLAUDE.md</code>, and Droid reads <code>CLAUDE.md</code>. Pick one name per project; copying the same rules into both just spends context twice.",
+        "The file goes into the context at the start of every session and stays there. (How it gets there is in <i>The internals of coding agents</i>.) Commit it to git, so every teammate and every automated run gets the same briefing.",
+        {
+          "section": "What goes in: why, what and how"
+        },
+        "Write it as an onboarding note for a new teammate who is smart but has never seen the code:",
+        {
+          "ul": [
+            "<b>Why</b>: what the project is for, in a sentence or two.",
+            "<b>What</b>: a map of the main folders, and what lives where. In a monorepo, say which app is which.",
+            "<b>How</b>: the exact commands to install, run, test, lint and build.",
+            "<b>Gotchas</b>: the stack facts the agent would guess wrong, like \"React 18 with Vite, not Next.js\" or \"use Maven, not Gradle\", and any security rules, such as which folders hold secrets.",
+            "<b>Done means</b>: what to run before calling the work finished, such as \"tests and typecheck pass\"."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/cfg-claude-md-light.svg",
+            "darkSrc": "images/cfg-claude-md-dark.svg",
+            "alt": "Left: the instruction budget. A frontier model follows about 150 to 200 instructions reliably; the harness's own system prompt already uses about 50, so every line of CLAUDE.md competes for what is left. Right: a short CLAUDE.md with five parts: what the project is, a map of folders, the commands, what done means, and pointers to longer docs that the agent reads only when a task needs them.",
+            "width": 1200,
+            "height": 500,
+            "caption": "A short briefing, with pointers to the rest."
+          }
+        },
+        "Make every rule one you could check. \"Run <code>pnpm test path/to/file</code> for small changes\" changes what the agent does; \"be careful\" and \"make sure everything works\" don't. Avoid pasting code snippets: they go out of date. For a real example, see the <code>AGENTS.md</code> in the Next.js repository.",
+        {
+          "section": "Less is more"
+        },
+        "It's tempting to keep adding lines: every style rule, every command, a fix for each time the agent got something wrong. That makes it worse, for two reasons:",
+        {
+          "ol": [
+            "<b>Models can only follow so many instructions.</b> A frontier model follows roughly 150 to 200 reliably, and the harness's own system prompt already uses about 50. Past that, the model doesn't just drop the newest rules: it follows all of them a little less well.",
+            "<b>Irrelevant lines get ignored.</b> Claude Code adds the file with a note that it \"may or may not be relevant\" to the task. The more of it that's off-topic, the more likely the model is to skip it, including the parts that matter."
+          ]
+        },
+        "<mark>Every line of CLAUDE.md is read in every session, whether it matters for the task or not, so keep only what almost every task needs.</mark> Anthropic suggests staying under 200 lines, and Stanford's CS146S under 300; HumanLayer keeps its own root file under 60. Treat it like code: give it an owner and review changes to it.",
+        {
+          "section": "Point to details instead of pasting them"
+        },
+        "Longer guides still have a place, just not in the root file. This is <b>progressive disclosure</b>: the agent sees a short list first and opens details only when it needs them.",
+        {
+          "ul": [
+            "<b>Pointers, not copies.</b> Keep longer notes in files like <code>docs/agent/db-schema.md</code>, list them in CLAUDE.md with one line each, and let the agent read the one it needs. Point to real code by file and line rather than pasting snippets, which go stale.",
+            "<b>Nested files.</b> A <code>CLAUDE.md</code> or <code>AGENTS.md</code> inside a folder, such as <code>apps/web/</code>, loads only when the agent reads files there. In a large repository, the root file becomes a <b>router</b>: a map that says which folder's file covers what. Files load from the root down to the nearest one, so the most specific rules come last. Use nested files for real differences, like another test runner, not to repeat the root rules.",
+            "<b>Path rules.</b> Files in <code>.claude/rules/</code> with a <code>paths</code> list, such as <code>src/api/**</code>, load only when matching files are touched."
+          ]
+        },
+        {
+          "section": "What to leave out"
         },
         {
           "ul": [
-            "CLAUDE.md and AGENTS.md: what to put in, and what to leave out",
-            "Rules, memory and settings files",
-            "Hooks: lint gates, test runs and guardrails that always run",
-            "Permission rules and modes",
-            "Custom sub-agents: planner, implementer and reviewer",
-            "Plugins: sharing a setup with your team"
+            "<b>Style a linter can check.</b> Never send an LLM to do a linter's job. A formatter is faster, cheaper and always right, and a hook can run it after every edit (next post). Keep only the conventions no tool checks, and note that the agent also copies the style of the code around it.",
+            "<b>Step-by-step procedures</b>, like a release checklist: put them in a skill, which loads only when used.",
+            "<b>\"Never do X\" rules</b> that really must hold: the model follows them most of the time, not always. Enforce them with a hook or a permission rule.",
+            "<b>Personal preferences</b>: put them in your own <code>~/.claude/CLAUDE.md</code>, not the shared project file.",
+            "<b>Notes for humans</b>, like screenshots and background: they belong in the README."
           ]
-        }
-      ],
-      "viz": [
+        },
+        "Finally, write it yourself. <code>/init</code> can draft one, but a draft that guesses tends to be long and generic. Because the file shapes every plan and every edit, each line deserves a deliberate choice."
+      ]
+    },
+    {
+      "title": "Hooks: rules that always run",
+      "layout": "blog",
+      "summary": "An instruction in a file is a request the model usually follows. A hook is code the harness runs every time. Use hooks for what must always or never happen.",
+      "body": [
+        "The last post kept CLAUDE.md short and moved some rules out of it. This post is about where the most important ones go: hooks, small programs the harness runs at fixed moments, whatever the model thinks.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Customising your agent and repository",
-            "orbit": ["CLAUDE.md", "AGENTS.md", "Hooks", "Permissions", "Sub-agents", "Plugins"],
-            "status": ["Trimming a CLAUDE.md", "Drafting slides", "Wiring up a hook"],
-            "progress": 0.1
+          "section": "Guidance or guarantee?"
+        },
+        "Write \"always run the formatter after editing\" or \"never run <code>rm -rf</code>\" in CLAUDE.md, and the model will usually comply. But \"usually\" isn't enough for a rule that must hold. In a long session, an unclear moment, or after reading a file with a hidden instruction in it, a prompted rule can slip.",
+        "<mark>A rule written in a prompt is guidance the model usually follows; a hook is code the harness runs every time, so anything that must always or never happen belongs in a hook.</mark> A formatter that runs automatically is a different thing from a model that remembers to run it.",
+        {
+          "section": "How a hook works"
+        },
+        "A hook has three parts, set up in <code>.claude/settings.json</code>:",
+        {
+          "ol": [
+            "<b>An event</b>: the moment it fires. <code>PreToolUse</code> is before a tool runs, <code>PostToolUse</code> after it, and <code>Stop</code> when Claude is about to finish. Others include <code>SessionStart</code> and <code>UserPromptSubmit</code>.",
+            "<b>A matcher</b>: which tools it applies to, such as <code>Bash</code> or <code>Edit|Write</code>.",
+            "<b>A handler</b>: usually a shell command. It gets the details as JSON, such as the command about to run, and answers with its <b>exit code</b>."
+          ]
+        },
+        "Exit code 0 means carry on. <b>Exit code 2</b> means \"stop, don't do this\": the harness blocks the action and shows Claude the hook's message, so it knows why and can try something else.",
+        {
+          "figure": {
+            "src": "images/cfg-hooks-light.svg",
+            "darkSrc": "images/cfg-hooks-dark.svg",
+            "alt": "The agent loop as a row of events: SessionStart, UserPromptSubmit, PreToolUse, the tool runs, PostToolUse, then back to the model, and finally Stop. A guardrail on PreToolUse sees a Bash call to rm -rf, exits with code 2, and the call is blocked with the reason shown to Claude. A lint gate on PostToolUse runs the formatter and linter after every edit and shows errors to Claude. A test run on Stop runs the tests when Claude wants to finish; if they fail it exits with code 2 and Claude keeps working.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Three hooks, three moments. The model can't skip any of them."
           }
-        }
+        },
+        {
+          "section": "Three hooks worth having"
+        },
+        {
+          "ul": [
+            "<b>Lint gate</b> (<code>PostToolUse</code> on <code>Edit|Write</code>): run the formatter and linter on the changed file. Formatting is fixed on the spot, and any remaining errors are shown to Claude to fix. The edit has already happened, so this hook reports rather than blocks.",
+            "<b>Test run</b> (<code>Stop</code>): when Claude wants to finish, run the tests. If they fail, exit 2: Claude can't stop, reads the failures and keeps working. The hook gets a <code>stop_hook_active</code> flag, so it can avoid looping forever, and Claude Code ends the turn after eight blocks in a row.",
+            "<b>Guardrail</b> (<code>PreToolUse</code> on <code>Bash</code>, <code>Edit</code> or <code>Write</code>): block commands like <code>rm -rf</code> or <code>git push --force</code>, or edits to <code>.env</code> files. Exit 2 and the call never runs.",
+            "<b>Others</b>: <code>UserPromptSubmit</code> can check or clean up a prompt before Claude sees it, for example removing a pasted secret, and <code>PreCompact</code> can save the full chat to a file before it's summarised."
+          ]
+        },
+        "This fixes a weakness from <i>The internals of coding agents</i>: the loop ends when the model <i>thinks</i> it's done. With a test-run hook, it ends when the tests pass. Boris Cherny, who created Claude Code, describes the same habit: his team uses a <code>PostToolUse</code> hook to format Claude's code.",
+        {
+          "section": "Costs and cautions"
+        },
+        {
+          "ul": [
+            "<b>Almost no context cost.</b> Hooks live in settings, not in the prompt. Only what a hook chooses to report, such as a block reason, reaches the model.",
+            "<b>Keep them fast.</b> A lint gate runs after every edit. Lint the changed file, not the whole repository.",
+            "<b>They run with your permissions.</b> A hook is a script on your machine. Review hooks like any other code, especially ones from someone else.",
+            "<b>Team-wide rules.</b> <code>.claude/settings.json</code> is committed and shared; <code>.claude/settings.local.json</code> is just for you. For rules nobody may switch off, admins use <b>managed settings</b>."
+          ]
+        },
+        "<b>Permission rules</b> are the other way to enforce a rule in code: <code>allow</code>, <code>ask</code> and <code>deny</code> lists in the same settings file, such as denying <code>Bash(git push *)</code>. Use them for simple yes-or-no rules, and hooks when the check needs logic."
+      ]
+    },
+    {
+      "title": "Where each instruction belongs, and sub-agent patterns",
+      "layout": "blog",
+      "summary": "Seven places to steer an agent, from a line in CLAUDE.md to a hook. Pick the cheapest one that's strong enough, and give separate jobs to separate sub-agents.",
+      "body": [
+        "CLAUDE.md and hooks are two of seven places to put an instruction. This post shows all seven, how to choose between them, and a common way to split work across sub-agents.",
+        {
+          "section": "Seven places, three differences"
+        },
+        "Anthropic lists seven ways to steer Claude Code. They differ in three ways: <b>when</b> the instruction loads, <b>how much context</b> it costs on every request, and <b>how strong</b> it is.",
+        {
+          "figure": {
+            "src": "images/cfg-where-light.svg",
+            "darkSrc": "images/cfg-where-dark.svg",
+            "alt": "Seven ways to steer Claude Code, with when each loads, its context cost and its strength. Root CLAUDE.md: every session, high cost, guidance for commands, map and norms. Nested CLAUDE.md and path rules: when matching files are touched, low cost. Skills: one line until used, low cost, for procedures. Sub-agents: own window, only the answer returns, low cost, for side tasks. Output style: replaces part of the system prompt, high cost, the strongest guidance. Appending to the system prompt: this run only, moderate cost. Hooks and permission rules: run as code, near zero cost, a guarantee.",
+            "width": 1200,
+            "height": 540,
+            "caption": "Only the last row is a guarantee. Everything else is text the model reads."
+          }
+        },
+        "<mark>Put each instruction in the cheapest place that is strong enough for it: facts every task needs in CLAUDE.md, procedures in skills, side tasks in sub-agents, and must-hold rules in hooks.</mark>",
+        "<b>Output styles</b> are the odd one out. They replace part of Claude Code's system prompt, including its advice on scoping changes and running tests, so a custom style can turn a coding agent into a general assistant. Try the built-in ones first.",
+        {
+          "section": "Signs an instruction is in the wrong place"
+        },
+        {
+          "ul": [
+            "<b>\"Every time X, do Y\" in CLAUDE.md</b> → a hook, so it really happens every time.",
+            "<b>\"Never do X\" in CLAUDE.md</b> → a hook or a permission rule.",
+            "<b>A 30-line procedure in CLAUDE.md</b> → a skill, which loads only when used.",
+            "<b>A rule for one folder, in the root file</b> → a nested file or a rule with <code>paths</code>.",
+            "<b>Your personal preference in the project file</b> → your own <code>~/.claude/CLAUDE.md</code>."
+          ]
+        },
+        {
+          "section": "Custom sub-agents"
+        },
+        "A <b>sub-agent</b> is a second agent loop with its own context window. You define one as a markdown file in <code>.claude/agents/</code>: a <code>name</code>, a <code>description</code> that says when to use it, an optional list of <code>tools</code> and <code>model</code>, and a body that becomes its system prompt.",
+        "Only its name and description sit in the main context. When Claude hands it a task, it does the work in its own window, and only its final answer comes back. That's why a sub-agent suits work with lots of reading you won't need again, like searching 40 files or analysing a log.",
+        {
+          "section": "Planner, implementer, reviewer"
+        },
+        "A common pattern gives each stage of a change its own sub-agent, with only the tools that stage needs:",
+        {
+          "ol": [
+            "<b>Planner</b> (read and search only): explores the code and returns a short plan. It can't change anything.",
+            "<b>Implementer</b> (can edit and run commands): follows the plan, makes the change and runs the tests.",
+            "<b>Reviewer</b> (read only, plus <code>git diff</code>): checks the change against the plan and the project's rules, and returns findings."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/cfg-subagents-light.svg",
+            "darkSrc": "images/cfg-subagents-dark.svg",
+            "alt": "The main session hands one task through three custom sub-agents, each in its own context window with its own tools. The planner can only read and search, and returns a short plan. The implementer can edit files and run commands, follows the plan, and returns the diff and test results. The reviewer starts fresh, can only read and run git diff, and returns findings. Only each final answer comes back to the main session, which stays small.",
+            "width": 1200,
+            "height": 480,
+            "caption": "Separate windows, separate tools. The main session sees three short answers."
+          }
+        },
+        "Two things make this work. The tool lists turn \"don't edit\" from a request into a fact: a planner with no Edit tool can't edit. And the reviewer starts fresh: it never saw the reasoning behind the code, so it judges the code alone, the way a colleague would.",
+        "Planning and reviewing aren't the only uses. Other common sub-agents <b>explore</b> an unfamiliar codebase and report back, <b>simplify</b> code after a change, or <b>test the app end to end</b>. Boris Cherny's own include a code-simplifier, run after Claude finishes, and a verify-app agent with detailed steps for testing Claude Code itself.",
+        "The catch: a sub-agent can't see your chat, so its task must say everything it needs, such as the plan. Each one also costs a full loop of its own, so save the pattern for changes big enough to plan.",
+        {
+          "section": "APIs, MCP or skills?"
+        },
+        "Three things get mixed up here. Stanford's CS146S separates them by who uses them, and David Mohl's <i>I Still Prefer MCP Over Skills</i> adds a handy shorthand: <b>MCP is the connector, a skill is the manual</b>.",
+        {
+          "ul": [
+            "<b>An API</b> is for developers: your code calls it, and you handle sign-in, retries and paging.",
+            "<b>MCP</b> is for the agent: a server offers tools the model can call. The service owns the interface, handles sign-in, and updates it for every app at once. Typical uses: issues in Linear or Jira, specs in Notion, errors in Sentry or Datadog, and up-to-date library docs from Context7, so the agent doesn't rely on stale training data.",
+            "<b>A skill</b> is a procedure: the repeatable way to do a job, such as making a plan, reviewing code or verifying a change, often using several tools.",
+            "<b>Together</b>: a skill can be the cheat sheet for an MCP server, holding the quirks you found the hard way, such as a date format it expects."
+          ]
+        },
+        "More on this choice is in <i>Agent skills and the CLI</i>. Once a setup works, a <b>plugin</b> can bundle its skills, sub-agents and hooks so the whole team can install it in one step."
       ]
     }
   ]
