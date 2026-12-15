@@ -213,7 +213,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'agent-security',
           name: 'Security for coding agents',
           load: () => json(import('./chapters/32-agent-security.json')),
-          soon: true,
         },
       ],
     },

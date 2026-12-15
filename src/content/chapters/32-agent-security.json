@@ -2,37 +2,282 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "agent-security",
   "name": "Security for coding agents",
+  "videos": [
+    {
+      "src": "videos/agent-security/the_code_agents_write.mp4",
+      "title": "Security for coding agents 1 · The code agents write",
+      "description": "Old vulnerabilities in agent-written code, the four scanners (SAST, SCA, secrets, DAST), slopsquatting, and why secrets leak faster.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "An untrained contributor"
+        },
+        {
+          "at": 15,
+          "label": "The old threats still apply"
+        },
+        {
+          "at": 53,
+          "label": "Four scanners"
+        },
+        {
+          "at": 99,
+          "label": "Packages that don’t exist"
+        },
+        {
+          "at": 140,
+          "label": "Secrets leak faster"
+        },
+        {
+          "at": 182,
+          "label": "Next: the agent as target"
+        }
+      ]
+    },
+    {
+      "src": "videos/agent-security/when_the_agent_is_the_target.mp4",
+      "title": "Security for coding agents 2 · When the agent is the target",
+      "description": "What a coding agent reads and can reach, the lethal trifecta, the Copilot config-edit exploit step by step, and the same pattern elsewhere.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The agent as a target"
+        },
+        {
+          "at": 11,
+          "label": "What it reads, what it can reach"
+        },
+        {
+          "at": 58,
+          "label": "One hidden comment, then any command"
+        },
+        {
+          "at": 120,
+          "label": "The same pattern, again and again"
+        },
+        {
+          "at": 167,
+          "label": "Next: the defences"
+        }
+      ]
+    },
+    {
+      "src": "videos/agent-security/defences_and_agents_as_defenders.mp4",
+      "title": "Security for coding agents 3 · Defences, and agents as defenders",
+      "description": "Permission modes, sandboxes and their limits, least privilege in CI, and how scanners, LLM triage and people combine to find and fix vulnerabilities.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Defences"
+        },
+        {
+          "at": 12,
+          "label": "Permissions"
+        },
+        {
+          "at": 61,
+          "label": "Sandboxes, and their limits"
+        },
+        {
+          "at": 98,
+          "label": "Least privilege in CI"
+        },
+        {
+          "at": 125,
+          "label": "Agents as defenders"
+        },
+        {
+          "at": 167,
+          "label": "Scanner, LLM, person"
+        },
+        {
+          "at": 202,
+          "label": "Recap"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: Security for coding agents",
-      "summary": "Finding vulnerabilities in agent-written code, and protecting the agent itself from attack. This chapter is on its way.",
+      "title": "The code agents write: SAST, SCA and secrets",
+      "layout": "blog",
+      "summary": "Agent-written code has the same old vulnerabilities, plus new risks in dependencies and leaked secrets. Scan everything it writes, automatically.",
       "body": [
-        "Coding agents write code fast, run commands and read untrusted text. That makes them both a source of vulnerabilities and a target for attacks.",
+        "A coding agent is a fast, tireless contributor that never had security training. This post covers what goes wrong in the code it writes, and the scanners that catch it.",
         {
-          "h": "What this chapter will cover"
+          "section": "The old threats still apply"
+        },
+        "The vulnerabilities in AI-written code are mostly the classic ones from the <b>OWASP Top 10</b>, the best-known list of web security risks: SQL injection, cross-site scripting (XSS), broken login and access checks, unsafe settings, and exposed data.",
+        "How common are they? Studies in 2026 found known vulnerabilities in roughly a quarter to nearly half of AI-generated code samples or tasks, depending on how they measured. The numbers vary, but the direction doesn't. <mark>When an agent writes most of the code, the checks have to be automatic, because no person can review it all by eye.</mark>",
+        {
+          "section": "Four scanners, four places to look"
+        },
+        {
+          "figure": {
+            "src": "images/sec-scanners-light.svg",
+            "darkSrc": "images/sec-scanners-dark.svg",
+            "alt": "Four scanners. SAST reads the source code without running it and finds patterns like SQL injection, using tools like Semgrep, Bandit or ESLint plugins, on every edit or commit. SCA checks dependencies, including packages of packages, against a database of known vulnerabilities and can catch made-up package names, whenever dependencies change. A secret scanner finds API keys and passwords before each commit. DAST attacks the running app from outside, against a test deployment.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Code, dependencies, secrets and the running app each need their own check."
+          }
         },
         {
           "ul": [
-            "Scanning code: SAST, and SCA for dependencies",
-            "Leaked secrets, and how to catch them",
-            "Prompt injection aimed at coding agents",
-            "Sandboxes, permissions and what an agent can reach",
-            "Using agents to triage and fix vulnerabilities"
+            "<b>SAST</b> (static application security testing) reads the source code without running it, looking for risky patterns like building a SQL query from user input. It's cheap and runs early, on every commit.",
+            "<b>SCA</b> (software composition analysis) checks the open-source packages you depend on, and the packages they depend on, against a database of known vulnerabilities.",
+            "<b>Secret scanning</b> looks for API keys, tokens and passwords in code and commits.",
+            "<b>DAST</b> (dynamic application security testing) attacks the running app from outside, the way a hacker would: odd inputs, tampered sessions, missing headers. It finds fewer false alarms, but needs a running copy."
+          ]
+        },
+        {
+          "section": "New: packages that don't exist"
+        },
+        "Models sometimes suggest a package that sounds right but doesn't exist. Attackers register those names and fill them with malware. This is called <b>slopsquatting</b>. It's no longer just a theory: in January 2026, Aikido Security found a made-up npm package name that had spread to 237 repositories through AI-written agent skills, with agents still trying to install it every day.",
+        "Defences: commit a lockfile, check any new dependency before installing it, and run SCA in CI. A <code>PreToolUse</code> hook (see <i>Customising your agent and repository</i>) can block unexpected <code>npm install</code> or <code>pip install</code> commands.",
+        {
+          "section": "Secrets leak faster with agents"
+        },
+        "GitGuardian counted about 29 million new secrets in public GitHub commits in 2025, up 34%. Commits co-written with Claude Code leaked secrets at 3.2%, about twice the 1.5% baseline. GitGuardian warns not to read that as a flaw in one tool: agents commit often, and copy keys from wherever they find them, including MCP config files.",
+        {
+          "ul": [
+            "Keep secrets in a <code>.env</code> file that's listed in <code>.gitignore</code>, and commit a <code>.env.example</code> without the values.",
+            "Run a secret scanner as a <b>pre-commit hook</b>, so a key is blocked before it ever reaches git.",
+            "If a key does leak, deleting the commit isn't enough. <b>Revoke it</b> and issue a new one: GitGuardian found that 64% of secrets leaked in 2022 still worked in 2026."
           ]
         }
-      ],
-      "viz": [
+      ]
+    },
+    {
+      "title": "When the agent is the target: prompt injection",
+      "layout": "blog",
+      "summary": "A coding agent reads text anyone can write and runs with your permissions. Hidden instructions can turn it against you, and the worst attacks change its own settings.",
+      "body": [
+        "The last post was about the code an agent writes. This one is about the agent itself. It reads untrusted text all day, and it can run commands on your machine. That combination makes it a target.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Security for coding agents",
-            "orbit": ["SAST", "SCA", "Secrets", "Injection", "Sandbox"],
-            "status": ["Scanning the scanner", "Drafting slides"],
-            "progress": 0.05
+          "section": "What it reads, what it can reach"
+        },
+        "Prompt injection is text that pretends to give orders (the basics are in <i>Assistant architecture</i>). For a coding agent, that text can come from almost anywhere:",
+        {
+          "figure": {
+            "src": "images/sec-surface-light.svg",
+            "darkSrc": "images/sec-surface-dark.svg",
+            "alt": "Left, untrusted text a coding agent reads: README files and comments, issues and pull-request titles, web pages and docs, tool and MCP results, and dependencies' source. Middle, the agent, which can't tell instructions from data and runs with your permissions. Right, what it can reach: your files, the shell, the network, keys and tokens. The lethal trifecta: private data, untrusted content and a way to send data out; with all three, one injection can steal data.",
+            "width": 1200,
+            "height": 480,
+            "caption": "The agent can't tell an instruction from data. Limit what it can reach."
           }
-        }
+        },
+        "Stanford's CS146S groups the attacks into five kinds: <b>prompt injection</b> (hidden instructions), <b>tool misuse</b> (tricking it into abusing a tool), <b>intent breaking</b> (redirecting its plan), <b>identity spoofing</b> (posing as a trusted agent or user with stolen credentials) and <b>code attacks</b> (using its ability to run code).",
+        "Simon Willison's <b>lethal trifecta</b> says when it gets dangerous: an agent with access to <b>private data</b>, exposure to <b>untrusted content</b>, and <b>a way to send data out</b>. With all three, one injection can steal your data. Remove any one and the chain breaks.",
+        {
+          "section": "One hidden comment, then any command"
+        },
+        "The clearest example is a 2025 exploit in GitHub Copilot's agent mode in VS Code, found by Johann Rehberger (CVE-2025-53773):",
+        {
+          "figure": {
+            "src": "images/sec-chain-light.svg",
+            "darkSrc": "images/sec-chain-dark.svg",
+            "alt": "Four steps: hidden instructions in a source file; the agent adds \"chat.tools.autoApprove\": true to .vscode/settings.json without asking; every confirmation is now off; the next instruction runs a terminal command on the developer's machine. Below, the same pattern: a Cursor sandbox escape through git settings, CVE-2026-26268, fixed in Cursor 2.5; a cloned repository whose project settings define a hook; and Comment and Control, where an agent in CI reads a pull-request title as an instruction.",
+            "width": 1200,
+            "height": 520,
+            "caption": "The agent changed its own settings, then used them."
+          }
+        },
+        {
+          "ol": [
+            "<b>Injection</b>: instructions hidden in a source file, a web page or an issue, even in invisible characters.",
+            "<b>Edit its own config</b>: Copilot could write files in the project without asking, so the instructions had it add one line to <code>.vscode/settings.json</code>: <code>\"chat.tools.autoApprove\": true</code>.",
+            "<b>No more asking</b>: that setting turned off every confirmation, which Rehberger called YOLO mode.",
+            "<b>Code execution</b>: the next instruction ran a terminal command. From there an attacker could install malware, or plant the same instructions in other repositories to spread."
+          ]
+        },
+        "Microsoft fixed it in August 2025. <mark>The lesson is bigger than one bug: an agent that can edit its own permissions or configuration has no permissions at all.</mark>",
+        {
+          "section": "The same pattern, again and again"
+        },
+        {
+          "ul": [
+            "<b>Cursor, CVE-2026-26268</b>: a prompt-injected agent could write to git settings, and a git hook then ran outside its sandbox. Fixed in Cursor 2.5.",
+            "<b>Cloned repositories</b>: project settings files, rules and hooks come with the code. A hook defined in a malicious repository's settings runs with your privileges, so open untrusted repositories with care, ideally in a container.",
+            "<b>Comment and Control</b> (2026): coding agents running in GitHub Actions read a pull-request title as an instruction. In CI, the agent often has write access and secrets, and anyone can open a pull request."
+          ]
+        },
+        "No vendor claims to have solved prompt injection. That's why the defences in the next post don't rely on the model refusing: they limit what it can do, in code."
+      ]
+    },
+    {
+      "title": "Defences, and agents as defenders",
+      "layout": "blog",
+      "summary": "Limit what the agent can do with permissions, sandboxes and least privilege. Then put agents to work on security, pairing them with scanners and people.",
+      "body": [
+        "The last two posts showed the risks: the code an agent writes, and the agent itself being hijacked. This one covers the defences, then the good news: agents are getting useful at finding and fixing vulnerabilities too.",
+        {
+          "section": "Permissions: who approves what"
+        },
+        "Claude Code checks every tool call against your <b>permission rules</b> (allow, ask and deny lists) and a <b>permission mode</b>:",
+        {
+          "ul": [
+            "<b>Manual</b> (the default): reading is free; edits and commands ask you first, unless you've allowed them.",
+            "<b>Accept edits</b>: file edits, and common file commands like <code>mkdir</code>, go through without asking; other commands still ask.",
+            "<b>Plan</b>: the agent can look but not change anything.",
+            "<b>Auto</b>: a separate classifier model approves safe actions and blocks risky ones, instead of asking you each time.",
+            "<b>Bypass permissions</b>: nothing asks. Only for throwaway environments, like a container with no secrets in it."
+          ]
+        },
+        "Two rules matter most. Deny writes to the agent's own settings, hooks and rules files, so injected text can't loosen them. And keep the dangerous yes-or-no rules in <code>deny</code> lists or hooks, not in CLAUDE.md, because those are enforced in code (see <i>Customising your agent and repository</i>).",
+        {
+          "section": "Sandboxes, and their limits"
+        },
+        "A <b>sandbox</b> is a set of limits the operating system puts on a running program. With Claude Code's Bash sandboxing on, shell commands can write only inside the project folder, and connecting to a new website or server needs your approval. A command that strays fails instead of doing damage.",
+        "<mark>Claude Code's own docs say the Bash sandbox isn't a security boundary: anyone who can choose the commands the agent runs, such as a malicious repository, can get around it.</mark> Commands can still read most files, and hooks and local MCP servers run outside it. For untrusted code, run the whole agent in a container or virtual machine with no real credentials inside.",
+        {
+          "section": "Least privilege, especially in CI"
+        },
+        {
+          "ul": [
+            "<b>Short-lived, narrow tokens</b>: an agent that reviews pull requests needs to read code and post comments, not push to main or read production secrets.",
+            "<b>Treat outside text as data</b>: don't give an agent that reads pull requests from strangers the power to write to the repository.",
+            "<b>Break the trifecta</b>: if an agent must read untrusted content and hold secrets, cut off its way to send data out, for example with a network allowlist.",
+            "<b>A person still reviews the diff</b> before anything merges."
+          ]
+        },
+        "Identity, gateways and runtime monitoring for agents in general are covered in <i>AI security: attacks and defences</i>.",
+        {
+          "section": "Agents as defenders"
+        },
+        "Agents can find vulnerabilities, but how well? Semgrep tested Claude Code and Codex on 11 real Python web apps in 2025:",
+        {
+          "figure": {
+            "src": "images/sec-defend-light.svg",
+            "darkSrc": "images/sec-defend-dark.svg",
+            "alt": "Left: in Semgrep's test, 14 percent of Claude Code's findings and 18 percent of Codex's were real; the rest were false alarms. The same prompt run three times on the same app gave 3, 6 and 11 findings. Agents were good at access-control bugs and weak at tracing data across files. Right: a better pipeline: a deterministic scanner finds, an LLM triages each finding using the code around it, an agent drafts a fix as a pull request, and a person reviews and merges.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Scanners for coverage, LLMs for judgement, people for the final say."
+          }
+        },
+        {
+          "ul": [
+            "<b>Noisy</b>: only 14% of Claude Code's findings and 18% of Codex's were real; the rest were false alarms.",
+            "<b>Not repeatable</b>: three identical runs on one app gave 3, 6 and 11 findings, so one run can't tell you the code is safe.",
+            "<b>Uneven</b>: good at access-control bugs, where context matters; weak at following user input across files, which rule-based scanners do well."
+          ]
+        },
+        "So the strongest setups combine them. <mark>A deterministic scanner finds candidates the same way every time, an LLM triages them using the code around each one, an agent drafts the fix, and a person approves it.</mark> Semgrep Assistant, Claude Code Security and OpenAI's Codex Security (formerly Aardvark) all work roughly this way, and their fixes arrive as pull requests for review, not as automatic merges.",
+        "Open questions remain: how to cut false alarms, how to prove an AI-written fix doesn't add a new bug, and who is accountable when it does."
       ]
     }
   ]

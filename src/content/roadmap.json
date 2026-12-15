@@ -1447,7 +1447,11 @@
           }
         },
         {
-          "name": "Permission modes"
+          "name": "Permission modes",
+          "goto": {
+            "chapter": "agent-security",
+            "slide": 3
+          }
         },
         {
           "name": "Custom sub-agents",
@@ -1509,13 +1513,25 @@
           }
         },
         {
-          "name": "SAST and SCA scanning"
+          "name": "SAST and SCA scanning",
+          "goto": {
+            "chapter": "agent-security",
+            "slide": 1
+          }
         },
         {
-          "name": "Secret leak detection"
+          "name": "Secret leak detection",
+          "goto": {
+            "chapter": "agent-security",
+            "slide": 1
+          }
         },
         {
-          "name": "Agent-assisted vulnerability triage"
+          "name": "Agent-assisted vulnerability triage",
+          "goto": {
+            "chapter": "agent-security",
+            "slide": 3
+          }
         },
         {
           "name": "Background agents"

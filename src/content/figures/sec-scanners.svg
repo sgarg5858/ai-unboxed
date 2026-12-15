@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Four scanners, four places to look</title>
+  <desc id="d">Four kinds of scanner, each looking at a different part of what an agent produces. SAST reads the source code without running it, a white-box check, and finds patterns like SQL injection and cross-site scripting; examples are Semgrep, Bandit and ESLint security plugins; it runs on every edit or commit. SCA checks the open-source packages the code depends on, including packages of packages, against a database of known vulnerabilities, and can catch made-up package names; it runs when dependencies change. A secret scanner looks for API keys and passwords in code and commits, and runs before each commit. DAST attacks the running app from outside, a black-box check, with odd inputs, tampered sessions and header tests; it runs against a test deployment.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Four scanners, four places to look</text>
+  <text x="40" y="78" class="muted" font-size="15">Treat agent-written code like code from a fast new contributor: check it automatically, every time.</text>
+
+  <g font-size="14">
+    <rect class="accsoft" x="40" y="100" width="265" height="370" rx="14"/>
+    <text x="60" y="132" class="accink" font-size="20" font-weight="800">SAST</text>
+    <text x="60" y="154" class="muted" font-size="13" font-weight="700">reads the source code</text>
+    <rect class="card" x="60" y="172" width="225" height="70" rx="8"/>
+    <text x="72" y="196" class="mono ink" font-size="12">q = "SELECT … " + id</text>
+    <text x="72" y="222" class="negink" font-size="12" font-weight="700">▲ SQL injection</text>
+    <text x="60" y="272" class="ink" font-weight="600">white box · no need to run it</text>
+    <text x="60" y="296" class="ink" font-weight="600">injection, XSS, weak crypto</text>
+    <text x="60" y="320" class="muted" font-weight="600">Semgrep · Bandit · ESLint</text>
+    <text x="60" y="430" class="accink" font-size="13" font-weight="700">WHEN</text>
+    <text x="60" y="452" class="ink" font-weight="600">every edit or commit</text>
+
+    <rect class="heat" x="325" y="100" width="265" height="370" rx="14"/>
+    <text x="345" y="132" class="heatink" font-size="20" font-weight="800">SCA</text>
+    <text x="345" y="154" class="muted" font-size="13" font-weight="700">checks the dependencies</text>
+    <rect class="card" x="345" y="172" width="225" height="70" rx="8"/>
+    <text x="357" y="196" class="mono ink" font-size="12">lodash 4.17.15</text>
+    <text x="357" y="222" class="negink" font-size="12" font-weight="700">▲ known CVE · upgrade</text>
+    <text x="345" y="272" class="ink" font-weight="600">packages of packages too</text>
+    <text x="345" y="296" class="ink" font-weight="600">vs a database of known bugs</text>
+    <text x="345" y="320" class="muted" font-weight="600">+ made-up package names</text>
+    <text x="345" y="430" class="heatink" font-size="13" font-weight="700">WHEN</text>
+    <text x="345" y="452" class="ink" font-weight="600">a dependency changes</text>
+
+    <rect class="negsoft" x="610" y="100" width="265" height="370" rx="14"/>
+    <text x="630" y="132" class="negink" font-size="20" font-weight="800">Secrets</text>
+    <text x="630" y="154" class="muted" font-size="13" font-weight="700">looks for keys in commits</text>
+    <rect class="card" x="630" y="172" width="225" height="70" rx="8"/>
+    <text x="642" y="196" class="mono ink" font-size="12">API_KEY = "sk-live-…"</text>
+    <text x="642" y="222" class="negink" font-size="12" font-weight="700">▲ blocked before commit</text>
+    <text x="630" y="272" class="ink" font-weight="600">API keys, tokens, passwords</text>
+    <text x="630" y="296" class="ink" font-weight="600">also in MCP config files</text>
+    <text x="630" y="320" class="muted" font-weight="600">GitGuardian · gitleaks</text>
+    <text x="630" y="430" class="negink" font-size="13" font-weight="700">WHEN</text>
+    <text x="630" y="452" class="ink" font-weight="600">before every commit</text>
+
+    <rect class="possoft" x="895" y="100" width="265" height="370" rx="14"/>
+    <text x="915" y="132" class="posink" font-size="20" font-weight="800">DAST</text>
+    <text x="915" y="154" class="muted" font-size="13" font-weight="700">attacks the running app</text>
+    <rect class="card" x="915" y="172" width="225" height="70" rx="8"/>
+    <text x="927" y="196" class="mono ink" font-size="12">GET /orders/1042</text>
+    <text x="927" y="222" class="negink" font-size="12" font-weight="700">▲ another user's order</text>
+    <text x="915" y="272" class="ink" font-weight="600">black box · from outside</text>
+    <text x="915" y="296" class="ink" font-weight="600">odd inputs, tampered sessions</text>
+    <text x="915" y="320" class="muted" font-weight="600">fewer false alarms</text>
+    <text x="915" y="430" class="posink" font-size="13" font-weight="700">WHEN</text>
+    <text x="915" y="452" class="ink" font-weight="600">against a test deployment</text>
+  </g>
+</svg>
