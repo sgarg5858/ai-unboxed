@@ -320,7 +320,7 @@
           "text": "Running a session at 1M tokens is possible but slow and costly; compacting early keeps long sessions cheaper. Advanced context engineering covers when to compact by hand.",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 8
+            "slide": 3
           },
           "link": "When to compact, in Advanced context engineering"
         }

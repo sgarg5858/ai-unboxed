@@ -121,7 +121,7 @@ A slide looks like this:
 - **Callouts:** `kind` is `key` (Key idea), `analogy`, `dev` (For developers), `warn` (Watch out) or `example` (Worked example).
 - **Writing style:** open with the intuition, then the mechanism, then numbers and practice. Define every term in bold where it first appears, keep paragraphs to two or three sentences, and give every slide a `summary`.
 - **New slide:** add an object to a chapter's `slides` array.
-- **New chapter:** copy a chapter file, give it a new `id` and `name`, and add an entry with the same id, name and a loader to a section in `src/content/course.ts`. Chapters are loaded on demand, so the site stays fast as the course grows.
+- **New chapter:** write it as blog slides, one per video (`layout: "blog"`; see `CLAUDE.md`). Copy a chapter file, give it a new `id` and `name`, and add an entry with the same id, name and a loader to a section in `src/content/course.ts`. Chapters are loaded on demand, so the site stays fast as the course grows.
 - **New topic** (for example RAG or Agents): add a section in `src/content/course.ts` with its chapters. It appears as a new heading in the sidebar outline.
 - Inline `style="…"` attributes in HTML strings are stripped by Angular's sanitizer. Use classes such as `mono`, `cap` or `k` instead.
 

@@ -726,14 +726,14 @@
           "name": "MCP servers",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 9
+            "slide": 4
           }
         },
         {
           "name": "MCP clients",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 9
+            "slide": 4
           }
         },
         {
@@ -779,7 +779,7 @@
           "name": "Stop conditions",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 5
+            "slide": 1
           }
         },
         {
@@ -1247,112 +1247,112 @@
           "name": "Building a coding agent from scratch",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 2
+            "slide": 1
           }
         },
         {
           "name": "Core coding tools: read, write, edit, bash",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 3
+            "slide": 1
           }
         },
         {
           "name": "How a tool call runs: permission, results and limits",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 4
+            "slide": 1
           }
         },
         {
           "name": "How agents find code: search vs index",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 4
+            "slide": 1
           }
         },
         {
           "name": "Coding agent harnesses",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 6
+            "slide": 2
           }
         },
         {
           "name": "Anatomy of an agent request",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 7
+            "slide": 2
           }
         },
         {
           "name": "Writing tool definitions",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 8
+            "slide": 2
           }
         },
         {
           "name": "Coding agent system prompts",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 9
+            "slide": 3
           }
         },
         {
           "name": "Plan mode",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 10
+            "slide": 3
           }
         },
         {
           "name": "Prompting coding agents (goal, context, constraints, done when)",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 2
+            "slide": 1
           }
         },
         {
           "name": "Prompting habits that backfire",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 3
+            "slide": 1
           }
         },
         {
           "name": "Spec-driven frameworks compared (Spec Kit, Kiro, Superpowers)",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 6
+            "slide": 2
           }
         },
         {
           "name": "The context tax: when to compact",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 7
+            "slide": 3
           }
         },
         {
           "name": "Tool search and code mode",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 10
+            "slide": 4
           }
         },
         {
           "name": "Designing tools for agents",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 12
+            "slide": 4
           }
         },
         {
           "name": "Sub-agents",
           "goto": {
             "chapter": "coding-agents",
-            "slide": 10
+            "slide": 3
           }
         },
         {
@@ -1366,70 +1366,70 @@
           "name": "Skill triggering and description budgets",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 2
+            "slide": 1
           }
         },
         {
           "name": "Verification skills",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 4
+            "slide": 1
           }
         },
         {
           "name": "Composing skills (router skills)",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 5
+            "slide": 1
           }
         },
         {
           "name": "Headless agents in scripts and CI",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 11
+            "slide": 3
           }
         },
         {
           "name": "Spec-driven development",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 5
+            "slide": 2
           }
         },
         {
           "name": "RePPIT workflow",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 4
+            "slide": 2
           }
         },
         {
           "name": "MCP transports",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 9
+            "slide": 4
           }
         },
         {
           "name": "Web skills",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 7
+            "slide": 2
           }
         },
         {
           "name": "Skills vs MCP vs CLI tools",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 9
+            "slide": 2
           }
         },
         {
           "name": "Working from the CLI",
           "goto": {
             "chapter": "agent-skills-cli",
-            "slide": 10
+            "slide": 3
           }
         },
         {
@@ -1457,35 +1457,35 @@
           "name": "Layered checks: CI, merge queue and rollback",
           "goto": {
             "chapter": "agentic-review",
-            "slide": 2
+            "slide": 1
           }
         },
         {
           "name": "Agentic code review",
           "goto": {
             "chapter": "agentic-review",
-            "slide": 3
+            "slide": 1
           }
         },
         {
           "name": "Custom review rules",
           "goto": {
             "chapter": "agentic-review",
-            "slide": 6
+            "slide": 2
           }
         },
         {
           "name": "Risk-based human review",
           "goto": {
             "chapter": "agentic-review",
-            "slide": 7
+            "slide": 3
           }
         },
         {
           "name": "Improving an AI reviewer with evals",
           "goto": {
             "chapter": "agentic-review",
-            "slide": 8
+            "slide": 3
           }
         },
         {
@@ -1519,7 +1519,7 @@
           "name": "MCP portals",
           "goto": {
             "chapter": "advanced-context",
-            "slide": 11
+            "slide": 4
           }
         },
         {

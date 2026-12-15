@@ -11,6 +11,8 @@ A slide has two columns:
 - **Prose** on the left: paragraphs, lists, notes.
 - A **viz** on the right: a list of blocks.
 
+That is the classic layout. New chapters use the **blog** layout instead: one `layout: "blog"` slide per video, a single read-through column of collapsible sections, with figures and blocks placed inline (see `CLAUDE.md`).
+
 Blocks come in two kinds. **Generic blocks** (stages, chips, tabs, stepper, etc.) are driven entirely by config. **Widgets** are named Angular components, for interactions that compute something. The build is published to GitHub Pages by a GitHub Actions workflow, and it only deploys if every chapter validates and every slide renders.
 
 ## Layers
@@ -150,5 +152,6 @@ The tooling lives outside the repo, in `~/ai-unboxed-video-tools/` (see its `REA
 | Add a generic block type       | Add it to the `Block` union in `content.model.ts`, add a renderer in `blocks/`, add a `@case` in `BlockList`, and add it to the schema.                                                                                                                                     |
 | Add a video                    | Put the MP4 in `src/content/videos/<chapter-id>/` and add it to the chapter's `videos` list with `slides`, `at` and `marks` (timestamps). See CLAUDE.md.                                                                                                                    |
 | Add or change content          | Update `src/content/roadmap.json` in the same change: add `goto` to topics the new slides teach, add new topics, and fix links shifted by inserted or removed slides. The Roadmap section (`roadmap.widgets.ts`) shows covered topics as links and the rest as coming soon. |
+| Add a chapter                  | Write it as blog slides, one `layout: "blog"` slide per video (`section`, `ol`, `ul`, `figure` and inline `{ blocks }`), not many small slides. Each video then has `slides: [n, n]` and `at: { "n": 0 }`. |
 | Add a diagram or image         | Put light and dark files in `public/images/` and add `figure` to the slide. It renders full width under both columns (`shared/slide-figure`).                                                                                                                               |
 | Add a colour                   | Add the token to both the light and dark blocks in `styles.css`. Add an `-ink` variant if it will colour text.                                                                                                                                                              |
