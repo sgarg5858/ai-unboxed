@@ -556,7 +556,7 @@
             "<b>Memory, looked-up documents and the chat so far</b>, then your new message."
           ]
         },
-        "Providers can skip re-doing work (the KV cache, explained in <i>Choosing the next token</i>) for any opening part that matches a recent request exactly. <mark>So the parts that rarely change go first, and the parts that change every turn go last.</mark> Turn the layers on and off to see how much can be reused.",
+        "Providers can skip re-doing work (the KV cache, explained in <i>Attention</i>) for any opening part that matches a recent request exactly. <mark>So the parts that rarely change go first, and the parts that change every turn go last.</mark> Turn the layers on and off to see how much can be reused.",
         {
           "blocks": [
             {

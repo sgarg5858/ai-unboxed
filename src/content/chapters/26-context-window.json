@@ -11,11 +11,11 @@
       "at": {
         "1": 0,
         "2": 51,
-        "3": 93,
-        "4": 121,
-        "5": 168,
-        "6": 197,
-        "7": 220
+        "3": 114,
+        "4": 142,
+        "5": 189,
+        "6": 218,
+        "7": 241
       },
       "marks": [
         {
@@ -32,43 +32,55 @@
         },
         {
           "at": 79,
+          "label": "What’s cached: the KV cache"
+        },
+        {
+          "at": 100,
           "label": "Ordered by how often things change"
         },
         {
-          "at": 93,
+          "at": 114,
           "label": "Bigger isn’t better"
         },
         {
-          "at": 121,
+          "at": 142,
           "label": "What breaks the cache"
         },
         {
-          "at": 142,
+          "at": 163,
           "label": "What keeps it"
         },
         {
-          "at": 168,
+          "at": 189,
           "label": "How long it lasts"
         },
         {
-          "at": 182,
+          "at": 203,
           "label": "Checking your cache"
         },
         {
-          "at": 197,
+          "at": 218,
           "label": "When the window fills up"
         },
         {
-          "at": 220,
+          "at": 241,
           "label": "Auto-compact"
         },
         {
-          "at": 249,
+          "at": 270,
           "label": "Compaction and the cache"
         },
         {
-          "at": 263,
+          "at": 284,
           "label": "Recap"
+        },
+        {
+          "at": 299,
+          "label": "Window, KV cache and prompt cache"
+        },
+        {
+          "at": 370,
+          "label": "Under the hood: prefix caching in the engine"
         }
       ]
     }
@@ -105,6 +117,8 @@
       "body": [
         "New messages go at the end, so most of each request matches the one before. The provider compares the <b>start</b> of the request, the <b>prefix</b>, with what it processed recently. The matching part is read from the cache at a lower price; only the new part is fully processed.",
         "<mark>The match is exact: change one token near the start, and everything after it is processed again.</mark>",
+        "What's saved is the <b>KV cache</b> from <i>Attention</i>: the keys and values the model computed for every token of that prefix. Normally they're thrown away when a request ends. <b>A prompt cache is the same KV cache, kept between requests</b> for a few minutes, so the next request with the same start can skip that work.",
+        "This is also where the window and the cache meet. Every token in the window keeps a key and value in every layer, about 320 KB per token on Llama 3.1 70B, so a full 128,000-token window is about 41 GB for one user. That memory is one reason windows have a limit, and why the prompt cache saves more the longer the window you re-send.",
         {
           "h": "So the request is ordered by how often things change"
         },
@@ -116,8 +130,8 @@
           ]
         },
         {
-          "more": "How does the provider store it?",
-          "text": "As saved KV cache blocks in GPU memory, found by a hash of the prefix, and moved to CPU or SSD when idle.",
+          "more": "How does a serving engine manage the cache?",
+          "text": "Open engines like vLLM and SGLang show the idea (API providers don't publish theirs). The KV cache is kept in small blocks, say 16 tokens each (PagedAttention). Every full block gets a hash of its tokens plus the previous block's hash, so one hash stands for the whole prefix. A new request looks up its blocks one by one and reuses every match without copying; only the part after the first miss is prefilled. With continuous batching, many requests share the same blocks at once: 100 users with one 2,000-token system prompt use a single copy. When a request ends, its blocks stay cached until memory is needed, then the least recently used go first, or move to CPU memory or SSD.",
           "goto": {
             "chapter": "serving",
             "slide": 3
