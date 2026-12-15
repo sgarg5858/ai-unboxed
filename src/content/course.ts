@@ -198,7 +198,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'agent-ready',
           name: 'Agent-ready codebases',
           load: () => json(import('./chapters/20-agent-ready.json')),
-          soon: true,
         },
       ],
     },

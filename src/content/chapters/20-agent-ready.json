@@ -2,38 +2,288 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "agent-ready",
   "name": "Agent-ready codebases",
+  "videos": [
+    {
+      "src": "videos/agent-ready/why_agents_fail.mp4",
+      "title": "Agent-ready codebases 1 · Why agents fail",
+      "description": "Why most agent failures are environment failures, gaps people work around but agents can't, and why small, fast checks turn 12% into 98%.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Same agent, different repos"
+        },
+        {
+          "at": 15,
+          "label": "Blame the model?"
+        },
+        {
+          "at": 59,
+          "label": "Gaps people work around"
+        },
+        {
+          "at": 96,
+          "label": "If you can verify it, an agent can solve it"
+        },
+        {
+          "at": 171,
+          "label": "Fast checks buy more tries"
+        },
+        {
+          "at": 203,
+          "label": "Next: what makes a repo ready"
+        }
+      ]
+    },
+    {
+      "src": "videos/agent-ready/what_makes_a_repo_agent_ready.mp4",
+      "title": "Agent-ready codebases 2 · What makes a repo agent-ready",
+      "description": "Each area of a ready repo as a question the agent must answer, why consistency matters, a one-afternoon start, and what it unlocks.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "What a repo needs"
+        },
+        {
+          "at": 15,
+          "label": "One question per area"
+        },
+        {
+          "at": 76,
+          "label": "Consistency"
+        },
+        {
+          "at": 111,
+          "label": "Start in one afternoon"
+        },
+        {
+          "at": 152,
+          "label": "What it unlocks"
+        },
+        {
+          "at": 178,
+          "label": "Next: scoring readiness"
+        }
+      ]
+    },
+    {
+      "src": "videos/agent-ready/scoring_readiness_and_one_rebuild.mp4",
+      "title": "Agent-ready codebases 3 · Scoring readiness, and one rebuild",
+      "description": "Five readiness levels and the 80% gate, tools that score your repo, and how Basis rebuilt its monorepo for agents.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Measuring readiness"
+        },
+        {
+          "at": 13,
+          "label": "Five levels"
+        },
+        {
+          "at": 76,
+          "label": "Tools that score your repo"
+        },
+        {
+          "at": 114,
+          "label": "Case study: Basis's monorepo"
+        },
+        {
+          "at": 186,
+          "label": "Lessons and results"
+        },
+        {
+          "at": 234,
+          "label": "Next: background agents"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: Agent-ready codebases",
-      "summary": "How to set up a codebase so coding agents do good work in it. This chapter is on its way.",
+      "title": "Why agents fail: it's the environment",
+      "layout": "blog",
+      "summary": "When an agent fails, we blame the model. Usually the codebase is the problem: an agent can only solve what it can check.",
       "body": [
-        "A coding agent is only as good as the feedback your codebase gives it. An <b>agent-ready</b> codebase tells the agent how things work, and catches its mistakes fast.",
+        "The same agent can do great work in one repository and flounder in the next. This post explains why: most agent failures are environment failures, not model failures.",
         {
-          "h": "What this chapter will cover"
+          "section": "Blame the model?"
+        },
+        "When an agent gets it wrong, the usual reactions are \"the model is dumb\", \"wait for the next model\" or \"it doesn't get our codebase\". Factory, which runs coding agents in companies' real repositories, sees a different pattern: teams switch to another agent and get the same results. The agent isn't broken. The environment is.",
+        "Factory's three most common examples:",
+        {
+          "ul": [
+            "<b>No pre-commit hooks</b>: the agent waits ten minutes for CI to report what a linter would say in five seconds.",
+            "<b>Undocumented setup</b>: it guesses which environment variables exist, fails, and guesses again.",
+            "<b>Build steps that live in Slack threads</b>: with no written way to check its own work, it can't."
+          ]
+        },
+        {
+          "section": "Gaps people work around"
+        },
+        "Every codebase has gaps, and people quietly work around them. Missing tests? Test by hand. Docs out of date? Ask a teammate. An agent can't ask around: it has only what's written down and what it can run.",
+        {
+          "figure": {
+            "src": "images/ar-gaps-light.svg",
+            "darkSrc": "images/ar-gaps-dark.svg",
+            "alt": "Six gaps, how a person copes and what happens to an agent. No tests: a person tests by hand; an agent can't check its work. Outdated docs: a person asks a teammate; an agent follows the wrong instructions. No linter or types: a person spots problems by eye; an agent waits 10 minutes for CI. Flaky build or tests: a person retries; an agent can't tell its bug from noise. Setup in Slack: a person asks once; an agent guesses environment variables. Three ways to do one thing: a person knows the unwritten rule; an agent copies whichever it saw first.",
+            "width": 1200,
+            "height": 500,
+            "caption": "A new hire would struggle with all of these too, but only once."
+          }
+        },
+        "Mess counts too. Three ways to reach the database, mixed naming, or two functions that do the same job are all patterns the agent may copy. And unlike a new hire, an agent \"onboards\" again in every session.",
+        {
+          "section": "If you can verify it, an agent can solve it"
+        },
+        "On benchmarks, agents look brilliant. On SWE-bench, a test set of real GitHub issues, the best agents went from solving about 2% to about 80% in two years. One reason: every benchmark task comes with a grader. The agent writes a patch, hidden tests run, and the answer is pass or fail.",
+        "Eno Reyes, Factory's CTO, puts it this way: an agent is a guess-and-check machine. It reads, plans, edits, runs, checks and fixes. <mark>The model does the guessing and the environment does the checking, so if you can verify it, an agent can solve it.</mark>",
+        {
+          "section": "Small, fast checks win"
+        },
+        "Two things decide how well the checking works: how often you can check, and how fast.",
+        {
+          "figure": {
+            "src": "images/ar-verify-light.svg",
+            "darkSrc": "images/ar-verify-dark.svg",
+            "alt": "Left: a 20-step task where each step is right 90 percent of the time. Checked once at the end, it succeeds about 12 percent of the time. Checked after every step, with up to three tries per step, about 98 percent. Right: tries per hour if each waits for its check: 720 with a 5-second pre-commit hook, 60 with one-minute local tests, 6 with a 10-minute CI pipeline, and less than one with a one-day code review.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Same agent, same task: only the checks changed."
+          }
+        },
+        {
+          "ol": [
+            "<b>Check every step.</b> Take a 20-step task where the agent gets each step right 90% of the time. Checked only at the end, it all has to go right: 0.9 multiplied by itself 20 times is about 12%. Checked after each step, with up to three tries, a step fails only if all three tries fail (0.1 × 0.1 × 0.1, or 1 in 1,000), and the whole task succeeds about 98% of the time.",
+            "<b>Check fast.</b> If each try waits for its check, a 5-second pre-commit hook allows 720 tries an hour; a 10-minute CI run allows 6. That's 120 times more chances to fix a mistake."
+          ]
+        },
+        "<mark>An agent-ready codebase is one where the agent can check its own work in small steps, in seconds.</mark> The next post covers what that takes."
+      ]
+    },
+    {
+      "title": "What makes a repo agent-ready",
+      "layout": "blog",
+      "summary": "Every part of an agent-ready repo answers a question the agent would otherwise have to ask a person. Most of it is a single afternoon's work.",
+      "body": [
+        "The last post showed why checks matter. This one covers what a repository needs so the agent can check its own work, find its way around, and repeat what it did.",
+        {
+          "section": "One question per area"
+        },
+        "Factory's Agent Readiness checks a repository area by area. Eno Reyes turns each area into a question the agent must be able to answer on its own:",
+        {
+          "figure": {
+            "src": "images/ar-pillars-light.svg",
+            "darkSrc": "images/ar-pillars-dark.svg",
+            "alt": "Left: areas of an agent-ready repo, each with its question. Style and validation: is it well-formed? Build: does it compile? Tests: does it work? Docs: how do we do it here? Dev environment: can I reproduce it? Observability: what actually happened? Security: is it safe to ship? Right: a one-afternoon start: write an AGENTS.md, add a .env.example, make one command run the tests, lint and format on commit, write the failing test first, and run a readiness report.",
+            "width": 1200,
+            "height": 520,
+            "caption": "Each area is something the agent needs to check for itself."
+          }
         },
         {
           "ul": [
-            "What makes a repo agent-ready: structure, docs, tests and checks",
-            "Fast, reliable tests the agent can run",
-            "Types, linters and formatters as guardrails",
-            "One-command setup and repeatable builds",
-            "Scoring and auditing how ready a repo is",
-            "Common gaps that block agents in real repos"
+            "<b>Style and validation</b>: a linter, a type checker and a formatter catch mistakes in seconds, before any test runs.",
+            "<b>Build and tests</b>: one reliable command for each. A test that fails at random teaches the agent nothing, because it can't tell its own bug from noise.",
+            "<b>Docs</b>: an <code>AGENTS.md</code> with the commands and rules, kept current. An out-of-date README is worse than none, because the agent believes it (how to write one is in <i>Customising your agent and repository</i>).",
+            "<b>Dev environment</b>: a setup script and a <code>.env.example</code> listing every variable, so a fresh machine or a sandboxed agent can start from nothing.",
+            "<b>Observability</b>: logs and errors the agent can read, so it can debug what really happened.",
+            "<b>Security</b>: scans for leaked secrets and risky dependencies, so the agent doesn't ship a vulnerability nobody checked for."
           ]
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "Agent-ready codebases",
-            "orbit": ["Structure", "Tests", "Types", "Linters", "Docs", "CI"],
-            "status": ["Tidying the repo", "Writing the CLAUDE.md", "Drafting slides"],
-            "progress": 0.15
+          "section": "Consistency is part of readiness"
+        },
+        "Agents learn from the code around them. That's useful when the code is consistent and harmful when it isn't: if the repository has three ways to call the database, the agent picks one, maybe the worst. <mark>To an agent, every file is an example to copy, so one clear way of doing each thing matters more than it does for people.</mark> Remove dead code and duplicate helpers, and make the preferred pattern the obvious one.",
+        {
+          "section": "Start in one afternoon"
+        },
+        "Eno Reyes's \"homework\" for any project takes about an afternoon:",
+        {
+          "ol": [
+            "<b>Write an <code>AGENTS.md</code></b>: how to build, test and run the project, in plain words.",
+            "<b>Add a <code>.env.example</code></b>, so nothing has to be guessed.",
+            "<b>Make one command run the tests</b>, and name it in the <code>AGENTS.md</code>.",
+            "<b>Lint and format on commit</b> with a pre-commit hook, for five-second feedback.",
+            "<b>Write the failing test first</b> when you hand the agent a bug, so it knows when it's done.",
+            "<b>Run a readiness report</b>, fix the top gap, and run it again (next post)."
+          ]
+        },
+        {
+          "section": "What it unlocks"
+        },
+        "The payoff grows with the size of the work. With trustworthy checks, agents can take on large migrations, long-running tasks, automated code review, and work in older \"brownfield\" codebases. It's also what lets several agents run at once, each in its own copy of the repo, which is the subject of <i>Background agents</i>.",
+        "It compounds, too: better checks let agents do more, which frees time to improve the checks. And everything here helps the next human hire just as much."
+      ]
+    },
+    {
+      "title": "Scoring readiness, and one company's rebuild",
+      "layout": "blog",
+      "summary": "Readiness can be measured in five levels, and tools can score your repo. Basis rebuilt its monorepo around these ideas, and its engineers ran 5× more agent work.",
+      "body": [
+        "You can't improve what you can't see. This post covers how readiness is scored, the tools that score it, and what a full rebuild looked like at one company.",
+        {
+          "section": "Five levels"
+        },
+        "Factory's Agent Readiness checks more than 60 criteria. Each is pass or fail, and most are simple: does a linter config exist? Is branch protection on? Do the tests run locally? The results place a repository on one of five levels.",
+        {
+          "figure": {
+            "src": "images/ar-levels-light.svg",
+            "darkSrc": "images/ar-levels-dark.svg",
+            "alt": "Five levels as a staircase: 1 Functional, the code runs; 2 Documented; 3 Standardized, checks automated and enforced, the target, where agents handle bug fixes, tests, docs and upgrades; 4 Optimized, fast feedback, measured; 5 Autonomous, ready for long solo runs. Pass 80 percent of a level and every level below to unlock it. Examples from January 2026: Express at level 2, FastAPI at level 3, CockroachDB at level 4.",
+            "width": 1200,
+            "height": 480,
+            "caption": "Level 3 is where most teams should aim first."
           }
-        }
+        },
+        "To unlock a level, a repository must pass 80% of that level's criteria and all the levels below, so it can't skip the basics and collect easy points higher up. <b>Level 3</b> is the target: checks are automated and enforced, and agents can safely do routine work like bug fixes, tests, docs and dependency upgrades.",
+        "<mark>A popular, well-loved project isn't necessarily easy for an agent: in Factory's January 2026 reports, Express sat at level 2 while CockroachDB reached level 4.</mark> Express is battle-tested, but it's missing several of the basic checks an agent relies on.",
+        {
+          "section": "Tools that score your repo"
+        },
+        {
+          "ul": [
+            "<b>Factory's <code>/readiness-report</code></b> runs in its Droid agent and lists the level, which criteria fail, and what to fix first. It can open a pull request that fixes the basics, such as adding an <code>AGENTS.md</code> or a pre-commit hook. Because an LLM grades the criteria, scores could drift between runs; grounding each run on the previous report cut that variation from about 7% to 0.6%.",
+            "<b><code>@kodus/agent-readiness</code></b> is an open-source alternative that runs locally: <code>npx @kodus/agent-readiness .</code> runs 39 checks across seven areas. With <code>--ci --min-level 3</code>, it fails a CI run if the repository slips below level 3."
+          ]
+        },
+        "For a whole organisation, Factory suggests tracking one number: the share of active repositories at level 3 or above. \"80% of our repos are agent-ready\" says more than an average score.",
+        {
+          "section": "Case study: Basis's monorepo"
+        },
+        "Basis, a company whose engineers already worked mostly through coding agents, set out to make its monorepo \"ergonomic for agents\". Its starting point: a codebase is both the code that runs and the context that agents use to make decisions. With agents, \"onboarding\" went from a few a month to thousands, and every inconsistency got copied.",
+        {
+          "figure": {
+            "src": "images/ar-basis-light.svg",
+            "darkSrc": "images/ar-basis-dark.svg",
+            "alt": "Basis split context into canon (AGENTS.md files, skills, docs, code comments: how it is today) and not canon (specs, Linear tickets, a .notes folder: intent and history). Six layers: a root AGENTS.md of about 300 lines loaded every session, more than 100 nested AGENTS.md files, skills, sub-agent roles such as a verifier and a standards-enforcer, one MCP server for Linear, Slack, logs and the dev database, and tests with pre-commit hooks. In three months: token use per developer up more than 5 times, weekly commits up 2.5 times, and every engineer on multiple worktrees.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Canon vs not canon, six layers, and the results."
+          }
+        },
+        "Their five principles:",
+        {
+          "ol": [
+            "<b>Canonicality</b>: every file is either the truth about the system today, or a record of plans and history, never both. A ticket for a feature that was built differently will mislead an agent that treats it as the truth.",
+            "<b>Localization</b>: keep context next to the code it's about, and move it up only when it's shared.",
+            "<b>Verifiability</b>: every change gets checked, by sub-agents, pre-commit hooks and tests.",
+            "<b>Interoperability</b>: no single AI vendor is built in; the root <code>AGENTS.md</code> is simply linked as <code>CLAUDE.md</code> for Claude users.",
+            "<b>Default-no</b>: anything loaded automatically must earn its place, because unused tokens are a tax on every session."
+          ]
+        },
+        "Two lessons from rewriting their <code>AGENTS.md</code> files: tell the agent <b>how to work</b> (\"never use inline imports to dodge circular dependencies\") rather than describing the obvious (\"src is where the source code goes\"), and don't mark everything as critical, since if everything is important, nothing is.",
+        "Then came the cleanup: agents audited every folder against the new rules, and agents fixed most of what they found, about 20–30% of the codebase. To keep the context from going stale, every canonical file has an owner, a CI check validates new ones, and a daily scanner looks for contradictions and broken references. In three months, token use per developer rose more than 5×, weekly commits rose 2.5×, and every engineer was running agents in several worktrees at once."
       ]
     }
   ]

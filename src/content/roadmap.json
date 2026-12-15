@@ -1460,10 +1460,18 @@
           "name": "Plugins"
         },
         {
-          "name": "Agent-ready codebases"
+          "name": "Agent-ready codebases",
+          "goto": {
+            "chapter": "agent-ready",
+            "slide": 2
+          }
         },
         {
-          "name": "Agent readiness audits"
+          "name": "Agent readiness audits",
+          "goto": {
+            "chapter": "agent-ready",
+            "slide": 3
+          }
         },
         {
           "name": "Layered checks: CI, merge queue and rollback",

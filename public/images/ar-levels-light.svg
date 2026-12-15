@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Five levels of agent readiness</title>
+  <desc id="d">A staircase of five levels from Factory's Agent Readiness: 1 Functional, the code runs and checking is manual; 2 Documented, how to work is written down; 3 Standardized, checks are automated and enforced, the target most teams should aim for, where agents can handle routine maintenance; 4 Optimized, fast feedback and measurement; 5 Autonomous, ready for long unsupervised runs. To unlock a level, a repo must pass 80 percent of that level's criteria and all earlier ones. Published examples from January 2026: Express at level 2, FastAPI at level 3, CockroachDB at level 4. Popular is not the same as checkable.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="480" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Five levels: more checks, more autonomy</text>
+  <text x="40" y="78" class="muted" font-size="15">Each criterion is pass or fail. Pass 80% of a level, and every level below, to unlock it.</text>
+
+  <g font-size="15">
+    <rect class="card" x="40" y="330" width="216" height="110" rx="12"/>
+    <text x="58" y="358" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 1</text><text x="58" y="384" class="ink" font-weight="800" font-size="18">Functional</text><text x="58" y="408" class="muted" font-size="13" font-weight="600">the code runs;</text><text x="58" y="426" class="muted" font-size="13" font-weight="600">checking is manual</text>
+    <rect class="card" x="266" y="270" width="216" height="170" rx="12"/>
+    <text x="284" y="298" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 2</text><text x="284" y="324" class="ink" font-weight="800" font-size="18">Documented</text><text x="284" y="348" class="muted" font-size="13" font-weight="600">how to work is</text><text x="284" y="366" class="muted" font-size="13" font-weight="600">written down</text>
+    <rect class="possoft" x="492" y="210" width="216" height="230" rx="12"/>
+    <text x="510" y="238" class="posink" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 3 · THE TARGET</text><text x="510" y="264" class="posink" font-weight="800" font-size="18">Standardized</text><text x="510" y="288" class="ink" font-size="13" font-weight="600">checks automated</text><text x="510" y="306" class="ink" font-size="13" font-weight="600">and enforced</text><text x="510" y="336" class="muted" font-size="13" font-weight="600">agents handle bug fixes,</text><text x="510" y="354" class="muted" font-size="13" font-weight="600">tests, docs, upgrades</text>
+    <rect class="card" x="718" y="150" width="216" height="290" rx="12"/>
+    <text x="736" y="178" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 4</text><text x="736" y="204" class="ink" font-weight="800" font-size="18">Optimized</text><text x="736" y="228" class="muted" font-size="13" font-weight="600">fast feedback,</text><text x="736" y="246" class="muted" font-size="13" font-weight="600">measured</text>
+    <rect class="card" x="944" y="100" width="216" height="340" rx="12"/>
+    <text x="962" y="128" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 5</text><text x="962" y="154" class="ink" font-weight="800" font-size="18">Autonomous</text><text x="962" y="178" class="muted" font-size="13" font-weight="600">ready for long</text><text x="962" y="196" class="muted" font-size="13" font-weight="600">solo runs</text>
+  </g>
+  <g font-size="14" font-weight="700">
+    <rect class="heat" x="284" y="394" width="180" height="32" rx="16"/><text x="374" y="415" class="heatink" text-anchor="middle">Express · 28%</text>
+    <rect class="card" x="510" y="394" width="180" height="32" rx="16"/><text x="600" y="415" class="ink" text-anchor="middle">FastAPI · 53%</text>
+    <rect class="card" x="736" y="394" width="180" height="32" rx="16"/><text x="826" y="415" class="ink" text-anchor="middle">CockroachDB · 74%</text>
+  </g>
+  <text x="944" y="470" class="muted" font-size="12" font-weight="600" text-anchor="start">Factory's public reports, January 2026</text>
+  <text x="40" y="470" class="ink" font-size="13" font-weight="700">All three are popular. Popular is not the same as checkable.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Gaps people work around, and agents can't</title>
+  <desc id="d">Six gaps in a typical codebase, each with how a person copes and what happens to an agent. No tests: a person tests by hand; an agent can't check its work is correct. Outdated docs: a person asks a teammate; an agent follows the wrong instructions. No linter: a person spots style issues; an agent waits for CI or never finds out. Flaky build: a person retries; an agent can't tell its change from noise. Complex setup: a person asks for help; an agent guesses environment variables and fails. Inconsistent patterns: a person knows the unwritten rules; an agent copies whichever pattern it saw first.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">The same gaps cost an agent far more</text>
+  <text x="40" y="78" class="muted" font-size="15">A person works around a messy repo by asking around. An agent has only what's written down and what it can run.</text>
+  <g class="head muted"><text x="60" y="116">GAP</text><text x="330" y="116">A PERSON…</text><text x="720" y="116">AN AGENT…</text></g>
+  <g font-size="15">
+    <rect class="card" x="40" y="128" width="1120" height="50" rx="10"/>
+    <text x="60" y="159" class="ink" font-weight="700">No tests</text><text x="330" y="159" class="muted" font-weight="600">tests by hand</text><text x="720" y="159" class="negink" font-weight="700">can't check its work is correct</text>
+    <rect class="card" x="40" y="186" width="1120" height="50" rx="10"/>
+    <text x="60" y="217" class="ink" font-weight="700">Outdated docs</text><text x="330" y="217" class="muted" font-weight="600">asks a teammate</text><text x="720" y="217" class="negink" font-weight="700">follows the wrong instructions</text>
+    <rect class="card" x="40" y="244" width="1120" height="50" rx="10"/>
+    <text x="60" y="275" class="ink" font-weight="700">No linter or types</text><text x="330" y="275" class="muted" font-weight="600">spots problems by eye</text><text x="720" y="275" class="negink" font-weight="700">waits 10 minutes for CI to say so</text>
+    <rect class="card" x="40" y="302" width="1120" height="50" rx="10"/>
+    <text x="60" y="333" class="ink" font-weight="700">Flaky build or tests</text><text x="330" y="333" class="muted" font-weight="600">shrugs and retries</text><text x="720" y="333" class="negink" font-weight="700">can't tell its bug from noise</text>
+    <rect class="card" x="40" y="360" width="1120" height="50" rx="10"/>
+    <text x="60" y="391" class="ink" font-weight="700">Setup lives in Slack</text><text x="330" y="391" class="muted" font-weight="600">asks for help once</text><text x="720" y="391" class="negink" font-weight="700">guesses env variables, fails, guesses again</text>
+    <rect class="card" x="40" y="418" width="1120" height="50" rx="10"/>
+    <text x="60" y="449" class="ink" font-weight="700">Three ways to do one thing</text><text x="330" y="449" class="muted" font-weight="600">knows the unwritten rule</text><text x="720" y="449" class="negink" font-weight="700">copies whichever one it saw first</text>
+  </g>
+</svg>

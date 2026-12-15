@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">How Basis made its monorepo agent-native</title>
+  <desc id="d">Left: Basis split every artifact into canon, the source of truth about the system today (root and nested AGENTS.md files, skills, docs and code comments), and not canon, records of intent and history (specs, Linear tickets and the .notes folder). An agent may read both, but only canon describes reality. Middle: six layers, from the root AGENTS.md loaded in every session (about 300 lines), to more than 100 nested AGENTS.md files, skills, sub-agent roles such as a verifier and a standards-enforcer, one MCP server for Linear, Slack, logs and the dev database, and finally tests and pre-commit hooks. Right: results over three months: token use per developer up more than 5 times, weekly commits up 2.5 times, and every engineer working in multiple worktrees.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">One company's rebuild: canon, six layers, results</text>
+  <text x="40" y="78" class="muted" font-size="15">From Basis's "Making Our Monorepo Ergonomic for Agents" (May 2026).</text>
+
+  <rect class="sunk" x="40" y="100" width="340" height="370" rx="14"/>
+  <text x="60" y="130" class="ink" font-size="16" font-weight="700">What can the agent trust?</text>
+  <rect class="possoft" x="60" y="146" width="300" height="150" rx="10"/>
+  <text x="76" y="172" class="posink" font-size="13" font-weight="700" letter-spacing=".08em">CANON · HOW IT IS TODAY</text>
+  <g class="ink" font-size="14" font-weight="600"><text x="76" y="200">root + nested AGENTS.md</text><text x="76" y="222">skills</text><text x="76" y="244">docs/</text><text x="76" y="266">code comments</text></g>
+  <rect class="heat" x="60" y="308" width="300" height="120" rx="10"/>
+  <text x="76" y="334" class="heatink" font-size="13" font-weight="700" letter-spacing=".08em">NOT CANON · INTENT, HISTORY</text>
+  <g class="ink" font-size="14" font-weight="600"><text x="76" y="362">specs, Linear tickets</text><text x="76" y="384">.notes/: why it was done</text></g>
+  <text x="76" y="414" class="muted" font-size="12" font-weight="600">useful, but never the truth</text>
+  <text x="60" y="456" class="muted" font-size="12" font-weight="600">A ticket for a feature built differently misleads.</text>
+
+  <rect class="sunk" x="400" y="100" width="470" height="370" rx="14"/>
+  <text x="420" y="130" class="ink" font-size="16" font-weight="700">Six layers</text>
+  <g font-size="14">
+    <rect class="accsoft" x="420" y="146" width="430" height="42" rx="8"/><text x="436" y="173" class="accink" font-weight="700">1 · root AGENTS.md</text><text x="836" y="173" class="muted" font-weight="600" text-anchor="end">every session · ~300 lines</text>
+    <rect class="card" x="420" y="194" width="430" height="42" rx="8"/><text x="436" y="221" class="ink" font-weight="700">2 · nested AGENTS.md</text><text x="836" y="221" class="muted" font-weight="600" text-anchor="end">100+ · one per folder</text>
+    <rect class="card" x="420" y="242" width="430" height="42" rx="8"/><text x="436" y="269" class="ink" font-weight="700">3 · skills</text><text x="836" y="269" class="muted" font-weight="600" text-anchor="end">cross-folder know-how</text>
+    <rect class="card" x="420" y="290" width="430" height="42" rx="8"/><text x="436" y="317" class="ink" font-weight="700">4 · sub-agent roles</text><text x="836" y="317" class="muted" font-weight="600" text-anchor="end">verifier, standards-enforcer</text>
+    <rect class="card" x="420" y="338" width="430" height="42" rx="8"/><text x="436" y="365" class="ink" font-weight="700">5 · one MCP server</text><text x="836" y="365" class="muted" font-weight="600" text-anchor="end">Linear, Slack, logs, dev DB</text>
+    <rect class="possoft" x="420" y="386" width="430" height="42" rx="8"/><text x="436" y="413" class="posink" font-weight="700">6 · tests + pre-commit hooks</text><text x="836" y="413" class="muted" font-weight="600" text-anchor="end">last line of defence</text>
+  </g>
+  <text x="420" y="456" class="muted" font-size="12" font-weight="600">Context near where it's used; tests catch what slips.</text>
+
+  <rect class="sunk" x="890" y="100" width="270" height="370" rx="14"/>
+  <text x="910" y="130" class="ink" font-size="16" font-weight="700">In three months</text>
+  <text x="910" y="190" class="posink" font-size="44" font-weight="800">5×+</text><text x="910" y="214" class="ink" font-size="14" font-weight="600">tokens per developer</text>
+  <text x="910" y="282" class="posink" font-size="44" font-weight="800">2.5×</text><text x="910" y="306" class="ink" font-size="14" font-weight="600">weekly commits</text>
+  <text x="910" y="374" class="posink" font-size="44" font-weight="800">100%</text><text x="910" y="398" class="ink" font-size="14" font-weight="600">of engineers on</text><text x="910" y="418" class="ink" font-size="14" font-weight="600">multiple worktrees</text>
+  <text x="910" y="456" class="muted" font-size="12" font-weight="600">Cost: a cleanup of 20–30% of the code.</text>
+</svg>
