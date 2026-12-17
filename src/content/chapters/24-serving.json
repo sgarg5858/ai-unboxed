@@ -248,6 +248,53 @@
       ]
     },
     {
+      "src": "videos/serving/making_decode_faster.mp4",
+      "title": "Making decode faster",
+      "description": "FlashAttention, chunked prefill, separate prefill and decode GPUs, and how the KV cache is copied between them: the steps, what it costs for a 70B model, and the refinements real systems add.",
+      "slides": [7, 7],
+      "at": {
+        "7": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The problem: cores wait for memory"
+        },
+        {
+          "at": 23,
+          "label": "FlashAttention: the problem"
+        },
+        {
+          "at": 51,
+          "label": "FlashAttention: work in tiles"
+        },
+        {
+          "at": 83,
+          "label": "Chunked prefill"
+        },
+        {
+          "at": 110,
+          "label": "Separate prefill and decode GPUs"
+        },
+        {
+          "at": 129,
+          "label": "Moving the KV cache between pools"
+        },
+        {
+          "at": 189,
+          "label": "Is that fast enough?"
+        },
+        {
+          "at": 227,
+          "label": "Refinements"
+        },
+        {
+          "at": 262,
+          "label": "Next"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/speculative_decoding.mp4",
       "title": "Speculative decoding",
       "description": "Why checking several guessed tokens costs about one step, the accept rule that keeps the answer exact, acceptance rate, where guesses come from (draft models, Medusa, EAGLE, multi-token prediction, n-grams, trees) and when it doesn’t help.",
@@ -1125,29 +1172,76 @@
     },
     {
       "title": "Making decode faster",
-      "summary": "During decode the cores mostly wait for memory. Three tricks cut that waste here; the biggest one, speculative decoding, gets the next slide.",
+      "summary": "During decode the cores mostly wait for memory. FlashAttention, chunked prefill and separate prefill and decode GPUs each cut that waste; this post also shows how the KV cache moves between those GPUs.",
       "body": [
+        "During decode, the cores spend most of their time waiting for data from memory. This post covers three ways to cut that waste, and how the KV cache travels when prefill and decode run on different GPUs. The biggest win, <b>speculative decoding</b>, has the next post to itself.",
         {
-          "ul": [
-            "<b>FlashAttention</b>: attention builds a table of scores, every token against every other. FlashAttention works through it in small tiles that stay on the chip, instead of writing the whole table to GPU memory and reading it back. Same result, much less memory traffic.",
-            "<b>Chunked prefill</b>: a long prompt is processed in pieces between other people's decode steps, so nobody's typing freezes."
-          ]
+          "section": "FlashAttention: attention in tiles"
         },
+        {
+          "figure": {
+            "src": "images/serving-speedups-light.svg",
+            "darkSrc": "images/serving-speedups-dark.svg",
+            "alt": "Three ways to make decode faster. Speculative decoding: normal decode needs 4 trips of the weights for 4 tokens; with speculation, a small draft model quickly guesses 4 tokens, the big model checks all 4 in one trip, keeps 3, rejects 1 and adds 1 of its own, so one trip gives 4 tokens; the answer is the same as the big model alone, typically 2 to 3 times faster. FlashAttention: naively, the whole n by n score table is written to GPU memory and read back; FlashAttention works in tiles that stay in on-chip memory and writes out only the result, giving an identical result with far less memory traffic. Scheduling, chunked prefill: a long prompt is cut into chunks mixed in with decode steps, so nobody's typing freezes.",
+            "width": 1200,
+            "height": 520,
+            "caption": "One trip of the weights, several tokens checked; attention worked through in on-chip tiles."
+          }
+        },
+        "Attention builds a table of scores, every token against every other. Done the simple way, that whole table is written to GPU memory and read back, twice. <b>FlashAttention</b> works through it in small tiles that stay on the chip, and writes out only the result. Same answer, far less memory traffic: attention runs 2–4× faster and needs much less memory for long texts.",
+        {
+          "section": "Chunked prefill: nobody's typing freezes"
+        },
+        "If one person sends a 50,000-token document while 60 others are mid-answer, running that whole prefill at once would pause everyone else. <b>Chunked prefill</b> cuts the long prompt into pieces and runs one piece alongside each decode step, so everyone keeps typing.",
         "<mark>Same results, less waiting: each trick cuts memory traffic or keeps the GPU busy.</mark>",
         {
-          "more": "Disaggregation",
-          "text": "Some large deployments run prefill and decode on separate GPUs, since one is compute-bound and the other memory-bound, and pass the KV cache between them."
+          "section": "Prefill and decode on separate GPUs"
         },
-        "The biggest win, <b>speculative decoding</b>, gets several tokens out of one read of the weights. It has the next slide to itself."
+        "Prefill and decode want different things. <b>Prefill</b> is one big burst of maths (compute-bound). <b>Decode</b> is many small steps that each read all the weights (memory-bound). On the same GPUs, a long prefill also delays everyone's next token.",
+        "So very large deployments split them into two groups of GPUs, called <b>disaggregation</b>:",
+        {
+          "ul": [
+            "<b>A prefill pool</b>, set up for heavy maths.",
+            "<b>A decode pool</b>, set up for big batches and lots of KV-cache memory.",
+            "Each pool grows or shrinks on its own, as the mix of long prompts and long answers changes."
+          ]
+        },
+        "Serving systems such as NVIDIA Dynamo, llm-d and SGLang support this. There's one catch: the KV cache is built on the prefill GPUs, but decode needs it.",
+        {
+          "section": "Moving the KV cache between pools"
+        },
+        "<mark>The KV cache isn't shared between the pools: it's copied, from the prefill GPU's memory into the decode GPU's memory, once per request.</mark>",
+        {
+          "figure": {
+            "src": "images/kv-transfer-light.svg",
+            "darkSrc": "images/kv-transfer-dark.svg",
+            "alt": "Moving the KV cache from prefill to decode. The decode pool sets aside empty pages; the prefill pool runs the prompt and builds keys and values layer by layer; pages are copied GPU to GPU, over RDMA on InfiniBand or RoCE between machines, where the network card reads GPU memory directly with no CPU copy, or NVLink inside one machine, each layer sent as soon as it's done; then decode generates as usual. Worked example, Llama 3 70B and a 4,000-token prompt: 320 KB times 4,000 is about 1.3 GB; about 26 ms over a 400 Gb/s link, about 1.5 ms over NVLink; prefill itself takes hundreds of milliseconds.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Copied once per request, page by page, straight between GPUs."
+          }
+        },
+        "Step by step:",
+        {
+          "ol": [
+            "<b>Pick a pair.</b> A router sends the request to one prefill worker and one decode worker. The decode worker sets aside empty KV-cache pages for the prompt (the same pages paged attention uses).",
+            "<b>Prefill builds the cache.</b> The prefill GPU runs the whole prompt and makes the keys and values, layer by layer.",
+            "<b>Copy straight from GPU to GPU.</b> Between machines this uses <b>RDMA</b> (remote direct memory access) over InfiniBand or RoCE: the network card reads GPU memory directly, with no copy through the CPU. Inside one machine it goes over NVLink. Many systems send each layer as soon as it's done, so copying overlaps with the rest of prefill.",
+            "<b>Decode takes over.</b> When the last page arrives, the decode worker uses it as its own cache and generates tokens as usual."
+          ]
+        },
+        "Is that fast enough? For Llama 3 70B the KV cache is about 320 KB per token, so a 4,000-token prompt is about <b>1.3 GB</b>. Over a 400 Gb/s link (about 50 GB a second) that takes about <b>26 ms</b>; over NVLink, about 1.5 ms. Prefill for that prompt takes hundreds of milliseconds anyway.",
+        "<mark>The copy adds about one token's delay before the first word, and in return decode never stalls behind someone else's long prompt.</mark>",
+        "Real systems add a few refinements:",
+        {
+          "ul": [
+            "<b>Skip the trip when it's not worth it:</b> short prompts, or prompts whose start is already cached on the decode worker, are prefilled right there.",
+            "<b>Shared KV stores:</b> systems like Mooncake keep caches in CPU memory and SSDs across the cluster, so a common prefix can be fetched instead of recomputed.",
+            "<b>Transfer libraries:</b> NVIDIA's NIXL (used by Dynamo), Mooncake's transfer engine and vLLM's KV connectors do the copying, even when the two pools split the model across their GPUs differently."
+          ]
+        }
       ],
-      "figure": {
-        "src": "images/serving-speedups-light.svg",
-        "darkSrc": "images/serving-speedups-dark.svg",
-        "alt": "Three ways to make decode faster. Speculative decoding: normal decode needs 4 trips of the weights for 4 tokens; with speculation, a small draft model quickly guesses 4 tokens, the big model checks all 4 in one trip, keeps 3, rejects 1 and adds 1 of its own, so one trip gives 4 tokens; the answer is the same as the big model alone, typically 2 to 3 times faster. FlashAttention: naively, the whole n by n score table is written to GPU memory and read back; FlashAttention works in tiles that stay in on-chip memory and writes out only the result, giving an identical result with far less memory traffic. Scheduling, chunked prefill: a long prompt is cut into chunks mixed in with decode steps, so nobody's typing freezes.",
-        "width": 1200,
-        "height": 520,
-        "caption": "One trip of the weights, several tokens checked; attention worked through in on-chip tiles."
-      }
+      "layout": "blog"
     },
     {
       "title": "Speculative decoding, in depth",

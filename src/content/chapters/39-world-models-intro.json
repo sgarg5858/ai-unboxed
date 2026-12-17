@@ -2,6 +2,129 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "world-models-intro",
   "name": "What is a world model?",
+  "videos": [
+    {
+      "src": "videos/world-models-intro/what_a_world_model_is.mp4",
+      "title": "World models 1 · What a world model is",
+      "description": "Predicting the next moment, the see–act–predict–learn loop, state, observation and action, the three jobs (draw, simulate, plan), and why practising in imagination matters.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Next word vs next moment"
+        },
+        {
+          "at": 14,
+          "label": "Catching a ball"
+        },
+        {
+          "at": 44,
+          "label": "The loop: see, act, predict, learn"
+        },
+        {
+          "at": 86,
+          "label": "State, observation, action"
+        },
+        {
+          "at": 107,
+          "label": "Three jobs: draw, simulate, plan"
+        },
+        {
+          "at": 137,
+          "label": "Why it matters"
+        },
+        {
+          "at": 175,
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "src": "videos/world-models-intro/world_models_vs_llms.mp4",
+      "title": "World models 2 · World models vs LLMs",
+      "description": "Next word vs next moment, what each learns from, Othello-GPT, LeCun’s data sum, why predicting the world is harder, and how the two work together.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Why a different kind of model?"
+        },
+        {
+          "at": 11,
+          "label": "Next word vs next moment"
+        },
+        {
+          "at": 46,
+          "label": "What each one learns from"
+        },
+        {
+          "at": 77,
+          "label": "Do LLMs have a world model?"
+        },
+        {
+          "at": 118,
+          "label": "LeCun’s rough sum"
+        },
+        {
+          "at": 145,
+          "label": "Why predicting the world is harder"
+        },
+        {
+          "at": 181,
+          "label": "Better together"
+        },
+        {
+          "at": 204,
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "src": "videos/world-models-intro/dreaming_a_car_race.mp4",
+      "title": "World models 3 · Dreaming a car race",
+      "description": "The 2018 World Models agent (vision, memory, controller), solving car racing, learning inside the dream, how the agent cheats an easy dream, and world models from 2018 to 2026.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The first World Models paper"
+        },
+        {
+          "at": 16,
+          "label": "Vision, memory, controller"
+        },
+        {
+          "at": 57,
+          "label": "Training it, and the result"
+        },
+        {
+          "at": 90,
+          "label": "Learning inside the dream"
+        },
+        {
+          "at": 128,
+          "label": "The agent cheats its own dream"
+        },
+        {
+          "at": 184,
+          "label": "From 2018 to now"
+        },
+        {
+          "at": 235,
+          "label": "Next in this section"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
       "title": "What a world model is",
