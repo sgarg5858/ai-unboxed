@@ -534,7 +534,8 @@
         {
           "note": "\"Expert\" is a misleading name. Experts don't neatly specialise in subjects like \"maths\" or \"French\". What they actually specialise in is usually much harder for people to make sense of.",
           "kind": "warn"
-        }
+        },
+        "How the router chooses, why modern models use many small experts plus a shared one, and how MoE models are spread across hundreds of GPUs: <i>Mixture of experts: big knowledge, small compute</i>, in <i>Inference engineering: serving many users</i>."
       ],
       "code": [
         "gate = router(x).softmax(-1)              # [B, n, n_experts]",

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Five ways to split, judged by what they send and how often</title>
+  <desc id="d">Tensor parallel splits every layer; GPUs send partial answers, twice per layer for every token, so it needs NVLink. Pipeline parallel splits by layers; it sends one token vector of about 16 KB at each stage boundary, so InfiniBand is fine, but stages idle in bubbles unless many batches are in flight. Expert parallel puts experts on different GPUs; tokens go to their experts and back, all-to-all, twice per MoE layer, with a pattern that changes every batch; it is often the bottleneck. Data parallel runs full copies that send nothing to each other; it adds throughput. Context parallel splits the prompt; key and value blocks travel around a ring at each attention layer, hidden behind compute. NVLink is about 1.8 TB/s per GPU on B200, up to 72 GPUs in one NVL72 domain; InfiniBand is about 50 GB/s, 36 times slower.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="640" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Five ways to split: what do they send, and how often?</text>
+  <text x="40" y="78" class="muted" font-size="15">The answers decide the link. NVLink ≈ 1.8 TB/s per GPU (B200, up to 72 GPUs) · InfiniBand ≈ 50 GB/s, 36× slower.</text>
+  <g class="muted head"><text x="40" y="118">SPLIT</text><text x="300" y="118">SENDS</text><text x="620" y="118">HOW OFTEN</text><text x="930" y="118">NEEDS</text></g>
+  <g font-size="15">
+    <rect class="card" x="40" y="130" width="1120" height="84" rx="12"/>
+    <text x="60" y="164" class="ink" font-weight="700">Tensor</text><text x="60" y="190" class="muted">every layer cut 4 ways</text>
+    <text x="300" y="164" class="ink">partial answers (all-reduce)</text>
+    <text x="620" y="164" class="ink">twice per layer, every token</text><text x="620" y="190" class="muted">160× per token for 80 layers</text>
+    <rect class="accsoft" x="920" y="146" width="220" height="52" rx="10"/><text x="1030" y="178" class="accink" font-weight="700" text-anchor="middle">NVLink only</text>
+
+    <rect class="card" x="40" y="224" width="1120" height="84" rx="12"/>
+    <text x="60" y="258" class="ink" font-weight="700">Pipeline</text><text x="60" y="284" class="muted">blocks of layers</text>
+    <text x="300" y="258" class="ink">one token vector · ~16 KB</text>
+    <text x="620" y="258" class="ink">once per stage boundary</text><text x="620" y="284" class="muted">idle bubbles unless many batches</text>
+    <rect class="possoft" x="920" y="240" width="220" height="52" rx="10"/><text x="1030" y="272" class="posink" font-weight="700" text-anchor="middle">InfiniBand is fine</text>
+
+    <rect class="card" x="40" y="318" width="1120" height="84" rx="12"/>
+    <text x="60" y="352" class="ink" font-weight="700">Expert</text><text x="60" y="378" class="muted">experts on different GPUs</text>
+    <text x="300" y="352" class="ink">tokens to experts and back</text><text x="300" y="378" class="muted">all-to-all: dispatch + combine</text>
+    <text x="620" y="352" class="ink">twice per MoE layer</text><text x="620" y="378" class="muted">new pattern every batch</text>
+    <rect class="negsoft" x="920" y="334" width="220" height="52" rx="10"/><text x="1030" y="366" class="negink" font-weight="700" text-anchor="middle">often the bottleneck</text>
+
+    <rect class="card" x="40" y="412" width="1120" height="84" rx="12"/>
+    <text x="60" y="446" class="ink" font-weight="700">Data</text><text x="60" y="472" class="muted">full copies (replicas)</text>
+    <text x="300" y="446" class="ink">nothing between copies</text>
+    <text x="620" y="446" class="ink">never: each copy takes its own requests</text>
+    <rect class="possoft" x="920" y="428" width="220" height="52" rx="10"/><text x="1030" y="460" class="posink" font-weight="700" text-anchor="middle">any link</text>
+
+    <rect class="card" x="40" y="506" width="1120" height="84" rx="12"/>
+    <text x="60" y="540" class="ink" font-weight="700">Context</text><text x="60" y="566" class="muted">the prompt, cut in slices</text>
+    <text x="300" y="540" class="ink">key/value blocks round a ring</text>
+    <text x="620" y="540" class="ink">every attention layer</text><text x="620" y="566" class="muted">hidden behind the maths</text>
+    <rect class="heat" x="920" y="522" width="220" height="52" rx="10"/><text x="1030" y="554" class="heatink" font-weight="700" text-anchor="middle">fast links</text>
+  </g>
+  <text x="40" y="618" class="ink" font-size="15" font-weight="600">Big deployments mix them: tensor inside a server, pipeline or experts across servers, data copies to serve more people.</text>
+</svg>

@@ -1180,7 +1180,7 @@
               "sub": "Running it in production",
               "goto": {
                 "chapter": "serving",
-                "slide": 11
+                "slide": 12
               }
             },
             {
@@ -1188,7 +1188,7 @@
               "sub": "Speculative decoding, in depth",
               "goto": {
                 "chapter": "serving",
-                "slide": 8
+                "slide": 9
               }
             },
             {

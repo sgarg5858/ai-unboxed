@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Serving DeepSeek-V3: one expert per GPU</title>
+  <desc id="d">DeepSeek-V3's decode deployment uses 320 GPUs on 40 servers. Each GPU holds exactly one expert: 256 GPUs hold the 256 routed experts, and 64 GPUs hold the shared expert and extra copies of the busiest experts, chosen from live load statistics and refreshed regularly, so no single expert becomes a choke point. Each token picks 8 routed experts plus the shared one, so it is sent to 9 GPUs and back: an all-to-all exchange in every MoE layer. Attention runs separately, split 4 ways with 80 copies.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Serving DeepSeek-V3: one expert per GPU</text>
+  <text x="40" y="78" class="muted" font-size="15">Decode deployment from the DeepSeek-V3 report: 320 GPUs on 40 servers.</text>
+  <rect class="accsoft" x="40" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="100" width="26" height="18" rx="3"/>
+  <rect class="acc" x="130" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="100" width="26" height="18" rx="3"/>
+  <rect class="acc" x="550" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="100" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="122" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="122" width="26" height="18" rx="3"/>
+  <rect class="acc" x="40" y="144" width="26" height="18" rx="3"/>
+  <rect class="acc" x="70" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="144" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="166" width="26" height="18" rx="3"/>
+  <rect class="acc" x="550" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="166" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="188" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="210" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="210" width="26" height="18" rx="3"/>
+  <rect class="acc" x="40" y="232" width="26" height="18" rx="3"/>
+  <rect class="acc" x="70" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="232" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="254" width="26" height="18" rx="3"/>
+  <rect class="acc" x="340" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="254" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="276" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="298" width="26" height="18" rx="3"/>
+  <rect class="acc" x="610" y="298" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="320" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="342" width="26" height="18" rx="3"/>
+  <rect class="acc" x="340" y="342" width="26" height="18" rx="3"/>
+  <rect class="acc" x="370" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="490" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="520" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="550" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="580" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="610" y="342" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="40" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="70" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="100" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="130" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="160" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="190" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="220" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="250" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="280" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="310" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="340" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="370" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="400" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="430" y="364" width="26" height="18" rx="3"/>
+  <rect class="accsoft" x="460" y="364" width="26" height="18" rx="3"/>
+  <rect class="acc" x="490" y="364" width="26" height="18" rx="3"/>
+  <rect class="pos" x="520" y="364" width="26" height="18" rx="3"/>
+  <rect class="pos" x="550" y="364" width="26" height="18" rx="3"/>
+  <rect class="pos" x="580" y="364" width="26" height="18" rx="3"/>
+  <rect class="pos" x="610" y="364" width="26" height="18" rx="3"/>
+  <rect class="pos" x="40" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="70" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="100" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="130" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="160" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="190" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="220" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="250" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="280" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="310" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="340" y="386" width="26" height="18" rx="3"/>
+  <rect class="pos" x="370" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="400" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="430" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="460" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="490" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="520" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="550" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="580" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="610" y="386" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="40" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="70" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="100" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="130" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="160" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="190" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="220" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="250" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="280" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="310" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="340" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="370" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="400" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="430" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="460" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="490" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="520" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="550" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="580" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="610" y="408" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="40" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="70" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="100" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="130" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="160" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="190" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="220" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="250" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="280" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="310" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="340" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="370" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="400" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="430" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="460" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="490" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="520" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="550" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="580" y="430" width="26" height="18" rx="3"/>
+  <rect class="heatfill" x="610" y="430" width="26" height="18" rx="3"/>
+  <g font-size="15">
+    <rect class="accsoft" x="680" y="110" width="22" height="18" rx="3"/><text x="712" y="125" class="ink"><tspan font-weight="700">256 GPUs</tspan>: one routed expert each</text>
+    <rect class="acc" x="680" y="146" width="22" height="18" rx="3"/><text x="712" y="161" class="ink">the busiest experts (shown darker)…</text>
+    <rect class="heatfill" x="680" y="182" width="22" height="18" rx="3"/><text x="712" y="197" class="ink">…get <tspan font-weight="700">extra copies</tspan> on spare GPUs</text>
+    <rect class="pos" x="680" y="218" width="22" height="18" rx="3"/><text x="712" y="233" class="ink">the <tspan font-weight="700">shared expert</tspan>, used by every token</text><text x="712" y="255" class="muted" font-size="12">(how the 64 spares divide is illustrative)</text>
+    <text x="680" y="282" class="ink" font-weight="700">64 spare GPUs</text><text x="680" y="304" class="muted">shared expert + copies of hot experts,</text><text x="680" y="324" class="muted">picked from live load and refreshed</text><text x="680" y="344" class="muted">regularly: no single choke point</text>
+    <text x="680" y="392" class="ink" font-weight="700">Attention runs apart</text><text x="680" y="414" class="muted">split 4 ways (tensor) × 80 copies (data)</text>
+  </g>
+  <text x="40" y="490" class="ink" font-size="15" font-weight="600">Each token picks 8 routed experts + the shared one, so it travels to 9 GPUs and back in every MoE layer.</text>
+
+</svg>

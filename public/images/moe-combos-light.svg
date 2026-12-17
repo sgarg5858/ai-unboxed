@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Many small experts beat a few big ones</title>
+  <desc id="d">Same compute per token, more combinations. 8 big experts, pick 2, as in Mixtral: 28 possible teams. 16 experts, pick 2: 120 teams. Cut each expert into 4 smaller ones, 64 experts, and pick 8: the token still uses the same amount of compute, but there are 4,426,165,368 possible teams, so the model can mix knowledge far more finely. Modern models like DeepSeek-V3 use 256 small routed experts, 8 per token, plus one shared expert every token uses.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Many small experts beat a few big ones</text>
+  <text x="40" y="78" class="muted" font-size="15">Same compute per token. Far more ways to combine what the experts know.</text>
+  <g font-size="15">
+    <rect class="card" x="40" y="104" width="350" height="290" rx="14"/>
+    <text x="60" y="134" class="ink" font-weight="700">8 big experts, pick 2</text><text x="60" y="156" class="muted">like Mixtral 8x7B</text>
+    <g class="sunk"><rect x="60" y="176" width="70" height="70" rx="8"/><rect x="140" y="176" width="70" height="70" rx="8"/><rect x="220" y="176" width="70" height="70" rx="8"/><rect x="300" y="176" width="70" height="70" rx="8"/><rect x="60" y="256" width="70" height="70" rx="8"/><rect x="220" y="256" width="70" height="70" rx="8"/><rect x="300" y="256" width="70" height="70" rx="8"/></g>
+    <g class="acc"><rect x="140" y="256" width="70" height="70" rx="8"/></g><rect class="acc" x="300" y="176" width="70" height="70" rx="8"/>
+    <text x="60" y="372" class="ink mono" font-size="20" font-weight="700">28 teams</text>
+
+    <rect class="card" x="420" y="104" width="350" height="290" rx="14"/>
+    <text x="440" y="134" class="ink" font-weight="700">16 experts, pick 2</text><text x="440" y="156" class="muted">same size each · same compute</text>
+    <g class="sunk">
+      <rect x="440" y="176" width="70" height="34" rx="6"/><rect x="520" y="176" width="70" height="34" rx="6"/><rect x="600" y="176" width="70" height="34" rx="6"/><rect x="680" y="176" width="70" height="34" rx="6"/>
+      <rect x="440" y="218" width="70" height="34" rx="6"/><rect x="600" y="218" width="70" height="34" rx="6"/><rect x="680" y="218" width="70" height="34" rx="6"/>
+      <rect x="440" y="260" width="70" height="34" rx="6"/><rect x="520" y="260" width="70" height="34" rx="6"/><rect x="600" y="260" width="70" height="34" rx="6"/>
+      <rect x="440" y="302" width="70" height="34" rx="6"/><rect x="520" y="302" width="70" height="34" rx="6"/><rect x="600" y="302" width="70" height="34" rx="6"/><rect x="680" y="302" width="70" height="34" rx="6"/>
+    </g>
+    <rect class="acc" x="520" y="218" width="70" height="34" rx="6"/><rect class="acc" x="680" y="260" width="70" height="34" rx="6"/>
+    <text x="440" y="372" class="ink mono" font-size="20" font-weight="700">120 teams</text>
+
+    <rect class="accsoft" x="800" y="104" width="360" height="290" rx="14"/>
+    <text x="820" y="134" class="accink" font-weight="700">64 small experts, pick 8</text><text x="820" y="156" class="muted">each a quarter the size · same compute</text>
+    
+    <rect class="sunk" x="820" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="860" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="1060" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="174" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="195" width="34" height="17" rx="4"/><rect class="acc" x="860" y="195" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="195" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="195" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="195" width="34" height="17" rx="4"/><rect class="acc" x="1020" y="195" width="34" height="17" rx="4"/><rect class="sunk" x="1060" y="195" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="195" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="216" width="34" height="17" rx="4"/><rect class="sunk" x="860" y="216" width="34" height="17" rx="4"/><rect class="acc" x="900" y="216" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="216" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="216" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="216" width="34" height="17" rx="4"/><rect class="acc" x="1060" y="216" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="216" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="860" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="237" width="34" height="17" rx="4"/><rect class="acc" x="980" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="1060" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="237" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="258" width="34" height="17" rx="4"/><rect class="acc" x="860" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="1060" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="258" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="860" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="279" width="34" height="17" rx="4"/><rect class="acc" x="1060" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="279" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="860" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="940" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="1060" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="300" width="34" height="17" rx="4"/><rect class="sunk" x="820" y="321" width="34" height="17" rx="4"/><rect class="sunk" x="860" y="321" width="34" height="17" rx="4"/><rect class="sunk" x="900" y="321" width="34" height="17" rx="4"/><rect class="acc" x="940" y="321" width="34" height="17" rx="4"/><rect class="sunk" x="980" y="321" width="34" height="17" rx="4"/><rect class="sunk" x="1020" y="321" width="34" height="17" rx="4"/><rect class="sunk" x="1060" y="321" width="34" height="17" rx="4"/><rect class="sunk" x="1100" y="321" width="34" height="17" rx="4"/>
+    <text x="820" y="372" class="accink mono" font-size="20" font-weight="700">4,426,165,368 teams</text>
+  </g>
+  <text x="40" y="440" class="ink" font-size="16" font-weight="600">Modern models go small and many: DeepSeek-V3 has 256 routed experts, 8 per token,</text>
+  <text x="40" y="464" class="ink" font-size="16" font-weight="600">plus one <tspan class="posink">shared expert</tspan> that every token uses for common knowledge like grammar.</text>
+</svg>

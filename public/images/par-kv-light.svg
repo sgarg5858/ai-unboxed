@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">The KV cache can outgrow the weights</title>
+  <desc id="d">Llama 3 70B in 16-bit. Its KV cache per token is 2 for keys and values, times 80 layers, times 8 KV heads, times 128 numbers per head, times 2 bytes: about 0.33 MB. For 128,000 tokens that is about 43 GB; for one million-token request about 330 GB. That is more than the weights (140 GB) and more than one B200 (192 GB) or B300 (288 GB) holds.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">The KV cache can outgrow the weights</text>
+  <text x="40" y="80" class="ink mono" font-size="16">2 (K, V) × 80 layers × 8 KV heads × 128 × 2 bytes = <tspan class="accink" font-weight="700">0.33 MB per token</tspan> · Llama 3 70B</text>
+  <!-- axis: base y=440, 1 GB = 0.95 px -->
+  <line class="thin" x1="120" y1="440" x2="1160" y2="440"/>
+  <g font-size="14" font-weight="600" text-anchor="middle">
+    <rect class="acc" x="180" y="399" width="130" height="41" rx="6"/><text x="245" y="390" class="accink" font-weight="700">43 GB</text><text x="245" y="466" class="ink">128K tokens</text>
+    <rect class="heatfill" x="370" y="126" width="130" height="314" rx="6"/><text x="435" y="116" class="heatink" font-weight="700" font-size="18">≈ 330 GB</text><text x="435" y="466" class="ink">1M tokens · one request</text>
+    <rect class="card" x="620" y="258" width="130" height="182" rx="6"/><text x="685" y="248" class="ink">192 GB</text><text x="685" y="466" class="muted">one B200</text>
+    <rect class="card" x="800" y="166" width="130" height="274" rx="6"/><text x="865" y="156" class="ink">288 GB</text><text x="865" y="466" class="muted">one B300</text>
+  </g>
+  <line class="dash" x1="140" y1="307" x2="1150" y2="307"/>
+  <text x="960" y="300" class="accink" font-size="14" font-weight="700">70B weights · 140 GB</text>
+  <text x="960" y="380" class="ink" font-size="15" font-weight="600">One long request's cache</text>
+  <text x="960" y="400" class="ink" font-size="15" font-weight="600">doesn't fit on one GPU.</text>
+</svg>

@@ -163,10 +163,9 @@
       "src": "videos/serving/fit_and_split_gpus.mp4",
       "title": "Will it fit? Splitting a model across GPUs",
       "description": "Adding up weights, KV cache and working space; quantization and choosing a GPU; where GPUs live (server, rack, data centre); splitting by layers (pipeline) and every layer (tensor) with the all-reduce; the rule, a 405B example, experts, long prompts and racks.",
-      "slides": [5, 6],
+      "slides": [5, 5],
       "at": {
-        "5": 0,
-        "6": 133
+        "5": 0
       },
       "marks": [
         {
@@ -248,9 +247,64 @@
       ]
     },
     {
-      "src": "videos/serving/making_decode_faster.mp4",
-      "title": "Making decode faster",
-      "description": "FlashAttention, chunked prefill, separate prefill and decode GPUs, and how the KV cache is copied between them: the steps, what it costs for a 70B model, and the refinements real systems add.",
+      "src": "videos/serving/parallelism.mp4",
+      "title": "Parallelism: splitting a model across GPUs",
+      "description": "Why splitting adds a communication bill, the two questions every split answers, the KV cache, NVLink vs InfiniBand, and tensor, pipeline, expert, data and context parallelism.",
+      "slides": [6, 6],
+      "at": {
+        "6": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Five ways to split"
+        },
+        {
+          "at": 15,
+          "label": "Too big for one GPU"
+        },
+        {
+          "at": 44,
+          "label": "The second bill: what and how often"
+        },
+        {
+          "at": 68,
+          "label": "The KV cache pushes too"
+        },
+        {
+          "at": 96,
+          "label": "NVLink vs InfiniBand"
+        },
+        {
+          "at": 126,
+          "label": "Tensor parallelism"
+        },
+        {
+          "at": 182,
+          "label": "Pipeline parallelism and bubbles"
+        },
+        {
+          "at": 228,
+          "label": "Expert parallelism and all-to-all"
+        },
+        {
+          "at": 274,
+          "label": "Data parallelism"
+        },
+        {
+          "at": 299,
+          "label": "Context parallelism: ring attention"
+        },
+        {
+          "at": 349,
+          "label": "Next"
+        }
+      ]
+    },
+    {
+      "src": "videos/serving/mixture_of_experts.mp4",
+      "title": "Mixture of experts",
+      "description": "Stored vs active weights, why only the feed-forward part becomes experts, how the router picks and weighs experts, why many small experts beat a few big ones, the shared expert, and how DeepSeek-V3 is served on 320 GPUs.",
       "slides": [7, 7],
       "at": {
         "7": 0
@@ -258,38 +312,30 @@
       "marks": [
         {
           "at": 0,
-          "label": "The problem: cores wait for memory"
+          "label": "Big knowledge, small compute"
         },
         {
-          "at": 23,
-          "label": "FlashAttention: the problem"
+          "at": 26,
+          "label": "Dense vs MoE"
         },
         {
-          "at": 51,
-          "label": "FlashAttention: work in tiles"
+          "at": 63,
+          "label": "The router picks the experts"
         },
         {
-          "at": 83,
-          "label": "Chunked prefill"
+          "at": 102,
+          "label": "Many small experts beat a few big ones"
         },
         {
-          "at": 110,
-          "label": "Separate prefill and decode GPUs"
+          "at": 138,
+          "label": "The shared expert"
         },
         {
-          "at": 129,
-          "label": "Moving the KV cache between pools"
+          "at": 159,
+          "label": "Serving an MoE model"
         },
         {
-          "at": 189,
-          "label": "Is that fast enough?"
-        },
-        {
-          "at": 227,
-          "label": "Refinements"
-        },
-        {
-          "at": 262,
+          "at": 222,
           "label": "Next"
         }
       ]
@@ -298,9 +344,9 @@
       "src": "videos/serving/speculative_decoding.mp4",
       "title": "Speculative decoding",
       "description": "Why checking several guessed tokens costs about one step, the accept rule that keeps the answer exact, acceptance rate, where guesses come from (draft models, Medusa, EAGLE, multi-token prediction, n-grams, trees) and when it doesn’t help.",
-      "slides": [8, 8],
+      "slides": [9, 9],
       "at": {
-        "8": 0
+        "9": 0
       },
       "marks": [
         {
@@ -353,10 +399,10 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [9, 10],
+      "slides": [10, 11],
       "at": {
-        "9": 0,
-        "10": 139
+        "10": 0,
+        "11": 139
       },
       "marks": [
         {
@@ -405,9 +451,9 @@
       "src": "videos/serving/running_in_production.mp4",
       "title": "Running it in production",
       "description": "Why uneven requests break round robin, routing by load and by cache, cascades and fallbacks, rate limits and queues that protect latency promises, batch jobs, load testing to find your limit, and what to watch once it’s live.",
-      "slides": [11, 11],
+      "slides": [12, 12],
       "at": {
-        "11": 0
+        "12": 0
       },
       "marks": [
         {
@@ -480,9 +526,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [12, 12],
+      "slides": [13, 13],
       "at": {
-        "12": 0
+        "13": 0
       },
       "marks": [
         {
@@ -1017,158 +1063,194 @@
       }
     },
     {
-      "title": "Splitting a model across GPUs",
-      "summary": "A model too big for one GPU has to be cut up, and every cut makes the GPUs talk to each other. Where you cut depends on how fast they can talk.",
+      "title": "Parallelism: splitting a model across GPUs",
+      "layout": "blog",
+      "summary": "A model too big for one GPU has to be split, and every split makes GPUs talk. Each way of splitting is judged by what it sends and how often, and that decides the link it needs.",
       "body": [
-        "Llama 3 70B needs about 140 GB; one H100 holds 80 GB. So the model is cut into pieces and spread over several GPUs. There are two main ways to cut it.",
+        "Llama 3 70B needs about 140 GB; one H100 holds 80 GB. DeepSeek-V4-Pro has 1.6 trillion weights: even at 1 byte each, that's 1.6 TB, while one B200 GPU holds 192 GB. So big models are split across many GPUs, and the moment you split, a problem appears that a single GPU never had.",
         {
-          "h": "Where GPUs live"
+          "section": "The moment you split, you must talk"
+        },
+        "On one GPU nothing needs coordinating. The weights, the activations, and the keys and values for every token all live in one memory, and each layer's output feeds straight into the next.",
+        "Split the model and GPUs have to send each other results. Time spent talking is time not spent computing, so splitting adds a second bill: <b>compute + communication</b>.",
+        "<mark>Every way of splitting is judged by two questions: what does it send, and how often? The answers decide which link it needs.</mark>",
+        {
+          "section": "What forces the split: weights and the KV cache"
+        },
+        "Weights are the obvious reason. The <b>KV cache</b> is the other. During generation each new token looks back at the keys and values of every earlier token. Working them out again every step would repeat almost all the earlier work, so the model keeps them: that store is the KV cache.",
+        {
+          "figure": {
+            "src": "images/par-kv-light.svg",
+            "darkSrc": "images/par-kv-dark.svg",
+            "alt": "Bar chart for Llama 3 70B in 16-bit. KV cache per token: 2 times 80 layers times 8 KV heads times 128 times 2 bytes, about 0.33 MB. 128,000 tokens: about 43 GB. One million tokens, one request: about 330 GB, more than the 140 GB of weights and more than one B200 (192 GB) or B300 (288 GB).",
+            "width": 1200,
+            "height": 500,
+            "caption": "For long contexts, the cache, not the weights, is what won't fit."
+          }
+        },
+        "A single million-token request needs about 330 GB of cache: more than the model's own weights, and more than any one GPU holds.",
+        {
+          "section": "Where GPUs live: NVLink vs InfiniBand"
         },
         {
           "ul": [
-            "<b>Server</b>: one box of 8 GPUs with its own power and cooling. Inside it, <b>NVLink</b> joins the GPUs at about 900 GB/s each.",
-            "<b>Rack</b>: a tall cabinet holding a few servers, with shared power and cooling.",
-            "<b>Data centre</b>: thousands of servers joined by a network (InfiniBand or Ethernet), about 50 GB/s per GPU: 18× slower than NVLink."
+            "<b>NVLink</b> joins GPUs inside one server (8 GPUs) or one NVL72 rack (72 GPUs): about 1.8 TB/s per GPU on a B200.",
+            "<b>InfiniBand</b> (or fast Ethernet) joins servers across the data centre: about 50 GB/s per GPU, around 36× slower.",
+            "So a split that talks constantly must stay inside one NVLink domain; a split that talks rarely can cross servers."
           ]
         },
-        "Every cut makes the GPUs talk to each other, so you cut where talking is cheap.",
         {
-          "h": "Way 1 · split by layers (pipeline parallel)"
+          "figure": {
+            "src": "images/par-strategies-light.svg",
+            "darkSrc": "images/par-strategies-dark.svg",
+            "alt": "Table of five ways to split. Tensor: every layer cut 4 ways; sends partial answers, all-reduce; twice per layer, every token, 160 times per token for 80 layers; needs NVLink. Pipeline: blocks of layers; sends one token vector, about 16 KB, once per stage boundary; idle bubbles unless many batches; InfiniBand is fine. Expert: experts on different GPUs; sends tokens to experts and back, all-to-all, twice per MoE layer, new pattern every batch; often the bottleneck. Data: full copies; sends nothing between copies; any link. Context: the prompt cut in slices; key and value blocks travel round a ring every attention layer, hidden behind the maths; needs fast links.",
+            "width": 1200,
+            "height": 640,
+            "caption": "What each split sends, how often, and the link that follows."
+          }
+        },
+        {
+          "section": "Split every layer: tensor parallelism"
         },
         {
           "ul": [
-            "The model is a stack of 80 layers. GPU 1 gets layers 1–40, GPU 2 gets 41–80: about 70 GB each.",
-            "A token runs through GPU 1’s layers, then GPU 1 hands it to GPU 2. Only the token’s vector is handed over: 8,192 numbers, about 16 KB. So a slow link is fine, even between servers.",
-            "The catch: while GPU 2 works, GPU 1 has nothing to do. Those idle gaps are <b>bubbles</b>. The fix is an <b>assembly line</b>: GPU 1 starts the next batch as soon as it passes one on, so both stay busy."
+            "Every layer is cut into pieces; with 4 GPUs, each holds a quarter of every layer (35 GB each for 70B).",
+            "Take the MLP's first table, 8,192 → 28,672 numbers, cut into 4 column slices. Every GPU gets the whole token and works out its own 7,168 numbers. No talking needed.",
+            "The next table turns 28,672 numbers back into 8,192, but every output needs all 28,672 inputs. Each GPU has only its quarter, so each gets a <b>partial answer</b>."
           ]
         },
         {
-          "h": "Way 2 · split every layer (tensor parallel)"
-        },
-        {
-          "ul": [
-            "Every layer is cut into pieces, and each of 4 GPUs holds a quarter of every layer (35 GB each).",
-            "Take the MLP’s first table, 8,192 → 28,672 numbers, cut into 4 slices of columns. Every GPU gets the whole token and works out its own 7,168 numbers. No talking needed.",
-            "The next table turns 28,672 numbers back into 8,192, but every output needs all 28,672 inputs, and each GPU has only its quarter. So each GPU gets only a <b>partial answer</b>."
-          ]
-        },
-        {
-          "note": "Like four friends each adding up a quarter of the receipts: to get the real total, they add their four subtotals together. The GPUs do the same, swapping partial answers and adding them up. That’s an <b>all-reduce</b>.",
+          "note": "Like four friends each adding up a quarter of the receipts: to get the total, they add their four subtotals. GPUs do the same, swapping partial answers and adding them up. That's an <b>all-reduce</b>.",
           "kind": "analogy"
         },
-        "It happens twice per layer, after attention and after the MLP: 160 times per token for 80 layers. So tensor parallelism needs a very fast link, NVLink inside one server (about 900 GB/s). The reward: all 4 GPUs work on every token at once, each reading only a quarter of the weights, so each token comes out faster: for Llama 3 70B, about 21 ms per step on 2 GPUs, 10 on 4 and 5 on 8, before the time spent talking.",
-        "<mark>Cut every layer where GPUs talk fast (inside a server), and cut by layers where they talk slowly (between servers). Big deployments use both.</mark>",
+        "It happens twice per layer, after attention and after the MLP: 160 times per token for 80 layers. That needs the fastest link, so tensor parallelism stays inside NVLink. The reward: every GPU reads only its share of the weights, all at once, so each token comes out faster. For Llama 3 70B on H100s: about 21 ms per decode step on 2 GPUs, 10 on 4 and 5 on 8, plus the time spent talking.",
         {
-          "note": "Llama 3.1 405B in BF16 is 810 GB, more than one server of 8 H100s holds (640 GB). So it runs on two servers: inside each, every layer is split 8 ways over NVLink; between them, the layers are split in half. That is about 51 GB per GPU.",
+          "section": "Split by layers: pipeline parallelism"
+        },
+        {
+          "ul": [
+            "GPU 1 gets layers 1–40, GPU 2 gets layers 41–80: about 70 GB each. A token runs through GPU 1, then GPU 2.",
+            "The hand-off is tiny: one token's vector, 8,192 numbers, about 16 KB. So a slow link is fine, and the GPUs can sit in different servers.",
+            "The catch: while GPU 2 works, GPU 1 has nothing to do. These idle gaps are <b>bubbles</b>: with 4 stages and one batch, each GPU sits idle 75% of the time.",
+            "The fix is an <b>assembly line</b>: as soon as GPU 1 passes a batch on, it starts the next. With 16 batches in flight, idle time falls to about 16%."
+          ]
+        },
+        "<mark>Cut every layer where GPUs talk fast (inside NVLink), and cut by layers where they talk slowly (between servers).</mark>",
+        {
+          "note": "Llama 3.1 405B in BF16 is 810 GB, more than one server of 8 H100s holds (640 GB). So it runs on two servers: inside each, every layer is split 8 ways over NVLink; between them, the layers are split in half. That's about 51 GB per GPU.",
           "kind": "example"
         },
         {
-          "more": "Two special cases: experts and very long prompts",
-          "text": [
-            "<b>Expert parallel</b>: a mixture-of-experts model (see <i>Parameters, depth and experts</i>) needs the memory of a big model but the compute of a small one: Mixtral 8x7B holds 47 billion weights and uses about 13 billion per token. Whole experts can go to different GPUs, and each token travels to the GPU holding its chosen experts and back (an <b>all-to-all</b> exchange). If one expert gets too popular, its GPU becomes a traffic jam, so routers are trained to share the work.",
-            "<b>Context parallel</b>: for a million-token prompt, each GPU keeps a slice of the text and its KV cache, and keys and values are passed around a ring (<b>ring attention</b>) so every token can still see every other."
+          "section": "Experts on separate GPUs: expert parallelism"
+        },
+        "A mixture-of-experts model (the next post) has many separate expert networks per layer, so whole experts can live on different GPUs.",
+        {
+          "ul": [
+            "For each token, a small router picks its experts. The token is shipped to the GPUs holding them, processed there, and the results come back to be combined.",
+            "Multiply by every token in the batch, each with its own list of experts, and every GPU is sending tokens to every other GPU at once: an <b>all-to-all</b> exchange, twice per MoE layer (dispatch out, combine back).",
+            "The router redraws the map for every batch, so the traffic can't be planned in advance."
+          ]
+        },
+        "<mark>In expert parallelism the maths isn't the bottleneck; moving tokens to their experts is.</mark> Studies measure the all-to-all at roughly 60–75% of MoE time once experts span several servers.",
+        {
+          "section": "Copies for throughput: data parallelism"
+        },
+        "<b>Data parallelism</b> runs complete, independent copies of the model and gives each its own share of incoming requests. The copies never talk, so any link works. Tensor parallelism makes each person's tokens come faster; data parallelism serves more people at once. In practice each copy uses tensor, pipeline or expert parallelism inside.",
+        "One more split is covered in <i>Making decode faster</i>: running prefill and decode on separate groups of GPUs, and copying the KV cache between them.",
+        {
+          "section": "Splitting the input: context parallelism"
+        },
+        "Context parallelism doesn't split the model; it splits the prompt. Each GPU holds a slice of the tokens and their keys and values. The hard part is attention: every query needs keys and values from every slice.",
+        {
+          "ol": [
+            "<b>Ring attention</b> puts the GPUs in a ring. Each computes attention for its own queries against the block of keys and values it holds.",
+            "Then it passes that block to its neighbour while receiving the next one.",
+            "After one full trip round the ring, every query has seen every block."
+          ]
+        },
+        "Blocks travel while GPUs compute, so as long as the maths on one block takes longer than sending the next, the talking is hidden. Context length is then limited by the ring's combined memory, not one GPU's: this is how models offer 1-million-token windows (DeepSeek-V4) and even 10 million (Llama 4 Scout)."
+      ]
+    },
+    {
+      "title": "Mixture of experts: big knowledge, small compute",
+      "layout": "blog",
+      "summary": "A mixture-of-experts model holds far more than it uses for any one token. A router picks a few small experts per token, so knowledge grows while the work per token stays small.",
+      "body": [
+        "DeepSeek-V3 has 671 billion weights. Push one token through and only about 37 billion are used: one-eighteenth of the model. The other 634 billion sit in memory, waiting for tokens that need them.",
+        "<mark>Mixture of experts (MoE) separates how much a model knows from how much work it does for each token.</mark>",
+        "<i>Parameters, depth and experts</i> counts stored vs active parameters for Mixtral. This post covers how the router chooses, why modern models use many small experts, and how MoE models are served.",
+        {
+          "section": "Dense models vs MoE"
+        },
+        "A <b>dense</b> model multiplies every token by every weight. Making it know more means making every token do more work, whether that token needs the extra knowledge or not.",
+        "To run only part of the model per token, you need to know where knowledge lives. <b>Attention</b> mixes information across the sentence: it decides what relates to what. The <b>feed-forward network</b> (the MLP) works on each token alone, and holds about two-thirds of the parameters. That's where most stored knowledge lives.",
+        "So MoE only changes the feed-forward part. Attention stays dense: it's untouched, and so is the KV cache. (DeepSeek shrinks its KV cache separately, with a trick called multi-head latent attention.)",
+        {
+          "section": "The router picks the experts"
+        },
+        {
+          "figure": {
+            "src": "images/moe-layer-light.svg",
+            "darkSrc": "images/moe-layer-dark.svg",
+            "alt": "One MoE layer. Attention stays dense above. A token goes to a router, which scores 8 experts: expert 3 gets 0.42 and expert 6 gets 0.31, the rest 0.01 to 0.08. The router keeps the top 2 and rescales them to add up to 1: 0.58 and 0.42. The output is 0.58 times expert 3 plus 0.42 times expert 6; the other 6 experts do no work.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Score, softmax, keep the top 2, rescale, mix."
+          }
+        },
+        "The change to the transformer is surprisingly local. The one feed-forward network becomes many <b>experts</b>, each a full feed-forward network of its own, plus a small <b>router</b>:",
+        {
+          "ol": [
+            "<b>Score:</b> a tiny linear layer gives every expert a score for this token.",
+            "<b>Softmax:</b> turn the scores into shares that add up to 1.",
+            "<b>Keep the top k:</b> often k = 2. Here, expert 3 (0.42) and expert 6 (0.31).",
+            "<b>Rescale:</b> make the survivors add up to 1 again: 0.58 and 0.42.",
+            "<b>Mix:</b> the output is 0.58 × expert 3's answer + 0.42 × expert 6's. The other experts do nothing for this token."
           ]
         },
         {
-          "more": "How big are the bubbles?",
-          "text": "With p pipeline stages and m batches in flight, the idle share is about (p − 1) ÷ (m + p − 1). With 4 stages and 1 batch, GPUs idle 75% of the time; with 16 batches in flight, about 16%."
+          "section": "Many small experts beat a few big ones"
         },
         {
-          "more": "Bigger than a server: racks",
-          "text": "NVIDIA’s NVL72 rack joins 72 GPUs with NVLink switches, so they talk almost as fast as GPUs inside one server and act almost like one giant GPU. It draws about 120 kW and is cooled with liquid. Power and cooling, not chips, now limit how many GPUs a data centre can hold."
-        }
-      ],
-      "viz": [
+          "figure": {
+            "src": "images/moe-combos-light.svg",
+            "darkSrc": "images/moe-combos-dark.svg",
+            "alt": "Three panels with the same compute per token. 8 big experts, pick 2, like Mixtral: 28 possible teams. 16 experts of the same size, pick 2: 120 teams. 64 small experts, each a quarter the size, pick 8: 4,426,165,368 teams. DeepSeek-V3 uses 256 routed experts, 8 per token, plus one shared expert.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Same compute per token; vastly more combinations."
+          }
+        },
+        "Early MoE models used a few big experts: Mixtral 8x7B has 8 experts and picks 2, so a token can be handled by 28 possible pairs.",
+        "Cut each expert into 4 smaller ones and pick 8 instead of 2. The work per token is the same, but there are now over <b>4.4 billion</b> possible teams. Each token can assemble a much more precise mix of knowledge. That's why modern models go small and many: DeepSeek-V3 has 256 routed experts and picks 8.",
         {
-          "type": "table",
-          "rows": [
-            {
-              "head": "cut",
-              "cells": [
-                {
-                  "text": "each GPU holds"
-                },
-                {
-                  "text": "talks"
-                },
-                {
-                  "text": "needs"
-                }
-              ]
-            },
-            {
-              "head": "by layers (pipeline)",
-              "cells": [
-                {
-                  "text": "a block of layers"
-                },
-                {
-                  "text": "one 16 KB hand-off per token"
-                },
-                {
-                  "text": "a slow link is fine",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "every layer (tensor)",
-              "cells": [
-                {
-                  "text": "a quarter of every layer"
-                },
-                {
-                  "text": "160 all-reduces per token"
-                },
-                {
-                  "text": "NVLink, ~900 GB/s",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "experts",
-              "cells": [
-                {
-                  "text": "some experts"
-                },
-                {
-                  "text": "tokens to their experts and back"
-                },
-                {
-                  "text": "balanced routing"
-                }
-              ]
-            },
-            {
-              "head": "tokens (context)",
-              "cells": [
-                {
-                  "text": "a slice of the text"
-                },
-                {
-                  "text": "K, V around a ring"
-                },
-                {
-                  "text": "very long prompts"
-                }
-              ]
-            }
+          "section": "The shared expert"
+        },
+        "Small experts have a problem: every one of them needs common basics, like grammar and syntax, so each ends up relearning them. A <b>shared expert</b> fixes that. It runs for every token and holds the common knowledge, which frees the routed experts to specialise. DeepSeek-V3 uses one shared expert alongside its 256 routed ones.",
+        {
+          "section": "Serving an MoE model"
+        },
+        {
+          "ul": [
+            "<b>Memory follows the stored count:</b> all 671 billion weights must sit in GPU memory, even though each token uses 37 billion.",
+            "<b>Speed follows the active count:</b> each token's maths is that of a much smaller model.",
+            "<b>Experts live on different GPUs</b> (expert parallelism, in <i>Parallelism: splitting a model across GPUs</i>), so every MoE layer ships tokens to their experts and back. That all-to-all exchange, not the maths, is usually the bottleneck."
           ]
         },
         {
-          "type": "caption",
-          "html": "Llama 3 70B: 80 layers, 8,192 numbers per token."
-        }
-      ],
-      "figure": {
-        "src": "images/serve-split-light.svg",
-        "darkSrc": "images/serve-split-dark.svg",
-        "alt": "Four ways to split a model over GPUs. Pipeline parallel: layers 1 to 20, 21 to 40, 41 to 60 and 61 to 80 on GPUs 1 to 4, with batches flowing through like an assembly line. Tensor parallel: each weight table cut into 4 column slices, then 4 row slices giving partial sums, added up by an all-reduce, like four friends adding their subtotals; 160 all-reduces per token over NVLink. Expert parallel: experts spread across GPUs and tokens routed to them all-to-all. Context parallel: a long sequence cut into 4 slices, with key and value blocks passed around a ring.",
-        "width": 1200,
-        "height": 480,
-        "caption": "Cut by layers where links are slow, every layer where they’re fast."
-      }
+          "figure": {
+            "src": "images/moe-deploy-light.svg",
+            "darkSrc": "images/moe-deploy-dark.svg",
+            "alt": "Grid of 320 GPUs for DeepSeek-V3 decoding. 256 GPUs hold one routed expert each; the busiest experts get extra copies on spare GPUs; the shared expert also sits on the 64 spare GPUs. Attention runs apart, split 4 ways with 80 copies. Each token picks 8 routed experts plus the shared one, so it travels to 9 GPUs and back in every MoE layer.",
+            "width": 1200,
+            "height": 520,
+            "caption": "DeepSeek-V3's decode deployment: one expert per GPU, with spares for hot experts."
+          }
+        },
+        "DeepSeek's own deployment shows how far this goes. Decoding runs on <b>320 GPUs</b> across 40 servers, with exactly <b>one expert per GPU</b>. Each GPU then handles a small batch for its expert, so the step is limited by reading memory, not by maths.",
+        "Some experts are far more popular than others, and a popular expert's GPU becomes a traffic jam. So 64 of the 320 GPUs hold the shared expert and <b>extra copies of the busiest experts</b>, chosen from live load statistics and refreshed regularly.",
+        "<mark>Copying the hottest experts spreads the load, so no single GPU becomes a choke point.</mark>"
+      ]
     },
     {
       "title": "Making decode faster",
