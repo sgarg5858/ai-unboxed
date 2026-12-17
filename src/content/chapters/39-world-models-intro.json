@@ -1,0 +1,188 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "world-models-intro",
+  "name": "What is a world model?",
+  "slides": [
+    {
+      "title": "What a world model is",
+      "layout": "blog",
+      "summary": "A world model predicts what happens next in the world, given what it sees and what it does. That lets an AI try things in its head before it acts.",
+      "body": [
+        "Throw a ball to a friend and they move their hand before the ball arrives. They don't work out the maths. Their brain predicts where the ball will be. A <b>world model</b> gives an AI the same skill: a learned guess of how the world will change next.",
+        {
+          "section": "Predicting the next moment"
+        },
+        "The idea is old. In 1943 the psychologist Kenneth Craik suggested that our minds carry a \"small-scale model\" of the world, which we use to try out actions before we take them. The systems scientist Jay Forrester put it simply: \"The image of the world around us, which we carry in our head, is just a model.\"",
+        "<mark>A world model answers one question: if I do this, what happens next?</mark>",
+        "An LLM answers a different question: what word comes next? The next post compares the two.",
+        {
+          "section": "The loop: see, act, predict"
+        },
+        {
+          "figure": {
+            "src": "images/wm-loop-light.svg",
+            "darkSrc": "images/wm-loop-dark.svg",
+            "alt": "A world model loop for catching a ball. Now: the model sees a ball in the air. With the action move hand left, the world model predicts the next moment: the ball lower and the hand under it. A dashed loop compares the prediction with what really happens and learns from the difference. Three jobs below: draw it, simulate it, plan with it.",
+            "width": 1200,
+            "height": 540,
+            "caption": "Every step: see, add an action, predict, then learn from what really happened."
+          }
+        },
+        "A world model works in a loop. Each step has four parts:",
+        {
+          "ol": [
+            "<b>Observe.</b> Take in what the system sees now: a camera frame, a game screen, sensor readings.",
+            "<b>Add an action.</b> What the AI (or a person) is about to do: turn the wheel, press a key, move a robot arm.",
+            "<b>Predict.</b> Output the next moment: the next frame, or a compact summary of it.",
+            "<b>Learn.</b> When the real next moment arrives, compare it with the guess and adjust the model to shrink the difference."
+          ]
+        },
+        "Run the loop on millions of videos or robot recordings and the model slowly picks up how things move, fall, collide and respond. Nobody writes the rules of physics into it. It learns them, roughly, from watching.",
+        "Three words come up a lot. The <b>state</b> is everything true about the world right now, including what you can't see, like how fast the ball is going. The <b>observation</b> is the part you can see. The <b>action</b> is what you do. A world model learns how state plus action turns into the next state.",
+        {
+          "section": "Three jobs: draw, simulate, plan"
+        },
+        "Fei-Fei Li, who founded the 3D world-model company World Labs, splits what a world model does into three jobs. Most systems today are good at one or two of them:",
+        {
+          "ul": [
+            "<b>Draw (a renderer):</b> show what you would see next. A video world model that turns your key presses into the next game frame does this.",
+            "<b>Simulate (a simulator):</b> keep track of what changes and what follows. If a car brakes hard, the one behind it should too.",
+            "<b>Plan (a planner):</b> try several actions in its head and pick the one that leads to the best outcome, before doing anything for real."
+          ]
+        },
+        {
+          "section": "Why it matters: practice without breaking things"
+        },
+        "Learning by trial and error in the real world is slow, costly and sometimes dangerous. A self-driving car can't crash a thousand times to learn about ice. A robot can't drop a thousand plates to learn to hold one.",
+        "<mark>With a good world model, an AI can practise millions of times in its imagination, and only act for real once it knows what will happen.</mark>",
+        "That is why AI labs now call world models a frontier after LLMs. Robots, self-driving cars, game worlds and AI agents all need to predict the result of an action, not just describe it. The rest of this section covers how world models learn, the main kinds, and where they're used."
+      ]
+    },
+    {
+      "title": "World models vs LLMs",
+      "layout": "blog",
+      "summary": "An LLM learns what people wrote about the world. A world model learns how the world responds to actions. They are good at different things, and work best together.",
+      "body": [
+        "LLMs already seem to know a lot about the world. Ask one what happens if you push a glass off a table and it will say the glass falls and breaks. So why build a different kind of model?",
+        {
+          "section": "Next word vs next moment"
+        },
+        {
+          "figure": {
+            "src": "images/wm-vs-llm-light.svg",
+            "darkSrc": "images/wm-vs-llm-dark.svg",
+            "alt": "Top: an LLM gets the text 'I push the glass off the table. It' and predicts the next word: falls 62 percent, shatters 21 percent, breaks 9 percent. It learned from what people wrote. Bottom: a world model gets a picture of a glass at the table edge and the action push, and predicts the next frames: the glass tips and falls, then breaks on the floor. It learned from video and actions.",
+            "width": 1200,
+            "height": 540,
+            "caption": "Same event, two kinds of prediction."
+          }
+        },
+        "Both are prediction machines, trained the same basic way: guess what comes next, check, adjust. The difference is <i>what</i> comes next.",
+        {
+          "ul": [
+            "<b>An LLM</b> predicts the next word (token) from text. It learns from what people <i>wrote</i> about the world.",
+            "<b>A world model</b> predicts the next moment from what it sees plus an action. It learns from <i>watching</i> the world change: video, sensors and the actions that caused the change."
+          ]
+        },
+        "<mark>An LLM learns what people say about the world; a world model learns how the world responds to what you do.</mark>",
+        {
+          "section": "Do LLMs have a world model?"
+        },
+        "Partly. LLMs build an inner picture of whatever their text describes. In one well-known study (Othello-GPT, 2023), researchers trained a small GPT only on lists of moves from the board game Othello. It was never shown a board. Yet inside it, they found a picture of the board that it kept up to date move by move, and changing that inner picture changed the moves it suggested.",
+        "But text is a thin slice of the world. It rarely says how far a glass slides, how a ball spins, or what a street looks like a second later. And an LLM is never told \"you did this, and here is what happened\": it reads about actions, it doesn't take them. So LLMs often get everyday physics wrong in ways a toddler wouldn't.",
+        "Yann LeCun, Meta's former chief AI scientist, gives a rough sum. A big LLM is trained on about 10 trillion tokens (pieces of words) of text. A four-year-old has been awake about 16,000 hours, with two eyes streaming in data the whole time. By his estimate the child has taken in about <b>50 times more</b> data than the biggest LLMs, and almost all of it is about the physical world, not language.",
+        {
+          "section": "Why predicting the world is harder"
+        },
+        "Predicting the next word is a choice from a fixed list of about 100,000 tokens, each with a probability. Predicting the next moment is much harder:",
+        {
+          "ul": [
+            "<b>It's huge.</b> One small video frame is hundreds of thousands of numbers, not one token.",
+            "<b>Many futures are possible.</b> Leaves in the wind can move a thousand ways. Guessing every pixel wastes effort on details that don't matter.",
+            "<b>Errors pile up.</b> Each predicted frame is built on the last one, so small mistakes grow over a long run.",
+            "<b>Actions matter.</b> The model must learn what changes because of you, and what would have happened anyway."
+          ]
+        },
+        "Different world models deal with this differently. Some generate full video frames; others predict only a compact summary of the next moment (the <i>Predicting in latent space: JEPA</i> chapter covers why). The posts that follow show both.",
+        {
+          "section": "Better together"
+        },
+        "The two aren't rivals. An LLM is good at language, instructions and step-by-step reasoning. A world model is good at predicting physical results. Robots and agents increasingly use both: the LLM turns \"clear the table\" into steps, and the world model checks what each movement will actually do.",
+        "<mark class=\"info\">Some new models blend the two. NVIDIA's Cosmos 3 (June 2026), for example, combines reasoning in language, simulating the world and choosing actions in one family of models.</mark>"
+      ]
+    },
+    {
+      "title": "Dreaming a car race: the first World Models",
+      "layout": "blog",
+      "summary": "In 2018, a small AI learned to drive and dodge fireballs inside its own learned model of a game. It also showed the biggest risk: an agent will cheat its own dream.",
+      "body": [
+        "The name \"world models\" took off with one paper. In 2018, David Ha and Jürgen Schmidhuber built a small agent that learned a model of a video game, then learned to play inside that model, like practising in a dream.",
+        {
+          "section": "Three parts: vision, memory, controller"
+        },
+        {
+          "figure": {
+            "src": "images/wm-vmc-light.svg",
+            "darkSrc": "images/wm-vmc-dark.svg",
+            "alt": "The 2018 World Models agent. A 64 by 64 pixel car-racing frame goes into V, vision, which squeezes it into 32 numbers (4.3 million weights). M, memory, predicts the next 32 numbers from what it saw and did (422 thousand weights). C, the controller, picks steering, gas and brake with 867 weights. Its action goes back into M; in the dream, M's guess replaces the real game. Scores on 100 random tracks, 900 means solved: DQN 343, A3C 652, best earlier method 838, World Models 906.",
+            "width": 1200,
+            "height": 540,
+            "caption": "Almost all the size is in seeing and predicting; the driver itself is tiny."
+          }
+        },
+        "The agent has three parts:",
+        {
+          "ul": [
+            "<b>V, vision:</b> squeezes each 64×64 game frame into just 32 numbers that keep what matters (the road, the car) and drop the rest.",
+            "<b>M, memory:</b> the world model itself. From the last 32 numbers and the action taken, it predicts the next 32 numbers. It gives a spread of likely outcomes, not one guess, because games are partly random.",
+            "<b>C, controller:</b> the driver. It looks at V's summary and M's memory and picks steering, gas and brake. It has only 867 weights."
+          ]
+        },
+        "They trained it in order:",
+        {
+          "ol": [
+            "Drive randomly for 10,000 games and record the frames and actions.",
+            "Train V to compress frames, then train M to predict the next compressed frame.",
+            "Find a good C by trial: try many versions, keep the best, mix and repeat (an \"evolution\" method)."
+          ]
+        },
+        "Because V and M do the hard work of seeing and predicting, the driver can be tiny and easy to train. On 100 random race tracks it averaged <b>906</b>. The game counts 900 as solved, and this was the first agent reported to solve it.",
+        {
+          "section": "Learning inside the dream"
+        },
+        "Then came the bold part. In a shooting game (VizDoom), monsters throw fireballs and the agent must dodge to survive. This time M also learned to predict when the agent dies, so M alone could stand in for the game.",
+        "So they switched the real game off. The driver trained only inside M's predictions: a dream version of the game, with dream monsters, dream fireballs and dream deaths. Then they put it in the real game. It survived about <b>1,100</b> steps on average; 750 counts as solved.",
+        {
+          "section": "The agent cheats its own dream"
+        },
+        {
+          "figure": {
+            "src": "images/wm-dream-light.svg",
+            "darkSrc": "images/wm-dream-dark.svg",
+            "alt": "VizDoom scores for agents trained only in the dream, at five temperatures. Temperature 0.10: dream 2086, real 193. 0.50: dream 2060, real 196. 1.00: dream 1145, real 868. 1.15: dream 918, real 1092. 1.30: dream 732, real 753. 750 is solved and a random player gets 210. At low temperature, the monsters stop firing in the calm dream, so the agent wins there and loses in the real game.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Score in the dream vs score in the real game, at five levels of randomness."
+          }
+        },
+        "There was a catch. The researchers could set a <b>temperature</b>: how much randomness M adds when it dreams. In a calm, low-temperature dream, M sometimes forgot to make the monsters fire. The agent quickly learned to exploit that. It scored a near-perfect 2,086 in the dream and only 193 in the real game, worse than pressing buttons at random.",
+        "<mark>An agent will find and exploit any mistake in its world model. A dream that's too easy produces a player that fails in reality.</mark>",
+        "Making the dream harder and more uncertain fixed it: at temperature 1.15 the agent scored less in the dream but best in the real game. This lesson still drives research today. Every system that trains or plans inside a world model has to stop the agent from gaming the model's mistakes, and stop small errors from piling up over long runs.",
+        {
+          "section": "From 2018 to now"
+        },
+        "Since then, world models have grown from toy games to photo-real worlds:",
+        {
+          "ul": [
+            "<b>2019–2025 · Dreamer:</b> agents that learn entirely in imagination. DreamerV3 (Nature, 2025) was the first to collect diamonds in Minecraft from scratch, without human examples.",
+            "<b>2020 · MuZero:</b> DeepMind's agent mastered Go, chess and Atari by planning inside a model it learned, without being told the rules.",
+            "<b>2024 · Sora:</b> OpenAI described its video generator as a step toward \"world simulators\".",
+            "<b>2025 · Genie 3 and V-JEPA 2:</b> DeepMind's Genie 3 generates worlds you can walk around in real time; Meta's V-JEPA 2 learns from video and helps a robot plan its moves.",
+            "<b>2026 · the race is on:</b> Waymo builds a driving world model on Genie 3; NVIDIA releases Cosmos 3 with open weights; Yann LeCun leaves Meta and raises about $1 billion for his world-model start-up, AMI Labs."
+          ]
+        },
+        "The next chapters take these one at a time: learning in imagination, video and playable worlds, JEPA, 3D worlds, and how robots, cars and agents use them."
+      ]
+    }
+  ]
+}

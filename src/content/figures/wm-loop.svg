@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">A world model predicts the next moment</title>
+  <desc id="d">Catching a ball. Left: what you see now, a ball in the air. Middle: an action, move the hand left, goes with it into the world model, which predicts the next moment: the ball lower, the hand under it. A dashed loop compares the prediction with what really happens, and the model learns from the difference. Below, the three jobs a world model can do: draw what you would see, simulate what changes, and plan by trying actions in its head and picking the best.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="540" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">A world model predicts the next moment</text>
+  <text x="40" y="78" class="muted" font-size="15">Given what it sees now and an action, what will the world look like next?</text>
+
+  <!-- now -->
+  <rect class="card" x="40" y="110" width="270" height="200" rx="14"/>
+  <text x="58" y="138" class="muted head">NOW</text>
+  <path class="dash" d="M70 270 Q120 150 175 168"/>
+  <circle class="heatfill" cx="182" cy="172" r="14"/>
+  <rect class="ink" x="232" y="262" width="52" height="16" rx="8"/>
+  <line class="thin" x1="58" y1="290" x2="292" y2="290"/>
+  <text x="175" y="335" class="ink" font-size="15" font-weight="600" text-anchor="middle">what it sees (observation)</text>
+
+  <!-- action -->
+  <rect class="heat" x="330" y="180" width="170" height="64" rx="12"/>
+  <text x="415" y="207" class="heatink" font-size="13" font-weight="700" text-anchor="middle">+ ACTION</text>
+  <text x="415" y="230" class="ink" font-size="15" font-weight="600" text-anchor="middle">move hand left</text>
+  <line class="line" x1="310" y1="212" x2="326" y2="212"/>
+
+  <!-- model -->
+  <line class="line" x1="500" y1="212" x2="524" y2="212"/><polygon class="arrowhead" points="534,212 522,205 522,219"/>
+  <rect class="accsoft" x="536" y="140" width="220" height="144" rx="16"/>
+  <text x="646" y="200" class="accink" font-size="22" font-weight="700" text-anchor="middle">World model</text>
+  <text x="646" y="226" class="ink" font-size="14" text-anchor="middle">predicts the next moment</text>
+  <line class="line" x1="756" y1="212" x2="778" y2="212"/><polygon class="arrowhead" points="788,212 776,205 776,219"/>
+
+  <!-- next -->
+  <rect class="card" x="790" y="110" width="270" height="200" rx="14"/>
+  <text x="808" y="138" class="muted head">NEXT (PREDICTED)</text>
+  <circle class="heatfill" cx="920" cy="236" r="14" opacity=".35"/>
+  <circle class="heatfill" cx="928" cy="248" r="14"/>
+  <rect class="ink" x="902" y="266" width="52" height="16" rx="8"/>
+  <line class="thin" x1="808" y1="290" x2="1042" y2="290"/>
+  <text x="925" y="335" class="ink" font-size="15" font-weight="600" text-anchor="middle">what will happen (prediction)</text>
+
+  <!-- learn loop -->
+  <path class="dash" d="M925 350 V382 H646 V296"/><polygon class="arrowacc" points="646,288 639,300 653,300"/>
+  <text x="785" y="404" class="accink" font-size="14" font-weight="600" text-anchor="middle">compare with what really happens → learn from the difference</text>
+
+  <!-- three jobs -->
+  <g font-size="15">
+    <rect class="card" x="40" y="432" width="360" height="76" rx="12"/>
+    <text x="58" y="462" class="ink" font-weight="700">1 · Draw it</text>
+    <text x="58" y="488" class="muted">What would I see next?</text>
+    <rect class="card" x="420" y="432" width="360" height="76" rx="12"/>
+    <text x="438" y="462" class="ink" font-weight="700">2 · Simulate it</text>
+    <text x="438" y="488" class="muted">What changes, and what follows from it?</text>
+    <rect class="card" x="800" y="432" width="360" height="76" rx="12"/>
+    <text x="818" y="462" class="ink" font-weight="700">3 · Plan with it</text>
+    <text x="818" y="488" class="muted">Try actions in its head, pick the best one.</text>
+  </g>
+</svg>

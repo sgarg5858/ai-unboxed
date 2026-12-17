@@ -788,9 +788,61 @@
       ]
     },
     {
+      "id": "world-models",
+      "name": "World models",
+      "slide": 6,
+      "topics": [
+        {
+          "name": "What a world model is: observation, action, next state",
+          "goto": {
+            "chapter": "world-models-intro",
+            "slide": 1
+          }
+        },
+        {
+          "name": "World models vs LLMs",
+          "goto": {
+            "chapter": "world-models-intro",
+            "slide": 2
+          }
+        },
+        {
+          "name": "The first World Models paper: learning in a dream",
+          "goto": {
+            "chapter": "world-models-intro",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Learning in imagination: Dreamer and MuZero"
+        },
+        {
+          "name": "Video generation as world simulation"
+        },
+        {
+          "name": "Playable worlds: Genie and neural game engines"
+        },
+        {
+          "name": "JEPA: predicting in latent space"
+        },
+        {
+          "name": "3D and spatial world models"
+        },
+        {
+          "name": "World models for robots and self-driving cars"
+        },
+        {
+          "name": "Training agents in generated worlds"
+        },
+        {
+          "name": "Limits of world models: physics, memory, evaluation"
+        }
+      ]
+    },
+    {
       "id": "evals",
       "name": "Evals",
-      "slide": 6,
+      "slide": 7,
       "topics": [
         {
           "name": "Golden datasets",
@@ -877,7 +929,7 @@
     {
       "id": "security",
       "name": "AI security",
-      "slide": 7,
+      "slide": 8,
       "topics": [
         {
           "name": "Prompt injection",
@@ -1010,7 +1062,7 @@
     {
       "id": "serving",
       "name": "GPUs and serving",
-      "slide": 8,
+      "slide": 9,
       "topics": [
         {
           "name": "GPU memory, cores and the link",
@@ -1241,7 +1293,7 @@
     {
       "id": "modern-dev",
       "name": "Modern software dev",
-      "slide": 9,
+      "slide": 10,
       "topics": [
         {
           "name": "Building a coding agent from scratch",

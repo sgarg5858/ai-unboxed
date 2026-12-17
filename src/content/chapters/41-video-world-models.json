@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "video-world-models",
+  "name": "Video models as world simulators",
+  "slides": [
+    {
+      "title": "Coming soon: Video models as world simulators",
+      "summary": "How video generators like Sora and Veo learn some physics from watching video, and where it breaks. This chapter is on its way.",
+      "body": [
+        "A model trained to continue videos has to learn how things move, fall and collide. That makes a video generator a rough simulator of the world.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "From generating video to simulating the world",
+            "How video models are built: patches and diffusion",
+            "What they get right about physics, and what they get wrong",
+            "Sora, Veo and NVIDIA Cosmos"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "03",
+            "title": "Video models as world simulators",
+            "orbit": ["Frames", "Patches", "Diffusion", "Physics"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

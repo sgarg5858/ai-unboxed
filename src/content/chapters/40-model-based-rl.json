@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "model-based-rl",
+  "name": "Learning in imagination",
+  "slides": [
+    {
+      "title": "Coming soon: Learning in imagination",
+      "summary": "How agents practise inside a learned model of the world instead of the real one: Dreamer and MuZero. This chapter is on its way.",
+      "body": [
+        "Trying things in the real world is slow, costly and sometimes dangerous. An agent with a world model can practise in its imagination first.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Model-free vs model-based learning",
+            "Dreamer: learning to act inside a dream",
+            "MuZero: planning without being told the rules",
+            "When imagined practice fails"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "02",
+            "title": "Learning in imagination",
+            "orbit": ["Imagine", "Plan", "Rollout", "Reward"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

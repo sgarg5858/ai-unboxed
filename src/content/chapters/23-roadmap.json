@@ -14,6 +14,7 @@
             "<b>RAG</b>: letting a model look things up.",
             "<b>AI system design</b>: the product engineering around the model: routing, caching, fallbacks, limits and cost.",
             "<b>AI agents</b>: models that use tools and act in steps.",
+            "<b>World models</b>: AI that predicts how the world changes, for video, games, robots and self-driving cars.",
             "<b>Evals</b>: measuring whether it actually works.",
             "<b>AI security</b>: attacks, and how to defend against them.",
             "<b>GPUs and serving</b>: the hardware models run on, and how to serve them fast and cheaply.",
@@ -95,6 +96,24 @@
           "name": "topic-checklist",
           "props": {
             "group": "agents"
+          }
+        }
+      ]
+    },
+    {
+      "title": "World models",
+      "summary": "AI that learns how the world works and predicts what happens next: in video, playable worlds, robots and cars.",
+      "body": [
+        "An LLM predicts the next word. A world model predicts the next moment of the world, given what it sees and what it does.",
+        "This area covers what world models are, how they learn, the main kinds (video, playable, latent and 3D), and how robots, cars and agents use them. The basics, how they differ from LLMs and the first World Models paper are in <i>What is a world model?</i>; the rest is still to come in the <i>World models</i> section.",
+        "Tap a ticked topic to jump to the slide that teaches it."
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "topic-checklist",
+          "props": {
+            "group": "world-models"
           }
         }
       ]

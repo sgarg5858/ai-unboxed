@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "world-models-robots",
+  "name": "Robots and self-driving cars",
+  "slides": [
+    {
+      "title": "Coming soon: Robots and self-driving cars",
+      "summary": "How world models let robots and cars practise rare and risky situations safely, and plan their next move. This chapter is on its way.",
+      "body": [
+        "Real crashes and robot mistakes are rare, costly and dangerous to collect. A world model can create millions of them safely.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Simulating rare events: synthetic driving and robot data",
+            "Planning: picture each move's result before acting",
+            "From vision-language-action models to world models",
+            "Examples: Wayve GAIA, NVIDIA Cosmos, robot foundation models"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "07",
+            "title": "Robots and self-driving cars",
+            "orbit": ["Robots", "Driving", "Sim", "Plan"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "spatial-world-models",
+  "name": "3D and spatial world models",
+  "slides": [
+    {
+      "title": "Coming soon: 3D and spatial world models",
+      "summary": "World models that build a lasting 3D space you can walk through, not just a stream of frames. This chapter is on its way.",
+      "body": [
+        "A video can forget what was behind you. A 3D world model builds the space itself, so it stays the same when you turn around.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Frames vs a lasting 3D space",
+            "How 3D scenes are stored: meshes and Gaussian splats",
+            "Building a world from one image or prompt",
+            "Uses: games, film, design and robot training"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "06",
+            "title": "3D and spatial world models",
+            "orbit": ["3D", "Space", "Splats", "Scene"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

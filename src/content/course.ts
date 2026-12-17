@@ -285,6 +285,77 @@ export const SECTIONS: readonly SectionContent[] = [
       },
     ],
   },
+  // World models: AI that predicts how the world changes, not just the next word.
+  grouped('world-models', 'World models', [
+    {
+      name: 'Foundations',
+      chapters: [
+        {
+          id: 'world-models-intro',
+          name: 'What is a world model?',
+          load: () => json(import('./chapters/39-world-models-intro.json')),
+        },
+        {
+          id: 'model-based-rl',
+          name: 'Learning in imagination',
+          load: () => json(import('./chapters/40-model-based-rl.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Kinds of world models',
+      chapters: [
+        {
+          id: 'video-world-models',
+          name: 'Video models as world simulators',
+          load: () => json(import('./chapters/41-video-world-models.json')),
+          soon: true,
+        },
+        {
+          id: 'interactive-worlds',
+          name: 'Playable worlds',
+          load: () => json(import('./chapters/42-interactive-worlds.json')),
+          soon: true,
+        },
+        {
+          id: 'jepa',
+          name: 'Predicting in latent space: JEPA',
+          load: () => json(import('./chapters/43-jepa.json')),
+          soon: true,
+        },
+        {
+          id: 'spatial-world-models',
+          name: '3D and spatial world models',
+          load: () => json(import('./chapters/44-spatial-world-models.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Using world models',
+      chapters: [
+        {
+          id: 'world-models-robots',
+          name: 'Robots and self-driving cars',
+          load: () => json(import('./chapters/45-world-models-robots.json')),
+          soon: true,
+        },
+        {
+          id: 'world-models-agents',
+          name: 'Training agents in simulated worlds',
+          load: () => json(import('./chapters/46-world-models-agents.json')),
+          soon: true,
+        },
+        {
+          id: 'world-models-limits',
+          name: 'Limits and open problems',
+          load: () => json(import('./chapters/47-world-models-limits.json')),
+          soon: true,
+        },
+      ],
+    },
+  ]),
   {
     id: 'evals',
     name: 'Evals',

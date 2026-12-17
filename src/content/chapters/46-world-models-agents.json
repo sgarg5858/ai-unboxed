@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "world-models-agents",
+  "name": "Training agents in simulated worlds",
+  "slides": [
+    {
+      "title": "Coming soon: Training agents in simulated worlds",
+      "summary": "Using generated worlds as endless practice grounds for AI agents. This chapter is on its way.",
+      "body": [
+        "If a world model can generate endless new worlds, agents never run out of places to practise.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Endless training environments from a prompt",
+            "SIMA: an agent that follows instructions in 3D worlds",
+            "Agents and world models improving each other",
+            "How this links to reinforcement learning for LLMs"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "08",
+            "title": "Training agents in simulated worlds",
+            "orbit": ["Agents", "Worlds", "Practice", "Skills"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

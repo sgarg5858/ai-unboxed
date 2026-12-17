@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "world-models-limits",
+  "name": "Limits and open problems",
+  "slides": [
+    {
+      "title": "Coming soon: Limits and open problems",
+      "summary": "Where world models still fall short: physics, memory, evaluation and cost. This chapter is on its way.",
+      "body": [
+        "World models look impressive in demos, but they still bend physics, forget the past and cost a lot to run.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Physics that looks right but isn't",
+            "Long-term memory and consistency",
+            "How do you test a world model?",
+            "Compute cost, and what comes next"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "09",
+            "title": "Limits and open problems",
+            "orbit": ["Physics", "Memory", "Evals", "Cost"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

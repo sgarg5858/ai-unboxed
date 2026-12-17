@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">World Models (2018): vision, memory, controller</title>
+  <desc id="d">The 2018 World Models agent for a car-racing game. A 64 by 64 pixel game frame goes into V, the vision part, which squeezes it into 32 numbers (4.3 million weights). M, the memory part, predicts the next 32 numbers (422 thousand weights). C, the controller, picks steering, gas and brake from them, with only 867 weights. In the dream, M's prediction replaces the real game. Results on 100 random tracks, where 900 counts as solved: DQN 343, A3C 652, the best earlier method 838, the World Models agent 906, the first reported solution.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">World Models (2018): a car that learns from its own model</text>
+  <text x="40" y="78" class="muted" font-size="15">Ha and Schmidhuber split the agent into three parts. Almost all the size is in seeing and predicting.</text>
+
+  <!-- frame -->
+  <rect class="card" x="40" y="110" width="190" height="170" rx="12"/>
+  <rect class="possoft" x="52" y="122" width="166" height="122" rx="6" opacity=".6"/>
+  <path class="stream" d="M80 244 Q100 170 160 160 Q210 152 210 122" opacity=".9"/>
+  <rect class="negsoft" x="122" y="196" width="14" height="22" rx="3"/>
+  <text x="135" y="266" class="muted" font-size="13" text-anchor="middle">game frame · 64×64 pixels</text>
+  <line class="line" x1="230" y1="195" x2="254" y2="195"/><polygon class="arrowhead" points="264,195 252,188 252,202"/>
+
+  <g font-size="14">
+    <rect class="accsoft" x="266" y="120" width="250" height="150" rx="14"/>
+    <text x="286" y="152" class="accink" font-size="18" font-weight="700">V · Vision</text>
+    <text x="286" y="182" class="ink">squeezes the frame into</text>
+    <text x="286" y="202" class="ink"><tspan font-weight="700">32 numbers</tspan></text>
+    <text x="286" y="248" class="muted mono" font-size="13">4.3 M weights</text>
+    <line class="line" x1="516" y1="195" x2="540" y2="195"/><polygon class="arrowhead" points="550,195 538,188 538,202"/>
+
+    <rect class="accsoft" x="552" y="120" width="270" height="150" rx="14"/>
+    <text x="572" y="152" class="accink" font-size="18" font-weight="700">M · Memory</text>
+    <text x="572" y="182" class="ink">predicts the <tspan font-weight="700">next</tspan> 32 numbers</text>
+    <text x="572" y="202" class="ink">from what it saw and did</text>
+    <text x="572" y="248" class="muted mono" font-size="13">422 K weights</text>
+    <line class="line" x1="822" y1="195" x2="846" y2="195"/><polygon class="arrowhead" points="856,195 844,188 844,202"/>
+
+    <rect class="heat" x="858" y="120" width="300" height="150" rx="14"/>
+    <text x="878" y="152" class="heatink" font-size="18" font-weight="700">C · Controller</text>
+    <text x="878" y="182" class="ink">picks steer, gas, brake</text>
+    <text x="878" y="202" class="ink">a tiny formula</text>
+    <text x="878" y="248" class="muted mono" font-size="13">867 weights</text>
+  </g>
+  <path class="dash" d="M1008 270 V306 H687 V276"/><polygon class="arrowacc" points="687,270 680,282 694,282"/>
+  <text x="848" y="328" class="accink" font-size="14" font-weight="600" text-anchor="middle">the action goes back into M · in the "dream", M's guess replaces the real game</text>
+
+  <!-- results -->
+  <text x="40" y="378" class="ink" font-size="16" font-weight="700">Car racing, average score over 100 random tracks</text>
+  <g font-size="14">
+    <text x="210" y="412" class="muted" text-anchor="end">DQN</text><rect class="sunk" x="222" y="398" width="288" height="20" rx="4"/><text x="518" y="413" class="ink mono" font-size="13">343</text>
+    <text x="210" y="442" class="muted" text-anchor="end">A3C</text><rect class="sunk" x="222" y="428" width="548" height="20" rx="4"/><text x="778" y="443" class="ink mono" font-size="13">652</text>
+    <text x="210" y="472" class="muted" text-anchor="end">Best earlier method</text><rect class="sunk" x="222" y="458" width="704" height="20" rx="4"/><text x="934" y="473" class="ink mono" font-size="13">838</text>
+    <text x="210" y="502" class="ink" font-weight="700" text-anchor="end">World Models</text><rect class="pos" x="222" y="488" width="761" height="20" rx="4"/><text x="991" y="503" class="posink mono" font-size="13" font-weight="700">906 · first to solve it</text>
+  </g>
+  <line class="sneg" x1="978" y1="390" x2="978" y2="520" stroke-dasharray="5 4"/>
+  <text x="978" y="540" class="negink" font-size="13" font-weight="600" text-anchor="middle">900 = solved</text>
+</svg>

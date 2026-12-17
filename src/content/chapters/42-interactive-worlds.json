@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "interactive-worlds",
+  "name": "Playable worlds",
+  "slides": [
+    {
+      "title": "Coming soon: Playable worlds",
+      "summary": "World models you can step into and control, frame by frame: Genie and neural game engines. This chapter is on its way.",
+      "body": [
+        "Some world models react to your keys in real time: press forward and the next frame shows you moving. The model is the game engine.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Action-conditioned video: the next frame depends on what you press",
+            "GameNGen: a neural network that runs DOOM",
+            "Genie: generating playable worlds from a prompt",
+            "Keeping a world consistent: memory over minutes"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "04",
+            "title": "Playable worlds",
+            "orbit": ["Keys", "Frames", "Memory", "Play"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

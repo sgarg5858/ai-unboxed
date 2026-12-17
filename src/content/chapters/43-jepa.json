@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "jepa",
+  "name": "Predicting in latent space: JEPA",
+  "slides": [
+    {
+      "title": "Coming soon: Predicting in latent space: JEPA",
+      "summary": "Why some researchers say predicting every pixel is the wrong goal, and what JEPA predicts instead. This chapter is on its way.",
+      "body": [
+        "Predicting every pixel wastes effort on details that don't matter, like leaves moving. JEPA predicts a compact summary of what comes next instead.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Pixels vs meaning: what is worth predicting",
+            "How JEPA works: encoder, predictor, target",
+            "V-JEPA 2: learning from video, then planning a robot's moves",
+            "Yann LeCun's case against generating pixels"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "05",
+            "title": "Predicting in latent space: JEPA",
+            "orbit": ["Encode", "Predict", "Latent", "Plan"],
+            "status": ["Reading the papers", "Drafting slides"],
+            "progress": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}
