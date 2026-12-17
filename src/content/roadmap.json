@@ -1208,7 +1208,7 @@
           "name": "Context parallelism and ring attention",
           "goto": {
             "chapter": "serving",
-            "slide": 13
+            "slide": 6
           }
         },
         {
@@ -1243,7 +1243,7 @@
           "name": "Chunked prefill and disaggregation",
           "goto": {
             "chapter": "serving",
-            "slide": 14
+            "slide": 7
           }
         },
         {
