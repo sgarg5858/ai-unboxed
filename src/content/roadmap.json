@@ -492,28 +492,28 @@
           "name": "Model routing",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
           "name": "Model fallbacks",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
           "name": "Load balancing LLM requests",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
           "name": "Load testing and capacity planning",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
@@ -551,7 +551,7 @@
           "name": "Cache-aware routing",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
@@ -607,7 +607,7 @@
           "name": "Inference serving with vLLM",
           "goto": {
             "chapter": "serving",
-            "slide": 11
+            "slide": 12
           }
         },
         {
@@ -649,14 +649,14 @@
           "name": "GPU vs API cost",
           "goto": {
             "chapter": "serving",
-            "slide": 10
+            "slide": 11
           }
         },
         {
           "name": "Batch inference",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
@@ -666,7 +666,7 @@
           "name": "Provider rate limits",
           "goto": {
             "chapter": "serving",
-            "slide": 12
+            "slide": 13
           }
         },
         {
@@ -922,7 +922,7 @@
           "name": "P95 latency",
           "goto": {
             "chapter": "serving",
-            "slide": 10
+            "slide": 11
           }
         },
         {
@@ -1254,31 +1254,38 @@
           }
         },
         {
-          "name": "Time per output token",
+          "name": "Heterogeneous disaggregation: GPUs for prefill, wafer-scale chips for decode",
           "goto": {
             "chapter": "serving",
             "slide": 10
           }
         },
         {
+          "name": "Time per output token",
+          "goto": {
+            "chapter": "serving",
+            "slide": 11
+          }
+        },
+        {
           "name": "Input vs output token cost",
           "goto": {
             "chapter": "serving",
-            "slide": 13
+            "slide": 14
           }
         },
         {
           "name": "Cold starts and autoscaling",
           "goto": {
             "chapter": "serving",
-            "slide": 11
+            "slide": 12
           }
         },
         {
           "name": "Serving many LoRA adapters",
           "goto": {
             "chapter": "serving",
-            "slide": 11
+            "slide": 12
           }
         },
         {
