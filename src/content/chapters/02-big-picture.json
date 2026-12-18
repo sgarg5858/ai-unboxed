@@ -1180,7 +1180,7 @@
               "sub": "Running it in production",
               "goto": {
                 "chapter": "serving",
-                "slide": 13
+                "slide": 12
               }
             },
             {

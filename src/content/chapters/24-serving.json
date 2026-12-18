@@ -341,6 +341,65 @@
       ]
     },
     {
+      "src": "videos/serving/gpus_and_cerebras.mp4",
+      "title": "Different chips for prefill and decode: GPUs + Cerebras",
+      "description": "Why prefill and decode want different chips, the Cerebras wafer, why speed per user matters for agents, why wafers alone waste their strength, how Gimlet moves the KV cache from NVIDIA GPUs to Cerebras, sizing the pools, the results, why this is Cerebras’s opportunity, what OpenAI’s 750 MW deal means, and the risks.",
+      "slides": [8, 8],
+      "at": {
+        "8": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "GPUs read, wafers write"
+        },
+        {
+          "at": 27,
+          "label": "Two jobs, two bottlenecks"
+        },
+        {
+          "at": 51,
+          "label": "Cerebras: a whole wafer as one chip"
+        },
+        {
+          "at": 103,
+          "label": "Why speed per user matters now"
+        },
+        {
+          "at": 135,
+          "label": "The problem with wafers alone"
+        },
+        {
+          "at": 189,
+          "label": "How Gimlet built it"
+        },
+        {
+          "at": 224,
+          "label": "Moving the KV cache between two chips"
+        },
+        {
+          "at": 269,
+          "label": "How many GPUs per wafer?"
+        },
+        {
+          "at": 306,
+          "label": "The results (vendor claims)"
+        },
+        {
+          "at": 339,
+          "label": "Why this is Cerebras's opportunity"
+        },
+        {
+          "at": 385,
+          "label": "What does 750 MW mean?"
+        },
+        {
+          "at": 432,
+          "label": "The risks"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/speculative_decoding.mp4",
       "title": "Speculative decoding",
       "description": "Why checking several guessed tokens costs about one step, the accept rule that keeps the answer exact, acceptance rate, where guesses come from (draft models, Medusa, EAGLE, multi-token prediction, n-grams, trees) and when it doesn’t help.",
@@ -396,64 +455,13 @@
       ]
     },
     {
-      "src": "videos/serving/gpus_and_cerebras.mp4",
-      "title": "Different chips for prefill and decode: GPUs + Cerebras",
-      "description": "Why prefill and decode want different chips, the Cerebras wafer, why speed per user matters for agents, why wafers alone waste their strength, how Gimlet moves the KV cache from NVIDIA GPUs to Cerebras, sizing the pools, the results, and why this is Cerebras’s opportunity.",
-      "slides": [10, 10],
-      "at": {
-        "10": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "GPUs read, wafers write"
-        },
-        {
-          "at": 27,
-          "label": "Two jobs, two bottlenecks"
-        },
-        {
-          "at": 51,
-          "label": "Cerebras: a whole wafer as one chip"
-        },
-        {
-          "at": 103,
-          "label": "Why speed per user matters now"
-        },
-        {
-          "at": 135,
-          "label": "The problem with wafers alone"
-        },
-        {
-          "at": 189,
-          "label": "How Gimlet built it"
-        },
-        {
-          "at": 224,
-          "label": "Moving the KV cache between two chips"
-        },
-        {
-          "at": 269,
-          "label": "How many GPUs per wafer?"
-        },
-        {
-          "at": 306,
-          "label": "The results (vendor claims)"
-        },
-        {
-          "at": 339,
-          "label": "Why this is Cerebras's opportunity"
-        }
-      ]
-    },
-    {
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [11, 12],
+      "slides": [10, 11],
       "at": {
-        "11": 0,
-        "12": 139
+        "10": 0,
+        "11": 139
       },
       "marks": [
         {
@@ -502,9 +510,9 @@
       "src": "videos/serving/running_in_production.mp4",
       "title": "Running it in production",
       "description": "Why uneven requests break round robin, routing by load and by cache, cascades and fallbacks, rate limits and queues that protect latency promises, batch jobs, load testing to find your limit, and what to watch once it’s live.",
-      "slides": [13, 13],
+      "slides": [12, 12],
       "at": {
-        "13": 0
+        "12": 0
       },
       "marks": [
         {
@@ -577,9 +585,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [14, 14],
+      "slides": [13, 13],
       "at": {
-        "14": 0
+        "13": 0
       },
       "marks": [
         {
@@ -1340,7 +1348,7 @@
           ]
         },
         "Serving systems such as NVIDIA Dynamo, llm-d and SGLang support this. There's one catch: the KV cache is built on the prefill GPUs, but decode needs it.",
-        "Some clouds now go further and use <b>different chips</b> for each pool: GPUs for prefill, Cerebras wafers for decode. <i>Different chips for prefill and decode: GPUs + Cerebras</i> covers it.",
+        "Some clouds now go further and use <b>different chips</b> for each pool: NVIDIA GPUs for prefill, Cerebras wafers for decode. This post's video explains how that works, and why it's a big opportunity for Cerebras.",
         {
           "section": "Moving the KV cache between pools"
         },
@@ -1483,128 +1491,6 @@
         "height": 460,
         "caption": "Guess cheaply, check in one pass, keep exactly the big model’s answer."
       }
-    },
-    {
-      "title": "Different chips for prefill and decode: GPUs + Cerebras",
-      "layout": "blog",
-      "summary": "In late 2026, inference clouds began splitting each request across two kinds of chip: GPUs read the prompt, Cerebras wafers write the answer. How it works, and why it's Cerebras's big opportunity.",
-      "body": [
-        "On 16 December 2026, Gimlet Labs put the first production cluster mixing NVIDIA GB300 racks and Cerebras CS-3 wafers live on Gimlet Cloud. Cerebras is doing the same with AMD, AWS and NVIDIA. This post explains what's happening, how the two chips share one request, and why it's a big opportunity for Cerebras.",
-        {
-          "section": "Two jobs, two bottlenecks"
-        },
-        "<i>Making decode faster</i> showed why prefill and decode can run on separate groups of GPUs. <b>Prefill</b> reads the whole prompt at once: lots of maths, so it's compute-bound. <b>Decode</b> writes one token at a time and reads all the weights for each one, so it's memory-bound.",
-        "Until now, both groups were usually the same GPU. The new step is to use <b>different chips</b> for each job, each built for its half.",
-        {
-          "section": "Cerebras: a whole wafer as one chip"
-        },
-        "Most chips are cut from a silicon wafer, dozens per wafer. Cerebras keeps the whole wafer as one chip: the <b>WSE-3</b>, about the size of a dinner plate, inside a system called the <b>CS-3</b>.",
-        {
-          "ul": [
-            "<b>900,000 cores</b> and 4 trillion transistors on one piece of silicon.",
-            "<b>44 GB of SRAM</b>, the fastest kind of memory, spread right next to the cores: about <b>21 PB/s</b> of bandwidth. A B300 GPU reads its HBM at about 8 TB/s.",
-            "So decode, which is limited by reading weights, runs very fast: thousands of tokens a second per user. Cerebras reports about 3,000 a second on gpt-oss-120B."
-          ]
-        },
-        "The catch is size. 44 GB is small next to a GPU's 288 GB, so a big model is spread across several wafers in a pipeline. The wafer's link to the outside world is slow (about 150 GB/s), and each CS-3 draws about 25 kW and needs water cooling.",
-        {
-          "section": "Why speed per user matters now"
-        },
-        "For a chatbot, 50 tokens a second is fine: people read slowly. Agents are different. They chain many model calls, and reasoning models write long thoughts before they answer. Cerebras's example: a 10-step agent chain takes 30+ seconds at 50 tokens a second, and under 3 at 1,200.",
-        "As the analysts at SemiAnalysis put it: \"Past a certain threshold of intelligence, developers prefer faster tokens to smarter tokens.\"",
-        {
-          "section": "The problem with Cerebras alone"
-        },
-        {
-          "figure": {
-            "src": "images/hd-why-light.svg",
-            "darkSrc": "images/hd-why-dark.svg",
-            "alt": "Two timelines. Cerebras alone: the wafer's work is broken up by long prefill blocks for 50,000- and 80,000-token prompts, and every user's next token waits. With GPUs doing prefill, the wafer decodes all the time, and vendors claim 5 to 6 times more throughput per megawatt. Prices for gpt-oss-120B on OpenRouter in December 2026: Cerebras 0.35 dollars per million input tokens and 0.75 output; CoreWeave, a GPU cloud, 0.03 and 0.17. For an agent step of 50,000 tokens in and 1,000 out, input is about 96 percent of the bill on Cerebras.",
-            "width": 1200,
-            "height": 560,
-            "caption": "Agents read far more than they write, and reading is what GPUs do cheaply."
-          }
-        },
-        "Run everything on wafers and the wafer must also do prefill. Agent prompts are long: tens of thousands of tokens of code, files and history, for a reply of a few hundred. Two things go wrong:",
-        {
-          "ul": [
-            "<b>Decode stalls.</b> While the wafer reads a long prompt, every other user's next token waits.",
-            "<b>Reading is expensive.</b> In December 2026, Cerebras charged $0.35 per million input tokens for gpt-oss-120B, against $0.03 on a GPU cloud. For an agent step that reads 50,000 tokens and writes 1,000, input is about 96% of the bill."
-          ]
-        },
-        "<mark>Let GPUs read the prompt cheaply, and let the wafer spend every cycle and every byte of SRAM on decode, the one job it does better than anything else.</mark>",
-        {
-          "section": "How Gimlet built it"
-        },
-        {
-          "figure": {
-            "src": "images/hd-split-light.svg",
-            "darkSrc": "images/hd-split-dark.svg",
-            "alt": "A router sends each request to a prefill pool of NVIDIA GB300 NVL72 racks, which read the whole prompt and are compute-bound, with 288 GB of HBM per GPU at about 8 TB/s. The KV cache streams layer by layer over a RoCE network to a decode pool of Cerebras CS-3 systems, with 44 GB of SRAM next to 900,000 cores at about 21 PB/s. A big model spans several CS-3s in a decode pipeline. Tokens stream back to the user.",
-            "width": 1200,
-            "height": 560,
-            "caption": "One request, two kinds of chip, one service."
-          }
-        },
-        {
-          "ol": [
-            "<b>A router</b> picks a GB300 prefill rack and a CS-3 decode pipeline for each request.",
-            "<b>The GB300 rack runs prefill</b> and builds the KV cache.",
-            "<b>The cache travels</b> over a dedicated backend network (RDMA over Ethernet, called RoCE) to the Cerebras side.",
-            "<b>The CS-3 pipeline decodes</b>, streaming tokens back to the user."
-          ]
-        },
-        "Gimlet splits the extras too. For speculative decoding, the small draft model's prefill also runs on the GPUs and its decode on the wafers. Images are encoded on separate GPU workers and folded into the cache before it's sent.",
-        {
-          "section": "Moving the KV cache between two different chips"
-        },
-        {
-          "figure": {
-            "src": "images/hd-kv-light.svg",
-            "darkSrc": "images/hd-kv-dark.svg",
-            "alt": "Top: while the GPU computes each layer, the previous layer's keys and values are already on their way, so only the last layer is left after prefill: a few milliseconds, often about 1 percent of the time to first token. Bottom: NVIDIA stores KV pages as head, token, dim in 32-token blocks per head; Cerebras expects token, head, dim in 128-token pages. The GPU reorders the data, and converts FP8 or BF16 if needed, then Cerebras's KVPortal receives it over RDMA into its KV storage and a control message starts decode.",
-            "width": 1200,
-            "height": 520,
-            "caption": "Hide the transfer behind the maths; reshape the data on the way."
-          }
-        },
-        "This is the hardest part, and Gimlet's answer has two tricks:",
-        {
-          "ul": [
-            "<b>Stream it layer by layer.</b> As soon as the GPU finishes a layer's keys and values, they're sent while the next layer is computed. Only the last layer is left at the end: a few milliseconds, often about <b>1% of the time to first token</b>. (The same trick <i>Making decode faster</i> describes, now between different chips.)",
-            "<b>Reshape on the way.</b> NVIDIA's kernels store the cache grouped by head ([head, token, dim]); Cerebras expects it grouped by token ([token, head, dim]). The GPU reorders it, and converts the number format if needed, as part of the transfer. Cerebras's <b>KVPortal</b> receives it over RDMA, and a control message starts decode."
-          ]
-        },
-        {
-          "section": "How many GPUs per wafer?"
-        },
-        "Gimlet sizes the two pools to handle the same number of requests a second. The key number is the ratio of <b>new input tokens to output tokens</b>: long, uncached prompts load the GPUs; long answers load the wafers. They don't publish the ratio.",
-        "It's a multi-year bet, so the system can bend: when decode is busy, spare GPUs take some decode work, and when prefill is busy, wafers can help with prefill. Even cooling had to be designed for both: the CS-3 is water-cooled only, so the facility runs at Cerebras's water temperature, which the GB300 racks accept, while each GB300 rack still releases up to about 25 kW of heat into the room air.",
-        {
-          "section": "The results, and what isn't public"
-        },
-        {
-          "ul": [
-            "<b>Gimlet:</b> up to 1,600 tokens a second per user on the Muse Spark Open model, and up to 6× the throughput per megawatt of a Cerebras-only setup.",
-            "<b>Cerebras with AMD</b> GPUs doing prefill (November 2026): 5× the throughput per megawatt of CS-3 alone.",
-            "<b>Cerebras with AWS</b> Trainium doing prefill (announced March 2026): 5× more fast-token capacity expected in the same space.",
-            "<b>Not published:</b> the GPU-to-wafer ratio, prompt lengths, prices, or independent benchmarks. These are vendor numbers."
-          ]
-        },
-        {
-          "section": "Why this is Cerebras's opportunity"
-        },
-        {
-          "ul": [
-            "<b>Decode is the prize.</b> Agents and reasoning models mean more output tokens, and people pay more for faster ones.",
-            "<b>From rival to plug-in.</b> Cerebras no longer asks buyers to replace their GPUs. It slots in as the decode layer inside NVIDIA, AMD and AWS data centers, and buyers keep what they have.",
-            "<b>Its weaknesses get outsourced.</b> Expensive prefill and small memory matter much less when GPUs do the reading.",
-            "<b>Demand is there.</b> OpenAI has a deal for about 750 MW of Cerebras capacity through 2028."
-          ]
-        },
-        "<mark>The split turns Cerebras from a GPU rival into the fast decode layer that sits beside everyone's GPUs.</mark>",
-        "The risks are real too. NVIDIA licensed Groq's SRAM chip technology in a roughly $20 billion deal (December 2025) and sells its own decode racks. NVIDIA's Dynamo software decides where work goes. Long contexts strain the wafer's small memory and slow outside link. And the 5–6× gains are still vendor claims, without published prices."
-      ]
     },
     {
       "title": "Measuring and paying for inference",
