@@ -104,7 +104,7 @@
     {
       "src": "videos/serving/kv_cache_optimizations.mp4",
       "title": "KV cache optimizations",
-      "description": "Every way inference servers shrink or manage the KV cache, on DeepSeek-V3: grouped-query, multi-query and latent attention, 8-bit and 4-bit caches, sliding windows and token merging, sparse attention, paged attention, prefix caching, offloading, and how many users fit on one server.",
+      "description": "Every way inference servers shrink or manage the KV cache, on DeepSeek-V3: grouped-query, multi-query and latent attention, 8-bit and 4-bit caches, how sparse attention reads only the top entries with a lightning indexer, paged attention, prefix caching, offloading, and how many users fit on one server.",
       "slides": [3, 3],
       "at": {
         "3": 0
@@ -132,26 +132,22 @@
         },
         {
           "at": 194,
-          "label": "Fewer tokens: windows and merging"
+          "label": "Sparse attention: the lightning indexer"
         },
         {
-          "at": 244,
-          "label": "Sparse attention"
-        },
-        {
-          "at": 270,
+          "at": 293,
           "label": "Paged attention"
         },
         {
-          "at": 309,
+          "at": 332,
           "label": "Prefix caching"
         },
         {
-          "at": 345,
+          "at": 368,
           "label": "Offloading and routing"
         },
         {
-          "at": 388,
+          "at": 411,
           "label": "Users per server"
         }
       ]
@@ -884,7 +880,7 @@
           "figure": {
             "src": "images/kv-levers-light.svg",
             "darkSrc": "images/kv-levers-dark.svg",
-            "alt": "KV cache size equals 2 (key and value) times layers times key/value vectors per layer times numbers per vector times bytes per number, times tokens kept, times users. Grouped-query, multi-query and latent attention shrink the vectors and numbers; 8-bit and 4-bit caches shrink the bytes; sliding windows and token merging shrink the tokens kept, and sparse attention reads fewer of them; paged attention, prefix caching and offloading let more users fit. Example, DeepSeek-V3 on 8 H200 GPUs with about 450 GB free and 128,000-token chats: a cache for every head is 4 MB per token, 524 GB per chat, so not even one user fits; grouped-query attention with 8 sets would be 250 KB per token, about 13 users; latent attention is 70 KB per token, about 49 users; latent plus an 8-bit cache, about 98 users.",
+            "alt": "KV cache size equals 2 (key and value) times layers times key/value vectors per layer times numbers per vector times bytes per number, times tokens kept, times users. Grouped-query, multi-query and latent attention shrink the vectors and numbers; 8-bit and 4-bit caches shrink the bytes; sparse attention reads only a few of the tokens kept; paged attention, prefix caching and offloading let more users fit. Example, DeepSeek-V3 on 8 H200 GPUs with about 450 GB free and 128,000-token chats: a cache for every head is 4 MB per token, 524 GB per chat, so not even one user fits; grouped-query attention with 8 sets would be 250 KB per token, about 13 users; latent attention is 70 KB per token, about 49 users; latent plus an 8-bit cache, about 98 users.",
             "width": 1200,
             "height": 600,
             "caption": "Shrink one number in the product, and more users fit."
@@ -908,16 +904,18 @@
         },
         "The cache is normally stored in 16 bits. An <b>8-bit cache</b> halves it (a 9 GB chat becomes 4.5 GB), and some systems go to 4 bits. Each small block of numbers keeps its own scale, so little accuracy is lost. Most servers offer an 8-bit cache as a simple switch.",
         {
-          "section": "Fewer tokens kept, and fewer read"
+          "section": "Read less: sparse attention"
         },
+        "Normally every new token reads the key of every earlier token, in every layer: in a 128,000-token chat, 128,000 entries per layer for every token written. But attention gives most of them a weight close to zero. <b>Sparse attention</b> finds the few that matter and reads only those. DeepSeek-V3.2 does it in three steps:",
         {
-          "ul": [
-            "<b>Sliding windows</b>: some layers only look at, and only keep, the last few thousand tokens. Google's Gemma 3 does this in 5 of every 6 layers, with a window of about 1,000 tokens.",
-            "<b>Token merging</b>: DeepSeek-V4 squeezes groups of nearby tokens into one entry: 4 into 1 in some layers, 128 into 1 in others.",
-            "<b>Eviction</b>: research systems throw away tokens that get little attention. A dropped token might matter later, so it's rare in production.",
-            "<b>Sparse attention</b>: a small, fast indexer picks the few thousand most useful entries, and attention reads only those. With all of these, DeepSeek-V4 keeps a 1-million-token conversation in about 10 GB."
+          "ol": [
+            "<b>Score cheaply.</b> A <b>lightning indexer</b>, a tiny attention with small heads and 8-bit numbers, runs first. Each token also stores a small indexer key, and the indexer quickly scores every earlier token.",
+            "<b>Pick the top 2,048.</b> Only the highest-scoring entries are kept.",
+            "<b>Attend to those.</b> The real attention reads just those 2,048: 64× fewer than the whole chat, and the same number however long it grows."
           ]
         },
+        "The model learns its indexer in extra training, by copying what full attention would have picked. The indexer still glances at everything, but it's so small that the total cost falls a lot: with it, DeepSeek cut its API prices by more than half.",
+        "<mark>Sparse attention saves reads and maths, not storage: the cache still holds every token.</mark> So it pairs with the other tricks: DeepSeek-V4 builds on it to keep a 1-million-token conversation in about 10 GB.",
         {
           "section": "No waste: paged attention"
         },

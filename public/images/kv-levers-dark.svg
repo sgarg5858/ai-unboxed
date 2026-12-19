@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
   <title id="t">Every KV cache optimization shrinks one number</title>
-  <desc id="d">KV cache size equals 2 (key and value) times layers times key/value vectors per layer times numbers per vector times bytes per number, times tokens kept, times users. Grouped-query, multi-query and latent attention shrink the vectors and numbers; 8-bit and 4-bit caches shrink the bytes; sliding windows and token merging shrink the tokens kept, and sparse attention reads fewer of them; paged attention, prefix caching and offloading let more users fit. Example, DeepSeek-V3 on 8 H200 GPUs with about 450 GB free for the cache and 128,000-token chats: a cache for every head is 4 MB per token, 524 GB per chat, so not even one user fits; grouped-query attention with 8 sets would be 250 KB per token, about 13 users; latent attention is 70 KB per token, about 49 users; latent plus an 8-bit cache, about 98 users.</desc>
+  <desc id="d">KV cache size equals 2 (key and value) times layers times key/value vectors per layer times numbers per vector times bytes per number, times tokens kept, times users. Grouped-query, multi-query and latent attention shrink the vectors and numbers; 8-bit and 4-bit caches shrink the bytes; sparse attention reads only a few of the tokens kept; paged attention, prefix caching and offloading let more users fit. Example, DeepSeek-V3 on 8 H200 GPUs with about 450 GB free for the cache and 128,000-token chats: a cache for every head is 4 MB per token, 524 GB per chat, so not even one user fits; grouped-query attention with 8 sets would be 250 KB per token, about 13 users; latent attention is 70 KB per token, about 49 users; latent plus an 8-bit cache, about 98 users.</desc>
   <style>
     .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
     .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
@@ -41,7 +41,7 @@
   <g font-size="13" text-anchor="middle" class="ink">
     <text x="357" y="184">grouped-query,</text><text x="357" y="202">multi-query,</text><text x="357" y="220">latent attention</text>
     <text x="678" y="184">8-bit, 4-bit</text><text x="678" y="202">cache</text>
-    <text x="831" y="184">sliding window,</text><text x="831" y="202">token merging,</text><text x="831" y="220">sparse reads</text>
+    <text x="831" y="184">sparse attention</text><text x="831" y="202">reads only a few</text>
     <text x="1042" y="184">paged attention,</text><text x="1042" y="202">prefix caching,</text><text x="1042" y="220">offloading</text>
   </g>
 
