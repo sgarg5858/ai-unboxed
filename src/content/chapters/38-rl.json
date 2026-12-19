@@ -190,5 +190,143 @@
         "<mark>Model judges are useful, but check them: swap the order of the answers, give them a clear rubric, and compare them with people on a sample.</mark>"
       ]
     }
+  ],
+  "videos": [
+    {
+      "src": "videos/rl/what_rl_is.mp4",
+      "title": "What reinforcement learning is",
+      "description": "Learning from a score instead of copying: try, score, nudge, repeat; what a nudge does to token probabilities; why judging is easier than writing the perfect answer; and where LLMs use RL.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Copying vs a score"
+        },
+        {
+          "at": 19,
+          "label": "Try, score, nudge, repeat"
+        },
+        {
+          "at": 62,
+          "label": "What \"nudged\" means"
+        },
+        {
+          "at": 93,
+          "label": "A dog and AlphaGo"
+        },
+        {
+          "at": 117,
+          "label": "Why not just copy?"
+        },
+        {
+          "at": 152,
+          "label": "Where LLMs use RL"
+        }
+      ]
+    },
+    {
+      "src": "videos/rl/rlhf.mp4",
+      "title": "RLHF: learning from human preferences",
+      "description": "People compare answers, a reward model learns to score like them, and the assistant is trained against it on a leash; InstructGPT’s result, and DPO, the shortcut without a reward model.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Who gives the scores?"
+        },
+        {
+          "at": 25,
+          "label": "1 · People compare answers"
+        },
+        {
+          "at": 55,
+          "label": "2 · Train a reward model"
+        },
+        {
+          "at": 97,
+          "label": "3 · Train the assistant, on a leash"
+        },
+        {
+          "at": 130,
+          "label": "Does it work? InstructGPT"
+        },
+        {
+          "at": 157,
+          "label": "The shortcut: DPO"
+        }
+      ]
+    },
+    {
+      "src": "videos/rl/reward_goes_wrong.mp4",
+      "title": "When chasing the reward goes wrong",
+      "description": "Why the reward is only a rough copy of what people want, reward hacking, Goodhart’s law, sycophancy, and how labs push back.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The weak link"
+        },
+        {
+          "at": 13,
+          "label": "The reward is a rough copy"
+        },
+        {
+          "at": 49,
+          "label": "Reward hacking"
+        },
+        {
+          "at": 80,
+          "label": "Goodhart's law"
+        },
+        {
+          "at": 118,
+          "label": "Sycophancy"
+        },
+        {
+          "at": 148,
+          "label": "How labs push back"
+        }
+      ]
+    },
+    {
+      "src": "videos/rl/who_checks.mp4",
+      "title": "Who checks the answers?",
+      "description": "Programs, people and model judges: verifiable rewards and how reasoning models learn, the strengths of each judge, the biases of LLM-as-a-judge, and how to check a judge.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Three kinds of judge"
+        },
+        {
+          "at": 18,
+          "label": "Rewards you can check"
+        },
+        {
+          "at": 53,
+          "label": "Program, person, model"
+        },
+        {
+          "at": 90,
+          "label": "Model judges have biases"
+        },
+        {
+          "at": 122,
+          "label": "Check the judge"
+        }
+      ]
+    }
   ]
 }
