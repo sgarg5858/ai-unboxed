@@ -508,11 +508,12 @@
     },
     {
       "src": "videos/serving/running_in_production.mp4",
-      "title": "Running it in production",
-      "description": "Why uneven requests break round robin, routing by load and by cache, cascades and fallbacks, rate limits and queues that protect latency promises, batch jobs, load testing to find your limit, and what to watch once it’s live.",
-      "slides": [12, 12],
+      "title": "Running it in production: the fleet and one request",
+      "description": "The fleet: uneven requests, routing by load and cache, cascades and fallbacks, rate limits and queues, batch jobs, load testing and what to watch. Then one request through the whole stack: cache hit vs miss at the gateway, prefill and decode on different machines, multi-head latent attention, RDMA, and decode.",
+      "slides": [12, 13],
       "at": {
-        "12": 0
+        "12": 0,
+        "13": 257
       },
       "marks": [
         {
@@ -577,7 +578,35 @@
         },
         {
           "at": 257,
-          "label": "Recap"
+          "label": "One request arrives"
+        },
+        {
+          "at": 291,
+          "label": "The gateway"
+        },
+        {
+          "at": 331,
+          "label": "Cache hit or cache miss"
+        },
+        {
+          "at": 424,
+          "label": "Prefill and decode, apart"
+        },
+        {
+          "at": 459,
+          "label": "Latent attention"
+        },
+        {
+          "at": 553,
+          "label": "RDMA: the cache crosses the wire"
+        },
+        {
+          "at": 634,
+          "label": "Decode"
+        },
+        {
+          "at": 684,
+          "label": "Back to the start"
         }
       ]
     },
@@ -585,9 +614,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [13, 13],
+      "slides": [14, 14],
       "at": {
-        "13": 0
+        "14": 0
       },
       "marks": [
         {
@@ -804,7 +833,7 @@
           "ul": [
             "<b>Grouped-query attention (GQA)</b>: several query heads share one set of keys and values. Llama 3 70B keeps 8 sets instead of 64, so its cache is 8× smaller.",
             "<b>FP8 cache</b>: keys and values stored in 1 byte instead of 2, halving it again.",
-            "<b>Latent attention (MLA)</b>: DeepSeek compresses each token’s keys and values into one small vector.",
+            "<b>Latent attention (MLA)</b>: DeepSeek compresses each token’s keys and values into one small vector (<i>The whole stack</i> post shows how).",
             "<b>Sliding windows</b>: some layers keep only the most recent few thousand tokens."
           ]
         },
@@ -1597,6 +1626,96 @@
         "height": 560,
         "caption": "Admit, route, serve, and know your limit."
       }
+    },
+    {
+      "title": "The whole stack: one request, start to finish",
+      "summary": "Follow one coding-assistant request through production: a gateway that routes by cached prefix, prefill on one machine, a KV cache shrunk by latent attention and copied over RDMA, then decode.",
+      "layout": "blog",
+      "body": [
+        "The posts before this one each covered one piece. This one follows a single request through all of them, from arrival to the last token.",
+        {
+          "section": "The request"
+        },
+        "A user asks a coding assistant to fix a failing test. The server gets much more than the question:",
+        {
+          "ul": [
+            "<b>The system prompt</b>, listing the tools the model may call.",
+            "<b>The file</b> that failed.",
+            "<b>The error</b> the test printed.",
+            "<b>The conversation</b> so far."
+          ]
+        },
+        "All of it is joined into one prompt of about 4,000 tokens, sent as one request.",
+        {
+          "section": "The gateway: cache hit or cache miss"
+        },
+        {
+          "figure": {
+            "src": "images/stack-route-light.svg",
+            "darkSrc": "images/stack-route-dark.svg",
+            "alt": "A 4,000-token prompt: about 3,800 tokens are a prefix seen before (the system prompt and tools, shared by every session, then the earlier turns, prefilled a minute ago) and about 200 are the new question. The gateway keeps a map of which cached blocks each machine holds and weighs the matching prefix against how busy each machine is. Cache hit: machine B holds 3,800 matching tokens, so the request goes there and prefill runs only the 200 new tokens. Cache miss: no machine holds a useful prefix, so the least busy machine prefills all 4,000 tokens; its cache then stays behind, so the next turn is a hit.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Most of the prompt was seen before; send it to where that prefix lives."
+          }
+        },
+        "A normal load balancer sends requests to machines in turn, or to the least busy one. An LLM gateway first asks: <b>which machine already holds most of this prompt?</b>",
+        "That works because engines don't throw away a finished request's KV cache. They keep its blocks, labelled by the exact tokens they hold, until the memory is needed (prefix caching, from <i>KV cache at scale</i>). The gateway keeps a map of which blocks each machine holds, and weighs the matching prefix against how busy each machine is.",
+        {
+          "ul": [
+            "<b>Cache hit</b>: machine B already holds 3,800 of the 4,000 tokens, so the request goes there. Prefill starts at the first token B hasn't seen.",
+            "<b>Cache miss</b>: a new session, or the old cache was evicted to make room. No machine has a useful prefix, so the least busy one prefills the whole prompt. Its cache then stays behind, so the next turn is a hit.",
+            "<b>Rarely a total miss</b>: the shared system prompt is usually cached everywhere, and some systems keep older caches in CPU memory or on SSDs, to copy back instead of recomputing."
+          ]
+        },
+        "<mark>A cache hit skips most of prefill: here, 200 tokens of work instead of 4,000, so the first word comes sooner and the input is billed at about a tenth of the price.</mark>",
+        {
+          "section": "Prefill and decode on different machines"
+        },
+        "The machine that took the request only runs prefill: it reads the prompt and produces the first token. A different set of GPUs runs decode and writes the rest (see <i>Making decode faster</i>).",
+        "Decode needs the keys and values for the <b>whole</b> prompt, not just the new part, so the KV cache has to reach the decode machine first. How big it is depends on how the model's attention stores keys and values.",
+        {
+          "section": "Latent attention: a much smaller cache"
+        },
+        {
+          "figure": {
+            "src": "images/mla-cache-light.svg",
+            "darkSrc": "images/mla-cache-dark.svg",
+            "alt": "What one token stores in one layer of DeepSeek-V3. Standard attention: a key and a value of 128 numbers for each of 128 heads, about 64 KB per layer; across 61 layers about 4 MB per token, so a 4,000-token prompt needs about 16 GB. Multi-head latent attention: one latent vector of 512 numbers plus 64 for position, about 1.1 KB per layer; about 70 KB per token, 57 times smaller, so the same prompt needs about 280 MB. At attention time the keys and values for all 128 heads are unpacked from the latent by learned matrices, folded into the query and output maths. Over a 400 gigabit RDMA link, 280 MB takes about 6 milliseconds.",
+            "width": 1200,
+            "height": 540,
+            "caption": "One short learned summary per token per layer, instead of a key and value for every head."
+          }
+        },
+        "With standard attention, every token stores a key and a value for every head, in every layer. In DeepSeek-V3 that's about 4 MB per token.",
+        "<b>Multi-head latent attention (MLA)</b> stores far less. <i>Latent</i> means hidden or compressed: a short summary the model learns to make.",
+        {
+          "ol": [
+            "<b>Squeeze.</b> Each layer compresses the token into one vector of 512 numbers, plus 64 for its position. Only this is stored.",
+            "<b>Unpack.</b> When attention runs, matrices learned in training turn that vector into keys and values for all 128 heads.",
+            "<b>Skip the unpacking.</b> In practice those matrices are folded into the query and output maths, so the full keys and values are never built."
+          ]
+        },
+        "<mark>MLA stores about 70 KB per token instead of 4 MB, so our 4,000-token prompt needs about 280 MB of cache, not 16 GB.</mark>",
+        "Latent isn't the opposite of causal. <b>Causal</b> is about which tokens each token may look at (only earlier ones). <b>Latent</b> is about how keys and values are stored. DeepSeek's attention is both.",
+        {
+          "section": "The cache crosses the wire: RDMA"
+        },
+        "Normally, sending data between two machines keeps both processors busy. The data is copied into the operating system, cut into network packets, then rebuilt and copied again on the other side.",
+        "<b>RDMA</b> (remote direct memory access) skips all that. The decode machine sets aside empty pages and tells the prefill side where they are. Then the prefill machine's network card reads the cache straight from GPU memory and writes it into the decode GPU's memory. No processor or operating system takes part, and the decode side runs no code to receive it.",
+        "<mark>280 MB over a 400 Gb/s link (about 50 GB a second) takes about 6 ms, sent layer by layer while prefill is still finishing.</mark> Storing the cache in 8 bits instead of 16 halves that; 4 bits quarters it.",
+        {
+          "section": "Decode, and back to the start"
+        },
+        {
+          "ul": [
+            "<b>Every token starts with a read of the active weights.</b> DeepSeek-V3 is a mixture of experts, so that's 37 billion of its 671 billion parameters: about 37 GB at 8 bits, every step.",
+            "<b>Continuous batching</b> makes that read worth it: hundreds of users' tokens share it, and a finished answer's place goes to a new request at the very next step.",
+            "<b>Speculative decoding</b> gets several tokens out of one read (see <i>Speculative decoding, in depth</i>). DeepSeek-V3 can draft with a small extra layer it learned in training."
+          ]
+        },
+        "The answer streams back to the user. The prefill machine still holds this prompt's cache, so the next question is a cache hit: only the answer just written and the new question need prefill."
+      ]
     },
     {
       "title": "Why output tokens cost more",

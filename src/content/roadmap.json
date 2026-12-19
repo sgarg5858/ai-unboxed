@@ -1261,6 +1261,20 @@
           }
         },
         {
+          "name": "Multi-head latent attention (MLA)",
+          "goto": {
+            "chapter": "serving",
+            "slide": 13
+          }
+        },
+        {
+          "name": "One request through the whole serving stack",
+          "goto": {
+            "chapter": "serving",
+            "slide": 13
+          }
+        },
+        {
           "name": "Time per output token",
           "goto": {
             "chapter": "serving",
@@ -1271,7 +1285,7 @@
           "name": "Input vs output token cost",
           "goto": {
             "chapter": "serving",
-            "slide": 13
+            "slide": 14
           }
         },
         {

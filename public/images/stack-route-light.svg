@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Cache hit or cache miss at the gateway</title>
+  <desc id="d">A 4,000-token prompt: about 3,800 tokens are a prefix seen before (system prompt and tools, shared by every session, then the earlier turns, prefilled a minute ago) and about 200 are the new question. The gateway keeps a map of which cached blocks each machine holds and weighs the matching prefix against how busy each machine is. Cache hit: machine B holds 3,800 matching tokens, so the request goes there and prefill runs only the 200 new tokens. Cache miss: no machine holds a useful prefix, so the least busy machine prefills all 4,000 tokens; its cache then stays behind, so the next turn is a hit.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Cache hit or cache miss at the gateway</text>
+  <text x="40" y="78" class="muted" font-size="15">Most of a production prompt has been through the model before. The gateway sends it to where that prefix lives.</text>
+
+  <!-- prompt bar -->
+  <text x="40" y="122" class="muted head">ONE REQUEST · ~4,000 TOKENS</text>
+  <rect class="hit" x="40" y="134" width="300" height="44" rx="8"/>
+  <text x="190" y="161" class="ink" font-size="14" font-weight="700" text-anchor="middle">system prompt + tools</text>
+  <rect class="hit" x="346" y="134" width="580" height="44" rx="8"/>
+  <text x="636" y="161" class="ink" font-size="14" font-weight="700" text-anchor="middle">earlier turns: the file, the error, the chat so far</text>
+  <rect class="heat" x="932" y="134" width="228" height="44" rx="8"/>
+  <text x="1046" y="161" class="heatink" font-size="14" font-weight="700" text-anchor="middle">new question</text>
+  <text x="40" y="200" class="muted" font-size="13">same in every session</text>
+  <text x="346" y="200" class="muted" font-size="13">prefilled a minute ago, for the previous question</text>
+  <text x="932" y="200" class="heatink" font-size="13">~200 tokens, never seen</text>
+
+  <!-- gateway -->
+  <rect class="card" x="430" y="222" width="340" height="70" rx="14"/>
+  <text x="600" y="250" class="accink" font-size="17" font-weight="700" text-anchor="middle">Gateway</text>
+  <text x="600" y="274" class="muted" font-size="13" text-anchor="middle">map of cached blocks per machine · how busy each is</text>
+  <line class="line" x1="520" y1="292" x2="300" y2="340"/><polygon class="arrowhead" points="292,342 306,332 308,346"/>
+  <line class="line" x1="680" y1="292" x2="900" y2="340"/><polygon class="arrowhead" points="908,342 892,332 894,346"/>
+
+  <!-- hit -->
+  <rect class="possoft" x="40" y="346" width="540" height="190" rx="16"/>
+  <text x="60" y="376" class="posink head">CACHE HIT</text>
+  <text x="60" y="402" class="ink" font-size="15">Machine B holds 3,800 matching tokens: send it there.</text>
+  <rect class="hit" x="60" y="420" width="380" height="30" rx="6"/>
+  <text x="250" y="440" class="ink" font-size="13" text-anchor="middle">3,800 tokens already in its KV cache</text>
+  <rect class="heat" x="446" y="420" width="114" height="30" rx="6"/>
+  <text x="503" y="440" class="heatink" font-size="13" font-weight="700" text-anchor="middle">prefill 200</text>
+  <text x="60" y="478" class="ink" font-size="15" font-weight="700">Prefill starts at the first token it hasn't seen.</text>
+  <text x="60" y="504" class="muted" font-size="14">First word much sooner; cached input billed at about a tenth.</text>
+
+  <!-- miss -->
+  <rect class="negsoft" x="620" y="346" width="540" height="190" rx="16"/>
+  <text x="640" y="376" class="negink head">CACHE MISS</text>
+  <text x="640" y="402" class="ink" font-size="15">New session, or the cache was evicted: least busy machine.</text>
+  <rect class="heat" x="640" y="420" width="500" height="30" rx="6"/>
+  <text x="890" y="440" class="heatink" font-size="13" font-weight="700" text-anchor="middle">prefill all 4,000 tokens</text>
+  <text x="640" y="478" class="ink" font-size="15" font-weight="700">Its cache then stays behind.</text>
+  <text x="640" y="504" class="muted" font-size="14">So the next turn of this conversation is a hit.</text>
+</svg>
