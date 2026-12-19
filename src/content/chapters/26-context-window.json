@@ -71,16 +71,8 @@
           "label": "Compaction and the cache"
         },
         {
-          "at": 284,
-          "label": "Recap"
-        },
-        {
-          "at": 299,
+          "at": 285,
           "label": "Window, KV cache and prompt cache"
-        },
-        {
-          "at": 370,
-          "label": "Under the hood: prefix caching in the engine"
         }
       ]
     }
