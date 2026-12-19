@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { ChapterStore } from '../chapter-store';
 import { CourseNav } from '../course-nav';
+import { ChapterGroup } from '../content.model';
 import { chapterNumber } from '../course-position';
 import { ReadingProgress } from '../reading-progress';
 import { ViewModeState } from '../view-mode';
@@ -53,109 +54,126 @@ import { ViewModeState } from '../view-mode';
           </h2>
         }
         @for (g of sec.groups; track g.key) {
-          @if (g.name) {
+          @if (g.parentStart) {
             <button
               type="button"
               class="grp"
-              [attr.aria-expanded]="groupOpen(g.key)"
-              (click)="toggleGroup(g.key)"
+              [attr.aria-expanded]="groupOpen(g.pkey)"
+              (click)="toggleGroup(g.pkey)"
             >
-              <span class="gchev" [class.up]="groupOpen(g.key)" aria-hidden="true">›</span>
-              <span>{{ g.name }}</span>
-              <span class="count">{{ g.chapters.length }}</span>
+              <span class="gchev" [class.up]="groupOpen(g.pkey)" aria-hidden="true">›</span>
+              <span>{{ g.parent }}</span>
+              <span class="count">{{ g.pcount }}</span>
             </button>
           }
-          @if (!g.name || groupOpen(g.key)) {
-            <ol class="chapters" [class.nested]="!!g.name">
-              @for (c of g.chapters; track c.id) {
-                <!-- Watch mode lists videos, not slides, so the slide lists are hidden. -->
-                @let open = isOpen(c.id) && !watching();
-                <li [class.current]="c.current" [class.novid]="watching() && !c.videos">
-                  <div class="row">
-                    <button
-                      type="button"
-                      class="ch"
-                      [attr.aria-current]="c.current ? 'page' : null"
-                      (click)="openChapter(c.id)"
-                    >
-                      <span class="num">{{ c.number }}</span>
-                      <span class="name" [class.imp-after]="c.important">{{ c.name }}</span>
-                      @if (watching()) {
-                        @let n = c.videos;
-                        <span class="count" [class.vid]="n">
-                          <span aria-hidden="true">{{
-                            n ? '▶ ' + n + (n > 1 ? ' videos' : ' video') : 'slides only'
-                          }}</span>
-                          <span class="sr"
-                            >, {{ n ? n + (n > 1 ? ' videos' : ' video') : 'no video yet' }}</span
-                          >
-                        </span>
-                      } @else if (c.soon) {
-                        <span class="count soon">soon</span>
-                      } @else if (c.total) {
-                        <span class="count" [class.done]="c.read >= c.total">
-                          <span aria-hidden="true">{{
-                            c.read >= c.total ? '✓' : c.read ? c.read + '/' + c.total : c.total
-                          }}</span>
-                          <span class="sr">, {{ c.read }} of {{ c.total }} slides done</span>
-                        </span>
-                      }
-                    </button>
-                    @if (!watching()) {
-                      <button
-                        type="button"
-                        class="chev"
-                        [class.up]="open"
-                        [attr.aria-expanded]="open"
-                        [attr.aria-controls]="'slides-' + c.id"
-                        [attr.aria-label]="(open ? 'Hide' : 'Show') + ' slides in ' + c.name"
-                        (click)="toggle(c.id)"
-                      >
-                        <span aria-hidden="true">›</span>
-                      </button>
-                    }
-                  </div>
-                  @if (open) {
-                    <ol class="slides" [id]="'slides-' + c.id">
-                      @for (s of slidesOf(c.id); track $index; let i = $index) {
-                        @let here = c.current && i === nav.position().slide;
-                        @let done = progress.has(c.id, i);
-                        <li class="srow">
-                          <button
-                            type="button"
-                            class="sbtn"
-                            [class.on]="here"
-                            [attr.aria-current]="here ? 'step' : null"
-                            [title]="s.title"
-                            (click)="openSlide(c.id, i)"
-                          >
-                            <span class="n">{{ i + 1 }}</span>
-                            <span class="st">{{ s.title }}</span>
-                          </button>
-                          <button
-                            type="button"
-                            class="check"
-                            role="checkbox"
-                            [class.done]="done"
-                            [attr.aria-checked]="done"
-                            [attr.aria-label]="'Done: ' + s.title"
-                            [title]="done ? 'Marked done. Click to undo' : 'Mark as done'"
-                            (click)="progress.toggle(c.id, i)"
-                          >
-                            <svg viewBox="0 0 16 16" aria-hidden="true">
-                              <circle cx="8" cy="8" r="6.5" />
-                              @if (done) {
-                                <path d="M5 8.2 7 10.2 11 6" />
-                              }
-                            </svg>
-                          </button>
-                        </li>
-                      }
-                    </ol>
-                  }
-                </li>
+          @if (!g.parent || groupOpen(g.pkey)) {
+            <div [class.nested]="!!g.parent">
+              @if (g.name) {
+                <button
+                  type="button"
+                  class="grp"
+                  [attr.aria-expanded]="groupOpen(g.key)"
+                  (click)="toggleGroup(g.key)"
+                >
+                  <span class="gchev" [class.up]="groupOpen(g.key)" aria-hidden="true">›</span>
+                  <span>{{ g.name }}</span>
+                  <span class="count">{{ g.chapters.length }}</span>
+                </button>
               }
-            </ol>
+              @if (!g.name || groupOpen(g.key)) {
+                <ol class="chapters" [class.nested]="!!g.name">
+                  @for (c of g.chapters; track c.id) {
+                    <!-- Watch mode lists videos, not slides, so the slide lists are hidden. -->
+                    @let open = isOpen(c.id) && !watching();
+                    <li [class.current]="c.current" [class.novid]="watching() && !c.videos">
+                      <div class="row">
+                        <button
+                          type="button"
+                          class="ch"
+                          [attr.aria-current]="c.current ? 'page' : null"
+                          (click)="openChapter(c.id)"
+                        >
+                          <span class="num">{{ c.number }}</span>
+                          <span class="name" [class.imp-after]="c.important">{{ c.name }}</span>
+                          @if (watching()) {
+                            @let n = c.videos;
+                            <span class="count" [class.vid]="n">
+                              <span aria-hidden="true">{{
+                                n ? '▶ ' + n + (n > 1 ? ' videos' : ' video') : 'slides only'
+                              }}</span>
+                              <span class="sr"
+                                >,
+                                {{ n ? n + (n > 1 ? ' videos' : ' video') : 'no video yet' }}</span
+                              >
+                            </span>
+                          } @else if (c.soon) {
+                            <span class="count soon">soon</span>
+                          } @else if (c.total) {
+                            <span class="count" [class.done]="c.read >= c.total">
+                              <span aria-hidden="true">{{
+                                c.read >= c.total ? '✓' : c.read ? c.read + '/' + c.total : c.total
+                              }}</span>
+                              <span class="sr">, {{ c.read }} of {{ c.total }} slides done</span>
+                            </span>
+                          }
+                        </button>
+                        @if (!watching()) {
+                          <button
+                            type="button"
+                            class="chev"
+                            [class.up]="open"
+                            [attr.aria-expanded]="open"
+                            [attr.aria-controls]="'slides-' + c.id"
+                            [attr.aria-label]="(open ? 'Hide' : 'Show') + ' slides in ' + c.name"
+                            (click)="toggle(c.id)"
+                          >
+                            <span aria-hidden="true">›</span>
+                          </button>
+                        }
+                      </div>
+                      @if (open) {
+                        <ol class="slides" [id]="'slides-' + c.id">
+                          @for (s of slidesOf(c.id); track $index; let i = $index) {
+                            @let here = c.current && i === nav.position().slide;
+                            @let done = progress.has(c.id, i);
+                            <li class="srow">
+                              <button
+                                type="button"
+                                class="sbtn"
+                                [class.on]="here"
+                                [attr.aria-current]="here ? 'step' : null"
+                                [title]="s.title"
+                                (click)="openSlide(c.id, i)"
+                              >
+                                <span class="n">{{ i + 1 }}</span>
+                                <span class="st">{{ s.title }}</span>
+                              </button>
+                              <button
+                                type="button"
+                                class="check"
+                                role="checkbox"
+                                [class.done]="done"
+                                [attr.aria-checked]="done"
+                                [attr.aria-label]="'Done: ' + s.title"
+                                [title]="done ? 'Marked done. Click to undo' : 'Mark as done'"
+                                (click)="progress.toggle(c.id, i)"
+                              >
+                                <svg viewBox="0 0 16 16" aria-hidden="true">
+                                  <circle cx="8" cy="8" r="6.5" />
+                                  @if (done) {
+                                    <path d="M5 8.2 7 10.2 11 6" />
+                                  }
+                                </svg>
+                              </button>
+                            </li>
+                          }
+                        </ol>
+                      }
+                    </li>
+                  }
+                </ol>
+              }
+            </div>
           }
         }
       }
@@ -187,7 +205,8 @@ export class CourseOutline {
         x.groups?.some((g) => g.chapters.some((c) => c.id === id)),
       );
       const g = sec?.groups?.find((x) => x.chapters.some((c) => c.id === id));
-      return new Set(sec && g ? [sec.id + '/' + g.name] : []);
+      if (!sec || !g) return new Set<string>();
+      return new Set([sec.id + '/' + g.name, ...(g.parent ? [sec.id + '//' + g.parent] : [])]);
     },
   });
 
@@ -219,10 +238,17 @@ export class CourseOutline {
         read: this.progress.count(c.id),
       }));
       const byId = new Map(chapters.map((c) => [c.id, c]));
-      const groups = (sec.groups ?? [{ name: '', chapters: sec.chapters }]).map((g) => ({
+      const list: ChapterGroup[] = sec.groups ?? [{ name: '', chapters: sec.chapters }];
+      const groups = list.map((g, gi) => ({
         key: sec.id + '/' + g.name,
         name: g.name,
         chapters: g.chapters.map((c) => byId.get(c.id)!),
+        parent: g.parent ?? '',
+        pkey: sec.id + '//' + (g.parent ?? ''),
+        parentStart: !!g.parent && list[gi - 1]?.parent !== g.parent,
+        pcount: list
+          .filter((x) => g.parent && x.parent === g.parent)
+          .reduce((n, x) => n + x.chapters.length, 0),
       }));
       return {
         id: sec.id,

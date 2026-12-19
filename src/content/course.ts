@@ -118,12 +118,26 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
     {
-      name: 'Training and behaviour',
+      // The stages of training a model: pre-training builds the base model; post-training turns it
+      // into an assistant (fine-tuning, reasoning); alignment makes it answer the way people want (RLHF).
+      name: 'Pre-training',
+      parent: 'LLM training',
       chapters: [
         {
           id: 'training',
-          name: 'Training',
+          name: 'Pre-training',
           load: () => json(import('./chapters/08-training.json')),
+        },
+      ],
+    },
+    {
+      name: 'Post-training',
+      parent: 'LLM training',
+      chapters: [
+        {
+          id: 'post-training',
+          name: 'From base model to assistant',
+          load: () => json(import('./chapters/48-post-training.json')),
         },
         {
           id: 'fine-tuning',
@@ -135,20 +149,27 @@ export const SECTIONS: readonly SectionContent[] = [
           name: 'Reasoning models',
           load: () => json(import('./chapters/09-reasoning-models.json')),
         },
-        {
-          id: 'hallucination',
-          name: 'Why LLMs hallucinate',
-          load: () => json(import('./chapters/10-why-llms-hallucinate.json')),
-        },
       ],
     },
     {
-      name: 'Reinforcement learning',
+      name: 'Alignment',
+      parent: 'LLM training',
       chapters: [
         {
           id: 'rl',
           name: 'Reinforcement learning',
           load: () => json(import('./chapters/38-rl.json')),
+        },
+      ],
+    },
+    {
+      name: 'Behaviour',
+      parent: 'LLM training',
+      chapters: [
+        {
+          id: 'hallucination',
+          name: 'Why LLMs hallucinate',
+          load: () => json(import('./chapters/10-why-llms-hallucinate.json')),
         },
       ],
     },

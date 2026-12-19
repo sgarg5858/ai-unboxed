@@ -67,14 +67,29 @@ describe('CourseShell', () => {
     const group = section.groups?.find((g) => g.chapters.some((c) => c.id === 'attention'));
     expect(names()).toEqual((group ?? section).chapters.map((c) => c.name));
     if (section.groups) {
-      const heads = Array.from(outline.querySelectorAll<HTMLButtonElement>('.grp'));
-      expect(heads.length).toBe(section.groups.length);
-      const other = heads.findIndex((h) => h.getAttribute('aria-expanded') === 'false');
-      heads[other].click();
+      // Top-level groups and parent headings show; a parent's sub-groups show once it's opened.
+      const top = section.groups.filter((g) => !g.parent);
+      const parents = [...new Set(section.groups.flatMap((g) => (g.parent ? [g.parent] : [])))];
+      const heads = () => Array.from(outline.querySelectorAll<HTMLButtonElement>('.grp'));
+      const label = (h: HTMLButtonElement) =>
+        h.querySelector('span:not(.gchev):not(.count)')?.textContent;
+      expect(heads().length).toBe(top.length + parents.length);
+      const other = top.find((g) =>
+        heads().some((h) => label(h) === g.name && h.getAttribute('aria-expanded') === 'false'),
+      )!;
+      heads()
+        .find((h) => label(h) === other.name)!
+        .click();
       await settle();
-      expect(names()).toEqual(
-        expect.arrayContaining(section.groups[other].chapters.map((c) => c.name)),
-      );
+      expect(names()).toEqual(expect.arrayContaining(other.chapters.map((c) => c.name)));
+      for (const p of parents) {
+        heads()
+          .find((h) => label(h) === p)!
+          .click();
+        await settle();
+        const subs = section.groups.filter((g) => g.parent === p).map((g) => g.name);
+        expect(heads().map(label)).toEqual(expect.arrayContaining(subs));
+      }
     }
     expect(outline.querySelector('.ch[aria-current="page"]')?.textContent).toContain('Attention');
     expect(outline.querySelectorAll('.slides .sbtn').length).toBe(attention.slides.length);

@@ -1887,7 +1887,7 @@
           ]
         },
         {
-          "note": "A handy comparison with software: <b>training</b> is like a very long, very expensive build that produces a file (the weights). <b>Inference</b> is running that file. Most of this course is about inference; the <i>Training</i> chapter covers the build.",
+          "note": "A handy comparison with software: <b>training</b> is like a very long, very expensive build that produces a file (the weights). <b>Inference</b> is running that file. Most of this course is about inference; the <i>Pre-training</i> and post-training chapters cover the build.",
           "kind": "dev"
         }
       ],

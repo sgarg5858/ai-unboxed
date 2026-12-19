@@ -74,7 +74,7 @@
       "title": "Cause 1: it predicts likely text, not true text",
       "summary": "Training rewards likely next words and never checks facts. And the model always has to say something.",
       "body": [
-        "Remember the training goal from the <i>Training</i> chapter: predict the next token of real text. A guess is rewarded when it matches the real text, so the model gets very good at writing text that <i>looks like</i> real text. It only gets facts right as a side effect, when the real text happens to be true and consistent.",
+        "Remember the training goal from the <i>Pre-training</i> chapter: predict the next token of real text. A guess is rewarded when it matches the real text, so the model gets very good at writing text that <i>looks like</i> real text. It only gets facts right as a side effect, when the real text happens to be true and consistent.",
         {
           "h": "Confident or spread out"
         },
@@ -637,8 +637,8 @@
               "sub": "Reward honest \"I don't know\"; fix the scoring.",
               "value": "Post-training →",
               "goto": {
-                "chapter": "training",
-                "slide": 14
+                "chapter": "post-training",
+                "slide": 1
               }
             },
             {

@@ -157,7 +157,7 @@
       "summary": "The hardware LLMs run on, and the engineering that makes serving them fast, reliable and affordable.",
       "body": [
         "This area covers what an AI engineer needs to know about GPUs and inference servers: where the weights and caches live, why decode is memory-bound, and how real deployments are sized, split, sped up, measured and paid for.",
-        "It's spread over <i>How an LLM runs on one GPU</i>, <i>Inference engineering: serving many users</i> and the GPU slides in <i>Training</i>. Tap a topic to jump to its slide."
+        "It's spread over <i>How an LLM runs on one GPU</i>, <i>Inference engineering: serving many users</i> and the GPU slides in <i>Pre-training</i>. Tap a topic to jump to its slide."
       ],
       "viz": [
         {

@@ -100,8 +100,8 @@
         {
           "name": "Chat templates and special tokens",
           "goto": {
-            "chapter": "training",
-            "slide": 15
+            "chapter": "post-training",
+            "slide": 2
           }
         },
         {

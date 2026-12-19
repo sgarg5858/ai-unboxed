@@ -150,6 +150,8 @@ export interface ChapterRef {
 export interface ChapterGroup {
   name: string;
   chapters: ChapterRef[];
+  /** Optional parent heading: consecutive groups with the same parent are nested under it. */
+  parent?: string;
 }
 
 export interface SectionContent {

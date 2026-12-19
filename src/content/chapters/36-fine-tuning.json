@@ -466,7 +466,7 @@
       "title": "What fine-tuning changes",
       "summary": "Fine-tuning trains an existing model further on your own examples. It changes how the model behaves, not reliably what it knows.",
       "body": [
-        "An assistant is made by training a base model further on examples (see <i>Training</i>). <b>Fine-tuning</b> is that same step, run again on your examples, so the model behaves the way you need.",
+        "An assistant is made by training a base model further on examples (see <i>From base model to assistant</i>). <b>Fine-tuning</b> is that same step, run again on your examples, so the model behaves the way you need.",
         {
           "ul": [
             "<b>Good for:</b> a fixed format (always valid JSON), a tone or style, a narrow task done the same way every time, or a small model copying a big one’s skill.",
