@@ -102,6 +102,61 @@
       ]
     },
     {
+      "src": "videos/serving/kv_cache_optimizations.mp4",
+      "title": "KV cache optimizations",
+      "description": "Every way inference servers shrink or manage the KV cache, on DeepSeek-V3: grouped-query, multi-query and latent attention, 8-bit and 4-bit caches, sliding windows and token merging, sparse attention, paged attention, prefix caching, offloading, and how many users fit on one server.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The KV cache runs out first"
+        },
+        {
+          "at": 38,
+          "label": "The size of the cache"
+        },
+        {
+          "at": 74,
+          "label": "Grouped-query and multi-query"
+        },
+        {
+          "at": 133,
+          "label": "Latent attention"
+        },
+        {
+          "at": 168,
+          "label": "Fewer bytes: 8-bit and 4-bit"
+        },
+        {
+          "at": 194,
+          "label": "Fewer tokens: windows and merging"
+        },
+        {
+          "at": 244,
+          "label": "Sparse attention"
+        },
+        {
+          "at": 270,
+          "label": "Paged attention"
+        },
+        {
+          "at": 309,
+          "label": "Prefix caching"
+        },
+        {
+          "at": 345,
+          "label": "Offloading and routing"
+        },
+        {
+          "at": 388,
+          "label": "Users per server"
+        }
+      ]
+    },
+    {
       "src": "videos/serving/throughput_vs_speed.mp4",
       "title": "Throughput vs speed: how big a batch?",
       "slides": [4, 4],
@@ -819,101 +874,70 @@
     },
     {
       "title": "KV cache at scale",
-      "summary": "At scale the KV cache, not the weights, is what runs out. Four levers: reuse it, shrink it, move it, and route requests to it.",
+      "summary": "At scale the KV cache, not the weights, runs out. Its size is a product of a few numbers, and every optimization shrinks one of them, or stops memory being wasted, repeated or kept in the wrong place.",
       "body": [
-        "Every conversation keeps a KV cache, and long contexts make it huge. Llama 3 70B needs about 320 KB per token, so one 128,000-token chat needs 40 GB: half an H100. With many users, the cache runs out long before the weights do.",
+        "Take a big model: <b>DeepSeek-V3</b>, 671 billion parameters, on one server with 8 H200 GPUs (about 1,100 GB). At 8 bits the weights take about 670 GB, leaving about 450 GB, and almost all of it goes to the KV cache. With many users and long chats, the cache runs out first.",
         {
-          "h": "Reuse: prefix caching"
+          "section": "The size of the cache"
         },
-        "Requests that start the same way, like an app’s system prompt, produce identical keys and values. The server keeps those blocks and lets later requests reuse them, so their prefill is skipped. vLLM and SGLang do it automatically; API providers sell it as <b>prompt caching</b> (see <i>Context windows and prompt caching</i>).",
         {
-          "h": "Shrink: fewer bytes per token"
+          "figure": {
+            "src": "images/kv-levers-light.svg",
+            "darkSrc": "images/kv-levers-dark.svg",
+            "alt": "KV cache size equals 2 (key and value) times layers times key/value vectors per layer times numbers per vector times bytes per number, times tokens kept, times users. Grouped-query, multi-query and latent attention shrink the vectors and numbers; 8-bit and 4-bit caches shrink the bytes; sliding windows and token merging shrink the tokens kept, and sparse attention reads fewer of them; paged attention, prefix caching and offloading let more users fit. Example, DeepSeek-V3 on 8 H200 GPUs with about 450 GB free and 128,000-token chats: a cache for every head is 4 MB per token, 524 GB per chat, so not even one user fits; grouped-query attention with 8 sets would be 250 KB per token, about 13 users; latent attention is 70 KB per token, about 49 users; latent plus an 8-bit cache, about 98 users.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Shrink one number in the product, and more users fit."
+          }
+        },
+        "Multiply: 2 (key and value) × layers × key/value vectors per layer × numbers per vector × bytes per number. That's the size per token. Then multiply by the tokens kept and the number of users.",
+        "<mark>Every KV cache optimization shrinks one number in that product, or stops memory being wasted, repeated or kept in the wrong place.</mark>",
+        {
+          "section": "Fewer key/value vectors: grouped-query and latent attention"
         },
         {
           "ul": [
-            "<b>Grouped-query attention (GQA)</b>: several query heads share one set of keys and values. Llama 3 70B keeps 8 sets instead of 64, so its cache is 8× smaller.",
-            "<b>FP8 cache</b>: keys and values stored in 1 byte instead of 2, halving it again.",
-            "<b>Latent attention (MLA)</b>: DeepSeek compresses each token’s keys and values into one small vector (<i>The whole stack</i> post shows how).",
-            "<b>Sliding windows</b>: some layers keep only the most recent few thousand tokens."
+            "<b>A cache for every head</b>: DeepSeek-V3 has 128 heads and 61 layers. Stored that way, that's about 4 MB per token, so one 128,000-token chat needs over 500 GB: not even one user fits.",
+            "<b>Grouped-query attention (GQA)</b>: groups of heads share one set of keys and values. Llama models keep just 8 sets. If DeepSeek-V3 did that, it would need 16× less: about 250 KB per token.",
+            "<b>Multi-query attention</b>: all heads share one set. Smallest, but quality drops, so most big models use GQA, the middle ground.",
+            "<b>Latent attention (MLA)</b>: each layer stores one short compressed summary of the token and unzips it when needed (see <i>The whole stack</i>). About 70 KB per token, and DeepSeek reports no loss in quality. Kimi K2, with a trillion parameters, uses it too. DeepSeek-V4 also lets one vector serve as both key and value, halving it again."
           ]
         },
         {
-          "h": "Move and route"
+          "section": "Fewer bytes per number"
+        },
+        "The cache is normally stored in 16 bits. An <b>8-bit cache</b> halves it (a 9 GB chat becomes 4.5 GB), and some systems go to 4 bits. Each small block of numbers keeps its own scale, so little accuracy is lost. Most servers offer an 8-bit cache as a simple switch.",
+        {
+          "section": "Fewer tokens kept, and fewer read"
         },
         {
           "ul": [
-            "<b>Cache tiers</b>: idle prefixes move from GPU memory to CPU RAM or SSD instead of being dropped, and are copied back on a hit. Reloading a 10,000-token prefix takes a fraction of a second; recomputing it takes seconds.",
-            "<b>Cache-aware routing</b>: a cache only helps if the request reaches the server that holds it. Routers such as llm-d and NVIDIA Dynamo send same-prefix requests to the same server, while still balancing load."
-          ]
-        },
-        "<mark>Reuse what’s identical, shrink what’s stored, move what’s idle, and send each request to where its cache already is.</mark>"
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "Llama 3 70B",
-              "cells": [
-                {
-                  "text": "per token"
-                },
-                {
-                  "text": "128K-token chat"
-                }
-              ]
-            },
-            {
-              "head": "every head its own K, V",
-              "cells": [
-                {
-                  "text": "2.5 MB"
-                },
-                {
-                  "text": "320 GB",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "GQA (8 K/V heads)",
-              "cells": [
-                {
-                  "text": "320 KB"
-                },
-                {
-                  "text": "40 GB",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "GQA + FP8 cache",
-              "cells": [
-                {
-                  "text": "160 KB"
-                },
-                {
-                  "text": "20 GB",
-                  "tone": "accent"
-                }
-              ]
-            }
+            "<b>Sliding windows</b>: some layers only look at, and only keep, the last few thousand tokens. Google's Gemma 3 does this in 5 of every 6 layers, with a window of about 1,000 tokens.",
+            "<b>Token merging</b>: DeepSeek-V4 squeezes groups of nearby tokens into one entry: 4 into 1 in some layers, 128 into 1 in others.",
+            "<b>Eviction</b>: research systems throw away tokens that get little attention. A dropped token might matter later, so it's rare in production.",
+            "<b>Sparse attention</b>: a small, fast indexer picks the few thousand most useful entries, and attention reads only those. With all of these, DeepSeek-V4 keeps a 1-million-token conversation in about 10 GB."
           ]
         },
         {
-          "type": "caption",
-          "html": "2 (keys and values) × 80 layers × K/V heads × 128 numbers × bytes per number."
-        }
+          "section": "No waste: paged attention"
+        },
+        "Early servers reserved one long block per request, big enough for the longest possible answer. The vLLM team measured that only 20–40% of it held real tokens. <b>Paged attention</b> splits the cache into small pages (say 16 tokens) handed out only as needed, the way an operating system manages memory. Waste drops below 4%, so far more users fit.",
+        {
+          "section": "No repeats: prefix caching"
+        },
+        "Many requests start the same way: the same system prompt, tools or document, or the earlier turns of the same chat. Those tokens give identical keys and values, so <b>prefix caching</b> keeps one copy, and later requests point to the same pages. No extra memory and no prefill for those tokens, which is why providers charge about a tenth of the price for cached input (see <i>Context windows and prompt caching</i>).",
+        {
+          "section": "The right place: offloading and routing"
+        },
+        {
+          "ul": [
+            "<b>Offloading</b>: idle caches move from GPU memory to CPU memory, then SSD, and are copied back when the conversation returns. For DeepSeek-V3 a 10,000-token prefix is about 700 MB: about 15 ms to copy back from CPU memory, against a few hundred milliseconds to recompute.",
+            "<b>Moving and routing</b>: the cache is copied from prefill GPUs to decode GPUs, and the gateway sends each request to the machine that already holds its prefix (see <i>Making decode faster</i> and <i>The whole stack</i>)."
+          ]
+        },
+        "<mark>For 128,000-token chats on our server: a cache for every head fits no users, grouped-query about 13, latent attention about 49, and latent with an 8-bit cache nearly 100.</mark> Shorter chats, shared prefixes and offloading stretch that much further."
       ],
-      "figure": {
-        "src": "images/kv-at-scale-light.svg",
-        "darkSrc": "images/kv-at-scale-dark.svg",
-        "alt": "Four ways to manage the KV cache at scale, for Llama 3 70B. Reuse: two requests with the same system prompt share cache blocks, so the second skips that prefill. Shrink: 2.5 MB per token if every head kept its own keys and values, 320 KB with grouped-query attention, 160 KB with an FP8 cache; at 128K tokens, 320, 40 and 20 GB. Move: idle prefixes go from GPU memory (about 3 TB/s) to CPU RAM (about 50 GB/s) to SSD (about 10 GB/s); reloading a 10,000-token prefix takes about 0.06 s against 1 to 3 s to recompute. Route: a router sends same-prefix requests to the server that has them cached.",
-        "width": 1200,
-        "height": 560,
-        "caption": "Reuse it, shrink it, move it, route to it."
-      }
+      "layout": "blog"
     },
     {
       "title": "Throughput vs speed: how big a batch?",

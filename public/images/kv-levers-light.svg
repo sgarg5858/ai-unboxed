@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Every KV cache optimization shrinks one number</title>
+  <desc id="d">KV cache size equals 2 (key and value) times layers times key/value vectors per layer times numbers per vector times bytes per number, times tokens kept, times users. Grouped-query, multi-query and latent attention shrink the vectors and numbers; 8-bit and 4-bit caches shrink the bytes; sliding windows and token merging shrink the tokens kept, and sparse attention reads fewer of them; paged attention, prefix caching and offloading let more users fit. Example, DeepSeek-V3 on 8 H200 GPUs with about 450 GB free for the cache and 128,000-token chats: a cache for every head is 4 MB per token, 524 GB per chat, so not even one user fits; grouped-query attention with 8 sets would be 250 KB per token, about 13 users; latent attention is 70 KB per token, about 49 users; latent plus an 8-bit cache, about 98 users.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Every KV cache trick shrinks one number</text>
+  <text x="40" y="78" class="muted" font-size="15">Cache size is a product. Shrink any factor, or stop memory being wasted, repeated or kept in the wrong place.</text>
+
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect class="card" x="40" y="104" width="86" height="56" rx="10"/><text x="83" y="130" class="ink">2</text><text x="83" y="149" class="muted" font-size="12" font-weight="600">K + V</text>
+    <text x="140" y="138" class="muted">×</text>
+    <rect class="card" x="154" y="104" width="100" height="56" rx="10"/><text x="204" y="130" class="ink">layers</text><text x="204" y="149" class="muted" font-size="12" font-weight="600">61</text>
+    <text x="268" y="138" class="muted">×</text>
+    <rect class="heat" x="282" y="104" width="150" height="56" rx="10"/><text x="357" y="130" class="heatink">K/V vectors</text><text x="357" y="149" class="muted" font-size="12" font-weight="600">per layer</text>
+    <text x="446" y="138" class="muted">×</text>
+    <rect class="heat" x="460" y="104" width="130" height="56" rx="10"/><text x="525" y="130" class="heatink">numbers</text><text x="525" y="149" class="muted" font-size="12" font-weight="600">per vector</text>
+    <text x="604" y="138" class="muted">×</text>
+    <rect class="heat" x="618" y="104" width="120" height="56" rx="10"/><text x="678" y="130" class="heatink">bytes</text><text x="678" y="149" class="muted" font-size="12" font-weight="600">per number</text>
+    <text x="752" y="138" class="muted">×</text>
+    <rect class="heat" x="766" y="104" width="130" height="56" rx="10"/><text x="831" y="130" class="heatink">tokens kept</text>
+    <text x="910" y="138" class="muted">×</text>
+    <rect class="hit" x="924" y="104" width="236" height="56" rx="10"/><text x="1042" y="130" class="accink">users that fit</text><text x="1042" y="149" class="muted" font-size="12" font-weight="600">in the memory left</text>
+  </g>
+  <g font-size="13" text-anchor="middle" class="ink">
+    <text x="357" y="184">grouped-query,</text><text x="357" y="202">multi-query,</text><text x="357" y="220">latent attention</text>
+    <text x="678" y="184">8-bit, 4-bit</text><text x="678" y="202">cache</text>
+    <text x="831" y="184">sliding window,</text><text x="831" y="202">token merging,</text><text x="831" y="220">sparse reads</text>
+    <text x="1042" y="184">paged attention,</text><text x="1042" y="202">prefix caching,</text><text x="1042" y="220">offloading</text>
+  </g>
+
+  <rect class="card" x="40" y="250" width="1120" height="320" rx="16"/>
+  <text x="64" y="282" class="muted head">DEEPSEEK-V3 · 8 × H200 · ~450 GB FREE FOR CACHE · 128,000-TOKEN CHATS</text>
+  <g font-size="16" font-weight="700">
+    <text x="64" y="330" class="ink">a cache for every head</text><text x="64" y="350" class="muted" font-size="13" font-weight="600">4 MB per token · 524 GB per chat</text>
+    <text x="1140" y="334" class="negink" text-anchor="end">0 users</text>
+    <text x="64" y="395" class="ink">grouped-query, 8 sets (what if)</text><text x="64" y="415" class="muted" font-size="13" font-weight="600">250 KB per token · 33 GB per chat</text>
+    <rect class="acc" x="360" y="380" width="96" height="26" rx="6"/><text x="1140" y="399" class="accink" text-anchor="end">~13</text>
+    <text x="64" y="460" class="ink">latent attention</text><text x="64" y="480" class="muted" font-size="13" font-weight="600">70 KB per token · 9 GB per chat</text>
+    <rect class="pos" x="360" y="445" width="358" height="26" rx="6"/><text x="1140" y="464" class="posink" text-anchor="end">~49</text>
+    <text x="64" y="525" class="ink">latent + 8-bit cache</text><text x="64" y="545" class="muted" font-size="13" font-weight="600">35 KB per token · 4.6 GB per chat</text>
+    <rect class="pos" x="360" y="510" width="716" height="26" rx="6"/><text x="1140" y="529" class="posink" text-anchor="end">~98</text>
+  </g>
+</svg>

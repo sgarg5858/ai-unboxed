@@ -1261,6 +1261,27 @@
           }
         },
         {
+          "name": "Grouped-query and multi-query attention",
+          "goto": {
+            "chapter": "serving",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Sliding-window attention",
+          "goto": {
+            "chapter": "serving",
+            "slide": 3
+          }
+        },
+        {
+          "name": "Sparse attention (DeepSeek Sparse Attention)",
+          "goto": {
+            "chapter": "serving",
+            "slide": 3
+          }
+        },
+        {
           "name": "Multi-head latent attention (MLA)",
           "goto": {
             "chapter": "serving",
