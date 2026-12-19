@@ -589,7 +589,7 @@
           "label": "Cache hit or cache miss"
         },
         {
-          "at": 424,
+          "at": 423,
           "label": "Prefill and decode, apart"
         },
         {
@@ -597,15 +597,15 @@
           "label": "Latent attention"
         },
         {
-          "at": 553,
+          "at": 600,
           "label": "RDMA: the cache crosses the wire"
         },
         {
-          "at": 634,
+          "at": 681,
           "label": "Decode"
         },
         {
-          "at": 684,
+          "at": 731,
           "label": "Back to the start"
         }
       ]
@@ -1688,16 +1688,23 @@
           }
         },
         "With standard attention, every token stores a key and a value for every head, in every layer. In DeepSeek-V3 that's about 4 MB per token.",
-        "<b>Multi-head latent attention (MLA)</b> stores far less. <i>Latent</i> means hidden or compressed: a short summary the model learns to make.",
+        "<b>Multi-head latent attention (MLA)</b> saves something much smaller. <i>Latent</i> just means hidden, or compressed. Think of a zip file: you keep the small zipped version, and unzip it only when you need it.",
         {
           "ol": [
-            "<b>Squeeze.</b> Each layer compresses the token into one vector of 512 numbers, plus 64 for its position. Only this is stored.",
-            "<b>Unpack.</b> When attention runs, matrices learned in training turn that vector into keys and values for all 128 heads.",
-            "<b>Skip the unpacking.</b> In practice those matrices are folded into the query and output maths, so the full keys and values are never built."
+            "<b>Squeeze.</b> In each layer, the model squeezes the token into one short list of 512 numbers, plus 64 for its position. That short list is the only thing saved in the cache.",
+            "<b>Unzip.</b> Later, when a new token looks back at it, the model unzips the list into keys and values for all 128 heads. It learns how to squeeze and unzip during training, so it keeps what attention needs.",
+            "<b>Shortcut.</b> The unzipping can be merged into maths the layer does anyway, so the full keys and values are never actually built. The cache stays small, and so does the extra work."
           ]
         },
         "<mark>MLA stores about 70 KB per token instead of 4 MB, so our 4,000-token prompt needs about 280 MB of cache, not 16 GB.</mark>",
-        "Latent isn't the opposite of causal. <b>Causal</b> is about which tokens each token may look at (only earlier ones). <b>Latent</b> is about how keys and values are stored. DeepSeek's attention is both.",
+        "<b>When is attention causal, and when is it latent?</b> Both, at once. They answer two different questions:",
+        {
+          "ul": [
+            "<b>Causal: which tokens may I look at?</b> Only the ones before me, never ahead. Every chat model does this, all the time. Like reading a book: you can flip back to pages you've read, but not ahead.",
+            "<b>Latent: how do I store the keys and values I look back at?</b> Most models store them in full, like copying out every page. DeepSeek stores a short summary instead, like notes in shorthand."
+          ]
+        },
+        "So DeepSeek's attention is causal <i>and</i> latent: causal picks which tokens to look at, latent decides how they're stored.",
         {
           "section": "The cache crosses the wire: RDMA"
         },
