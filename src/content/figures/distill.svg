@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Three ways to learn, and on-policy distillation</title>
+  <desc id="d">Supervised fine-tuning and classic distillation learn from someone else's answers with feedback on every token. Reinforcement learning learns from the student's own answers but gets one score per answer. On-policy distillation learns from the student's own answers and a teacher grades every token. Like a chess coach who marks each of your own moves. Qwen3's report: after classic distillation (55.0 percent on AIME 2024), reinforcement learning reached 67.6 percent using 17,920 GPU hours, while on-policy distillation reached 74.4 percent using 1,800 GPU hours.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Learning from a stronger model, on your own answers</text>
+  <text x="40" y="78" class="muted" font-size="15">On-policy distillation: the student writes; a teacher grades every token. Like a chess coach marking each of your moves.</text>
+  <g font-size="15">
+    <rect class="card" x="40" y="104" width="360" height="230" rx="16"/>
+    <text x="60" y="134" class="muted head">CLASSIC DISTILLATION · SFT</text>
+    <text x="60" y="164" class="ink" font-weight="700">someone else's answers</text>
+    <text x="60" y="188" class="posink">✓ a grade on every token</text>
+    <text x="60" y="212" class="negink">✗ never sees its own mistakes</text>
+    <text x="60" y="250" class="muted" font-size="14">watching a grandmaster play</text>
+    <text x="60" y="290" class="muted" font-size="14">e.g. DeepSeek-R1 wrote ~800,000</text>
+    <text x="60" y="310" class="muted" font-size="14">answers for small Qwen and Llama models</text>
+    <rect class="card" x="420" y="104" width="360" height="230" rx="16"/>
+    <text x="440" y="134" class="muted head">REINFORCEMENT LEARNING</text>
+    <text x="440" y="164" class="ink" font-weight="700">its own answers</text>
+    <text x="440" y="188" class="posink">✓ learns from its own mistakes</text>
+    <text x="440" y="212" class="negink">✗ one score per answer (~1 bit)</text>
+    <text x="440" y="250" class="muted" font-size="14">playing with no coach, told</text>
+    <text x="440" y="270" class="muted" font-size="14">only whether you won</text>
+    <rect class="possoft" x="800" y="104" width="360" height="230" rx="16"/>
+    <text x="820" y="134" class="posink head">ON-POLICY DISTILLATION</text>
+    <text x="820" y="164" class="ink" font-weight="700">its own answers</text>
+    <text x="820" y="188" class="posink">✓ learns from its own mistakes</text>
+    <text x="820" y="212" class="posink">✓ a grade on every token</text>
+    <text x="820" y="250" class="muted" font-size="14">a coach marking each of your moves,</text>
+    <text x="820" y="270" class="muted" font-size="14">from blunder to brilliant</text>
+    <text x="820" y="306" class="ink" font-size="14">the teacher only reads: one pass</text>
+  </g>
+  <rect class="card" x="40" y="354" width="1120" height="216" rx="16"/>
+  <text x="64" y="386" class="accink head">QWEN3 TECHNICAL REPORT · AFTER CLASSIC DISTILLATION (55.0% ON AIME 2024)</text>
+  <text x="64" y="430" class="ink" font-size="16" font-weight="700">+ reinforcement learning</text>
+  <rect class="acc" x="330" y="414" width="540" height="26" rx="6"/>
+  <text x="884" y="433" class="ink" font-size="16" font-weight="700">67.6% · 17,920 GPU hours</text>
+  <text x="64" y="480" class="ink" font-size="16" font-weight="700">+ on-policy distillation</text>
+  <rect class="pos" x="330" y="464" width="594" height="26" rx="6"/>
+  <text x="938" y="483" class="posink" font-size="16" font-weight="800">74.4% · 1,800 GPU hours</text>
+  <text x="64" y="530" class="ink" font-size="15">Better, at about a tenth of the cost. Bars show the AIME score.</text>
+  <text x="64" y="552" class="muted" font-size="14">Teacher and student need the same tokenizer, so they usually come from the same family.</text>
+</svg>

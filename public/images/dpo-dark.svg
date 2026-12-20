@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">How DPO learns from a preference pair</title>
+  <desc id="d">A preference pair: the prompt "Explain closures in JavaScript", a chosen answer that uses a counter example, and a rejected answer that only says "a function with access to variables". Two copies of the model read both answers: the one being trained and a frozen reference copy of where it started. For each answer DPO compares how likely the trained model makes it with how likely the frozen copy does. At the start both ratios are 1. Training pushes them apart: the chosen answer becomes, say, twice as likely as before and the rejected one half as likely. The gap between them is the implicit reward, so no separate reward model is needed. Beta sets how far the model may move from the frozen copy; 0.1 is a common start. Variants: KTO needs only thumbs up or down, ORPO and SimPO drop the frozen copy, IPO is more stable; a 2026 study of 20 variants on small Qwen 2.5 models found none clearly beat plain DPO.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">How DPO learns from a preference pair</text>
+  <text x="40" y="78" class="muted" font-size="15">The model is its own reward model: its probabilities, compared with a frozen copy, are the scores.</text>
+
+  <rect class="card" x="40" y="104" width="340" height="300" rx="16"/>
+  <text x="60" y="134" class="accink head">1 · A PREFERENCE PAIR</text>
+  <text x="60" y="164" class="muted" font-size="14">prompt</text>
+  <text x="60" y="186" class="ink" font-size="15" font-weight="700">"Explain closures in JavaScript"</text>
+  <rect class="possoft" x="60" y="204" width="300" height="80" rx="10"/>
+  <text x="76" y="228" class="posink head">CHOSEN</text>
+  <text x="76" y="252" class="ink" font-size="14">A closure remembers the variables</text>
+  <text x="76" y="272" class="ink" font-size="14">around it. For example, a counter…</text>
+  <rect class="negsoft" x="60" y="298" width="300" height="80" rx="10"/>
+  <text x="76" y="322" class="negink head">REJECTED</text>
+  <text x="76" y="346" class="ink" font-size="14">It's a function with access to</text>
+  <text x="76" y="366" class="ink" font-size="14">variables.</text>
+
+  <rect class="card" x="400" y="104" width="360" height="300" rx="16"/>
+  <text x="420" y="134" class="accink head">2 · TWO COPIES OF THE MODEL</text>
+  <rect class="hit" x="420" y="156" width="320" height="64" rx="12"/>
+  <text x="580" y="184" class="ink" font-size="16" font-weight="700" text-anchor="middle">model being trained</text>
+  <text x="580" y="206" class="muted" font-size="13" text-anchor="middle">its weights change</text>
+  <rect class="sunk" x="420" y="236" width="320" height="64" rx="12"/>
+  <text x="580" y="264" class="ink" font-size="16" font-weight="700" text-anchor="middle">frozen reference copy</text>
+  <text x="580" y="286" class="muted" font-size="13" text-anchor="middle">where it started · with LoRA: adapter off</text>
+  <text x="420" y="334" class="ink" font-size="15">For each answer:</text>
+  <text x="420" y="358" class="ink" font-size="15" font-weight="700">how much more likely does the trained</text>
+  <text x="420" y="380" class="ink" font-size="15" font-weight="700">model make it than the frozen copy?</text>
+
+  <rect class="card" x="780" y="104" width="380" height="300" rx="16"/>
+  <text x="800" y="134" class="accink head">3 · PUSH THE RATIOS APART</text>
+  <text x="800" y="164" class="muted" font-size="13">ratio vs the frozen copy (start = 1)</text>
+  <line class="thin" x1="960" y1="180" x2="960" y2="330"/>
+  <text x="960" y="346" class="muted" font-size="12" text-anchor="middle">× 1</text>
+  <text x="800" y="216" class="posink" font-size="15" font-weight="700">chosen</text>
+  <rect class="pos" x="960" y="200" width="120" height="26" rx="6"/>
+  <text x="1090" y="219" class="posink" font-size="15" font-weight="800">× 2</text>
+  <text x="800" y="286" class="negink" font-size="15" font-weight="700">rejected</text>
+  <rect class="neg" x="900" y="270" width="60" height="26" rx="6"/>
+  <text x="972" y="289" class="negink" font-size="15" font-weight="800">× ½</text>
+  <text x="800" y="376" class="ink" font-size="14">The gap is the reward. Pairs already</text>
+  <text x="800" y="396" class="ink" font-size="14">sorted barely move; wrong ones push hardest.</text>
+
+  <rect class="heat" x="40" y="424" width="540" height="150" rx="16"/>
+  <text x="60" y="454" class="heatink head">BETA: THE LEASH</text>
+  <text x="60" y="484" class="ink" font-size="15">Small beta: may move far from the frozen copy.</text>
+  <text x="60" y="508" class="ink" font-size="15">Large beta: stays close. 0.1 is a common start.</text>
+  <text x="60" y="540" class="muted" font-size="14">Same goal as RLHF with its leash, solved directly:</text>
+  <text x="60" y="560" class="muted" font-size="14">no reward model, no generating during training.</text>
+  <rect class="card" x="600" y="424" width="560" height="150" rx="16"/>
+  <text x="620" y="454" class="accink head">VARIANTS</text>
+  <text x="620" y="482" class="ink" font-size="14"><tspan font-weight="700">KTO</tspan>: thumbs up or down, no pairs needed</text>
+  <text x="620" y="504" class="ink" font-size="14"><tspan font-weight="700">ORPO, SimPO</tspan>: no frozen copy · <tspan font-weight="700">IPO</tspan>: steadier</text>
+  <text x="620" y="532" class="muted" font-size="14">A 2026 study, 20 variants on small Qwen 2.5 models:</text>
+  <text x="620" y="554" class="muted" font-size="14">none clearly beat plain DPO; rankings flip with size.</text>
+</svg>

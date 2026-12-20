@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">One supervised fine-tuning run</title>
+  <desc id="d">Four steps. Data: a few hundred to a few thousand right, consistent examples, stored one conversation per line. Format: each conversation laid out in the model's own chat template, with the loss counted only on the assistant's answer and its end token. Train: with LoRA, a learning rate around 1e-4 to 2e-4, one to three passes, small batches, and a held-back slice; stop when the held-back loss starts rising, because the model is memorising. Check: read real outputs and score the target evals and a don't-break set.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">One supervised fine-tuning run</text>
+  <text x="40" y="78" class="muted" font-size="15">Quality and format beat quantity.</text>
+  <g font-size="14">
+    <rect class="card" x="40" y="100" width="265" height="380" rx="16"/>
+    <text x="60" y="130" class="accink head">1 · DATA</text>
+    <text x="60" y="162" class="ink" font-weight="700">a few hundred to</text><text x="60" y="182" class="ink" font-weight="700">a few thousand</text>
+    <text x="60" y="214" class="ink">right, consistent</text><text x="60" y="236" class="ink">real and hard cases</text><text x="60" y="258" class="ink">"I don't know" when true</text>
+    <text x="60" y="296" class="muted">LIMA (Meta, 2023):</text><text x="60" y="316" class="muted">1,000 chosen examples</text>
+    <text x="60" y="354" class="muted">or generate many with a</text><text x="60" y="374" class="muted">strong model and keep the</text><text x="60" y="394" class="muted">ones that pass a check</text>
+    <rect class="card" x="325" y="100" width="265" height="380" rx="16"/>
+    <text x="345" y="130" class="accink head">2 · FORMAT</text>
+    <text x="345" y="162" class="ink">the model's own chat</text><text x="345" y="182" class="ink">template, exact tokens</text>
+    <rect class="sunk" x="345" y="206" width="225" height="30" rx="6"/><text x="356" y="226" class="muted mono" font-size="12">system · read only</text>
+    <rect class="sunk" x="345" y="244" width="225" height="30" rx="6"/><text x="356" y="264" class="muted mono" font-size="12">user · read only</text>
+    <rect class="possoft" x="345" y="282" width="225" height="30" rx="6"/><text x="356" y="302" class="posink mono" font-size="12">assistant + end · loss</text>
+    <text x="345" y="350" class="ink">loss only on the answer:</text><text x="345" y="370" class="ink">it learns to answer, and stop</text>
+    <rect class="card" x="610" y="100" width="265" height="380" rx="16"/>
+    <text x="630" y="130" class="accink head">3 · TRAIN</text>
+    <text x="630" y="162" class="ink">LoRA LR ≈ 1e-4 to 2e-4</text><text x="630" y="184" class="ink">1 to 3 passes · small batches</text><text x="630" y="206" class="ink">a held-back slice</text>
+    <line class="line" x1="640" y1="236" x2="640" y2="420"/><line class="line" x1="640" y1="420" x2="855" y2="420"/>
+    <path class="sacc" d="M642 250 C 700 330, 760 380, 855 400"/>
+    <path class="sheat" d="M642 256 C 700 336, 730 360, 760 360 C 800 360, 830 340, 855 320"/>
+    <line class="spos" stroke-dasharray="5 5" x1="760" y1="236" x2="760" y2="420"/>
+    <text x="766" y="252" class="posink" font-size="13" font-weight="700">stop</text>
+    <text x="630" y="448" class="muted" font-size="13">held-back loss rising = memorising</text>
+    <rect class="card" x="895" y="100" width="265" height="380" rx="16"/>
+    <text x="915" y="130" class="accink head">4 · CHECK</text>
+    <text x="915" y="162" class="ink">read real outputs</text><text x="915" y="184" class="ink">score target evals</text><text x="915" y="206" class="ink">score a don't-break set</text>
+    <text x="915" y="250" class="negink" font-weight="700">signs of overdoing it</text>
+    <text x="915" y="274" class="ink">copies exact phrasing</text><text x="915" y="296" class="ink">a narrow style</text><text x="915" y="318" class="ink">worse at everything else</text>
+    <text x="915" y="366" class="muted">ship: an adapter file,</text><text x="915" y="386" class="muted">served or merged</text>
+  </g>
+</svg>

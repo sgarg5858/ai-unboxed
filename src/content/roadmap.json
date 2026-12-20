@@ -1174,8 +1174,50 @@
             {
               "name": "Distillation",
               "goto": {
+                "chapter": "beyond-sft",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Catastrophic forgetting: learning vs forgetting",
+              "goto": {
                 "chapter": "fine-tuning",
-                "slide": 8
+                "slide": 4
+              }
+            },
+            {
+              "name": "Evals before fine-tuning: target and don’t-break sets",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 4
+              }
+            },
+            {
+              "name": "SFT data: chat format and answer-only loss",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 5
+              }
+            },
+            {
+              "name": "How many examples: LIMA and quality over quantity",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Rejection sampling for synthetic SFT data",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Spotting overfitting with a held-back set",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 5
               }
             }
           ]
@@ -1191,10 +1233,38 @@
               }
             },
             {
-              "name": "QLoRA",
+              "name": "LoRA without regret: matching full fine-tuning",
               "goto": {
                 "chapter": "fine-tuning",
                 "slide": 7
+              }
+            },
+            {
+              "name": "LoRA on every layer, especially the MLP",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            },
+            {
+              "name": "LoRA learning rate, rank and batch size",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            },
+            {
+              "name": "LoRA for RL: why rank 1 is enough",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            },
+            {
+              "name": "QLoRA",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 6
               }
             },
             {
@@ -1216,6 +1286,88 @@
               "goto": {
                 "chapter": "map",
                 "slide": 6
+              }
+            }
+          ]
+        },
+        {
+          "title": "Beyond SFT: preference tuning, RL and distillation",
+          "topics": [
+            {
+              "name": "DPO: preference tuning without a reward model",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 1
+              }
+            },
+            {
+              "name": "DPO variants: KTO, ORPO, SimPO, IPO",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Online (iterative) DPO",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Reinforcement fine-tuning with GRPO",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 2
+              }
+            },
+            {
+              "name": "RLVR: writing verifiable reward functions",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 2
+              }
+            },
+            {
+              "name": "GRPO refinements: DAPO, Dr. GRPO, GSPO",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 2
+              }
+            },
+            {
+              "name": "On-policy distillation",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 3
+              }
+            },
+            {
+              "name": "A full open post-training recipe (Tülu 3)",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Fine-tuning tools: Unsloth, TRL, Axolotl, Tinker",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Distillation to undo forgetting",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Decontaminating training data",
+              "goto": {
+                "chapter": "beyond-sft",
+                "slide": 4
               }
             }
           ]

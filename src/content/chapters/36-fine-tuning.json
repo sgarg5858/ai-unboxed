@@ -65,109 +65,142 @@
       ]
     },
     {
-      "src": "videos/fine-tuning/what_fine_tuning_changes.mp4",
-      "title": "Fine-tuning and open models 2 · What fine-tuning changes",
-      "slides": [4, 5],
+      "src": "videos/fine-tuning/when_to_fine_tune.mp4",
+      "title": "Fine-tuning and open models 2 · When to fine-tune, and what it costs you",
+      "description": "The ladder of levers, why fine-tuning changes behaviour not knowledge, the hidden cost of forgetting (LoRA vs full, RL vs SFT), evals before you train, and where you can fine-tune today.",
+      "slides": [4, 4],
       "at": {
-        "4": 0,
-        "5": 96
+        "4": 0
       },
       "marks": [
         {
           "at": 0,
-          "label": "Teaching a model your task"
+          "label": "The most expensive lever"
         },
         {
-          "at": 17,
-          "label": "What fine-tuning changes"
+          "at": 19,
+          "label": "A ladder of levers"
         },
         {
-          "at": 34,
-          "label": "Good for"
+          "at": 51,
+          "label": "Behaviour, not knowledge"
         },
         {
-          "at": 48,
-          "label": "Poor for"
+          "at": 95,
+          "label": "The hidden cost: forgetting"
         },
         {
-          "at": 60,
-          "label": "Kinds of fine-tuning"
+          "at": 150,
+          "label": "Evals before you train"
         },
         {
-          "at": 86,
-          "label": "Try prompting first"
-        },
-        {
-          "at": 96,
-          "label": "Why full fine-tuning is expensive"
-        },
-        {
-          "at": 106,
-          "label": "Gradients and Adam"
-        },
-        {
-          "at": 123,
-          "label": "128 GB for a 65B model"
-        },
-        {
-          "at": 140,
-          "label": "Many copies"
+          "at": 181,
+          "label": "Where you can fine-tune"
         }
       ]
     },
     {
-      "src": "videos/fine-tuning/lora_qlora_distillation.mp4",
-      "title": "Fine-tuning and open models 3 · LoRA, QLoRA and distillation",
-      "slides": [6, 8],
+      "src": "videos/fine-tuning/sft_in_practice.mp4",
+      "title": "Fine-tuning and open models 3 · Supervised fine-tuning in practice",
+      "description": "Data in the model’s own chat format with answer-only loss, how many examples (LIMA), making examples with rejection sampling, the training run and overfitting, checking outputs, and shipping an adapter.",
+      "slides": [5, 5],
       "at": {
-        "6": 0,
-        "7": 80,
-        "8": 114
+        "5": 0
       },
       "marks": [
         {
           "at": 0,
-          "label": "Fine-tuning on less memory"
+          "label": "One run, start to finish"
         },
         {
-          "at": 15,
-          "label": "LoRA: a thin side path"
+          "at": 24,
+          "label": "The data, in the model’s format"
         },
         {
-          "at": 30,
-          "label": "16.8 million vs 131,072"
+          "at": 64,
+          "label": "How many examples?"
         },
         {
-          "at": 51,
-          "label": "How the input flows"
+          "at": 105,
+          "label": "Making examples"
         },
         {
-          "at": 65,
-          "label": "Swappable adapters"
+          "at": 131,
+          "label": "The run"
         },
         {
-          "at": 80,
+          "at": 168,
+          "label": "Check what it writes"
+        },
+        {
+          "at": 190,
+          "label": "Ship it"
+        }
+      ]
+    },
+    {
+      "src": "videos/fine-tuning/lora_and_qlora.mp4",
+      "title": "Fine-tuning and open models 4 · LoRA and QLoRA",
+      "description": "Why full fine-tuning needs 16 bytes per weight, how LoRA trains two thin tables (0.8%), adapters you can swap or merge, and QLoRA’s 4-bit frozen model: a 65B fine-tune on one 48 GB GPU.",
+      "slides": [6, 6],
+      "at": {
+        "6": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Why full fine-tuning is expensive"
+        },
+        {
+          "at": 43,
+          "label": "LoRA: a tiny trainable add-on"
+        },
+        {
+          "at": 102,
+          "label": "Adapters"
+        },
+        {
+          "at": 133,
           "label": "QLoRA: a 4-bit frozen model"
         },
         {
-          "at": 94,
-          "label": "65B on one GPU"
+          "at": 186,
+          "label": "128 GB vs 17 vs 6"
         },
         {
-          "at": 114,
-          "label": "Distillation"
+          "at": 206,
+          "label": "In practice"
+        }
+      ]
+    },
+    {
+      "src": "videos/fine-tuning/lora_without_regret.mp4",
+      "title": "Fine-tuning and open models 5 · LoRA without regret",
+      "description": "When LoRA matches full fine-tuning (Thinking Machines, 2025): enough capacity, adapters on every layer especially the MLP, why rank 1 is enough for RL, and the recipe: about 10× the learning rate, small batches, two-thirds of the compute.",
+      "slides": [7, 7],
+      "at": {
+        "7": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Does LoRA cost quality?"
         },
         {
-          "at": 130,
-          "label": "DeepSeek’s students"
+          "at": 41,
+          "label": "1 · Enough capacity"
         },
         {
-          "at": 146,
-          "label": "Fine-tuning in practice"
+          "at": 79,
+          "label": "2 · Every layer, especially the MLP"
         },
         {
-          "at": 164,
-          "label": "Where fine-tuning is heading"
+          "at": 128,
+          "label": "RL needs very little room"
+        },
+        {
+          "at": 179,
+          "label": "The recipe"
         }
       ]
     }
@@ -463,467 +496,243 @@
       }
     },
     {
-      "title": "What fine-tuning changes",
-      "summary": "Fine-tuning trains an existing model further on your own examples. It changes how the model behaves, not reliably what it knows.",
+      "title": "When to fine-tune, and what it costs you",
+      "layout": "blog",
+      "summary": "Fine-tuning changes behaviour, not knowledge, and everything it changes can cost something you forget. Try cheaper levers first, and measure what you might lose.",
       "body": [
-        "An assistant is made by training a base model further on examples (see <i>From base model to assistant</i>). <b>Fine-tuning</b> is that same step, run again on your examples, so the model behaves the way you need.",
+        "Fine-tuning trains an existing model further on your own examples. It's the most expensive lever you have, so the question is when it's the right one, and what it costs beyond the GPU bill.",
+        "<mark>Fine-tuning changes behaviour, not knowledge, and every method trades how much it learns against how much it forgets.</mark>",
+        {
+          "figure": {
+            "src": "images/ft-forget-light.svg",
+            "darkSrc": "images/ft-forget-dark.svg",
+            "alt": "Left: a ladder of levers, from a clearer prompt, to few-shot examples, to retrieval for facts, to fine-tuning at the top; each step up costs more, takes longer to change and ties you to one base model. Right, schematic: full fine-tuning learns most and forgets most; LoRA learns less and forgets less; at the same score on the new task, reinforcement learning forgets less than supervised fine-tuning.",
+            "width": 1200,
+            "height": 520,
+            "caption": "Climb only when the step below stops improving."
+          }
+        },
+        {
+          "section": "A ladder of levers"
+        },
+        "Try a clearer prompt, then a few examples in the prompt, then retrieval for facts, and only then fine-tuning. Each step up costs more, takes longer to change and ties you to one base model: a prompt is edited in a minute, a fine-tune has to be retrained, and can't simply move to next year's better model.",
+        {
+          "section": "Behaviour, not knowledge"
+        },
         {
           "ul": [
-            "<b>Good for:</b> a fixed format (always valid JSON), a tone or style, a narrow task done the same way every time, or a small model copying a big one’s skill.",
-            "<b>Poor for:</b> adding facts. They’re stored unreliably, can’t be cited and go stale; for knowledge, use retrieval."
+            "<b>Good for:</b> a fixed format (always-valid JSON), a tone or style, a narrow task done the same way thousands of times, or a small model doing one job a big one does well.",
+            "<b>Poor for facts:</b> a Microsoft study (2023) found retrieval beat fine-tuning for adding knowledge, and a Google study (2024) found new facts are learned slowly and, once learned, make the model hallucinate more. For knowledge, use retrieval (see <i>RAG</i>)."
           ]
         },
         {
-          "h": "Three kinds"
+          "section": "Three kinds of fine-tuning"
         },
         {
           "ul": [
-            "<b>Supervised (SFT):</b> show pairs of a prompt and its ideal answer; the model learns to copy them.",
-            "<b>Preference (DPO):</b> show two answers and which is better; the model learns to prefer the better kind.",
-            "<b>Reinforcement:</b> let the model try, grade each answer with a checker, and reward the good ones. Used for tasks with checkable answers, such as maths or code."
-          ]
-        },
-        "<mark>Try prompting first: a clear instruction and a few examples often get most of the way, with nothing to train.</mark>",
-        {
-          "more": "Fine-tuning, RAG or long context?",
-          "text": "RAG, long context and fine-tuning solve different problems; the RAG chapter compares them.",
-          "goto": {
-            "chapter": "rag",
-            "slide": 12
-          },
-          "link": "RAG, long context or fine-tuning?"
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "goal",
-              "cells": [
-                {
-                  "text": "kind"
-                },
-                {
-                  "text": "your data"
-                }
-              ]
-            },
-            {
-              "head": "always answer in your JSON format",
-              "cells": [
-                {
-                  "text": "supervised",
-                  "tone": "accent"
-                },
-                {
-                  "text": "500 requests, each with its ideal JSON"
-                }
-              ]
-            },
-            {
-              "head": "shorter, kinder replies",
-              "cells": [
-                {
-                  "text": "preference",
-                  "tone": "accent"
-                },
-                {
-                  "text": "pairs of replies, the better one marked"
-                }
-              ]
-            },
-            {
-              "head": "solve maths reliably",
-              "cells": [
-                {
-                  "text": "reinforcement",
-                  "tone": "accent"
-                },
-                {
-                  "text": "problems, plus a checker for the answer"
-                }
-              ]
-            }
+            "<b>Supervised (SFT):</b> pairs of a prompt and its ideal answer; the model learns to copy them (next post).",
+            "<b>Preference (DPO):</b> two answers and which is better (see <i>Preference tuning, RL and distillation</i>).",
+            "<b>Reinforcement (GRPO):</b> the model tries, a checker scores, the good answers are reinforced."
           ]
         },
         {
-          "type": "caption",
-          "html": "Illustrative examples of each kind."
-        }
-      ],
-      "figure": {
-        "src": "images/ft-what-light.svg",
-        "darkSrc": "images/ft-what-dark.svg",
-        "alt": "Left, a base model and a stack of your examples go into training; out comes the same model with its knobs slightly turned. Right, two lists: fine-tuning is good for format, tone, a narrow task and copying a bigger model; it is poor for adding facts, which belong in retrieval.",
-        "width": 1200,
-        "height": 420,
-        "caption": "Behaviour, not facts."
-      }
+          "section": "The hidden cost: forgetting"
+        },
+        "Fine-tuning moves the weights, and skills you didn't train can get worse. In one Thinking Machines experiment, teaching a model a company's documents raised its knowledge score but cut its instruction following from 85% to 45%.",
+        {
+          "ul": [
+            "<b>LoRA learns less and forgets less</b> than full fine-tuning (Biderman et al., 2024).",
+            "<b>RL forgets less than SFT</b>, even at the same score on the new task, because it learns from the model's own answers and stays closer to where it started (MIT, 2025)."
+          ]
+        },
+        {
+          "section": "Evals before you train"
+        },
+        {
+          "ol": [
+            "<b>Your target:</b> real examples of the task with what a good answer looks like. Score the base model with your best prompt: that's the bar to beat.",
+            "<b>A don't-break set:</b> general instructions, safety and other skills you still need. Score it before and after; if the target rises and this falls, you've traded something away."
+          ]
+        },
+        {
+          "section": "Where you can fine-tune"
+        },
+        "Closed providers are stepping back: OpenAI's fine-tuning platform is closed to new users, and Claude fine-tuning ended when its model was retired. Today fine-tuning mostly means open-weight models, on your own GPU with Unsloth or TRL, or on a managed service such as Thinking Machines' Tinker."
+      ]
     },
     {
-      "title": "Why full fine-tuning is expensive",
-      "summary": "Training needs far more memory than running: about 16 bytes for every weight, before counting the activations.",
+      "title": "Supervised fine-tuning in practice",
+      "layout": "blog",
+      "summary": "Quality, consistency and format beat quantity: a few hundred to a few thousand clean examples, in the model’s own chat format, trained only on the answers, checked against evals.",
       "body": [
-        "Running a model needs its weights: 2 bytes each in 16 bits. Training every weight, called <b>full fine-tuning</b>, needs much more for each one:",
+        "Supervised fine-tuning (SFT) shows the model examples of a prompt and its ideal answer, and trains it to write answers like them, with the same next-token loss as pretraining on far less data. Simple to describe, easy to get wrong.",
+        "<mark>Quality, consistency and format beat quantity: a few hundred to a few thousand clean examples, in the model's own chat format, trained only on the answers.</mark>",
+        {
+          "figure": {
+            "src": "images/sft-run-light.svg",
+            "darkSrc": "images/sft-run-dark.svg",
+            "alt": "Four steps. Data: a few hundred to a few thousand right, consistent examples, stored one conversation per line. Format: each conversation laid out in the model's own chat template, with the loss counted only on the assistant's answer and its end token. Train: with LoRA, a learning rate around 1e-4 to 2e-4, one to three passes, small batches, and a held-back slice; stop when the held-back loss starts rising. Check: read real outputs and score the target evals and a don't-break set.",
+            "width": 1200,
+            "height": 520,
+            "caption": "Data, format, train, check."
+          }
+        },
+        {
+          "section": "The data, in the model's own format"
+        },
+        "Each example is a short conversation (system prompt, user message, ideal reply), usually one per line in a JSONL file. Before training it's laid out in the model's own chat template with its exact special tokens, and the loss is counted <b>only on the assistant's tokens</b>, so the model learns to answer and to stop (see <i>How a model learns the chat format</i> in <i>From base model to assistant</i>).",
+        {
+          "section": "How many examples?"
+        },
+        "Fewer than you'd think. Meta's <b>LIMA</b> (2023) fine-tuned a large model on just 1,000 carefully chosen examples, and people often rated its answers as good as much bigger efforts: almost all the knowledge comes from pretraining, and fine-tuning mostly teaches the format and style to use it in.",
         {
           "ul": [
-            "the <b>weight</b> itself (2 bytes) and its <b>gradient</b>, which says which way to nudge it (2 bytes);",
-            "the <b>optimizer’s notes</b>: Adam, the usual optimizer, keeps a running average of each weight’s gradients and of their size, plus a precise 32-bit copy of the weight (12 bytes);",
-            "plus the <b>activations</b> saved during the forward pass, which grow with batch size and text length."
-          ]
-        },
-        "<mark>About 16 bytes per weight: Llama 3 8B needs about 128 GB just for these, against 16 GB to run it.</mark>",
-        "That’s two 80 GB GPUs for an 8B model; the QLoRA paper put a 65B model at more than 780 GB, a whole server. And every fine-tune saves a full new copy of the model."
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "per weight",
-              "cells": [
-                {
-                  "text": "bytes"
-                },
-                {
-                  "text": "Llama 3 8B"
-                }
-              ]
-            },
-            {
-              "head": "the weight",
-              "cells": [
-                {
-                  "text": "2"
-                },
-                {
-                  "text": "16 GB"
-                }
-              ]
-            },
-            {
-              "head": "its gradient",
-              "cells": [
-                {
-                  "text": "2"
-                },
-                {
-                  "text": "16 GB"
-                }
-              ]
-            },
-            {
-              "head": "Adam’s notes + 32-bit copy",
-              "cells": [
-                {
-                  "text": "12"
-                },
-                {
-                  "text": "96 GB"
-                }
-              ]
-            },
-            {
-              "head": "total",
-              "cells": [
-                {
-                  "text": "16"
-                },
-                {
-                  "text": "≈ 128 GB",
-                  "tone": "heat"
-                }
-              ]
-            }
+            "A few hundred to a few thousand is typical for a narrow task.",
+            "Every example right and consistent, covering the real and hard cases, including when the right answer is “I don't know”."
           ]
         },
         {
-          "type": "caption",
-          "html": "Before activations. Running the same model needs about 16 GB."
-        }
-      ],
-      "figure": {
-        "src": "images/ft-memory-light.svg",
-        "darkSrc": "images/ft-memory-dark.svg",
-        "alt": "Two bars for Llama 3 8B. Running it: 16 GB of weights, which fits one GPU. Full fine-tuning: 16 GB of weights, 16 GB of gradients and 96 GB of optimizer notes, about 128 GB in total, overflowing one 80 GB GPU.",
-        "width": 1200,
-        "height": 420,
-        "caption": "Training every weight needs about 8 times the memory of running it."
-      }
+          "section": "Making examples"
+        },
+        "Many teams generate them: a strong model writes many answers and a filter keeps only those that pass a check, match a known result or a judge approves (<b>rejection sampling</b>). Check the provider's terms, and read a sample of what you keep.",
+        {
+          "section": "The run"
+        },
+        {
+          "ul": [
+            "<b>Learning rate:</b> with LoRA, around 1e-4 to 2e-4 is a common start, roughly ten times full fine-tuning's.",
+            "<b>Passes:</b> one to three over the data, with small batches.",
+            "<b>A held-back slice</b> the model never trains on."
+          ]
+        },
+        "<mark>Watch two curves: training loss should fall, and so should the loss on the held-back slice; when that one starts rising, the model is memorising, so stop.</mark>",
+        {
+          "section": "Check, then ship"
+        },
+        "Loss isn't the goal: read real outputs and score your target evals and the don't-break set. Signs of overdoing it are copied phrasing, a narrow style, or worse results elsewhere. TRL's SFT trainer and Unsloth handle the template, the answer-only loss and LoRA; the result is a small adapter you serve beside the base model or merge in. Re-test with every new base model."
+      ]
     },
     {
-      "title": "LoRA: train a tiny add-on",
-      "summary": "Freeze the model and learn a small correction beside each big table. You train well under 1% of the numbers.",
+      "title": "LoRA and QLoRA: fine-tuning on less memory",
+      "layout": "blog",
+      "summary": "Freeze the model and train a tiny add-on; then store the frozen model in 4 bits. A 65B fine-tune goes from over 780 GB to one 48 GB GPU.",
       "body": [
-        "Fine-tuning changes each weight table only a little, and that small change has a simple shape. <b>LoRA</b> (low-rank adaptation) uses this: it freezes the original tables and learns the change as two thin tables instead.",
+        "<mark>Freeze the model and train a tiny add-on (LoRA); then store the frozen model in 4 bits (QLoRA). A 65B fine-tune goes from over 780 GB to one 48 GB GPU.</mark>",
         {
-          "ul": [
-            "A 4096 × 4096 table holds 16.8 million numbers. LoRA adds a 4096 × 16 table and a 16 × 4096 table beside it: 131,072 numbers, about <b>0.8%</b>.",
-            "On every pass, the input goes through the big table as usual and through the two thin ones, and the two results are added.",
-            "Only the thin tables learn, so gradients and optimizer notes are needed for under 1% of the numbers."
+          "section": "Why full fine-tuning is expensive"
+        },
+        {
+          "figure": {
+            "src": "images/ft-memory-light.svg",
+            "darkSrc": "images/ft-memory-dark.svg",
+            "alt": "Two bars for Llama 3 8B. Running it: 16 GB of weights, which fits one GPU. Full fine-tuning: 16 GB of weights, 16 GB of gradients and 96 GB of optimizer notes, about 128 GB in total, overflowing one 80 GB GPU.",
+            "width": 1200,
+            "height": 420,
+            "caption": "Training every weight needs about 8 times the memory of running it."
+          }
+        },
+        "Running a model needs 2 bytes per weight. Training every weight needs about <b>16</b>: the weight (2), its gradient (2), and Adam's notes, two running averages plus a precise 32-bit copy (12). Llama 3 8B needs about 128 GB for those, against 16 GB to run it, before activations, and every fine-tune is a full new copy.",
+        {
+          "section": "LoRA: a tiny trainable add-on"
+        },
+        {
+          "figure": {
+            "src": "images/ft-lora-light.svg",
+            "darkSrc": "images/ft-lora-dark.svg",
+            "alt": "A big frozen weight table, 4096 by 4096, drawn locked. Beside it, a side path through two thin tables, 4096 by 16 and 16 by 4096, which learn. The input goes through both paths and the results are added. Counters compare 16.8 million numbers in the big table with 131,072 in the add-on.",
+            "width": 1200,
+            "height": 440,
+            "caption": "Freeze the big table; learn a thin side path."
+          }
+        },
+        {
+          "ol": [
+            "<b>Freeze</b> each big table (say 4,096 × 4,096: 16.8 million numbers).",
+            "<b>Add two thin tables</b> beside it, 4,096 × 16 and 16 × 4,096: 131,072 numbers, about 0.8%. Multiplied together they make a full-size change.",
+            "<b>Add the outputs:</b> the input goes through the frozen table and the thin pair, and the results are summed.",
+            "<b>Start at zero:</b> one thin table starts at zero, so the model begins exactly as it was."
           ]
         },
-        "<mark>The original model never changes: your fine-tune is a small adapter file, from a few megabytes to a few hundred.</mark>",
-        "Adapters can be swapped, one base model with a different adapter per customer or task (servers can even mix them in one batch), or merged into the weights so running it costs nothing extra.",
+        "Only the thin tables learn, so gradients and optimiser notes are needed for under 1% of the numbers. The result is an adapter file of a few megabytes to a few hundred: serve one base model with a different adapter per customer or task (see <i>Serving many LoRA adapters</i> in <i>Inference engineering</i>), or merge it in so it costs nothing extra to run. Ranks of 16 to 64 are common, on every layer (next post).",
         {
-          "more": "How much does it save?",
-          "text": "The LoRA paper fine-tuned GPT-3 175B with about 10,000 times fewer trainable numbers and 3 times less GPU memory than full fine-tuning, at similar quality. The 16 in “rank 16” is a dial: higher ranks can learn bigger changes, at more cost; 8 to 64 is common.",
-          "goto": {
-            "chapter": "serving",
-            "slide": 11
-          },
-          "link": "Serving many LoRA adapters, in Serving"
-        }
-      ],
-      "viz": [
+          "section": "QLoRA: a 4-bit frozen model"
+        },
         {
-          "type": "table",
-          "rows": [
-            {
-              "head": "one 4096 × 4096 table",
-              "cells": [
-                {
-                  "text": "full fine-tuning"
-                },
-                {
-                  "text": "LoRA, rank 16"
-                }
-              ]
-            },
-            {
-              "head": "numbers trained",
-              "cells": [
-                {
-                  "text": "16.8 million"
-                },
-                {
-                  "text": "131,072",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "share",
-              "cells": [
-                {
-                  "text": "100%"
-                },
-                {
-                  "text": "0.8%",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "what you save",
-              "cells": [
-                {
-                  "text": "a whole new model"
-                },
-                {
-                  "text": "a small adapter"
-                }
-              ]
-            },
-            {
-              "head": "the original",
-              "cells": [
-                {
-                  "text": "changed"
-                },
-                {
-                  "text": "untouched",
-                  "tone": "accent"
-                }
-              ]
-            }
+          "figure": {
+            "src": "images/ft-qlora-light.svg",
+            "darkSrc": "images/ft-qlora-dark.svg",
+            "alt": "The same LoRA picture, with the big frozen table shrunk to 4 bits and the thin add-on still in 16 bits. Below, three memory bars for fine-tuning a 65B model: full 16-bit, more than 780 GB; LoRA on a 16-bit model, about 130 GB for the weights; QLoRA, under 48 GB, fitting one GPU.",
+            "width": 1200,
+            "height": 440,
+            "caption": "Quantize what’s frozen; train what’s small."
+          }
+        },
+        "The frozen model is only read, never updated, so it can be stored small: QLoRA keeps it in 4 bits (NF4), turns weights back into 16 bits just before each calculation, and trains the adapter in 16 bits. Even the scales are stored in fewer bits, and memory spikes spill into main memory.",
+        {
+          "ul": [
+            "<b>65B:</b> one 48 GB GPU, where 16-bit fine-tuning needs over 780 GB.",
+            "<b>8B, roughly, before activations:</b> full fine-tuning ~128 GB, LoRA ~17 GB, QLoRA ~6 GB, so it fits on a gaming card or a laptop."
           ]
-        }
-      ],
-      "figure": {
-        "src": "images/ft-lora-light.svg",
-        "darkSrc": "images/ft-lora-dark.svg",
-        "alt": "A big frozen weight table, 4096 by 4096, drawn locked. Beside it, a side path through two thin tables, 4096 by 16 and 16 by 4096, which learn. The input goes through both paths and the results are added. Counters compare 16.8 million numbers in the big table with 131,072 in the add-on.",
-        "width": 1200,
-        "height": 440,
-        "caption": "Freeze the big table; learn a thin side path."
-      }
+        },
+        "Unsloth and TRL set up LoRA and QLoRA for you; on a Mac, Apple's MLX library fine-tunes small models with LoRA."
+      ]
     },
     {
-      "title": "QLoRA: LoRA on a 4-bit model",
-      "summary": "Store the frozen model in 4 bits and train the add-on in 16 bits. A 65B model fine-tunes on one 48 GB GPU.",
+      "title": "LoRA without regret: when it matches full fine-tuning",
+      "layout": "blog",
+      "summary": "LoRA learns as fast and as well as full fine-tuning, if it sits on every layer and has enough room for what the data teaches. For RL, even rank 1 is enough.",
       "body": [
-        "With LoRA the big model is frozen: it’s only read, never updated. So it can be stored small, with 4-bit quantization (see <i>Parameters, depth and experts</i>).",
+        "LoRA trains well under 1% of the numbers. Does that cost quality? In 2025, John Schulman and the team at Thinking Machines compared LoRA at ranks 1 to 512 with full fine-tuning, on Llama 3 and Qwen3 models, tuning the learning rate for every run (read the study: <a href=\"https://thinkingmachines.ai/blog/lora/\" target=\"_blank\" rel=\"noopener noreferrer\">LoRA Without Regret, by Thinking Machines</a>).",
+        "<mark>LoRA matches full fine-tuning, in speed and final quality, when two things hold: it's on every layer, especially the MLP, and it has enough capacity for what the data teaches.</mark>",
+        {
+          "figure": {
+            "src": "images/lora-regret-light.svg",
+            "darkSrc": "images/lora-regret-dark.svg",
+            "alt": "Three findings from Thinking Machines' study. One, capacity: during training, full fine-tuning and a high-rank LoRA lower the loss along the same curve, while a low-rank LoRA follows at first and then peels away once its adapter is full. Two, layers: on Llama 3.1 8B, attention-only LoRA at rank 256, about 0.25 billion trainable numbers, learns worse than MLP-only LoRA at rank 128, about 0.24 billion, so put LoRA on every layer, especially the MLP. Three, reinforcement learning: supervised fine-tuning teaches roughly one bit per token, thousands per answer, while RL teaches roughly one bit per attempt, so even rank-1 LoRA matches full fine-tuning. Recipe: a learning rate about 10 times higher than full fine-tuning, small batches, a rank big enough for the dataset; each step costs about two-thirds of the compute.",
+            "width": 1200,
+            "height": 620,
+            "caption": "Every layer, enough room, and LoRA loses nothing."
+          }
+        },
+        {
+          "section": "Enough capacity"
+        },
+        "Full fine-tuning and a high-rank LoRA lower the loss along almost the same curve. A low-rank LoRA follows at first, then peels away: its thin tables are full. The bigger the dataset, the sooner that happens. For typical fine-tuning datasets a moderate rank is plenty; for pretraining-sized data, LoRA falls behind.",
+        {
+          "section": "Every layer, especially the MLP"
+        },
+        "The original LoRA paper put adapters only on the attention tables, and many guides still do. But attention-only LoRA learns clearly worse, even with more trainable numbers:",
         {
           "ul": [
-            "The frozen weights are kept in 4 bits, in a format called NF4 that suits how weights are spread, and turned back into 16-bit numbers just before each calculation.",
-            "The LoRA add-on is trained in 16 bits as usual, so its learning stays precise.",
-            "Two more tricks: even the rulers (the scales) are stored in fewer bits, and memory spikes spill over into the computer’s main memory instead of crashing."
-          ]
-        },
-        "<mark>QLoRA fine-tuned a 65B model on a single 48 GB GPU, where ordinary 16-bit fine-tuning needs more than 780 GB, with the same quality.</mark>",
-        "That put fine-tuning within reach of one GPU: an 8B model fine-tunes on a single gaming-class card.",
-        {
-          "more": "Did it work?",
-          "text": "The paper’s best model, Guanaco, trained for 24 hours on one GPU, reached 99.3% of ChatGPT’s score on the Vicuna benchmark (in 2023).",
-          "goto": {
-            "chapter": "block",
-            "slide": 5
-          },
-          "link": "4-bit quantization, in Parameters, depth and experts"
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "fine-tuning a 65B model",
-              "cells": [
-                {
-                  "text": "memory"
-                }
-              ]
-            },
-            {
-              "head": "full, 16-bit",
-              "cells": [
-                {
-                  "text": "more than 780 GB"
-                }
-              ]
-            },
-            {
-              "head": "LoRA, 16-bit frozen model",
-              "cells": [
-                {
-                  "text": "≈ 130 GB for the weights alone"
-                }
-              ]
-            },
-            {
-              "head": "QLoRA, 4-bit frozen model",
-              "cells": [
-                {
-                  "text": "fits one 48 GB GPU",
-                  "tone": "heat"
-                }
-              ]
-            }
+            "On Llama 3.1 8B, <b>attention-only at rank 256</b> (about 0.25 billion numbers) loses to <b>MLP-only at rank 128</b> (about 0.24 billion).",
+            "Most of a model's weights are in the MLP layers, and that's where fine-tuning makes most of its changes, so the adapter has to be there too.",
+            "In mixture-of-experts models, that means a small adapter on each expert."
           ]
         },
         {
-          "type": "caption",
-          "html": "Numbers from the QLoRA paper; the middle row is 65 billion × 2 bytes."
-        }
-      ],
-      "figure": {
-        "src": "images/ft-qlora-light.svg",
-        "darkSrc": "images/ft-qlora-dark.svg",
-        "alt": "The same LoRA picture, with the big frozen table shrunk to 4 bits and the thin add-on still in 16 bits. Below, three memory bars for fine-tuning a 65B model: full 16-bit, more than 780 GB; LoRA on a 16-bit model, about 130 GB for the weights; QLoRA, under 48 GB, fitting one GPU.",
-        "width": 1200,
-        "height": 440,
-        "caption": "Quantize what’s frozen; train what’s small."
-      }
-    },
-    {
-      "title": "Distillation, and fine-tuning in practice",
-      "summary": "A big teacher model can train a small student. And a practical path from an idea to a fine-tuned model.",
-      "body": [
-        {
-          "h": "Distillation"
+          "section": "RL needs very little room"
         },
-        "<b>Distillation</b> fine-tunes a small <b>student</b> model on answers written by a big <b>teacher</b>. The student picks up the teacher’s style and much of its skill for that kind of task, at a fraction of the cost to run.",
-        {
-          "note": "DeepSeek trained its big R1 reasoning model, had it write about 800,000 worked answers, and used them to fine-tune small Qwen and Llama models (1.5B to 70B). The small ones reason far better than before, though not as well as the teacher.",
-          "kind": "example"
-        },
-        "Check the terms first: closed providers such as OpenAI and Anthropic forbid using their models’ outputs to build competing models.",
-        {
-          "h": "In practice"
-        },
+        "For reinforcement learning, even <b>rank-1</b> LoRA matched full fine-tuning. The reason is how much each example teaches:",
         {
           "ul": [
-            "<b>1.</b> Try prompting, a few examples and RAG first.",
-            "<b>2.</b> Write an eval set of real cases before training, so you can tell whether it worked.",
-            "<b>3.</b> Collect a few hundred to a few thousand good examples; quality beats quantity.",
-            "<b>4.</b> Train a LoRA or QLoRA adapter on an open model, with tools such as Hugging Face’s TRL or Unsloth.",
-            "<b>5.</b> Compare it with the base model on your eval set, then serve the adapter."
+            "<b>Supervised:</b> every token of the answer is a lesson, roughly one bit each, and an answer has thousands of tokens.",
+            "<b>RL:</b> the model writes a whole answer and gets one score back, roughly one bit for the whole attempt (see <i>Reinforcement learning</i>)."
           ]
         },
-        "<mark>Closed providers are stepping back from fine-tuning, so today it mostly means open-weight models.</mark>",
+        "A maths run of 10,000 problems with 32 attempts each teaches about 320,000 bits. A rank-1 LoRA on Llama 3.1 8B has about 3 million numbers: almost ten times more room than it needs.",
         {
-          "more": "What happened to closed-model fine-tuning?",
-          "text": "OpenAI’s fine-tuning platform is closed to new users, and existing customers can start jobs only until 6 January 2027. Fine-tuning Claude was offered for Claude 3 Haiku on Amazon Bedrock, and ended when that model was retired in September 2026."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "model",
-              "cells": [
-                {
-                  "text": "size"
-                },
-                {
-                  "text": "role"
-                }
-              ]
-            },
-            {
-              "head": "DeepSeek-R1",
-              "cells": [
-                {
-                  "text": "671B (37B active per token)"
-                },
-                {
-                  "text": "teacher",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "R1-Distill-Llama-70B",
-              "cells": [
-                {
-                  "text": "70B"
-                },
-                {
-                  "text": "student: one or two GPUs",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "R1-Distill-Qwen-7B",
-              "cells": [
-                {
-                  "text": "7B"
-                },
-                {
-                  "text": "student: runs on a laptop",
-                  "tone": "accent"
-                }
-              ]
-            }
-          ]
+          "section": "The recipe"
         },
         {
-          "type": "caption",
-          "html": "One teacher, several students."
-        }
-      ],
-      "figure": {
-        "src": "images/ft-distill-light.svg",
-        "darkSrc": "images/ft-distill-dark.svg",
-        "alt": "Left, a big teacher model writes worked answers, which flow into a small student model during fine-tuning. Right, five steps in practice: prompt and RAG first, write an eval set, collect examples, train a LoRA adapter on an open model, compare and serve.",
-        "width": 1200,
-        "height": 440,
-        "caption": "Learn from a teacher; measure before you ship."
-      }
+          "ol": [
+            "<b>Learning rate:</b> about <b>10×</b> full fine-tuning's. It barely changes with rank, so you can change the rank without re-tuning.",
+            "<b>Batches:</b> keep them small. At very large batches LoRA falls behind, and a higher rank doesn't fix it.",
+            "<b>Rank:</b> big enough for your dataset; for RL, small is fine.",
+            "<b>Layers:</b> all of them, MLP included."
+          ]
+        },
+        "A bonus: each training step costs about two-thirds of full fine-tuning's compute, because the big frozen tables never need their own gradients."
+      ]
     }
   ]
 }

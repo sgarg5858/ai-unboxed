@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">When LoRA matches full fine-tuning</title>
+  <desc id="d">Three findings from Thinking Machines' study. One, capacity: during training, full fine-tuning and a high-rank LoRA lower the loss along the same curve, while a low-rank LoRA follows at first and then peels away once its adapter is full. Two, layers: on Llama 3.1 8B, attention-only LoRA at rank 256, about 0.25 billion trainable numbers, learns worse than MLP-only LoRA at rank 128, about 0.24 billion, so put LoRA on every layer, especially the MLP. Three, reinforcement learning: supervised fine-tuning teaches roughly one bit per token, thousands per answer, while RL teaches roughly one bit per attempt, so even rank-1 LoRA matches full fine-tuning. Recipe: a learning rate about 10 times higher than full fine-tuning, small batches, a rank big enough for the dataset; each step costs about two-thirds of the compute.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="620" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">When LoRA matches full fine-tuning</text>
+  <text x="40" y="78" class="muted" font-size="15">Thinking Machines, "LoRA Without Regret" (2025): ranks 1 to 512 vs full fine-tuning, on Llama 3 and Qwen3.</text>
+
+  <!-- 1 capacity -->
+  <rect class="card" x="40" y="100" width="360" height="330" rx="16"/>
+  <text x="60" y="130" class="accink head">1 · ENOUGH CAPACITY</text>
+  <line class="thin" x1="70" y1="160" x2="70" y2="360"/><line class="thin" x1="70" y1="360" x2="380" y2="360"/>
+  <text x="76" y="174" class="muted" font-size="12">loss</text><text x="378" y="378" class="muted" font-size="12" text-anchor="end">training steps →</text>
+  <path class="spos" d="M72 180 C 140 230, 220 280, 378 320"/>
+  <path class="sacc" stroke-dasharray="7 5" d="M72 184 C 140 234, 220 284, 378 324"/>
+  <path class="sheat" d="M72 182 C 130 228, 170 256, 210 270 C 260 286, 320 290, 378 292"/>
+  <text x="376" y="348" class="posink" font-size="13" font-weight="700" text-anchor="end">full FT ≈ high rank</text>
+  <text x="376" y="278" class="heatink" font-size="13" font-weight="700" text-anchor="end">low rank: runs out</text>
+  <text x="60" y="400" class="ink" font-size="14">Bigger datasets need a bigger rank.</text>
+
+  <!-- 2 layers -->
+  <rect class="card" x="420" y="100" width="360" height="330" rx="16"/>
+  <text x="440" y="130" class="accink head">2 · EVERY LAYER, ESPECIALLY THE MLP</text>
+  <text x="440" y="160" class="muted" font-size="13">Llama 3.1 8B · trainable numbers · result</text>
+  <rect class="negsoft" x="440" y="176" width="320" height="64" rx="10"/>
+  <text x="456" y="202" class="ink" font-size="15" font-weight="700">attention only · rank 256</text>
+  <text x="456" y="226" class="negink" font-size="14">0.25 B numbers · learns worse</text>
+  <rect class="possoft" x="440" y="252" width="320" height="64" rx="10"/>
+  <text x="456" y="278" class="ink" font-size="15" font-weight="700">MLP only · rank 128</text>
+  <text x="456" y="302" class="posink" font-size="14">0.24 B numbers · learns better</text>
+  <text x="440" y="350" class="ink" font-size="14">Most weights live in the MLP, so most</text>
+  <text x="440" y="372" class="ink" font-size="14">changes happen there. In MoE models:</text>
+  <text x="440" y="394" class="ink" font-size="14">a small adapter on every expert.</text>
+
+  <!-- 3 RL -->
+  <rect class="card" x="800" y="100" width="360" height="330" rx="16"/>
+  <text x="820" y="130" class="accink head">3 · RL NEEDS VERY LITTLE ROOM</text>
+  <text x="820" y="164" class="ink" font-size="15" font-weight="700">Supervised: ~1 bit per token</text>
+  <g class="acc"><rect x="820" y="176" width="10" height="18" rx="2"/><rect x="834" y="176" width="10" height="18" rx="2"/><rect x="848" y="176" width="10" height="18" rx="2"/><rect x="862" y="176" width="10" height="18" rx="2"/><rect x="876" y="176" width="10" height="18" rx="2"/><rect x="890" y="176" width="10" height="18" rx="2"/><rect x="904" y="176" width="10" height="18" rx="2"/><rect x="918" y="176" width="10" height="18" rx="2"/><rect x="932" y="176" width="10" height="18" rx="2"/><rect x="946" y="176" width="10" height="18" rx="2"/></g>
+  <text x="964" y="190" class="muted" font-size="13">… thousands per answer</text>
+  <text x="820" y="232" class="ink" font-size="15" font-weight="700">RL: ~1 bit per attempt</text>
+  <rect class="heatfill" x="820" y="244" width="10" height="18" rx="2"/>
+  <text x="838" y="258" class="muted" font-size="13">one score for the whole answer</text>
+  <text x="820" y="300" class="ink" font-size="14">10,000 maths problems × 32 attempts</text>
+  <text x="820" y="322" class="ink" font-size="14">≈ 320,000 bits to learn.</text>
+  <text x="820" y="350" class="ink" font-size="14">Rank-1 LoRA on Llama 3.1 8B:</text>
+  <text x="820" y="372" class="posink" font-size="14" font-weight="700">≈ 3 million numbers: plenty.</text>
+  <text x="820" y="400" class="ink" font-size="14">Even rank 1 matched full fine-tuning.</text>
+
+  <!-- recipe -->
+  <rect class="hit" x="40" y="450" width="1120" height="140" rx="16"/>
+  <text x="64" y="482" class="accink head">THE RECIPE</text>
+  <text x="64" y="516" class="ink" font-size="16"><tspan font-weight="700">Learning rate ≈ 10× </tspan>full fine-tuning's, and about the same for every rank.</text>
+  <text x="64" y="544" class="ink" font-size="16"><tspan font-weight="700">Small batches: </tspan>at very large batches LoRA falls behind, and a higher rank doesn't fix it.</text>
+  <text x="64" y="572" class="ink" font-size="16"><tspan font-weight="700">Bonus: </tspan>each step costs about two-thirds of full fine-tuning's compute.</text>
+</svg>

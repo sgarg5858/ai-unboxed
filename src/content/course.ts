@@ -145,6 +145,11 @@ export const SECTIONS: readonly SectionContent[] = [
           load: () => json(import('./chapters/36-fine-tuning.json')),
         },
         {
+          id: 'beyond-sft',
+          name: 'Preference tuning, RL and distillation',
+          load: () => json(import('./chapters/50-beyond-sft.json')),
+        },
+        {
           id: 'reasoning',
           name: 'Reasoning models',
           load: () => json(import('./chapters/09-reasoning-models.json')),

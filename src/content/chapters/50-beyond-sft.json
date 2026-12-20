@@ -1,0 +1,395 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "beyond-sft",
+  "name": "Preference tuning, RL and distillation",
+  "videos": [
+    {
+      "src": "videos/beyond-sft/dpo.mp4",
+      "title": "Preference tuning, RL and distillation 1 · DPO",
+      "description": "Direct preference optimisation: preference pairs, why the model is its own reward model, beta as the leash, DPO in practice with LoRA, online DPO, and the variants (KTO, ORPO, SimPO, IPO).",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Why skip the reward model?"
+        },
+        {
+          "at": 39,
+          "label": "Preference pairs"
+        },
+        {
+          "at": 75,
+          "label": "The model is its own reward model"
+        },
+        {
+          "at": 151,
+          "label": "Beta: the leash"
+        },
+        {
+          "at": 183,
+          "label": "In practice"
+        },
+        {
+          "at": 227,
+          "label": "Limits: offline, and habits"
+        },
+        {
+          "at": 263,
+          "label": "Variants: KTO, ORPO, SimPO, IPO"
+        }
+      ]
+    },
+    {
+      "src": "videos/beyond-sft/grpo.mp4",
+      "title": "Preference tuning, RL and distillation 2 · GRPO",
+      "description": "Reinforcement learning with verifiable rewards: scoring a group of answers against each other, clipped steps, writing reward functions and how they get hacked, DeepSeek-R1-Zero, DAPO, Dr. GRPO and GSPO, and GRPO in practice.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "RLVR, and why not PPO"
+        },
+        {
+          "at": 47,
+          "label": "A group of answers"
+        },
+        {
+          "at": 119,
+          "label": "Small, safe steps"
+        },
+        {
+          "at": 139,
+          "label": "Writing the reward"
+        },
+        {
+          "at": 177,
+          "label": "DeepSeek-R1-Zero"
+        },
+        {
+          "at": 204,
+          "label": "DAPO, Dr. GRPO, GSPO"
+        },
+        {
+          "at": 244,
+          "label": "In practice"
+        }
+      ]
+    },
+    {
+      "src": "videos/beyond-sft/distillation.mp4",
+      "title": "Preference tuning, RL and distillation 3 · Distillation",
+      "description": "Classic (off-policy) distillation and its catch, on-policy distillation where a teacher grades every token of the student's own answer, results from Qwen3 and Thinking Machines, and using it to undo forgetting.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Three ways to learn chess"
+        },
+        {
+          "at": 33,
+          "label": "Classic distillation"
+        },
+        {
+          "at": 78,
+          "label": "On-policy distillation"
+        },
+        {
+          "at": 138,
+          "label": "Side by side"
+        },
+        {
+          "at": 169,
+          "label": "Does it pay off?"
+        },
+        {
+          "at": 212,
+          "label": "Undoing forgetting"
+        },
+        {
+          "at": 246,
+          "label": "In practice"
+        }
+      ]
+    },
+    {
+      "src": "videos/beyond-sft/open_recipe.mp4",
+      "title": "Preference tuning, RL and distillation 4 · A full open recipe",
+      "description": "Allen AI’s Tülu 3 post-training recipe stage by stage (data and decontamination, SFT, length-normalised DPO, RLVR), its results, and how to run a small version yourself with TRL, Unsloth, Axolotl or Tinker.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Tülu 3: a published recipe"
+        },
+        {
+          "at": 33,
+          "label": "1 · Data, decontaminated"
+        },
+        {
+          "at": 64,
+          "label": "2 · SFT"
+        },
+        {
+          "at": 81,
+          "label": "3 · DPO on its own answers"
+        },
+        {
+          "at": 125,
+          "label": "4 · RLVR"
+        },
+        {
+          "at": 164,
+          "label": "Results"
+        },
+        {
+          "at": 193,
+          "label": "Your own version"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "DPO: preference tuning without a reward model",
+      "layout": "blog",
+      "summary": "DPO trains straight on preference pairs: the model widens how much more it favours the chosen answer than the rejected one, measured against a frozen copy of where it started.",
+      "body": [
+        "RLHF (see <i>Reinforcement learning</i>) trains a reward model, then generates answers and chases the scores. It works, but it's heavy and fiddly. In 2023 a Stanford team showed a shortcut, <b>DPO</b> (direct preference optimisation), in a paper titled <a href=\"https://arxiv.org/abs/2305.18290\" target=\"_blank\" rel=\"noopener noreferrer\">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>.",
+        "<mark>Your model is its own reward model: compare how likely it makes each answer with a frozen copy of where it started, and push the chosen answer up and the rejected one down.</mark>",
+        {
+          "figure": {
+            "src": "images/dpo-light.svg",
+            "darkSrc": "images/dpo-dark.svg",
+            "alt": "A preference pair: the prompt \"Explain closures in JavaScript\", a chosen answer that uses a counter example, and a rejected answer that only says \"a function with access to variables\". Two copies of the model read both answers: the one being trained and a frozen reference copy of where it started. For each answer DPO compares how likely the trained model makes it with how likely the frozen copy does. At the start both ratios are 1. Training pushes them apart: the chosen answer becomes, say, twice as likely as before and the rejected one half as likely. The gap between them is the implicit reward. Beta sets how far the model may move from the frozen copy; 0.1 is a common start. Variants: KTO needs only thumbs up or down, ORPO and SimPO drop the frozen copy, IPO is steadier; a 2026 study of 20 variants on small Qwen 2.5 models found none clearly beat plain DPO.",
+            "width": 1200,
+            "height": 600,
+            "caption": "The gap between the two ratios is the reward."
+          }
+        },
+        {
+          "section": "Preference pairs"
+        },
+        "DPO learns from pairs: a prompt, a <b>chosen</b> answer and a <b>rejected</b> one. They can come from people, from an AI judge, or, best of all, from your own model: sample two answers, have a judge pick the better one, so the pairs show the model its own kind of mistakes.",
+        {
+          "section": "The model is its own reward model"
+        },
+        {
+          "ol": [
+            "<b>Two copies.</b> One copy is trained; a frozen <b>reference</b> copy stays where it started. With LoRA the frozen copy is free: the same model with the adapter switched off.",
+            "<b>A ratio per answer.</b> For each answer, how much more likely does the trained model make it than the frozen copy? At the start, exactly as likely: a ratio of 1.",
+            "<b>Push them apart.</b> Training makes the chosen answer more likely (say ×2) and the rejected one less likely (say ×½). The gap between the two ratios is the hidden reward the loss maximises.",
+            "<b>Easy pairs fade.</b> Once a pair is clearly sorted it barely moves the model; pairs it gets wrong push hardest."
+          ]
+        },
+        "There's no separate reward model and nothing is generated during training, so each step is like ordinary fine-tuning: read a batch of pairs, run them through both copies, update.",
+        {
+          "section": "Beta: the leash"
+        },
+        "The frozen copy also keeps the model on a leash. <b>Beta</b> sets how tight: a small beta lets it move far from where it started, a large one keeps it close; <b>0.1</b> is a common start. The DPO paper showed this optimises the same goal as RLHF with its leash, solved directly.",
+        {
+          "section": "Where it's used, and its limits"
+        },
+        {
+          "ul": [
+            "<b>Results:</b> in the paper, DPO matched or beat RLHF with PPO on summaries and dialogue. Meta's Llama 3 used it, and Allen AI's open Tülu 3 recipe runs SFT, then DPO, then RL.",
+            "<b>Offline:</b> it learns only from the pairs you collected and never sees its own new mistakes. The fix is <b>online (iterative) DPO</b>: sample fresh answers from the updated model, judge new pairs, train again.",
+            "<b>Habits in the data:</b> if chosen answers are usually longer, the model learns that longer is better. Check your pairs."
+          ]
+        },
+        {
+          "section": "Variants: KTO, ORPO, SimPO, IPO"
+        },
+        {
+          "ul": [
+            "<b>KTO:</b> needs only thumbs up or down on single answers, not pairs.",
+            "<b>ORPO:</b> folds preference tuning into the supervised step, with no frozen copy.",
+            "<b>SimPO:</b> no frozen copy; scores answers by their average probability per token.",
+            "<b>IPO:</b> a steadier version of the same idea."
+          ]
+        },
+        "<mark>Start with plain DPO, pick a variant only when your data needs it (KTO for thumbs up and down), and test on your own evals at the model size you'll use.</mark> A 2026 study of 20 variants on small Qwen 2.5 models, each with its default settings, found none clearly beat plain DPO, and the rankings changed with model size."
+      ]
+    },
+    {
+      "title": "Reinforcement fine-tuning with GRPO",
+      "layout": "blog",
+      "summary": "When an answer can be checked, train with RL directly: sample a group of answers, score each against the group average, and push up the better-than-average ones. No critic, no reward model.",
+      "body": [
+        "Some answers can be checked by a program: a maths result, code against its tests, JSON against its format. Then you can train with <b>reinforcement learning with verifiable rewards (RLVR)</b>, millions of times (see <i>Who checks the answers?</i> in <i>Reinforcement learning</i>). The classic algorithm, PPO, needs a critic network as big as the model itself. In 2024 DeepSeek's <a href=\"https://arxiv.org/abs/2402.03300\" target=\"_blank\" rel=\"noopener noreferrer\">DeepSeekMath</a> paper introduced a simpler one, <b>GRPO</b> (group relative policy optimisation), later used to train DeepSeek-R1.",
+        "<mark>Score a group of answers to the same question against each other: the group average replaces PPO's critic, and a program that checks answers replaces the reward model.</mark>",
+        {
+          "figure": {
+            "src": "images/grpo-light.svg",
+            "darkSrc": "images/grpo-dark.svg",
+            "alt": "One maths problem, eight sampled answers. A program checks each one: three are right (reward 1) and five are wrong (reward 0), so the group average is about 0.4. Each answer is scored against its group: right answers get about plus 0.6 and wrong ones about minus 0.4, and every token in an answer is nudged by its score. The group average replaces PPO's critic, and the program that checks answers replaces a reward model. If all eight answers score the same, the group teaches nothing. Reward functions check correctness and format and can be hacked, so checks must be strict. Refinements: DAPO, Dr. GRPO and GSPO.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Better than the group average: do more of this."
+          }
+        },
+        {
+          "section": "A group of answers"
+        },
+        {
+          "ol": [
+            "<b>Sample a group.</b> The model answers one problem, say, eight times; because it samples, the answers differ.",
+            "<b>Check each one.</b> A program marks them right (1) or wrong (0). With 3 right and 5 wrong, the average is about 0.4.",
+            "<b>Score against the group.</b> Right answers sit above average (about +0.6): do more of this. Wrong ones sit below (about −0.4): do less.",
+            "<b>Nudge every token.</b> Each token in an answer moves by its answer's score, so the steps behind right answers become a little more likely."
+          ]
+        },
+        "If all eight answers score the same, everyone is average and the group teaches nothing, so questions should be hard enough to sometimes fail and easy enough to sometimes pass. Like PPO, each update is clipped so one lucky group can't move the model far, and many recipes add the usual leash to the starting model.",
+        {
+          "section": "Writing the reward"
+        },
+        {
+          "ul": [
+            "<b>Correctness:</b> does the final answer match the known answer, or pass the tests?",
+            "<b>Format:</b> is the reasoning inside thinking tags, and the answer where the checker can find it?"
+          ]
+        },
+        "<mark>Rewards get hacked, just as in RLHF: keep the checks strict, give partial credit carefully, and read samples of what the model writes during training.</mark> A model can learn to print a well-formatted answer with no real reasoning, or to make tests pass without fixing the code.",
+        {
+          "section": "What it can do: DeepSeek-R1-Zero"
+        },
+        "DeepSeek-R1-Zero started from a base model with no example answers and was trained only with GRPO and a reward for correctness and format. Its answers grew longer, and it learned to check its own work and try again, without ever being shown how.",
+        {
+          "section": "Refinements: DAPO, Dr. GRPO, GSPO"
+        },
+        {
+          "ul": [
+            "<b>DAPO</b> (ByteDance): lets unlikely good tokens grow faster, skips groups where every answer scored the same, and handles very long answers better.",
+            "<b>Dr. GRPO:</b> averaging over each answer's length punished long wrong answers less, so models learned to ramble; it removes that bias.",
+            "<b>GSPO</b> (Qwen): scores whole answers instead of single tokens, which is steadier, especially for mixture-of-experts models; the Qwen team used it for Qwen3."
+          ]
+        },
+        {
+          "section": "In practice"
+        },
+        {
+          "ul": [
+            "<b>Generating is the cost:</b> every question needs a whole group of answers before one update.",
+            "<b>Small LoRA adapters work:</b> each answer teaches only about one bit (see <i>LoRA without regret</i>).",
+            "<b>It forgets less:</b> RL learns from the model's own answers, so it tends to keep more of what the model already knew than supervised fine-tuning does.",
+            "<b>Tools:</b> TRL and Unsloth run GRPO with LoRA on one GPU for small models. You bring questions, answers and the reward function."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Distillation, off-policy and on-policy",
+      "layout": "blog",
+      "summary": "Learn from a stronger model, ideally on your own answers: in on-policy distillation the student writes and a teacher grades every token.",
+      "body": [
+        "Think of learning chess. Playing with no coach, told only whether you won, is reinforcement learning. Watching a grandmaster is classic distillation. What you want is a coach who marks each of <i>your own</i> moves, from blunder to brilliant (read: <a href=\"https://thinkingmachines.ai/blog/on-policy-distillation/\" target=\"_blank\" rel=\"noopener noreferrer\">On-Policy Distillation, by Thinking Machines</a>).",
+        "<mark>On-policy distillation lets the student write and a teacher grade every token: RL's learning from your own mistakes, with distillation's feedback on every step.</mark>",
+        {
+          "figure": {
+            "src": "images/distill-light.svg",
+            "darkSrc": "images/distill-dark.svg",
+            "alt": "Supervised fine-tuning and classic distillation learn from someone else's answers with feedback on every token. Reinforcement learning learns from the student's own answers but gets one score per answer. On-policy distillation learns from the student's own answers and a teacher grades every token. Qwen3's report: after classic distillation (55.0 percent on AIME 2024), reinforcement learning reached 67.6 percent using 17,920 GPU hours, while on-policy distillation reached 74.4 percent using 1,800 GPU hours.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Your own answers, graded token by token."
+          }
+        },
+        {
+          "section": "Classic distillation"
+        },
+        "A big <b>teacher</b> writes answers and a small <b>student</b> is fine-tuned on them. DeepSeek had R1 write about 800,000 worked answers and used them to train small Qwen and Llama models, which reasoned far better afterwards.",
+        "The catch: the student only sees the teacher's paths. After its own early mistake it lands somewhere the teacher never went, and has never learned how to recover. And check the terms: closed providers forbid using their outputs to train competing models.",
+        {
+          "section": "On-policy distillation"
+        },
+        {
+          "ol": [
+            "<b>The student writes</b> an answer, as in RL.",
+            "<b>The teacher reads it</b>, token by token, and asks how likely it would have been to write each one. It only reads, in one pass: no generating.",
+            "<b>Unlikely tokens are pushed down.</b> The blame lands where the student went wrong, not just on the final answer."
+          ]
+        },
+        "In Thinking Machines' example, the question is how many ice cubes are left after a minute in a hot frying pan. The student starts treating it as arithmetic, and the teacher flags the exact tokens where it set off down the wrong path. Teacher and student need the same tokenizer, so they usually come from the same family.",
+        {
+          "section": "Does it pay off?"
+        },
+        {
+          "ul": [
+            "<b>Qwen3's report:</b> after classic distillation, RL reached 67.6% on the AIME maths test in about 18,000 GPU hours; on-policy distillation reached 74.4% in 1,800, about a tenth of the cost.",
+            "<b>Thinking Machines:</b> a small model at 60% after classic distillation reached 70% in about 150 steps of on-policy distillation, where they estimate classic distillation would have needed about five times more data."
+          ]
+        },
+        {
+          "section": "Undoing forgetting"
+        },
+        "Teaching a model a company's internal documents raised its knowledge score from 18% to 43%, but instruction following fell from 85% to 45%. On-policy distillation from the original model, on ordinary chat prompts, brought instruction following back to 83% while keeping the new knowledge.",
+        "<mark>The same trick restores behaviour after you teach a model something new.</mark> The idea goes back to Google's GKD (2023); TRL has a trainer for it, and Thinking Machines publishes recipes for its Tinker service."
+      ]
+    },
+    {
+      "title": "A full open recipe, and doing it yourself",
+      "layout": "blog",
+      "summary": "Real models stack the stages: SFT, then preference tuning, then RL with verifiable rewards, each on its own kind of data, measured on evals they never trained on. And you can run a small version yourself.",
+      "body": [
+        "Most labs don't publish exactly how they post-train. In November 2024 Allen AI did, with their <b>Tülu 3</b> recipe: the data, training code, evaluation tools and models, starting from Meta's Llama 3.1 base models at 8, 70 and 405 billion parameters (read the paper: <a href=\"https://arxiv.org/abs/2411.15124\" target=\"_blank\" rel=\"noopener noreferrer\">Tülu 3: Pushing Frontiers in Open Language Model Post-Training</a>).",
+        "<mark>Real models stack the stages: copy examples (SFT), prefer better answers (DPO), then practise against a checker (RLVR), each on its own kind of data and measured on tests they never trained on.</mark>",
+        {
+          "figure": {
+            "src": "images/tulu3-light.svg",
+            "darkSrc": "images/tulu3-dark.svg",
+            "alt": "Allen AI's open Tülu 3 recipe starts from Llama 3.1 base models (8B, 70B, 405B) and runs four stages. Data: about 940,000 prompts mixed by skill, decontaminated against the test sets. SFT: supervised fine-tuning on the mix, two passes. DPO: four answers per prompt from the SFT model and other models, rated by a GPT-4o judge, best as chosen; length-normalised DPO, about 4 hours of training versus about 28 for PPO. RLVR: about 30,000 prompts with checkable answers, reward 10 if correct and 0 if not, trained with PPO and a leash. On the 8B model GSM8K rose from 84.3 to 87.6, and the average across the evaluation suite was 64.8 against 62.2 for Llama 3.1 8B Instruct.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Data, then SFT, then DPO, then RLVR."
+          }
+        },
+        {
+          "section": "The four stages"
+        },
+        {
+          "ol": [
+            "<b>Data:</b> about 940,000 prompts mixed by skill (maths, code, precise instructions, safety, knowledge, other languages, chat), many generated from made-up personas, then <b>decontaminated</b>: anything overlapping the test sets was removed, so the model isn't graded on questions it has seen.",
+            "<b>SFT:</b> supervised fine-tuning on the whole mix, two passes. Everything after builds on this checkpoint.",
+            "<b>DPO:</b> four answers per prompt, from their own SFT model and other models, rated by a GPT-4o judge; the best became the chosen answer. They used <b>length-normalised DPO</b>, which stops longer answers winning just for being long; about 4 hours of training, against about 28 for PPO.",
+            "<b>RLVR:</b> about 30,000 prompts with checkable answers (school maths, harder maths, and instructions with checkable rules like “exactly 3 paragraphs”). Reward 10 if right, 0 if not, with a leash; this paper coined the name RLVR."
+          ]
+        },
+        {
+          "section": "Results"
+        },
+        "On the 8B model, RLVR lifted school maths (GSM8K) from 84.3 to 87.6, and the average across their evaluation suite was 64.8 against 62.2 for Llama 3.1 8B Instruct. They also kept a separate set of tests they never looked at during development, to check they hadn't just tuned to the benchmarks.",
+        {
+          "section": "Doing it yourself"
+        },
+        {
+          "ol": [
+            "<b>Evals first:</b> your target set and a don't-break set (see <i>When to fine-tune</i> in <i>Fine-tuning and open models</i>).",
+            "<b>SFT with LoRA</b> on a small open model.",
+            "<b>DPO</b> if you can collect pairs, ideally from your own model's answers.",
+            "<b>GRPO</b> if your answers can be checked."
+          ]
+        },
+        {
+          "ul": [
+            "<b>TRL:</b> trainers for SFT, DPO and GRPO.",
+            "<b>Unsloth:</b> fast LoRA and QLoRA on one GPU.",
+            "<b>Axolotl:</b> the same, driven by a config file.",
+            "<b>Tinker:</b> your own training loop on hosted GPUs (Thinking Machines)."
+          ]
+        },
+        "To run the result locally, convert it for <b>Ollama</b>, or run it with <b>MLX</b> on a Mac."
+      ]
+    }
+  ]
+}
