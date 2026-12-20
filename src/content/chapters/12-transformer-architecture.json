@@ -7,12 +7,9 @@
       "src": "videos/transformer/transformer_big_picture.mp4",
       "title": "Part 1 · The big picture",
       "description": "How a model writes one token at a time, what GPT stands for and why transformers replaced older models, then a step-by-step walk through the whole-transformer picture for “The cat sat”.",
-      "slides": [1, 3],
+      "slides": [1, 1],
       "at": {
-        "1": 11,
-        "2": 73,
-        "3": 134,
-        "4": 232
+        "1": 0
       },
       "marks": [
         {
@@ -77,9 +74,9 @@
       "src": "videos/transformer/layer_normalization.mp4",
       "title": "Part 2 · Layer normalization",
       "description": "Why the numbers drift through many layers, the three steps of layer norm on a real token, why the pattern (and the meaning) is kept, and where it sits in the block.",
-      "slides": [5, 5],
+      "slides": [2, 2],
       "at": {
-        "5": 0
+        "2": 0
       },
       "marks": [
         {
@@ -112,10 +109,9 @@
       "src": "videos/transformer/self_attention.mp4",
       "title": "Part 3 · Multi-head causal self-attention",
       "description": "Why words need attention, how a token scores the others with queries, keys and values, why the model may only look back (and why models that peek can't write), when “it” actually gets resolved, and why it uses many heads.",
-      "slides": [7, 7],
+      "slides": [3, 3],
       "at": {
-        "6": 8,
-        "7": 32
+        "3": 0
       },
       "marks": [
         {
@@ -160,9 +156,9 @@
       "src": "videos/transformer/mlp_layer.mp4",
       "title": "Part 4 · The MLP (feed-forward)",
       "description": "After attention, each token thinks it over on its own: expand, keep the strong signals, shrink back and add. The two learned detector tables in GPT-2 (768 × 3,072 and 3,072 × 768), what real detectors respond to, where the parameters are, SwiGLU, and mixture of experts explained simply.",
-      "slides": [8, 8],
+      "slides": [4, 4],
       "at": {
-        "8": 0
+        "4": 0
       },
       "marks": [
         {
@@ -215,9 +211,9 @@
       "src": "videos/transformer/residual_connections.mp4",
       "title": "Part 5 · Residual connections",
       "description": "Why every step adds its result to the token's vector instead of replacing it, with real numbers through both plus signs, and why this lets deep models train: the residual stream.",
-      "slides": [9, 9],
+      "slides": [5, 5],
       "at": {
-        "9": 0
+        "5": 0
       },
       "marks": [
         {
@@ -250,10 +246,9 @@
       "src": "videos/transformer/linear_softmax.mp4",
       "title": "Part 6 · Linear & softmax",
       "description": "How the last token's vector becomes a score for every word in the vocabulary, how softmax turns scores into probabilities, how one token is picked, and what a word's score actually looks for.",
-      "slides": [11, 12],
+      "slides": [6, 6],
       "at": {
-        "11": 0,
-        "12": 111
+        "6": 0
       },
       "marks": [
         {
@@ -297,10 +292,25 @@
   ],
   "slides": [
     {
-      "title": "The loop: how a model writes an answer",
+      "title": "The big picture: how a transformer writes",
+      "layout": "blog",
       "summary": "The model picks one token, adds it to the text, and runs again. Thanks to the KV cache, only that new token actually goes in on each run (see <i>What goes in on each step</i> in <i>How an LLM runs</i>). It stops when it picks the end token.",
       "body": [
+        "This chapter opens up the transformer, the design inside every GPT-style model. First, the big picture: how it writes, why it replaced older models, and a map of all its parts.",
+        {
+          "section": "The loop: how a model writes an answer"
+        },
         "Give the model “The pizza is ready”. It doesn't write the reply in one go. It writes it <b>one token at a time</b>, in a loop.",
+        {
+          "figure": {
+            "src": "images/generation-loop-light.svg",
+            "darkSrc": "images/generation-loop-dark.svg",
+            "alt": "The generation loop for \"The pizza is ready\". Run 1 reads The, pizza, is, ready and predicts \" for\" at 42%; it is appended. Run 2 reads the five tokens and predicts \" you\" at 58%; appended. Run 3 reads six tokens and predicts \"!\" at 47%; appended. Run 4 reads \"The pizza is ready for you!\" and predicts the special end token at 81%, so the loop stops and the reply is finished. Finishing is just one more prediction: answers in training ended with an end token, so the model learns to predict it once a reply is complete. Apps also stop at a length limit. Probabilities are illustrative.",
+            "width": 1200,
+            "height": 620,
+            "caption": "Each run's winner joins the input for the next run. The reply ends when the end token wins."
+          }
+        },
         {
           "h": "One token per run"
         },
@@ -323,39 +333,20 @@
             "<b>A stop sequence</b>: the app can also stop when a chosen piece of text appears."
           ]
         },
-        "Inside each run, the text becomes numbers, passes through the model's layers, and every possible next token gets a score. The second figure shows one run in full.",
+        "Inside each run, the text becomes numbers, passes through the model's layers, and every possible next token gets a score. The figure below shows one run in full.",
         {
-          "more": "What does the end token look like?",
-          "text": "It's a special token, like <code>&lt;|endoftext|&gt;</code> in GPT-2. Chat models use an end-of-turn token instead.",
-          "goto": {
-            "chapter": "tokens",
-            "slide": 8
-          },
-          "link": "Special tokens in Tokens"
-        }
-      ],
-      "figure": [
-        {
-          "src": "images/generation-loop-light.svg",
-          "darkSrc": "images/generation-loop-dark.svg",
-          "alt": "The generation loop for \"The pizza is ready\". Run 1 reads The, pizza, is, ready and predicts \" for\" at 42%; it is appended. Run 2 reads the five tokens and predicts \" you\" at 58%; appended. Run 3 reads six tokens and predicts \"!\" at 47%; appended. Run 4 reads \"The pizza is ready for you!\" and predicts the special end token at 81%, so the loop stops and the reply is finished. Finishing is just one more prediction: answers in training ended with an end token, so the model learns to predict it once a reply is complete. Apps also stop at a length limit. Probabilities are illustrative.",
-          "width": 1200,
-          "height": 620,
-          "caption": "Each run's winner joins the input for the next run. The reply ends when the end token wins."
+          "figure": {
+            "src": "images/next-token-light.svg",
+            "darkSrc": "images/next-token-dark.svg",
+            "alt": "How an LLM predicts the next token for \"The pizza is ready\". 1: split into tokens The, space pizza, space is, space ready. 2: look up token IDs, 791, 23317, 374 and 5644 in GPT-4. 3: turn IDs into vectors of numbers; each input vector is the token embedding plus the position embedding. 4: run the transformer on these token plus position embeddings: N identical layers, each with layer norm, self-attention, where ready looks back at every earlier token, layer norm and a feed-forward network; then layer norm and linear plus softmax, giving one score per vocabulary token. Self-attention is the subject of the next chapter. 5: score every possible token, for 42%, to 31%, at 12%, now 6%, and pick one, giving The pizza is ready for. 6: add it to the text and run again, one token at a time. Values are illustrative.",
+            "width": 1200,
+            "height": 640,
+            "caption": "One run in full, from text to the next token. Attention, the highlighted box, is the next chapter."
+          }
         },
         {
-          "src": "images/next-token-light.svg",
-          "darkSrc": "images/next-token-dark.svg",
-          "alt": "How an LLM predicts the next token for \"The pizza is ready\". 1: split into tokens The, space pizza, space is, space ready. 2: look up token IDs, 791, 23317, 374 and 5644 in GPT-4. 3: turn IDs into vectors of numbers; each input vector is the token embedding plus the position embedding. 4: run the transformer on these token plus position embeddings: N identical layers, each with layer norm, self-attention, where ready looks back at every earlier token, layer norm and a feed-forward network; then layer norm and linear plus softmax, giving one score per vocabulary token. Self-attention is the subject of the next chapter. 5: score every possible token, for 42%, to 31%, at 12%, now 6%, and pick one, giving The pizza is ready for. 6: add it to the text and run again, one token at a time. Values are illustrative.",
-          "width": 1200,
-          "height": 640,
-          "caption": "One run in full, from text to the next token. Attention, the highlighted box, is the next chapter."
-        }
-      ]
-    },
-    {
-      "title": "GPT: Generative Pre-trained Transformer",
-      "body": [
+          "section": "GPT: Generative Pre-trained Transformer"
+        },
         "<mark>GPT stands for <b>G</b>enerative <b>P</b>re-trained <b>T</b>ransformer.</mark>",
         {
           "h": "Before: one word at a time"
@@ -365,106 +356,115 @@
           "h": "The transformer: all at once"
         },
         "In 2017, “Attention Is All You Need” introduced the transformer. It reads every word at the same time, and <b>attention</b> links any two words directly, however far apart they are.",
-        "Reading every word at once is what lets GPUs train transformers so fast; the next slide shows how, very simply. Writing an answer still happens one token at a time, as on the previous slide."
-      ],
-      "viz": [
+        "Reading every word at once is what lets GPUs train transformers so fast. The next section shows how, very simply.",
         {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "RNN / LSTM"
+                  "head": "",
+                  "cells": [
+                    {
+                      "text": "RNN / LSTM"
+                    },
+                    {
+                      "text": "Transformer"
+                    }
+                  ]
                 },
                 {
-                  "text": "Transformer"
+                  "head": "Reads",
+                  "cells": [
+                    {
+                      "text": "one word at a time"
+                    },
+                    {
+                      "text": "all tokens at once",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "Training",
+                  "cells": [
+                    {
+                      "text": "step by step"
+                    },
+                    {
+                      "text": "in parallel on GPUs",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "Distant words",
+                  "cells": [
+                    {
+                      "text": "fade from memory",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "linked directly",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "Reads",
-              "cells": [
+              "type": "stages",
+              "items": [
                 {
-                  "text": "one word at a time"
+                  "label": "<b>2017</b> “Attention Is All You Need”",
+                  "sub": "the transformer is introduced, for translation",
+                  "tone": "muted"
                 },
                 {
-                  "text": "all tokens at once",
+                  "label": "<b>2018</b> GPT-1",
+                  "sub": "OpenAI pre-trains a transformer on books",
+                  "value": "117M"
+                },
+                {
+                  "label": "<b>2019</b> GPT-2",
+                  "sub": "writes surprisingly fluent paragraphs",
+                  "value": "1.5B"
+                },
+                {
+                  "label": "<b>2020</b> GPT-3",
+                  "sub": "learns tasks from a few examples in the prompt",
+                  "value": "175B"
+                },
+                {
+                  "label": "<b>2022</b> ChatGPT",
+                  "sub": "a GPT model fine-tuned for conversation",
                   "tone": "accent"
                 }
               ]
             },
             {
-              "head": "Training",
-              "cells": [
-                {
-                  "text": "step by step"
-                },
-                {
-                  "text": "in parallel on GPUs",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "Distant words",
-              "cells": [
-                {
-                  "text": "fade from memory",
-                  "tone": "heat"
-                },
-                {
-                  "text": "linked directly",
-                  "tone": "accent"
-                }
-              ]
+              "type": "caption",
+              "html": "Numbers are parameters, the model's learned weights."
             }
           ]
         },
         {
-          "type": "stages",
-          "items": [
-            {
-              "label": "<b>2017</b> “Attention Is All You Need”",
-              "sub": "the transformer is introduced, for translation",
-              "tone": "muted"
-            },
-            {
-              "label": "<b>2018</b> GPT-1",
-              "sub": "OpenAI pre-trains a transformer on books",
-              "value": "117M"
-            },
-            {
-              "label": "<b>2019</b> GPT-2",
-              "sub": "writes surprisingly fluent paragraphs",
-              "value": "1.5B"
-            },
-            {
-              "label": "<b>2020</b> GPT-3",
-              "sub": "learns tasks from a few examples in the prompt",
-              "value": "175B"
-            },
-            {
-              "label": "<b>2022</b> ChatGPT",
-              "sub": "a GPT model fine-tuned for conversation",
-              "tone": "accent"
-            }
-          ]
+          "section": "Why transformers read everything at once"
         },
-        {
-          "type": "caption",
-          "html": "Numbers are parameters, the model's learned weights."
-        }
-      ]
-    },
-    {
-      "title": "Why transformers read everything at once",
-      "summary": "RNNs read word by word, like a relay race. Transformers read the whole text at once, so GPUs can train them on every next-word guess in one pass.",
-      "body": [
         {
           "h": "Before: a relay race"
         },
         "An RNN reads one word, writes a small memory note, and passes it to the next word. It can't read “cat” until the note from “The” is ready. So 1,000 words means 1,000 steps in a row, while most of the GPU sits waiting, and early words fade from that one small note.",
+        {
+          "figure": {
+            "src": "images/parallel-training-light.svg",
+            "darkSrc": "images/parallel-training-dark.svg",
+            "alt": "Left, an RNN is a relay race: it reads The, cat, sat, on, the, mat one word at a time, passing a small memory note from each word to the next. On the GPU one worker is busy while the rest wait, and 1,000 words take 1,000 steps in a row. Right, a transformer reads the whole sentence at once: every word looks at every other word at the same moment, drawn as arcs between all six words. To the GPU this is one big grid of multiplications, so all workers are busy at once. Bottom, training: \"the cat sat on the mat\" holds five practice guesses. \"The\" guesses cat; \"The cat\" guesses sat; \"The cat sat\" guesses on; \"The cat sat on\" guesses the; \"The cat sat on the\" guesses mat. The later words are crossed out because the mask hides them. A transformer answers all five in one pass, so one pass over 1,000 words gives 1,000 practice guesses at once. Writing an answer is still one token at a time.",
+            "width": 1200,
+            "height": 600,
+            "caption": "A relay race waits for the baton; a classroom reads the board together. That's why transformers train fast on GPUs."
+          }
+        },
         {
           "h": "Now: the whole sentence on the board"
         },
@@ -475,199 +475,205 @@
         "“The cat sat on the mat” holds five practice guesses: after “The”, guess “cat”; after “The cat”, guess “sat”; and so on. An RNN answers them one after another. A transformer answers all five in one pass, and a <b>mask</b> stops each word from seeing the words after it.",
         "<mark>One pass over 1,000 words gives 1,000 practice guesses at once. That's what made training today's huge models possible.</mark>",
         {
-          "note": "Writing an answer is still one token at a time, because the next word isn't known yet. That's the loop on the first slide.",
+          "note": "Writing an answer is still one token at a time, because the next word isn't known yet. That's the loop at the top of this page.",
           "kind": "key"
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "The model sees",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "It should guess"
+                  "head": "The model sees",
+                  "cells": [
+                    {
+                      "text": "It should guess"
+                    }
+                  ]
+                },
+                {
+                  "head": "The",
+                  "cells": [
+                    {
+                      "text": "cat",
+                      "tone": "heat"
+                    }
+                  ]
+                },
+                {
+                  "head": "The cat",
+                  "cells": [
+                    {
+                      "text": "sat",
+                      "tone": "heat"
+                    }
+                  ]
+                },
+                {
+                  "head": "The cat sat",
+                  "cells": [
+                    {
+                      "text": "on",
+                      "tone": "heat"
+                    }
+                  ]
+                },
+                {
+                  "head": "The cat sat on",
+                  "cells": [
+                    {
+                      "text": "the",
+                      "tone": "heat"
+                    }
+                  ]
+                },
+                {
+                  "head": "The cat sat on the",
+                  "cells": [
+                    {
+                      "text": "mat",
+                      "tone": "heat"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "The",
-              "cells": [
-                {
-                  "text": "cat",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "The cat",
-              "cells": [
-                {
-                  "text": "sat",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "The cat sat",
-              "cells": [
-                {
-                  "text": "on",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "The cat sat on",
-              "cells": [
-                {
-                  "text": "the",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "The cat sat on the",
-              "cells": [
-                {
-                  "text": "mat",
-                  "tone": "heat"
-                }
-              ]
+              "type": "caption",
+              "html": "A transformer answers all five rows in a single pass. An RNN has to do them one after another."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "A transformer answers all five rows in a single pass. An RNN has to do them one after another."
-        }
-      ],
-      "figure": {
-        "src": "images/parallel-training-light.svg",
-        "darkSrc": "images/parallel-training-dark.svg",
-        "alt": "Left, an RNN is a relay race: it reads The, cat, sat, on, the, mat one word at a time, passing a small memory note from each word to the next. On the GPU one worker is busy while the rest wait, and 1,000 words take 1,000 steps in a row. Right, a transformer reads the whole sentence at once: every word looks at every other word at the same moment, drawn as arcs between all six words. To the GPU this is one big grid of multiplications, so all workers are busy at once. Bottom, training: \"the cat sat on the mat\" holds five practice guesses. \"The\" guesses cat; \"The cat\" guesses sat; \"The cat sat\" guesses on; \"The cat sat on\" guesses the; \"The cat sat on the\" guesses mat. The later words are crossed out because the mask hides them. A transformer answers all five in one pass, so one pass over 1,000 words gives 1,000 practice guesses at once. Writing an answer is still one token at a time.",
-        "width": 1200,
-        "height": 600,
-        "caption": "A relay race waits for the baton; a classroom reads the board together. That's why transformers train fast on GPUs."
-      }
-    },
-    {
-      "title": "The whole transformer, in one picture",
-      "summary": "Text goes in, one block repeats many times, and out comes a probability for every possible next token.",
-      "body": [
-        "Every GPT-style model, from GPT-2 to today's chatbots, follows this plan. Use this slide as a map: click any part on the right to jump to where it's explained.",
+          "section": "The whole transformer, in one picture"
+        },
+        "Every GPT-style model, from GPT-2 to today's chatbots, follows this plan. Use it as a map: click any part in the list below to jump to where it's explained.",
+        {
+          "figure": {
+            "src": "images/transformer-map-light.svg",
+            "darkSrc": "images/transformer-map-dark.svg",
+            "alt": "A GPT-style transformer from text to the next token. Text, “The cat sat”, enters the LLM. The tokenizer gives token IDs 791, 8415, 7731. Each gets a token embedding (what the word is), and a position (where it sits) is added, making a matrix of 3 tokens by 768 numbers; 768 is the embedding size d, set by the model (GPT-2). Then a transformer block repeated N times (12 in GPT-2, 32 in Llama 3): the main line splits; one copy goes through norm and multi-head causal self-attention while a green skip line goes round it, and the two are added. The same again with norm and feed-forward. Each layer takes 3 by 768 in and gives 3 by 768 out. Then a final norm, a linear layer giving 50,257 scores, one per token in GPT-2’s vocabulary, and softmax, giving next-token probabilities such as “on” 61% and “down” 20%. An arrow loops from the output back to the text: append the picked token and run again. Labels on the right give the slide or chapter that explains each part. Probabilities are illustrative.",
+            "width": 1200,
+            "height": 1010,
+            "caption": "The full stack, from text to the next token. The list below links each part to where it's explained."
+          }
+        },
         "<mark>Almost all the work happens in the transformer block, repeated many times. Bigger models mostly stack more blocks and make each one wider.</mark>",
         "GPT-2 stacks 12 blocks, 768 numbers wide. Llama 3 8B stacks 32 blocks, 4,096 wide.",
         {
-          "more": "Deep dive: try it live",
-          "text": "<a href=\"https://poloclub.github.io/transformer-explainer/\" target=\"_blank\" rel=\"noopener noreferrer\">Transformer Explainer, by Georgia Tech's Polo Club</a> runs a real GPT-2 model in your browser. Type any text and watch it pass through every part of this picture, down to the next-token probabilities."
-        }
-      ],
-      "viz": [
-        {
-          "type": "stages",
-          "items": [
+          "blocks": [
             {
-              "label": "<b>Tokens</b>",
-              "sub": "Text becomes token IDs.",
-              "value": "ch 2.2",
-              "goto": {
-                "chapter": "tokens",
-                "slide": 1
-              }
+              "type": "stages",
+              "items": [
+                {
+                  "label": "<b>Tokens</b>",
+                  "sub": "Text becomes token IDs.",
+                  "value": "Tokens",
+                  "goto": {
+                    "chapter": "tokens",
+                    "slide": 1
+                  }
+                },
+                {
+                  "label": "<b>Token + position</b>",
+                  "sub": "One vector per token: what and where.",
+                  "value": "Embeddings",
+                  "goto": {
+                    "chapter": "embeddings",
+                    "slide": 3
+                  }
+                },
+                {
+                  "label": "<b>Layer normalization</b>",
+                  "sub": "Keeps the numbers steady before each step.",
+                  "value": "Part 2",
+                  "goto": {
+                    "chapter": "transformer",
+                    "slide": 2
+                  }
+                },
+                {
+                  "label": "<b>Multi-head causal self-attention</b>",
+                  "sub": "Each token gathers context from earlier tokens.",
+                  "value": "Part 3",
+                  "goto": {
+                    "chapter": "transformer",
+                    "slide": 3
+                  }
+                },
+                {
+                  "label": "<b>Feed-forward</b>",
+                  "sub": "Processes each token on its own.",
+                  "value": "Part 4",
+                  "goto": {
+                    "chapter": "transformer",
+                    "slide": 4
+                  }
+                },
+                {
+                  "label": "<b>Residual connections</b>",
+                  "sub": "Each step adds its update to the vector.",
+                  "value": "Part 5",
+                  "goto": {
+                    "chapter": "transformer",
+                    "slide": 5
+                  }
+                },
+                {
+                  "label": "<b>Linear & softmax</b>",
+                  "sub": "Final norm, a score per token, then probabilities.",
+                  "value": "Part 6",
+                  "goto": {
+                    "chapter": "transformer",
+                    "slide": 6
+                  }
+                },
+                {
+                  "label": "<b>The loop</b>",
+                  "sub": "Pick a token, append it, run again.",
+                  "value": "Part 1",
+                  "goto": {
+                    "chapter": "transformer",
+                    "slide": 1
+                  }
+                }
+              ]
             },
             {
-              "label": "<b>Token + position</b>",
-              "sub": "One vector per token: what and where.",
-              "value": "slide 4",
-              "goto": {
-                "chapter": "embeddings",
-                "slide": 9
-              }
+              "type": "caption",
+              "html": "Click a part to jump to it."
             },
             {
-              "label": "<b>Layer normalization</b>",
-              "sub": "Keeps the numbers steady before each step.",
-              "value": "slide 7",
-              "goto": {
-                "chapter": "transformer",
-                "slide": 5
-              }
-            },
-            {
-              "label": "<b>Multi-head causal self-attention</b>",
-              "sub": "Each token gathers context from earlier tokens.",
-              "value": "slide 8",
-              "goto": {
-                "chapter": "transformer",
-                "slide": 7
-              }
-            },
-            {
-              "label": "<b>Feed-forward</b>",
-              "sub": "Processes each token on its own.",
-              "value": "slide 9",
-              "goto": {
-                "chapter": "transformer",
-                "slide": 8
-              }
-            },
-            {
-              "label": "<b>Residual connections</b>",
-              "sub": "Each step adds its update to the vector.",
-              "value": "slide 10",
-              "goto": {
-                "chapter": "transformer",
-                "slide": 9
-              }
-            },
-            {
-              "label": "<b>Linear & softmax</b>",
-              "sub": "Final norm, a score per token, then probabilities.",
-              "value": "slide 13",
-              "goto": {
-                "chapter": "transformer",
-                "slide": 11
-              }
-            },
-            {
-              "label": "<b>The loop</b>",
-              "sub": "Pick a token, append it, run again.",
-              "value": "slide 1",
-              "goto": {
-                "chapter": "transformer",
-                "slide": 1
-              }
+              "type": "embed",
+              "src": "https://bbycroft.net/llm",
+              "title": "Explore it in 3D: LLM Visualization",
+              "description": "Brendan Bycroft's interactive 3D walkthrough of a tiny GPT. Step through every stage on this map (embeddings, layer norm, self-attention, MLP, softmax) and see the actual numbers flow, then compare with GPT-2 and GPT-3 at full size. It's heavy 3D, so it works best on a desktop or in a new tab.",
+              "height": 640
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Click a part to jump to it."
-        },
-        {
-          "type": "embed",
-          "src": "https://bbycroft.net/llm",
-          "title": "Explore it in 3D: LLM Visualization",
-          "description": "Brendan Bycroft's interactive 3D walkthrough of a tiny GPT. Step through every stage on this map (embeddings, layer norm, self-attention, MLP, softmax) and see the actual numbers flow, then compare with GPT-2 and GPT-3 at full size. It's heavy 3D, so it works best on a desktop or in a new tab.",
-          "height": 640
         }
-      ],
-      "figure": {
-        "src": "images/transformer-map-light.svg",
-        "darkSrc": "images/transformer-map-dark.svg",
-        "alt": "A GPT-style transformer from text to the next token. Text, “The cat sat”, enters the LLM. The tokenizer gives token IDs 791, 8415, 7731. Each gets a token embedding (what the word is), and a position (where it sits) is added, making a matrix of 3 tokens by 768 numbers; 768 is the embedding size d, set by the model (GPT-2). Then a transformer block repeated N times (12 in GPT-2, 32 in Llama 3): the main line splits; one copy goes through norm and multi-head causal self-attention while a green skip line goes round it, and the two are added. The same again with norm and feed-forward. Each layer takes 3 by 768 in and gives 3 by 768 out. Then a final norm, a linear layer giving 50,257 scores, one per token in GPT-2’s vocabulary, and softmax, giving next-token probabilities such as “on” 61% and “down” 20%. An arrow loops from the output back to the text: append the picked token and run again. Labels on the right give the slide or chapter that explains each part. Probabilities are illustrative.",
-        "width": 1200,
-        "height": 1010,
-        "caption": "The full stack. Numbers on the right are the slides (or chapters) that explain each part."
-      }
+      ]
     },
     {
       "title": "Layer normalization: keeping the numbers steady",
+      "layout": "blog",
       "summary": "Before each main step, every token's vector is rescaled to a standard range, so the numbers don't grow too big or shrink too small as they pass through many layers.",
       "body": [
+        "A transformer is a deep stack of layers, and the numbers inside can easily get out of hand. Layer normalization keeps them in a steady range.",
+        {
+          "section": "Layer normalization: keeping the numbers steady"
+        },
         "The input matrix passes through dozens of layers, and each layer adds to its numbers. Left alone, they drift: some grow huge, others shrink towards zero, and training becomes unstable.",
+        {
+          "figure": {
+            "src": "images/layer-norm-where-light.svg",
+            "darkSrc": "images/layer-norm-where-dark.svg",
+            "alt": "Where layer normalization sits: input matrix, norm, attention, norm, feed-forward; that layer is repeated N times (12 in GPT-2, 32 in Llama 3 8B); then a final norm, then predict the next token.",
+            "width": 1120,
+            "height": 170,
+            "placement": "top"
+          }
+        },
         {
           "h": "What it does to one token"
         },
@@ -678,7 +684,27 @@
             "<b>3 · Scale and shift</b> with numbers learned in training, so the model can still pick the best range for each slot."
           ]
         },
+        {
+          "figure": {
+            "src": "images/layer-norm-light.svg",
+            "darkSrc": "images/layer-norm-dark.svg",
+            "alt": "Layer normalization for one token. “cat” going in is [6, −2, 10, 2], average 4 and spread 4.47. The same token times 10 is [60, −20, 100, 20], average 40 and spread 44.7. LayerNorm subtracts the average and divides by the spread, and both come out as [0.45, −1.34, 1.34, −0.45], average 0 and spread 1: the pattern is kept, only the size changes. Values are illustrative.",
+            "width": 1200,
+            "height": 430,
+            "caption": "Same pattern, steady size: big or small going in, the same range comes out."
+          }
+        },
         "<mark class=\"info\">In short: each number becomes “how many spreads it sits from the average”. Every token keeps its pattern but comes out the same size.</mark>",
+        {
+          "figure": {
+            "src": "images/layer-norm-spread-light.svg",
+            "darkSrc": "images/layer-norm-spread-dark.svg",
+            "alt": "Two tokens drawn as lines on a 2D plot, slot n1 to n4 across, value up. Before: the bunched token [3.5, 4.5, 3.8, 4.2] has average 4 and spread 0.38, so its line looks almost flat and its shaded strip, one spread either side of the average, is thin. “cat” [6, −2, 10, 2] also has average 4 but spread 4.47: a big zigzag with a wide strip. After layer norm: bunched becomes [−1.31, 1.31, −0.53, 0.53] and “cat” becomes [0.45, −1.34, 1.34, −0.45]. Both have average 0 and both strips run from −1 to 1. Each line keeps its own zigzag shape; only the size is standardised.",
+            "width": 1200,
+            "height": 560,
+            "caption": "A small spread means the numbers are bunched together; a large one means they're scattered. Dividing by it gives every token a spread of 1."
+          }
+        },
         "<mark>Each token is normalized on its own, using only its own numbers. However big or small it comes in, it goes out in the same steady range.</mark>",
         {
           "note": "<b>Why it matters:</b> normalization keeps the neural network's internal representations well behaved, which makes training deep networks more stable.",
@@ -687,173 +713,164 @@
         {
           "note": "Like auto-fix on a photo: too dark or too bright, it comes out looking normal. The picture itself doesn't change.",
           "kind": "analogy"
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "“cat”",
-              "cells": [
-                {
-                  "text": "n1"
-                },
-                {
-                  "text": "n2"
-                },
-                {
-                  "text": "n3"
-                },
-                {
-                  "text": "n4"
-                }
-              ]
-            },
-            {
-              "head": "Going in",
-              "cells": [
-                {
-                  "text": "6"
-                },
-                {
-                  "text": "−2"
-                },
-                {
-                  "text": "10"
-                },
-                {
-                  "text": "2"
-                }
-              ]
-            },
-            {
-              "head": "− average (4)",
-              "cells": [
-                {
-                  "text": "2"
-                },
-                {
-                  "text": "−6"
-                },
-                {
-                  "text": "6"
-                },
-                {
-                  "text": "−2"
-                }
-              ]
-            },
-            {
-              "head": "÷ spread (4.47)",
-              "cells": [
-                {
-                  "text": "0.45",
-                  "tone": "accent"
-                },
-                {
-                  "text": "−1.34",
-                  "tone": "accent"
-                },
-                {
-                  "text": "1.34",
-                  "tone": "accent"
-                },
-                {
-                  "text": "−0.45",
-                  "tone": "accent"
-                }
-              ]
-            }
-          ]
         },
         {
-          "type": "caption",
-          "html": "Try ten times bigger, <code>[60, −20, 100, 20]</code>: the average is 40, the spread 44.7, and the result is exactly the same. Values are illustrative."
-        },
-        {
-          "type": "panel",
-          "title": "How is the spread calculated?",
           "blocks": [
             {
-              "type": "text",
-              "html": "The spread is the <b>standard deviation</b>: roughly, how far the numbers typically sit from their average. For “cat” <code>[6, −2, 10, 2]</code>:"
-            },
-            {
-              "type": "text",
-              "html": "<b>1 ·</b> Average: (6 − 2 + 10 + 2) ÷ 4 = <b>4</b>.<br><b>2 ·</b> Distance of each number from the average: <code>[2, −6, 6, −2]</code>.<br><b>3 ·</b> Square them, so negatives don't cancel positives: <code>[4, 36, 36, 4]</code>.<br><b>4 ·</b> Average the squares: 80 ÷ 4 = <b>20</b>.<br><b>5 ·</b> Square root, to undo the squaring: √20 ≈ <b>4.47</b>."
-            },
-            {
-              "type": "text",
-              "html": "A small spread means the numbers are bunched together; a large one means they're scattered. Dividing by it gives every token a spread of 1."
-            }
-          ]
-        },
-        {
-          "type": "panel",
-          "title": "Does normalizing lose meaning?",
-          "blocks": [
-            {
-              "type": "text",
-              "html": "Mostly no. A vector's meaning is in its <b>pattern</b>, which numbers are high and which are low, and normalization keeps that exactly. It only removes the overall size."
-            }
-          ]
-        },
-        {
-          "type": "panel",
-          "title": "LayerNorm or RMSNorm?",
-          "blocks": [
-            {
-              "type": "text",
-              "html": "The original Transformer and GPT-2 use <b>LayerNorm</b>, as shown here. Most modern models, including Llama, Mistral and Qwen, use <b>RMSNorm</b>, which skips step 1 and only divides by the typical size of the numbers. It's slightly cheaper and works just as well."
-            },
-            {
-              "type": "stages",
-              "items": [
+              "type": "table",
+              "rows": [
                 {
-                  "label": "Read more: Normalisation, in Parameters, depth and experts →",
-                  "goto": {
-                    "chapter": "block",
-                    "slide": 2
-                  }
+                  "head": "“cat”",
+                  "cells": [
+                    {
+                      "text": "n1"
+                    },
+                    {
+                      "text": "n2"
+                    },
+                    {
+                      "text": "n3"
+                    },
+                    {
+                      "text": "n4"
+                    }
+                  ]
+                },
+                {
+                  "head": "Going in",
+                  "cells": [
+                    {
+                      "text": "6"
+                    },
+                    {
+                      "text": "−2"
+                    },
+                    {
+                      "text": "10"
+                    },
+                    {
+                      "text": "2"
+                    }
+                  ]
+                },
+                {
+                  "head": "− average (4)",
+                  "cells": [
+                    {
+                      "text": "2"
+                    },
+                    {
+                      "text": "−6"
+                    },
+                    {
+                      "text": "6"
+                    },
+                    {
+                      "text": "−2"
+                    }
+                  ]
+                },
+                {
+                  "head": "÷ spread (4.47)",
+                  "cells": [
+                    {
+                      "text": "0.45",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "−1.34",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "1.34",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "−0.45",
+                      "tone": "accent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "html": "Try ten times bigger, <code>[60, −20, 100, 20]</code>: the average is 40, the spread 44.7, and the result is exactly the same. Values are illustrative."
+            },
+            {
+              "type": "panel",
+              "title": "How is the spread calculated?",
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "The spread is the <b>standard deviation</b>: roughly, how far the numbers typically sit from their average. For “cat” <code>[6, −2, 10, 2]</code>:"
+                },
+                {
+                  "type": "text",
+                  "html": "<b>1 ·</b> Average: (6 − 2 + 10 + 2) ÷ 4 = <b>4</b>.<br><b>2 ·</b> Distance of each number from the average: <code>[2, −6, 6, −2]</code>.<br><b>3 ·</b> Square them, so negatives don't cancel positives: <code>[4, 36, 36, 4]</code>.<br><b>4 ·</b> Average the squares: 80 ÷ 4 = <b>20</b>.<br><b>5 ·</b> Square root, to undo the squaring: √20 ≈ <b>4.47</b>."
+                },
+                {
+                  "type": "text",
+                  "html": "A small spread means the numbers are bunched together; a large one means they're scattered. Dividing by it gives every token a spread of 1."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "title": "Does normalizing lose meaning?",
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "Mostly no. A vector's meaning is in its <b>pattern</b>, which numbers are high and which are low, and normalization keeps that exactly. It only removes the overall size."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "title": "LayerNorm or RMSNorm?",
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "The original Transformer and GPT-2 use <b>LayerNorm</b>, as shown here. Most modern models, including Llama, Mistral and Qwen, use <b>RMSNorm</b>, which skips step 1 and only divides by the typical size of the numbers. It's slightly cheaper and works just as well."
+                },
+                {
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "Read more: Normalisation, in Parameters, depth and experts →",
+                      "goto": {
+                        "chapter": "block",
+                        "slide": 1
+                      }
+                    }
+                  ]
                 }
               ]
             }
           ]
-        }
-      ],
-      "figure": [
-        {
-          "src": "images/layer-norm-where-light.svg",
-          "darkSrc": "images/layer-norm-where-dark.svg",
-          "alt": "Where layer normalization sits: input matrix, norm, attention, norm, feed-forward; that layer is repeated N times (12 in GPT-2, 32 in Llama 3 8B); then a final norm, then predict the next token.",
-          "width": 1120,
-          "height": 170,
-          "placement": "top"
-        },
-        {
-          "src": "images/layer-norm-light.svg",
-          "darkSrc": "images/layer-norm-dark.svg",
-          "alt": "Layer normalization for one token. “cat” going in is [6, −2, 10, 2], average 4 and spread 4.47. The same token times 10 is [60, −20, 100, 20], average 40 and spread 44.7. LayerNorm subtracts the average and divides by the spread, and both come out as [0.45, −1.34, 1.34, −0.45], average 0 and spread 1: the pattern is kept, only the size changes. Values are illustrative.",
-          "width": 1200,
-          "height": 430,
-          "caption": "Same pattern, steady size: big or small going in, the same range comes out."
-        },
-        {
-          "src": "images/layer-norm-spread-light.svg",
-          "darkSrc": "images/layer-norm-spread-dark.svg",
-          "alt": "Two tokens drawn as lines on a 2D plot, slot n1 to n4 across, value up. Before: the bunched token [3.5, 4.5, 3.8, 4.2] has average 4 and spread 0.38, so its line looks almost flat and its shaded strip, one spread either side of the average, is thin. “cat” [6, −2, 10, 2] also has average 4 but spread 4.47: a big zigzag with a wide strip. After layer norm: bunched becomes [−1.31, 1.31, −0.53, 0.53] and “cat” becomes [0.45, −1.34, 1.34, −0.45]. Both have average 0 and both strips run from −1 to 1. Each line keeps its own zigzag shape; only the size is standardised.",
-          "width": 1200,
-          "height": 560,
-          "caption": "A small spread means the numbers are bunched together; a large one means they're scattered. Dividing by it gives every token a spread of 1."
         }
       ]
     },
     {
-      "title": "Why transformers need attention",
+      "title": "Multi-head causal self-attention",
+      "layout": "blog",
       "summary": "A word's meaning depends on the words around it. Attention lets each word look at the others and decide which ones matter.",
       "body": [
+        "Attention is the step that lets words read their context. This page covers why a model needs it, and what each word in its full name means.",
+        {
+          "section": "Why transformers need attention"
+        },
         "For every word, attention answers one question: <b>which other words should I focus on right now, and how much?</b>",
+        {
+          "figure": {
+            "src": "images/why-attention-light.svg",
+            "darkSrc": "images/why-attention-dark.svg",
+            "alt": "Attention lets a word look at the other words in its sentence; thicker lines mean more attention. In \"The cat sat on the mat, because it was tired\", \"it\" attends most to \"cat\" (0.71), so it means the cat. With \"cozy\", \"it\" attends most to \"mat\" (0.66). With \"cold weather\", \"it\" attends most to \"weather\" (0.58). In \"I went to the bank to deposit money\", \"bank\" attends to \"money\" and \"deposit\": a place for money. In \"I sat on the bank of the river\", \"bank\" attends to \"river\": the side of a river. Weights are illustrative.",
+            "width": 1200,
+            "height": 720,
+            "caption": "The highlighted word decides what “it” and “bank” mean. Attention is how the model finds that word."
+          }
+        },
         {
           "ul": [
             "“The cat sat on the mat, because <b>it</b> was <b>tired</b>.” Here “it” is the cat.",
@@ -861,7 +878,6 @@
             "“…because <b>it</b> was <b>cold weather</b>.” Now “it” is the weather."
           ]
         },
-        "<b>Self-attention</b> means attention between tokens of the same text: each token looks back at the tokens before it and works out how they relate.",
         "<mark>Without attention, a word looks the same wherever it appears. With it, the surrounding words decide what it means.</mark>",
         {
           "ul": [
@@ -870,36 +886,19 @@
           ]
         },
         {
-          "more": "But “it” comes before “tired”. How does the model know?",
-          "text": [
-            "A GPT-style model only looks back, so when it reads “it”, the word “tired” isn't there yet and “it” stays undecided.",
-            "The answer is built later. At <b>“tired”</b>, attention looks back at “it”, “cat” and “mat”, and layer by layer that position works out that the one who's tired is the cat. The meaning moves forward to the newest words, which is what the next word is predicted from."
-          ]
+          "section": "Multi-head causal self-attention"
         },
+        "A word on its own is often unclear: in “The cat sat on the mat because it…”, “it” could be the cat or the mat. So “it” looks back over the sentence, scores how relevant each word is, and takes in the most from the best match, “cat”.",
         {
-          "more": "How does attention actually work?",
-          "text": "Each token makes a query, a key and a value, scores every pair and blends the values by those scores. The Attention chapter walks through it step by step.",
-          "goto": {
-            "chapter": "attention",
-            "slide": 1
-          },
-          "link": "Go to Attention"
-        }
-      ],
-      "figure": {
-        "src": "images/why-attention-light.svg",
-        "darkSrc": "images/why-attention-dark.svg",
-        "alt": "Attention lets a word look at the other words in its sentence; thicker lines mean more attention. In \"The cat sat on the mat, because it was tired\", \"it\" attends most to \"cat\" (0.71), so it means the cat. With \"cozy\", \"it\" attends most to \"mat\" (0.66). With \"cold weather\", \"it\" attends most to \"weather\" (0.58). In \"I went to the bank to deposit money\", \"bank\" attends to \"money\" and \"deposit\": a place for money. In \"I sat on the bank of the river\", \"bank\" attends to \"river\": the side of a river. Weights are illustrative.",
-        "width": 1200,
-        "height": 720,
-        "caption": "The highlighted word decides what “it” and “bank” mean. Attention is how the model finds that word."
-      }
-    },
-    {
-      "title": "Multi-head causal self-attention",
-      "summary": "The attention step in every layer of a GPT-style model. Each part of the name says one thing about how it works.",
-      "body": [
-        "<b>Self-attention</b> is how a token works out what it means from the other words in the same text. A word on its own is often unclear: in “The cat sat on the mat because it…”, “it” could be the cat or the mat. So “it” looks back over the sentence, scores how relevant each word is, and takes in the most from the best match, “cat”.",
+          "figure": {
+            "src": "images/multi-head-causal-light.svg",
+            "darkSrc": "images/multi-head-causal-dark.svg",
+            "alt": "Multi-head causal self-attention for “it” in “The cat sat on the mat because it”. The next words, “was tired”, are not written yet and are masked, so “it” can't look at them. Head 1 points back to “cat” (who “it” refers to), head 2 to “mat” (the place), and head 3 to “because” (the word just before). The three results are combined into a new vector for “it” that carries the cat, on the mat, and the words around it. Real models use 12 to 100+ heads per layer and learn what each one looks for.",
+            "width": 1200,
+            "height": 640,
+            "caption": "Look back only, ask several questions at once, combine the answers."
+          }
+        },
         {
           "h": "What each part of the name means"
         },
@@ -910,64 +909,44 @@
             "<b>Multi-head:</b> several attention <b>heads</b> run side by side, each looking for something different. Their results are combined into one new vector."
           ]
         },
+        "Nobody tells a head what to look for: each one learns its job during training. GPT-2 has 12 heads in each of its 12 layers.",
+        {
+          "figure": {
+            "src": "images/attention-heads-3d-light.svg",
+            "darkSrc": "images/attention-heads-3d-dark.svg",
+            "alt": "Attention heads drawn as a 3D stack of sheets, one behind another. The same input, 5 tokens (The cat sat on the) by 768 numbers, feeds every sheet at once. Each sheet is one head with its own look-back grid, where later words are masked: head 1 links back to “cat”, head 2 looks at the previous word, head 3 at the first word, head 4 at itself, head 5 spreads its attention, and head 6 looks two words back; the stack continues to head 12. All heads' outputs are joined (12 × 64 = 768) and mixed into an output of 5 by 768. Numbers from GPT-2.",
+            "width": 1200,
+            "height": 620,
+            "caption": "The heads are a stack, not a queue: every one reads the same input at the same moment, and their outputs are joined and mixed."
+          }
+        },
         "<mark>Each token comes out with a new vector that mixes in what it found in the earlier words, gathered by many heads at once.</mark>",
         {
           "note": "<b>Like a few readers going over the same sentence, each with a different question, who then pool their notes.</b>",
           "kind": "analogy"
-        },
-        {
-          "more": "How many heads?",
-          "text": [
-            "GPT-2 has 12 heads in each of its 12 layers; Llama 3 8B has 32 in each of its 32 layers.",
-            "<mark>Nobody tells a head what to look for: each one learns its job during training.</mark>"
-          ]
-        },
-        {
-          "more": "Why can't a token look ahead?",
-          "text": [
-            "Because the model learns by <b>guessing the next word</b>. In training it sees a whole sentence at once and practises at every position together: after “The cat sat” it should guess “on”; after “The cat sat on”, “the”; and so on.",
-            "<mark>If “sat” could look ahead, the answer “on” would be right there to copy. The model would score perfectly in training and learn nothing. And when it writes for real, the next word doesn't exist yet. The mask hides every later word, so each position has to actually predict.</mark>"
-          ],
-          "goto": {
-            "chapter": "attention",
-            "slide": 5
-          },
-          "link": "No peeking ahead, in Attention"
-        },
-        {
-          "more": "How does one head work?",
-          "text": "Each head turns every token into a query, a key and a value, scores every pair, and mixes the values. The next chapter walks through it step by step.",
-          "goto": {
-            "chapter": "attention",
-            "slide": 1
-          },
-          "link": "Attention, step by step"
-        }
-      ],
-      "figure": [
-        {
-          "src": "images/multi-head-causal-light.svg",
-          "darkSrc": "images/multi-head-causal-dark.svg",
-          "alt": "Multi-head causal self-attention for “it” in “The cat sat on the mat because it”. The next words, “was tired”, are not written yet and are masked, so “it” can't look at them. Head 1 points back to “cat” (who “it” refers to), head 2 to “mat” (the place), and head 3 to “because” (the word just before). The three results are combined into a new vector for “it” that carries the cat, on the mat, and the words around it. Real models use 12 to 100+ heads per layer and learn what each one looks for.",
-          "width": 1200,
-          "height": 640,
-          "caption": "Look back only, ask several questions at once, combine the answers."
-        },
-        {
-          "src": "images/attention-heads-3d-light.svg",
-          "darkSrc": "images/attention-heads-3d-dark.svg",
-          "alt": "Attention heads drawn as a 3D stack of sheets, one behind another. The same input, 5 tokens (The cat sat on the) by 768 numbers, feeds every sheet at once. Each sheet is one head with its own look-back grid, where later words are masked: head 1 links back to “cat”, head 2 looks at the previous word, head 3 at the first word, head 4 at itself, head 5 spreads its attention, and head 6 looks two words back; the stack continues to head 12. All heads' outputs are joined (12 × 64 = 768) and mixed into an output of 5 by 768. Numbers from GPT-2.",
-          "width": 1200,
-          "height": 620,
-          "caption": "The heads are a stack, not a queue: every one reads the same input at the same moment, and their outputs are joined and mixed."
         }
       ]
     },
     {
       "title": "Feed-forward: each token, on its own",
+      "layout": "blog",
       "summary": "After attention gathers context, a small network processes each token's vector by itself.",
       "body": [
+        "After attention, each token goes through a small network of its own. This page shows what that network does.",
+        {
+          "section": "Feed-forward: each token, on its own"
+        },
         "Attention lets tokens share information. The <b>feed-forward</b> layer (also called the <b>MLP</b>, short for <b>multi-layer perceptron</b>) then works on each token <b>on its own</b>, using what it just gathered.",
+        {
+          "figure": {
+            "src": "images/feed-forward-light.svg",
+            "darkSrc": "images/feed-forward-dark.svg",
+            "alt": "The feed-forward layer for the token “it”. Its 768 numbers fan out into 3,072 detectors, four times wider, each checking for one meaning. For “it”, the detectors for a pronoun, refers to an animal, one thing (singular) and subject of a verb fire. Others, such as about food, past tense, a place and a number, come out negative and are switched to 0. Only the detectors that fired feed the shrink step, which squeezes them back into 768 numbers: an update meaning an animal, one thing, the subject, which is added to “it”'s vector. The same network runs on every token at once. Sizes from GPT-2; detector names and values are illustrative.",
+            "width": 1200,
+            "height": 620,
+            "caption": "Expand to give room for thousands of meanings, keep the ones that fire, shrink them back into one update."
+          }
+        },
         {
           "h": "Three steps"
         },
@@ -978,6 +957,7 @@
             "<b>3 · Shrink:</b> squeeze back to 768 numbers and add the result to the token's vector."
           ]
         },
+        "The wide middle gives room to spot thousands of patterns at once, such as a topic, a grammar rule or a fact.",
         "<mark>Attention moves information between tokens. Feed-forward works on each token by itself. Every layer does both.</mark>",
         {
           "note": "About two-thirds of a model's parameters are in these layers, and research suggests much of what it knows, like facts, is stored here.",
@@ -988,90 +968,81 @@
           "kind": "analogy"
         },
         {
-          "more": "Why expand and then shrink?",
-          "text": "The wider middle gives room to detect thousands of patterns at once: each middle number acts like a detector for something, such as a topic, a grammar rule or a fact. Shrinking back keeps the vector the same size for the next layer.",
-          "goto": {
-            "chapter": "mlp",
-            "slide": 2
-          },
-          "link": "Vectors in, vectors out, in The MLP layer"
-        },
-        {
-          "more": "What do modern models use?",
-          "text": "Llama and most new models use <b>SwiGLU</b>, a version with a gate that decides how much of each signal to let through. <b>Mixture-of-experts</b> models keep many feed-forward networks and send each token to just a few of them.",
-          "goto": {
-            "chapter": "mlp",
-            "slide": 7
-          },
-          "link": "SwiGLU, in The MLP layer"
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "Step",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Size per token (GPT-2)"
-                }
-              ]
-            },
-            {
-              "head": "In",
-              "cells": [
+                  "head": "Step",
+                  "cells": [
+                    {
+                      "text": "Size per token (GPT-2)"
+                    }
+                  ]
+                },
                 {
-                  "text": "768"
-                }
-              ]
-            },
-            {
-              "head": "1 · Expand",
-              "cells": [
+                  "head": "In",
+                  "cells": [
+                    {
+                      "text": "768"
+                    }
+                  ]
+                },
                 {
-                  "text": "3,072",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "2 · Keep strong",
-              "cells": [
+                  "head": "1 · Expand",
+                  "cells": [
+                    {
+                      "text": "3,072",
+                      "tone": "heat"
+                    }
+                  ]
+                },
                 {
-                  "text": "3,072",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "3 · Shrink",
-              "cells": [
+                  "head": "2 · Keep strong",
+                  "cells": [
+                    {
+                      "text": "3,072",
+                      "tone": "heat"
+                    }
+                  ]
+                },
                 {
-                  "text": "768",
-                  "tone": "accent"
+                  "head": "3 · Shrink",
+                  "cells": [
+                    {
+                      "text": "768",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
-      ],
-      "figure": {
-        "src": "images/feed-forward-light.svg",
-        "darkSrc": "images/feed-forward-dark.svg",
-        "alt": "The feed-forward layer for the token “it”. Its 768 numbers fan out into 3,072 detectors, four times wider, each checking for one meaning. For “it”, the detectors for a pronoun, refers to an animal, one thing (singular) and subject of a verb fire. Others, such as about food, past tense, a place and a number, come out negative and are switched to 0. Only the detectors that fired feed the shrink step, which squeezes them back into 768 numbers: an update meaning an animal, one thing, the subject, which is added to “it”'s vector. The same network runs on every token at once. Sizes from GPT-2; detector names and values are illustrative.",
-        "width": 1200,
-        "height": 620,
-        "caption": "Expand to give room for thousands of meanings, keep the ones that fire, shrink them back into one update."
-      }
+      ]
     },
     {
       "title": "Residual connections: add, don't replace",
+      "layout": "blog",
       "summary": "Each step adds its output to the vector instead of replacing it.",
       "body": [
+        "Attention and feed-forward don't overwrite a token's vector. They add to it. This page shows why that matters, then puts one whole layer together.",
+        {
+          "section": "Residual connections: add, don't replace"
+        },
         "After attention, the transformer doesn't replace a token's vector. It <b>adds</b> attention's output to it. The input “skips” around the step, so this is called a <b>skip</b> or <b>residual connection</b>.",
+        {
+          "figure": {
+            "src": "images/residual-connection-light.svg",
+            "darkSrc": "images/residual-connection-dark.svg",
+            "alt": "Residual connections inside a transformer block, repeated N times. On the left, the diagram: x goes through layer norm and multi-head attention while a green residual line copies x around them and adds it back at a plus sign; then layer norm and feed-forward, with a second residual line and plus sign; the output goes to the next block. On the right, the same block as numbers, following “it”: x in is [1, 2, 3], and a residual copy is kept. Layer norm turns a copy into [−1.22, 0, 1.22]; attention gives an update [0.2, −0.5, 0.7]. At the plus sign, [1, 2, 3] + [0.2, −0.5, 0.7] = [1.2, 1.5, 3.7]. A residual copy of that is kept; layer norm turns a copy into [−0.84, −0.57, 1.41]; feed-forward gives an update [0.1, 0.3, −0.2]. At the second plus sign, [1.2, 1.5, 3.7] + [0.1, 0.3, −0.2] = [1.3, 1.8, 3.5]: x out. x only changes at the plus signs; the norms work on copies, so x keeps its full values. Updates are illustrative.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Inside every transformer block: two residual lines copy the input around each step and add it back."
+          }
+        },
         "<mark>Each step adds an update. Nothing the token already knew is thrown away.</mark>",
-        "<mark class=\"info\">This is called a <b>residual update</b>: the layer adds a small change instead of replacing the vector, which is why we say it <b>nudges</b>.</mark>",
+        "That's why we say a layer <b>nudges</b> the vector: it adds a small change instead of replacing it.",
         {
           "h": "Why it matters"
         },
@@ -1081,95 +1052,94 @@
             "<b>Deep models can train:</b> learning flows back easily through the additions."
           ]
         },
-        "Every layer has two: one around attention, one around the feed-forward step.",
+        "Every layer has two: one around attention, one around the feed-forward step. Layer normalization works on a <i>copy</i> going into each step, so the result is added back onto the untouched original.",
         {
-          "more": "How does this fit with layer normalization?",
-          "text": "The norm tidies a <i>copy</i> going into each step. The step's result is then added back onto the untouched original."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "“it”",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "n1"
+                  "head": "“it”",
+                  "cells": [
+                    {
+                      "text": "n1"
+                    },
+                    {
+                      "text": "n2"
+                    },
+                    {
+                      "text": "n3"
+                    }
+                  ]
                 },
                 {
-                  "text": "n2"
+                  "head": "Going in",
+                  "cells": [
+                    {
+                      "text": "1"
+                    },
+                    {
+                      "text": "2"
+                    },
+                    {
+                      "text": "3"
+                    }
+                  ]
                 },
                 {
-                  "text": "n3"
+                  "head": "+ attention's output",
+                  "cells": [
+                    {
+                      "text": "0.2"
+                    },
+                    {
+                      "text": "−0.5"
+                    },
+                    {
+                      "text": "0.7"
+                    }
+                  ]
+                },
+                {
+                  "head": "= new vector",
+                  "cells": [
+                    {
+                      "text": "1.2",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "1.5",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "3.7",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "Going in",
-              "cells": [
-                {
-                  "text": "1"
-                },
-                {
-                  "text": "2"
-                },
-                {
-                  "text": "3"
-                }
-              ]
-            },
-            {
-              "head": "+ attention's output",
-              "cells": [
-                {
-                  "text": "0.2"
-                },
-                {
-                  "text": "−0.5"
-                },
-                {
-                  "text": "0.7"
-                }
-              ]
-            },
-            {
-              "head": "= new vector",
-              "cells": [
-                {
-                  "text": "1.2",
-                  "tone": "accent"
-                },
-                {
-                  "text": "1.5",
-                  "tone": "accent"
-                },
-                {
-                  "text": "3.7",
-                  "tone": "accent"
-                }
-              ]
+              "type": "caption",
+              "html": "Output = input + update. Values are illustrative."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "Output = input + update. Values are illustrative."
-        }
-      ],
-      "figure": {
-        "src": "images/residual-connection-light.svg",
-        "darkSrc": "images/residual-connection-dark.svg",
-        "alt": "Residual connections inside a transformer block, repeated N times. On the left, the diagram: x goes through layer norm and multi-head attention while a green residual line copies x around them and adds it back at a plus sign; then layer norm and feed-forward, with a second residual line and plus sign; the output goes to the next block. On the right, the same block as numbers, following “it”: x in is [1, 2, 3], and a residual copy is kept. Layer norm turns a copy into [−1.22, 0, 1.22]; attention gives an update [0.2, −0.5, 0.7]. At the plus sign, [1, 2, 3] + [0.2, −0.5, 0.7] = [1.2, 1.5, 3.7]. A residual copy of that is kept; layer norm turns a copy into [−0.84, −0.57, 1.41]; feed-forward gives an update [0.1, 0.3, −0.2]. At the second plus sign, [1.2, 1.5, 3.7] + [0.1, 0.3, −0.2] = [1.3, 1.8, 3.5]: x out. x only changes at the plus signs; the norms work on copies, so x keeps its full values. Updates are illustrative.",
-        "width": 1200,
-        "height": 600,
-        "caption": "Inside every transformer block: two residual lines copy the input around each step and add it back."
-      }
-    },
-    {
-      "title": "Transformer layer, in motion",
-      "summary": "Watch “it” go through one transformer layer: attention looks back, the MLP refines, and each result is added back.",
-      "body": [
+          "section": "Transformer layer, in motion"
+        },
+        "The animation below follows “it” through one whole layer, with every part from this chapter in place.",
+        {
+          "figure": {
+            "src": "images/layer-animated-light.svg",
+            "darkSrc": "images/layer-animated-dark.svg",
+            "alt": "An animation of one transformer layer, GPT-2 sizes, on “The cat sat on the mat because it”, following “it”. 1, input: 8 tokens become 8 columns of 768 numbers, the input matrix. 2, multi-head causal self-attention: “it” looks back at every earlier word, never ahead; its query is compared with each word’s key, and softmax turns the scores into weights that add up to 1: cat 0.62, mat 0.14, because 0.07, it 0.05, sat 0.04, The 0.03, the 0.03, on 0.02. The new “it” is a weighted mix, mostly “cat”. 12 heads do this in parallel, 64 numbers each, joined back into 768, and the result is added to the main line. 3, MLP, drawn as an hourglass: “it”’s 768 numbers fan out into 3,072 detectors, 4 times wider; some fire and are kept, the rest stay off and are set to 0; only the firing ones feed back into 768 numbers, an update that is added back again. 4, out: 8 tokens by 768 numbers, the same shape; “it” now carries “the cat”. GPT-2 repeats this layer 12 times.",
+            "width": 1200,
+            "height": 1080,
+            "caption": "The animation loops every 22 seconds. Weights are illustrative.",
+            "animated": true
+          }
+        },
         {
           "ul": [
             "<b>1 · Input:</b> each token is a column of 768 numbers.",
@@ -1179,22 +1149,27 @@
           ]
         },
         "<mark>Attention lets tokens share information; the MLP then works on each token alone. Both add their result back to the main line.</mark>"
-      ],
-      "figure": {
-        "src": "images/layer-animated-light.svg",
-        "darkSrc": "images/layer-animated-dark.svg",
-        "alt": "An animation of one transformer layer, GPT-2 sizes, on “The cat sat on the mat because it”, following “it”. 1, input: 8 tokens become 8 columns of 768 numbers, the input matrix. 2, multi-head causal self-attention: “it” looks back at every earlier word, never ahead; its query is compared with each word’s key, and softmax turns the scores into weights that add up to 1: cat 0.62, mat 0.14, because 0.07, it 0.05, sat 0.04, The 0.03, the 0.03, on 0.02. The new “it” is a weighted mix, mostly “cat”. 12 heads do this in parallel, 64 numbers each, joined back into 768, and the result is added to the main line. 3, MLP, drawn as an hourglass: “it”’s 768 numbers fan out into 3,072 detectors, 4 times wider; some fire and are kept, the rest stay off and are set to 0; only the firing ones feed back into 768 numbers, an update that is added back again. 4, out: 8 tokens by 768 numbers, the same shape; “it” now carries “the cat”. GPT-2 repeats this layer 12 times.",
-        "width": 1200,
-        "height": 1080,
-        "caption": "The animation loops every 22 seconds. Weights are illustrative.",
-        "animated": true
-      }
+      ]
     },
     {
-      "title": "Linear & softmax: from a vector to the next token",
+      "title": "Linear and softmax: from a vector to the next token",
+      "layout": "blog",
       "summary": "After the last layer, the final token's vector becomes a score for every word in the vocabulary, and softmax turns the scores into probabilities.",
       "body": [
+        "At the end of the stack, the model turns one vector into a guess for the next token. This page shows how, and what the scores are really checking.",
+        {
+          "section": "Linear & softmax: from a vector to the next token"
+        },
         "Only the <b>last token's</b> vector is used to predict what comes next. For “The cat sat”, that's “sat”: 768 numbers that, after all the layers, carry the whole sentence.",
+        {
+          "figure": {
+            "src": "images/linear-softmax-light.svg",
+            "darkSrc": "images/linear-softmax-dark.svg",
+            "alt": "The output head of a GPT-style model, for “The cat sat” with GPT-2 sizes. 1: only the last token, “sat”, is used: its 768 numbers after the final norm. 2: a linear layer, a table of 768 by 50,257 numbers, takes one dot product per vocabulary word. 3: the result is 50,257 scores, called logits, for example on 6.0, down 4.9, in 4.0, there 3.3, and banana −2.1. 4: softmax turns the scores into shares of 100%. 5: probabilities: on 61%, down 20%, in 8%, there 4%, all others together 7%, banana 0.02%. Next, a sampling step picks one token, usually a likely one such as “on”; it is appended, giving “The cat sat on”, and the whole model runs again. Values are illustrative.",
+            "width": 1200,
+            "height": 540
+          }
+        },
         {
           "h": "Two steps"
         },
@@ -1204,145 +1179,146 @@
             "<b>Softmax:</b> turn the scores into probabilities that add up to 100%. A bigger score gets a much bigger share."
           ]
         },
-        "<mark>The model doesn't choose a word here. It gives every word a probability; a separate sampling step picks one.</mark>"
-      ],
-      "viz": [
+        "<mark>The model doesn't choose a word here. It gives every word a probability; a separate sampling step picks one.</mark>",
         {
-          "type": "table",
-          "rows": [
-            {
-              "head": "Next token",
-              "cells": [
-                {
-                  "text": "score"
-                },
-                {
-                  "text": "probability"
-                }
-              ]
-            },
-            {
-              "head": "on",
-              "cells": [
-                {
-                  "text": "6.0"
-                },
-                {
-                  "text": "61%",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "down",
-              "cells": [
-                {
-                  "text": "4.9"
-                },
-                {
-                  "text": "20%"
-                }
-              ]
-            },
-            {
-              "head": "in",
-              "cells": [
-                {
-                  "text": "4.0"
-                },
-                {
-                  "text": "8%"
-                }
-              ]
-            },
-            {
-              "head": "there",
-              "cells": [
-                {
-                  "text": "3.3"
-                },
-                {
-                  "text": "4%"
-                }
-              ]
-            },
-            {
-              "head": "banana",
-              "cells": [
-                {
-                  "text": "−2.1"
-                },
-                {
-                  "text": "0.02%"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "For “The cat sat”. Each 1-point drop in score cuts the share by about 2.7×. Values are illustrative."
-        },
-        {
-          "type": "panel",
-          "title": "How does softmax work?",
           "blocks": [
             {
-              "type": "text",
-              "html": "Raise <i>e</i> (about 2.72) to the power of each score, then divide each by the total. The results are always positive and add up to 1."
-            },
-            {
-              "type": "text",
-              "html": "Scores <code>2.0, 1.0, 0.1</code> → <code>7.39, 2.72, 1.11</code> → total 11.21 → <b>66%, 24%, 10%</b>."
-            }
-          ]
-        },
-        {
-          "type": "panel",
-          "title": "What is the 768 × 50,257 table?",
-          "blocks": [
-            {
-              "type": "text",
-              "html": "One column of 768 numbers per vocabulary word. A word's score is how well its column lines up with the last token's vector. GPT-2 reuses its token embedding table here, so each word's input and output vectors are the same; many newer models learn a separate table."
-            }
-          ]
-        },
-        {
-          "type": "panel",
-          "title": "What happens next?",
-          "blocks": [
-            {
-              "type": "text",
-              "html": "A sampling step picks one token from these probabilities, shaped by settings like temperature and top-p. The token is appended and the whole model runs again."
-            },
-            {
-              "type": "stages",
-              "items": [
+              "type": "table",
+              "rows": [
                 {
-                  "label": "Read more: Softmax and temperature, in Choosing the next token →",
-                  "goto": {
-                    "chapter": "output",
-                    "slide": 3
-                  }
+                  "head": "Next token",
+                  "cells": [
+                    {
+                      "text": "score"
+                    },
+                    {
+                      "text": "probability"
+                    }
+                  ]
+                },
+                {
+                  "head": "on",
+                  "cells": [
+                    {
+                      "text": "6.0"
+                    },
+                    {
+                      "text": "61%",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "down",
+                  "cells": [
+                    {
+                      "text": "4.9"
+                    },
+                    {
+                      "text": "20%"
+                    }
+                  ]
+                },
+                {
+                  "head": "in",
+                  "cells": [
+                    {
+                      "text": "4.0"
+                    },
+                    {
+                      "text": "8%"
+                    }
+                  ]
+                },
+                {
+                  "head": "there",
+                  "cells": [
+                    {
+                      "text": "3.3"
+                    },
+                    {
+                      "text": "4%"
+                    }
+                  ]
+                },
+                {
+                  "head": "banana",
+                  "cells": [
+                    {
+                      "text": "−2.1"
+                    },
+                    {
+                      "text": "0.02%"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "html": "For “The cat sat”. Each 1-point drop in score cuts the share by about 2.7×. Values are illustrative."
+            },
+            {
+              "type": "panel",
+              "title": "How does softmax work?",
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "Raise <i>e</i> (about 2.72) to the power of each score, then divide each by the total. The results are always positive and add up to 1."
+                },
+                {
+                  "type": "text",
+                  "html": "Scores <code>2.0, 1.0, 0.1</code> → <code>7.39, 2.72, 1.11</code> → total 11.21 → <b>66%, 24%, 10%</b>."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "title": "What is the 768 × 50,257 table?",
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "One column of 768 numbers per vocabulary word. A word's score is how well its column lines up with the last token's vector. GPT-2 reuses its token embedding table here, so each word's input and output vectors are the same; many newer models learn a separate table."
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "title": "What happens next?",
+              "blocks": [
+                {
+                  "type": "text",
+                  "html": "A sampling step picks one token from these probabilities, shaped by settings like temperature and top-p. The token is appended and the whole model runs again."
+                },
+                {
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "Read more: Softmax and temperature, in Choosing the next token →",
+                      "goto": {
+                        "chapter": "output",
+                        "slide": 1
+                      }
+                    }
+                  ]
                 }
               ]
             }
           ]
-        }
-      ],
-      "figure": {
-        "src": "images/linear-softmax-light.svg",
-        "darkSrc": "images/linear-softmax-dark.svg",
-        "alt": "The output head of a GPT-style model, for “The cat sat” with GPT-2 sizes. 1: only the last token, “sat”, is used: its 768 numbers after the final norm. 2: a linear layer, a table of 768 by 50,257 numbers, takes one dot product per vocabulary word. 3: the result is 50,257 scores, called logits, for example on 6.0, down 4.9, in 4.0, there 3.3, and banana −2.1. 4: softmax turns the scores into shares of 100%. 5: probabilities: on 61%, down 20%, in 8%, there 4%, all others together 7%, banana 0.02%. Next, a sampling step picks one token, usually a likely one such as “on”; it is appended, giving “The cat sat on”, and the whole model runs again. Values are illustrative.",
-        "width": 1200,
-        "height": 540
-      }
-    },
-    {
-      "title": "What does the score look for?",
-      "summary": "The last vector holds clues about the next word, and each word scores by how well it fits those clues.",
-      "body": [
+        },
+        {
+          "section": "What does the score look for?"
+        },
         "For “The cat sat”, how does “on” end up with the top score? By the last layer, the vector at “sat” no longer just means “sat”. <mark>It has become a list of clues about the word that should come next.</mark>",
+        {
+          "figure": {
+            "src": "images/score-matching-light.svg",
+            "darkSrc": "images/score-matching-dark.svg",
+            "alt": "For “The cat sat”, the last vector after all the layers holds clues about the next word: A, a place or direction comes next; B, a short linking word fits; C, the sentence isn't over. Each vocabulary word is scored by how well it fits those clues. “on” fits all three and scores 6.0, the highest. “down” fits A and B but could end the sentence, and scores 4.9. “banana” fits none and scores −2.1. The clues come from attention and the MLP layers; each word's fit was learned in training. Values are illustrative.",
+            "width": 1200,
+            "height": 520
+          }
+        },
         {
           "ul": [
             "<b>The clues:</b> a place or direction comes next, a short linking word fits, and the sentence isn't over yet.",
@@ -1350,109 +1326,94 @@
           ]
         },
         "“on” fits all three, so it wins. “down” fits two, but it could also end the sentence, so it comes second. “banana” fits none.",
+        "Nobody writes these clues down. Each one is a pattern spread across many of the 768 numbers, learned in training. The three here are a simple picture of that.",
         {
           "note": "Like a detective with a list of clues, checking every suspect: the one who matches the most clues tops the list.",
           "kind": "analogy"
         },
         {
-          "more": "Where do the clues come from?",
-          "text": [
-            "Attention brings in the earlier words (“cat” is the one sitting), and the MLP layers add what usually follows a word like “sat”.",
-            "Training set each word's side of the match. Every time the training text said “sat on”, the model was nudged so the two would match a little better next time."
-          ]
-        },
-        {
-          "more": "Are the clues really written out like this?",
-          "text": "No. Nobody labels them. Each clue is a pattern spread across many of the 768 numbers, and the model learns thousands of them. The three here are a simplified picture of the kind of thing those patterns capture."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "Word",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "A · place next"
+                  "head": "Word",
+                  "cells": [
+                    {
+                      "text": "A · place next"
+                    },
+                    {
+                      "text": "B · linking word"
+                    },
+                    {
+                      "text": "C · not over"
+                    },
+                    {
+                      "text": "score"
+                    }
+                  ]
                 },
                 {
-                  "text": "B · linking word"
+                  "head": "on",
+                  "cells": [
+                    {
+                      "text": "✓"
+                    },
+                    {
+                      "text": "✓"
+                    },
+                    {
+                      "text": "✓"
+                    },
+                    {
+                      "text": "6.0",
+                      "tone": "accent"
+                    }
+                  ]
                 },
                 {
-                  "text": "C · not over"
+                  "head": "down",
+                  "cells": [
+                    {
+                      "text": "✓"
+                    },
+                    {
+                      "text": "✓"
+                    },
+                    {
+                      "text": "✗"
+                    },
+                    {
+                      "text": "4.9"
+                    }
+                  ]
                 },
                 {
-                  "text": "score"
+                  "head": "banana",
+                  "cells": [
+                    {
+                      "text": "✗"
+                    },
+                    {
+                      "text": "✗"
+                    },
+                    {
+                      "text": "✗"
+                    },
+                    {
+                      "text": "−2.1"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "on",
-              "cells": [
-                {
-                  "text": "✓"
-                },
-                {
-                  "text": "✓"
-                },
-                {
-                  "text": "✓"
-                },
-                {
-                  "text": "6.0",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "down",
-              "cells": [
-                {
-                  "text": "✓"
-                },
-                {
-                  "text": "✓"
-                },
-                {
-                  "text": "✗"
-                },
-                {
-                  "text": "4.9"
-                }
-              ]
-            },
-            {
-              "head": "banana",
-              "cells": [
-                {
-                  "text": "✗"
-                },
-                {
-                  "text": "✗"
-                },
-                {
-                  "text": "✗"
-                },
-                {
-                  "text": "−2.1"
-                }
-              ]
+              "type": "caption",
+              "html": "Same scores as in the section above. The clues are simplified and the values are illustrative."
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Same scores as the previous slide. The clues are simplified and the values are illustrative."
         }
-      ],
-      "figure": {
-        "src": "images/score-matching-light.svg",
-        "darkSrc": "images/score-matching-dark.svg",
-        "alt": "For “The cat sat”, the last vector after all the layers holds clues about the next word: A, a place or direction comes next; B, a short linking word fits; C, the sentence isn't over. Each vocabulary word is scored by how well it fits those clues. “on” fits all three and scores 6.0, the highest. “down” fits A and B but could end the sentence, and scores 4.9. “banana” fits none and scores −2.1. The clues come from attention and the MLP layers; each word's fit was learned in training. Values are illustrative.",
-        "width": 1200,
-        "height": 520
-      }
+      ]
     }
   ]
 }

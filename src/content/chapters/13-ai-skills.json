@@ -147,7 +147,7 @@
           "text": "Every token in the context window costs money, and models follow instructions less reliably as the context grows. Loading only the skill the current task needs keeps the important instructions easy to find.",
           "goto": {
             "chapter": "tokens",
-            "slide": 6
+            "slide": 2
           },
           "link": "The context window in Tokens"
         }
@@ -324,7 +324,7 @@
           "text": "Run a <b>handoff</b> skill. It writes a short note for the next session: what's done, what's next, and links to the spec, tickets and commits instead of copies of them. The next agent starts from the note with a clean context.",
           "goto": {
             "chapter": "tokens",
-            "slide": 6
+            "slide": 2
           },
           "link": "The context window in Tokens"
         }

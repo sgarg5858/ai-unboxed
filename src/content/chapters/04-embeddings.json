@@ -7,12 +7,9 @@
       "src": "videos/embeddings/token_embeddings.mp4",
       "title": "Token embeddings",
       "description": "How a token ID becomes a list of numbers: the embedding table, what the numbers represent, how they're learned, and why the width d is a design choice while the meaning of each number is learned.",
-      "slides": [1, 4],
+      "slides": [1, 1],
       "at": {
-        "1": 0,
-        "2": 23,
-        "3": 144,
-        "4": 62
+        "1": 0
       },
       "marks": [
         {
@@ -53,11 +50,9 @@
       "src": "videos/embeddings/comparing_meaning.mp4",
       "title": "Comparing meaning",
       "description": "Token vs sentence embeddings, cosine similarity with a worked example, what a high score doesn't tell you, and what embeddings are used for.",
-      "slides": [5, 7],
+      "slides": [2, 2],
       "at": {
-        "5": 21,
-        "6": 105,
-        "7": 229
+        "2": 0
       },
       "marks": [
         {
@@ -98,12 +93,9 @@
       "src": "videos/embeddings/word_order_and_rope.mp4",
       "title": "Word order and RoPE",
       "description": "Why a transformer can't see word order on its own, how GPT-2 adds a position vector, how the input becomes a matrix, and how RoPE turns vectors instead, explained simply.",
-      "slides": [8, 11],
+      "slides": [3, 3],
       "at": {
-        "8": 15,
-        "9": 44,
-        "10": 90,
-        "11": 137
+        "3": 0
       },
       "marks": [
         {
@@ -148,10 +140,9 @@
       "src": "videos/embeddings/bias_and_recap.mp4",
       "title": "Bias in embeddings, and recap",
       "description": "Where bias in embeddings comes from, where it shows up, how to test for it with a swap test, and a recap of the whole chapter.",
-      "slides": [12, 13],
+      "slides": [4, 4],
       "at": {
-        "12": 0,
-        "13": 159
+        "4": 0
       },
       "marks": [
         {
@@ -191,9 +182,14 @@
   ],
   "slides": [
     {
-      "title": "The meaning problem: numbers aren't meaning",
+      "title": "Token embeddings: turning tokens into meaning",
+      "layout": "blog",
       "summary": "Token IDs are just labels. To understand text, a machine needs two things IDs can't give it: what a word means, and what it means here.",
       "body": [
+        "A model can only do maths on numbers. This page shows how each token becomes a list of numbers that holds its meaning, and who decides how many numbers there are.",
+        {
+          "section": "The meaning problem: numbers aren't meaning"
+        },
         "After tokenizing, the model has a list of ID numbers. But an ID is only a label, like a locker number. Token 9246 could be \"cat\" and 9247 something completely unrelated. The numbers say nothing about meaning.",
         {
           "h": "Problem 1: meaning"
@@ -204,127 +200,146 @@
         },
         "Even then, one word can mean different things: the <i>bank</i> of a river, or a <i>bank</i> that holds your money. Words like \"it\" and \"they\" point back to something said earlier. It's the same token ID every time, so the right meaning has to come from the surrounding words.",
         {
-          "note": "Two problems, two solutions. <b>Embeddings</b> turn every token into numbers, so similar words end up close together (the next slides). <b>Attention</b> then adjusts that meaning to fit the words around it (the <i>Attention</i> chapter).",
+          "note": "Two problems, two solutions. <b>Embeddings</b> turn every token into numbers, so similar words end up close together (below). <b>Attention</b> then adjusts that meaning to fit the words around it (the <i>Attention</i> chapter).",
           "kind": "key"
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "tabs",
-          "tabs": [
+          "blocks": [
             {
-              "label": "IDs have no meaning",
-              "blocks": [
+              "type": "tabs",
+              "tabs": [
                 {
-                  "type": "chips",
-                  "items": [
+                  "label": "IDs have no meaning",
+                  "blocks": [
                     {
-                      "text": "cat",
-                      "sub": "9246",
-                      "hot": true
+                      "type": "chips",
+                      "items": [
+                        {
+                          "text": "cat",
+                          "sub": "9246",
+                          "hot": true
+                        },
+                        {
+                          "text": "carpet",
+                          "sub": "9247"
+                        },
+                        {
+                          "text": "kitten",
+                          "sub": "74103",
+                          "hot": true
+                        },
+                        {
+                          "text": "dog",
+                          "sub": "18964",
+                          "hot": true
+                        }
+                      ]
                     },
                     {
-                      "text": "carpet",
-                      "sub": "9247"
-                    },
-                    {
-                      "text": "kitten",
-                      "sub": "74103",
-                      "hot": true
-                    },
-                    {
-                      "text": "dog",
-                      "sub": "18964",
-                      "hot": true
+                      "type": "caption",
+                      "html": "\"carpet\" sits right next to \"cat\" by number but means something unrelated, while \"kitten\" and \"dog\" are far away. The numbers carry no meaning. IDs are made up for illustration."
                     }
                   ]
                 },
                 {
-                  "type": "caption",
-                  "html": "\"carpet\" sits right next to \"cat\" by number but means something unrelated, while \"kitten\" and \"dog\" are far away. The numbers carry no meaning. IDs are made up for illustration."
-                }
-              ]
-            },
-            {
-              "label": "Same word, different meaning",
-              "blocks": [
-                {
-                  "type": "stages",
-                  "items": [
+                  "label": "Same word, different meaning",
+                  "blocks": [
                     {
-                      "label": "I sat on the river <b>bank</b>.",
-                      "value": "bank = 6044"
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "I sat on the river <b>bank</b>.",
+                          "value": "bank = 6044"
+                        },
+                        {
+                          "label": "I paid the money into the <b>bank</b>.",
+                          "value": "bank = 6044"
+                        },
+                        {
+                          "label": "The cat sat on the mat because <b>it</b> was warm.",
+                          "value": "it = ? cat or mat",
+                          "tone": "heat"
+                        }
+                      ]
                     },
                     {
-                      "label": "I paid the money into the <b>bank</b>.",
-                      "value": "bank = 6044"
-                    },
-                    {
-                      "label": "The cat sat on the mat because <b>it</b> was warm.",
-                      "value": "it = ? cat or mat",
-                      "tone": "heat"
+                      "type": "caption",
+                      "html": "Same ID, different meaning. Only the surrounding words can tell them apart."
                     }
                   ]
                 },
                 {
-                  "type": "caption",
-                  "html": "Same ID, different meaning. Only the surrounding words can tell them apart."
-                }
-              ]
-            },
-            {
-              "label": "What fixes it",
-              "blocks": [
-                {
-                  "type": "stages",
-                  "items": [
+                  "label": "What fixes it",
+                  "blocks": [
                     {
-                      "label": "<b>Embeddings</b>: meaning as numbers",
-                      "sub": "each token becomes a list of numbers; similar meanings sit close together",
-                      "value": "next slide →",
-                      "goto": {
-                        "chapter": "embeddings",
-                        "slide": 2
-                      },
-                      "highlight": true
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "<b>Embeddings</b>: meaning as numbers",
+                          "sub": "each token becomes a list of numbers; similar meanings sit close together",
+                          "value": "read on ↓",
+                          "goto": {
+                            "chapter": "embeddings",
+                            "slide": 1
+                          },
+                          "highlight": true
+                        },
+                        {
+                          "label": "<b>Attention</b>: meaning in context",
+                          "sub": "each token updates its meaning using the words around it",
+                          "value": "Attention chapter →",
+                          "goto": {
+                            "chapter": "attention"
+                          }
+                        }
+                      ]
                     },
                     {
-                      "label": "<b>Attention</b>: meaning in context",
-                      "sub": "each token updates its meaning using the words around it",
-                      "value": "Attention chapter →",
-                      "goto": {
-                        "chapter": "attention"
-                      }
+                      "type": "caption",
+                      "html": "Click either one to jump there."
                     }
                   ]
-                },
-                {
-                  "type": "caption",
-                  "html": "Click either one to jump there."
                 }
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "title": "The embedding table",
-      "summary": "Each token ID picks one row of a big learned table. That row, a list of numbers, is the token's embedding.",
-      "body": [
-        "A token ID is just a label. The model's first step swaps each ID for a list of numbers, called a <b>vector</b>, by looking it up in an <b>embedding table</b>.",
+        },
+        {
+          "section": "The embedding table"
+        },
+        "The model's first step swaps each token ID for a list of numbers, called a <b>vector</b>, by looking it up in an <b>embedding table</b>.",
+        {
+          "figure": {
+            "src": "images/embedding-lookup-light.svg",
+            "darkSrc": "images/embedding-lookup-dark.svg",
+            "alt": "The token space-cat has ID 8415. The ID picks row 8415 of the embedding table, which has one row per vocabulary entry. That row is a list of numbers, the token's vector: 768 numbers in GPT-2 small, 12,288 in GPT-3. After training, similar words have similar rows: cat and kitten have nearly the same pattern of numbers, while carpet looks completely different. The numbers shown are illustrative.",
+            "width": 1200,
+            "height": 640,
+            "caption": "The ID picks a row; the row is the vector. After training, \"cat\" and \"kitten\" have nearly the same row, while \"carpet\" looks nothing like them."
+          }
+        },
         {
           "note": "<b>Embedding:</b> a list of numbers for one token, learned during training, so that related words end up close together. It's the token's starting point; context gets added later.",
           "kind": "key"
         },
         {
+          "figure": {
+            "src": "images/embedding-table-size-light.svg",
+            "darkSrc": "images/embedding-table-size-dark.svg",
+            "alt": "The embedding table drawn as a grid with rows 0 to 50,256. A brace across the top marks the d columns, the embedding dimension: 768 in GPT-2 small, chosen by the researchers. A brace down the side marks the V rows, the vocabulary size: one row per token, 50,257 in GPT-2, set by the tokenizer. One outlined row is one token's vector. A side table lists other models: GPT-2 small V 50,257 and d 768; GPT-3 V 50,257 and d 12,288; Llama 3 8B V 128,256 and d 4,096. At the bottom: table size is V times d, about 38.6 million parameters (weights) in GPT-2 small, all learned in training.",
+            "width": 1200,
+            "height": 580,
+            "caption": "Rows come from the tokenizer, columns are the researchers' choice. Every cell is a parameter learned in training."
+          }
+        },
+        {
           "ul": [
             "<b>One row per token.</b> The tokenizer's vocabulary is fixed before training, and it sets the number of rows: 50,257 in GPT-2, about 100,000 in GPT-4. Token 8415 (\"␣cat\") picks row 8415.",
-            "<b>Thousands of numbers per row:</b> 768 in GPT-2 small, 12,288 in GPT-3. More numbers capture more patterns, but cost more (next slide).",
+            "<b>Thousands of numbers per row:</b> 768 in GPT-2 small, 12,288 in GPT-3. More numbers capture more patterns, but cost more (see below).",
             "<b>Almost free to run.</b> It's a plain lookup, with no maths."
           ]
         },
-        "<mark>Every number in the table is a <b>parameter</b> (also called a <b>weight</b>): a value the model learns during training, not one anyone types in. The table is <code>V × d</code> of them: 50,257 × 768 ≈ 38.6 million in GPT-2 small.</mark>",
+        "Every number in the table is a <b>parameter</b> (also called a <b>weight</b>): a value the model learns during training, not one anyone types in. The table is <code>V × d</code> of them: 50,257 × 768 ≈ 38.6 million in GPT-2 small.",
         {
           "note": "<code>\"I love Apple\"</code> → token IDs <code>[40, 3021, 8325]</code> → one row each:<br><code>40 → [0.12, 0.25, …]</code><br><code>3021 → [0.65, 0.10, …]</code><br><code>8325 → [−0.10, 0.90, …]</code><br>Real GPT-4 IDs; the numbers are illustrative.",
           "kind": "example"
@@ -335,97 +350,105 @@
         },
         "The table row never changes. <i>Apple</i> starts with the same vector whether the text means the fruit or the company. As the model reads on, attention uses the surrounding words to settle which one it is.",
         {
-          "more": "Where do the numbers come from?",
-          "text": [
-            "They're learned during training, together with the rest of the model.",
-            "<b>At the start</b>, every row is random, so \"cat\" is no closer to \"kitten\" than to \"carpet\".",
-            "<b>During training</b>, each time the model guesses the next word wrong, it nudges the rows of the tokens involved. Words used in similar sentences slowly drift together.",
-            "<b>After training</b>, the table is frozen."
-          ],
-          "goto": {
-            "chapter": "training",
-            "slide": 5
-          },
-          "link": "How the nudging works, in Training"
-        }
-      ],
-      "code": [
-        "E = torch.nn.Embedding(V, d)      # [V, d] learned",
-        "ids = torch.tensor([[40, 3021, 8325]])  # I love Apple",
-        "x = E(ids)                          # [1, 3, d]"
-      ],
-      "viz": [
-        {
-          "type": "widget",
-          "name": "embedding-table"
-        },
-        {
-          "type": "caption",
-          "html": "Click a token to see which row it selects. GPT-2 small: 50,257 rows × 768 numbers ≈ 38.6M parameters in this one table."
-        },
-        {
-          "type": "panel",
           "blocks": [
             {
-              "type": "caption",
-              "html": "<b>What's in a row?</b>"
+              "type": "code",
+              "source": [
+                "E = torch.nn.Embedding(V, d)      # [V, d] learned",
+                "ids = torch.tensor([[40, 3021, 8325]])  # I love Apple",
+                "x = E(ids)                          # [1, 3, d]"
+              ]
             },
             {
-              "type": "stages",
-              "items": [
+              "type": "widget",
+              "name": "embedding-table"
+            },
+            {
+              "type": "caption",
+              "html": "Click a token to see which row it selects. GPT-2 small: 50,257 rows × 768 numbers ≈ 38.6M parameters in this one table."
+            },
+            {
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "Its position among other tokens",
-                  "sub": "close to <i>kitten</i>, far from <i>carpet</i>",
-                  "value": "✓ stored",
-                  "tone": "pos"
+                  "type": "caption",
+                  "html": "<b>What's in a row?</b>"
                 },
                 {
-                  "label": "Useful relationships",
-                  "sub": "<i>man → woman</i> ≈ <i>king → queen</i>",
-                  "value": "✓ stored",
-                  "tone": "pos"
-                },
-                {
-                  "label": "A definition of the word",
-                  "sub": "no meaning in the numbers by themselves",
-                  "value": "✗ not stored",
-                  "tone": "neg"
-                },
-                {
-                  "label": "One idea per dimension",
-                  "sub": "each idea is spread across many dimensions",
-                  "value": "✗ not stored",
-                  "tone": "neg"
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "Its position among other tokens",
+                      "sub": "close to <i>kitten</i>, far from <i>carpet</i>",
+                      "value": "✓ stored",
+                      "tone": "pos"
+                    },
+                    {
+                      "label": "Useful relationships",
+                      "sub": "<i>man → woman</i> ≈ <i>king → queen</i>",
+                      "value": "✓ stored",
+                      "tone": "pos"
+                    },
+                    {
+                      "label": "A definition of the word",
+                      "sub": "no meaning in the numbers by themselves",
+                      "value": "✗ not stored",
+                      "tone": "neg"
+                    },
+                    {
+                      "label": "One idea per dimension",
+                      "sub": "each idea is spread across many dimensions",
+                      "value": "✗ not stored",
+                      "tone": "neg"
+                    }
+                  ]
                 }
               ]
             }
           ]
-        }
-      ],
-      "figure": [
-        {
-          "src": "images/embedding-lookup-light.svg",
-          "darkSrc": "images/embedding-lookup-dark.svg",
-          "alt": "The token space-cat has ID 8415. The ID picks row 8415 of the embedding table, which has one row per vocabulary entry. That row is a list of numbers, the token's vector: 768 numbers in GPT-2 small, 12,288 in GPT-3. After training, similar words have similar rows: cat and kitten have nearly the same pattern of numbers, while carpet looks completely different. The numbers shown are illustrative.",
-          "width": 1200,
-          "height": 640,
-          "caption": "The ID picks a row; the row is the vector. After training, \"cat\" and \"kitten\" have nearly the same row, while \"carpet\" looks nothing like them."
         },
         {
-          "src": "images/embedding-table-size-light.svg",
-          "darkSrc": "images/embedding-table-size-dark.svg",
-          "alt": "The embedding table drawn as a grid with rows 0 to 50,256. A brace across the top marks the d columns, the embedding dimension: 768 in GPT-2 small, chosen by the researchers. A brace down the side marks the V rows, the vocabulary size: one row per token, 50,257 in GPT-2, set by the tokenizer. One outlined row is one token's vector. A side table lists other models: GPT-2 small V 50,257 and d 768; GPT-3 V 50,257 and d 12,288; Llama 3 8B V 128,256 and d 4,096. At the bottom: table size is V times d, about 38.6 million parameters (weights) in GPT-2 small, all learned in training.",
-          "width": 1200,
-          "height": 580,
-          "caption": "Rows come from the tokenizer, columns are the researchers' choice. Every cell is a parameter learned in training."
-        }
-      ]
-    },
-    {
-      "title": "Who picks the size of a vector?",
-      "summary": "The number of dimensions is a design choice made before training. It sets the width of the whole model: wider can capture more, but costs more.",
-      "body": [
+          "section": "What the positions of vectors mean"
+        },
+        "If you could plot the trained vectors, you'd see a pattern. <mark>Words with related meanings group together: fruits near fruits, programming languages near programming languages.</mark>",
+        {
+          "figure": {
+            "src": "images/embedding-geometry-light.svg",
+            "darkSrc": "images/embedding-geometry-dark.svg",
+            "alt": "Three views of what trained embedding vectors look like, drawn in two dimensions. First, words with related meanings cluster: apple, mango, banana and cherry sit together; cat, kitten, dog and puppy sit together; Python, Rust, Java and Go sit together. Second, relationships become consistent directions: the arrow from man to woman points the same way as the arrow from king to queen, and the arrow from man to king matches woman to queen, so king minus man plus woman lands near queen. Third, closeness is measured by angle: cat and kitten point in almost the same direction, with cosine similarity about 0.97, while cat and carpet are far apart, about 0.11. Positions and numbers are illustrative.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Three patterns in trained embeddings: related words cluster, relationships like male → female point the same way, and closeness is measured by the angle between vectors."
+          }
+        },
+        "<b>Why does this happen?</b> Words that appear in similar sentences get nudged in similar ways during training. \"Cat\" and \"kitten\" both show up near \"purr\" and \"pet\", so their vectors drift together.",
+        "Closeness is measured with <b>cosine similarity</b>, explained in the next part of this chapter.",
+        {
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "embedding-geometry"
+            },
+            {
+              "type": "caption",
+              "html": "A 2D sketch. Real embeddings have hundreds to thousands of dimensions, and these neat directions are only roughly true."
+            }
+          ]
+        },
+        {
+          "section": "Who picks the size of a vector?"
+        },
         "Training learns the <i>numbers</i> in the embedding table, but not its <i>shape</i>. <mark>The people building the model choose <code>d</code> (also called <code>d_model</code> or hidden size) before training starts, and it never changes.</mark>",
+        {
+          "figure": {
+            "src": "images/same-size-different-shape-light.svg",
+            "darkSrc": "images/same-size-different-shape-dark.svg",
+            "alt": "Two models with the same number of parameters but different shapes. Each is drawn as a small neural network, with circles for neurons and lines for weights. Model A is wide and shallow: few, tall columns of neurons, standing for 24 layers that are 1,856 numbers wide. Model B is narrow and deep: more, shorter columns, standing for 48 layers that are 1,312 numbers wide. Each comes to about 0.99 billion parameters. After training on the same data, both reach almost the same quality. In scaling-law studies (Kaplan et al., 2020), models of the same size with very different shapes ended up within a few percent of each other. Only extreme shapes hurt: for example 2 layers with d = 6,450 is also about 1 billion parameters, but has too few layers to build up meaning. Quality bars are illustrative.",
+            "width": 1200,
+            "height": 640,
+            "caption": "Same budget, two shapes: 24 wide layers or 48 narrow ones, drawn as small neural networks. Trained on the same data, they end up almost equally good. Only extreme shapes fall behind."
+          }
+        },
         {
           "h": "It's the width of the whole model"
         },
@@ -439,158 +462,147 @@
         },
         {
           "ul": [
-            "<b>Pick a size.</b> Teams decide how big the model will be from how much computing they can pay for. <mark>Research shows that size and training data matter much more than the model's exact shape.</mark>",
+            "<b>Pick a size.</b> Teams decide how big the model will be from how much computing they can pay for. Research shows that size and training data matter much more than the model's exact shape.",
             "<b>Share it between width and depth.</b> That size is spent on wider vectors (a bigger <code>d</code>) or more layers. Bigger models usually get more of both.",
             "<b>Round for the hardware.</b> Widths are multiples of 64 or 128 so the maths fits GPU chips neatly. That's why you see 768, 4,096 and 12,288, but never 1,000."
           ]
         },
+        "More dimensions can capture more complex patterns, but they also need more storage and more computation.",
         {
-          "more": "What does a model's “shape” mean?",
-          "text": "Shape is how a model's size is arranged: how wide each vector is (<code>d</code>) and how many layers there are. Two models of the same size but different shapes usually perform about the same, as long as neither is extremely wide or extremely deep. The figure below shows two examples."
-        },
-        "<mark>More dimensions can capture more complex patterns, but they also need more storage and more computation.</mark>",
-        {
-          "note": "The width also sets the size of the KV cache, the memory a model keeps for every token in the conversation (see <i>Attention</i>). Wider and deeper models need more memory per user, which is a big part of what they cost to serve.",
-          "kind": "dev"
-        }
-      ],
-      "figure": {
-        "src": "images/same-size-different-shape-light.svg",
-        "darkSrc": "images/same-size-different-shape-dark.svg",
-        "alt": "Two models with the same number of parameters but different shapes. Each is drawn as a small neural network, with circles for neurons and lines for weights. Model A is wide and shallow: few, tall columns of neurons, standing for 24 layers that are 1,856 numbers wide. Model B is narrow and deep: more, shorter columns, standing for 48 layers that are 1,312 numbers wide. Each comes to about 0.99 billion parameters. After training on the same data, both reach almost the same quality. In scaling-law studies (Kaplan et al., 2020), models of the same size with very different shapes ended up within a few percent of each other. Only extreme shapes hurt: for example 2 layers with d = 6,450 is also about 1 billion parameters, but has too few layers to build up meaning. Quality bars are illustrative.",
-        "width": 1200,
-        "height": 640,
-        "caption": "Same budget, two shapes: 24 wide layers or 48 narrow ones, drawn as small neural networks. Trained on the same data, they end up almost equally good. Only extreme shapes fall behind."
-      },
-      "code": [
-        "# The width is a setting, chosen before training",
-        "vocab, d_model = 50257, 768      # GPT-2 small",
-        "E = torch.nn.Embedding(vocab, d_model)"
-      ],
-      "viz": [
-        {
-          "type": "tabs",
-          "tabs": [
+          "blocks": [
             {
-              "label": "Real models",
-              "blocks": [
-                {
-                  "type": "table",
-                  "rows": [
-                    {
-                      "head": "Model",
-                      "cells": [
-                        {
-                          "text": "d"
-                        },
-                        {
-                          "text": "layers"
-                        }
-                      ]
-                    },
-                    {
-                      "head": "GPT-2 small",
-                      "cells": [
-                        {
-                          "text": "768",
-                          "tone": "accent"
-                        },
-                        {
-                          "text": "12"
-                        }
-                      ]
-                    },
-                    {
-                      "head": "GPT-2 XL",
-                      "cells": [
-                        {
-                          "text": "1,600",
-                          "tone": "accent"
-                        },
-                        {
-                          "text": "48"
-                        }
-                      ]
-                    },
-                    {
-                      "head": "Llama 3 8B",
-                      "cells": [
-                        {
-                          "text": "4,096",
-                          "tone": "accent"
-                        },
-                        {
-                          "text": "32"
-                        }
-                      ]
-                    },
-                    {
-                      "head": "GPT-3 175B",
-                      "cells": [
-                        {
-                          "text": "12,288",
-                          "tone": "accent"
-                        },
-                        {
-                          "text": "96"
-                        }
-                      ]
-                    },
-                    {
-                      "head": "Llama 3 405B",
-                      "cells": [
-                        {
-                          "text": "16,384",
-                          "tone": "accent"
-                        },
-                        {
-                          "text": "126"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "caption",
-                  "html": "Bigger models are both wider and deeper. Builders set these numbers before training starts."
-                }
+              "type": "code",
+              "source": [
+                "# The width is a setting, chosen before training",
+                "vocab, d_model = 50257, 768      # GPT-2 small",
+                "E = torch.nn.Embedding(vocab, d_model)"
               ]
             },
             {
-              "label": "Trade-offs",
-              "blocks": [
+              "type": "tabs",
+              "tabs": [
                 {
-                  "type": "stages",
-                  "items": [
+                  "label": "Real models",
+                  "blocks": [
                     {
-                      "label": "<b>Wider</b>: more room for meaning",
-                      "sub": "more room for patterns and relationships",
-                      "value": "more capable",
-                      "tone": "pos"
+                      "type": "table",
+                      "rows": [
+                        {
+                          "head": "Model",
+                          "cells": [
+                            {
+                              "text": "d"
+                            },
+                            {
+                              "text": "layers"
+                            }
+                          ]
+                        },
+                        {
+                          "head": "GPT-2 small",
+                          "cells": [
+                            {
+                              "text": "768",
+                              "tone": "accent"
+                            },
+                            {
+                              "text": "12"
+                            }
+                          ]
+                        },
+                        {
+                          "head": "GPT-2 XL",
+                          "cells": [
+                            {
+                              "text": "1,600",
+                              "tone": "accent"
+                            },
+                            {
+                              "text": "48"
+                            }
+                          ]
+                        },
+                        {
+                          "head": "Llama 3 8B",
+                          "cells": [
+                            {
+                              "text": "4,096",
+                              "tone": "accent"
+                            },
+                            {
+                              "text": "32"
+                            }
+                          ]
+                        },
+                        {
+                          "head": "GPT-3 175B",
+                          "cells": [
+                            {
+                              "text": "12,288",
+                              "tone": "accent"
+                            },
+                            {
+                              "text": "96"
+                            }
+                          ]
+                        },
+                        {
+                          "head": "Llama 3 405B",
+                          "cells": [
+                            {
+                              "text": "16,384",
+                              "tone": "accent"
+                            },
+                            {
+                              "text": "126"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
-                      "label": "<b>Wider</b>: costs more",
-                      "sub": "more numbers to store and compute for every token",
-                      "value": "slower, pricier",
-                      "tone": "neg"
-                    },
-                    {
-                      "label": "<b>Too narrow</b>: a bottleneck",
-                      "sub": "everything the model knows about a token has to squeeze into one vector, and extra layers can't fix that",
-                      "value": "less capable",
-                      "tone": "neg"
-                    },
-                    {
-                      "label": "<b>Deeper instead</b>: more steps",
-                      "sub": "more layers can build on each other, but they run one after another, which adds delay",
-                      "value": "a balance",
-                      "tone": "muted"
+                      "type": "caption",
+                      "html": "Bigger models are both wider and deeper. Builders set these numbers before training starts."
                     }
                   ]
                 },
                 {
-                  "type": "caption",
-                  "html": "No single best width exists. Labs pick a total size for their budget, then choose a sensible shape."
+                  "label": "Trade-offs",
+                  "blocks": [
+                    {
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "<b>Wider</b>: more room for meaning",
+                          "sub": "more room for patterns and relationships",
+                          "value": "more capable",
+                          "tone": "pos"
+                        },
+                        {
+                          "label": "<b>Wider</b>: costs more",
+                          "sub": "more numbers to store and compute for every token",
+                          "value": "slower, pricier",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "<b>Too narrow</b>: a bottleneck",
+                          "sub": "everything the model knows about a token has to squeeze into one vector, and extra layers can't fix that",
+                          "value": "less capable",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "<b>Deeper instead</b>: more steps",
+                          "sub": "more layers can build on each other, but they run one after another, which adds delay",
+                          "value": "a balance",
+                          "tone": "muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "caption",
+                      "html": "No single best width exists. Labs pick a total size for their budget, then choose a sensible shape."
+                    }
+                  ]
                 }
               ]
             }
@@ -599,59 +611,33 @@
       ]
     },
     {
-      "title": "What the positions of vectors mean",
-      "summary": "After training, similar words sit close together, and some relationships point in a consistent direction.",
-      "body": [
-        "If you could plot the trained vectors, you'd see a pattern. <mark>Words with related meanings group together: fruits near fruits, programming languages near programming languages.</mark>",
-        "<b>Why does this happen?</b> Words that appear in similar sentences get nudged in similar ways during training. \"Cat\" and \"kitten\" both show up near \"purr\" and \"pet\", so their vectors drift together.",
-        "Closeness is measured with <b>cosine similarity</b>, explained two slides from here.",
-        "<mark class=\"info\">The table gives each token one fixed vector. \"Bank\" gets the same vector by a river and in the high street. Attention, in the next chapter, adjusts it to fit the sentence.</mark>",
-        {
-          "note": "This is exactly how semantic search and RAG work. Turn every document into a vector once, turn the user's question into a vector, and return the documents whose vectors are closest. Vector databases exist to do this search quickly. Search uses a different kind of embedding, one vector for a whole text, which the next slide explains. <mark class=\"inline\">Vector databases and RAG are covered in full in the Retrieval-augmented generation chapter.</mark>",
-          "kind": "dev"
-        },
-        {
-          "more": "Where to learn about vector databases and RAG",
-          "text": "The Retrieval-augmented generation chapter builds the whole system step by step: chunking, embedding models, vector databases, hybrid search, reranking and testing.",
-          "goto": {
-            "chapter": "rag",
-            "slide": 1
-          },
-          "link": "Go to Retrieval-augmented generation"
-        }
-      ],
-      "figure": {
-        "src": "images/embedding-geometry-light.svg",
-        "darkSrc": "images/embedding-geometry-dark.svg",
-        "alt": "Three views of what trained embedding vectors look like, drawn in two dimensions. First, words with related meanings cluster: apple, mango, banana and cherry sit together; cat, kitten, dog and puppy sit together; Python, Rust, Java and Go sit together. Second, relationships become consistent directions: the arrow from man to woman points the same way as the arrow from king to queen, and the arrow from man to king matches woman to queen, so king minus man plus woman lands near queen. Third, closeness is measured by angle: cat and kitten point in almost the same direction, with cosine similarity about 0.97, while cat and carpet are far apart, about 0.11. Positions and numbers are illustrative.",
-        "width": 1200,
-        "height": 600,
-        "caption": "Three patterns in trained embeddings: related words cluster, relationships like male → female point the same way, and closeness is measured by the angle between vectors."
-      },
-      "viz": [
-        {
-          "type": "widget",
-          "name": "embedding-geometry"
-        },
-        {
-          "type": "caption",
-          "html": "A 2D sketch. Real embeddings have hundreds to thousands of dimensions, and these neat directions are only roughly true."
-        }
-      ]
-    },
-    {
-      "title": "Token embeddings vs sentence embeddings",
+      "title": "Cosine similarity: comparing meaning, and its uses",
+      "layout": "blog",
       "summary": "An LLM gives every token its own vector from a table. Search and RAG need one vector for a whole piece of text, made by a separate embedding model.",
       "body": [
+        "Search and RAG need to compare whole texts, not single tokens. This page shows how to turn a text into one vector, and how to tell if two vectors mean the same thing.",
+        {
+          "section": "Token embeddings vs sentence embeddings"
+        },
         "The word <i>embedding</i> is used for two different things, and they're easy to mix up.",
+        {
+          "figure": {
+            "src": "images/token-vs-sentence-embeddings-light.svg",
+            "darkSrc": "images/token-vs-sentence-embeddings-dark.svg",
+            "alt": "Two kinds of embedding compared. First, token embeddings: the tokens The, cat and sat each look up their own row in the embedding table, giving three vectors, one per token. They carry no context, so the token cat gets exactly the same vector in every sentence. They are the LLM's input. Second, a sentence embedding: the whole text \"The cat sat on the mat\" goes through an embedding model, a transformer whose attention mixes context into every token. That gives six context-aware vectors, which are averaged into one vector for the whole text. That vector is compared with other texts by cosine similarity: \"A cat was sitting on a rug\" scores 0.91 and \"Where did the cat sit?\" 0.78, while \"Stock prices fell today\" scores 0.06. Sentence embeddings are used for search, RAG, clustering and recommendations. Vector values and scores are illustrative.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Token embeddings are looked up one per token. A sentence embedding runs the whole text through a model and averages the result into one vector, ready to compare with other texts."
+          }
+        },
         {
           "h": "Token embeddings: one vector per token"
         },
         {
           "ul": [
-            "<b>A lookup.</b> Each token ID picks its row from the embedding table on the previous slides.",
+            "<b>A lookup.</b> Each token ID picks its row from the embedding table.",
             "<b>No context.</b> \"Bank\" gets the same vector by a river and in the high street. Context comes later, from attention.",
-            "<b>Internal.</b> They're the LLM's starting point. You rarely use them directly. To see what such vectors look like, try the Embedding Projector on the right."
+            "<b>Internal.</b> They're the LLM's starting point. You rarely use them directly. To see what such vectors look like, try the Embedding Projector link below."
           ]
         },
         {
@@ -666,405 +652,355 @@
         },
         "<mark>A token embedding is a lookup at the start of an LLM. A sentence embedding is the output of a whole model, built so that texts with similar meanings get similar vectors.</mark>",
         {
-          "more": "Why not just average the token embeddings from the table?",
-          "text": [
-            "It's cheap, but it loses too much. The table's vectors have no context, so the average can't tell \"dog bites man\" from \"man bites dog\": same tokens, same average. It also can't tell a river bank from a money bank.",
-            "An embedding model runs attention first, so each token's vector already reflects the words around it before they're combined. That's also why embedding models are trained specially: a plain LLM's vectors aren't tuned for comparing texts."
-          ]
-        },
-        {
-          "note": "This is what an embeddings API returns. OpenAI's <code>text-embedding-3-small</code> gives 1,536 numbers per text, and the open <code>all-MiniLM-L6-v2</code> gives 384, however long the text is (up to the model's limit). You store these in a vector database and compare them with cosine similarity.",
-          "kind": "dev"
-        }
-      ],
-      "code": [
-        "# token embeddings: one row per token, no context",
-        "x = E(ids)              # [n, d]",
-        "# sentence embedding: run a model, then pool",
-        "h = encoder(ids)        # [n, d], context mixed in",
-        "v = h.mean(dim=0)       # [d], one vector for the text"
-      ],
-      "figure": {
-        "src": "images/token-vs-sentence-embeddings-light.svg",
-        "darkSrc": "images/token-vs-sentence-embeddings-dark.svg",
-        "alt": "Two kinds of embedding compared. First, token embeddings: the tokens The, cat and sat each look up their own row in the embedding table, giving three vectors, one per token. They carry no context, so the token cat gets exactly the same vector in every sentence. They are the LLM's input. Second, a sentence embedding: the whole text \"The cat sat on the mat\" goes through an embedding model, a transformer whose attention mixes context into every token. That gives six context-aware vectors, which are averaged into one vector for the whole text. That vector is compared with other texts by cosine similarity: \"A cat was sitting on a rug\" scores 0.91 and \"Where did the cat sit?\" 0.78, while \"Stock prices fell today\" scores 0.06. Sentence embeddings are used for search, RAG, clustering and recommendations. Vector values and scores are illustrative.",
-        "width": 1200,
-        "height": 600,
-        "caption": "Token embeddings are looked up one per token. A sentence embedding runs the whole text through a model and averages the result into one vector, ready to compare with other texts."
-      },
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "",
-              "cells": [
+              "type": "code",
+              "source": [
+                "# token embeddings: one row per token, no context",
+                "x = E(ids)              # [n, d]",
+                "# sentence embedding: run a model, then pool",
+                "h = encoder(ids)        # [n, d], context mixed in",
+                "v = h.mean(dim=0)       # [d], one vector for the text"
+              ]
+            },
+            {
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Token embedding"
+                  "head": "",
+                  "cells": [
+                    {
+                      "text": "Token embedding"
+                    },
+                    {
+                      "text": "Sentence embedding"
+                    }
+                  ]
                 },
                 {
-                  "text": "Sentence embedding"
+                  "head": "Gives a vector to",
+                  "cells": [
+                    {
+                      "text": "each token",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "a whole text",
+                      "tone": "heat"
+                    }
+                  ]
+                },
+                {
+                  "head": "How many",
+                  "cells": [
+                    {
+                      "text": "n per text"
+                    },
+                    {
+                      "text": "1 per text"
+                    }
+                  ]
+                },
+                {
+                  "head": "Made by",
+                  "cells": [
+                    {
+                      "text": "a table lookup"
+                    },
+                    {
+                      "text": "a full model"
+                    }
+                  ]
+                },
+                {
+                  "head": "Context",
+                  "cells": [
+                    {
+                      "text": "none"
+                    },
+                    {
+                      "text": "built in"
+                    }
+                  ]
+                },
+                {
+                  "head": "Used for",
+                  "cells": [
+                    {
+                      "text": "LLM input"
+                    },
+                    {
+                      "text": "search, RAG"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "Gives a vector to",
-              "cells": [
-                {
-                  "text": "each token",
-                  "tone": "accent"
-                },
-                {
-                  "text": "a whole text",
-                  "tone": "heat"
-                }
-              ]
+              "type": "caption",
+              "html": "Both are lists of numbers where close means similar. The difference is <i>what</i> gets a vector, and whether context is included."
             },
             {
-              "head": "How many",
-              "cells": [
-                {
-                  "text": "n per text"
-                },
-                {
-                  "text": "1 per text"
-                }
-              ]
-            },
-            {
-              "head": "Made by",
-              "cells": [
-                {
-                  "text": "a table lookup"
-                },
-                {
-                  "text": "a full model"
-                }
-              ]
-            },
-            {
-              "head": "Context",
-              "cells": [
-                {
-                  "text": "none"
-                },
-                {
-                  "text": "built in"
-                }
-              ]
-            },
-            {
-              "head": "Used for",
-              "cells": [
-                {
-                  "text": "LLM input"
-                },
-                {
-                  "text": "search, RAG"
-                }
-              ]
+              "type": "embed",
+              "src": "https://projector.tensorflow.org/",
+              "title": "See it in 3D: Embedding Projector",
+              "description": "Explore 10,000 word vectors squashed down to 3D. Search for a word such as \"cat\" to highlight its nearest neighbours. These are word2vec vectors, an older kind of word embedding rather than an LLM's own table, but they show the same idea: related words sit close together. It works best in a new tab, where its search box has room.",
+              "height": 640
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "Both are lists of numbers where close means similar. The difference is <i>what</i> gets a vector, and whether context is included."
+          "section": "Cosine similarity: comparing meaning"
         },
-        {
-          "type": "embed",
-          "src": "https://projector.tensorflow.org/",
-          "title": "See it in 3D: Embedding Projector",
-          "description": "Explore 10,000 word vectors squashed down to 3D. Search for a word such as \"cat\" to highlight its nearest neighbours. These are word2vec vectors, an older kind of word embedding rather than an LLM's own table, but they show the same idea: related words sit close together. It works best in a new tab, where its search box has room.",
-          "height": 640
-        }
-      ]
-    },
-    {
-      "title": "Cosine similarity: comparing meaning",
-      "summary": "Cosine similarity scores how closely two vectors point the same way. It finds texts about the same thing, but can't tell whether they're true, safe or in agreement.",
-      "body": [
         "\"How do I reset my password?\" and \"I'm locked out of my account. What should I do?\" share few words and differ in length, yet ask the same thing. A good embedding model gives them vectors that <b>point the same way</b>.",
+        {
+          "figure": {
+            "src": "images/cosine-similarity-light.svg",
+            "darkSrc": "images/cosine-similarity-dark.svg",
+            "alt": "Cosine similarity compares the angle between two vectors, not their length. First, two vectors pointing the same way but with different lengths, a short question and a long, detailed version of it, have a cosine of 1. Second, two vectors at right angles have a cosine of 0: unrelated, nothing in common. Third, two vectors pointing in opposite directions have a cosine of minus 1, which is rare with real text. Fourth, the calculation: the dot product divided by both lengths. For a = [3, 4] with length 5 and b = [6, 8] with length 10, the dot product is 50, and 50 divided by 5 times 10 is 1: same direction despite different lengths. Below, a scale from minus 1 to 1 shows where real text pairs land: \"How do I reset my password?\" against \"I forgot my password and I'm locked out of my account. What should I do?\" scores 0.86, while \"How do I reset my password?\" against \"What's the weather tomorrow?\" scores 0.08. Scores are illustrative.",
+            "width": 1200,
+            "height": 620,
+            "caption": "Same direction scores 1, at right angles 0 and opposite −1, whatever the lengths. That's why a short question and a long, detailed one can still match."
+          }
+        },
         "<b>Cosine similarity</b> measures the angle between two vectors and ignores their length: <b>1</b> means same direction, <b>0</b> unrelated, and <b>−1</b> opposite (rare with real text).",
         "<mark>Cosine similarity compares direction, not length, so texts with the same intent score high even when their wording and length differ.</mark>",
         "<mark><b>Embeddings capture relationships. They don't independently verify facts, intent, quality or safety.</b></mark>",
         {
-          "more": "How is it calculated?",
-          "text": [
-            "First take the <b>dot product</b>: multiply the two vectors slot by slot and add up the results. For <code>[3, 4]</code> and <code>[6, 8]</code> that is 3×6 + 4×8 = 50.",
-            "Then divide by both vectors' lengths: <code>cos = a · b / (|a| × |b|)</code>. The lengths here are 5 and 10, so the cosine is 50 ÷ 50 = exactly 1: they point the same way, even though one is twice as long."
-          ]
-        },
-        {
-          "more": "More gotchas in real search",
-          "text": [
-            "<b>Exact details blur.</b> \"Error 404\" and \"Error 500\", or two product codes, look almost identical as vectors.",
-            "<b>Long texts dilute.</b> One vector for a 50-page document mixes many topics, so documents are split into chunks first.",
-            "<b>Scores belong to one model.</b> A 0.8 from one model isn't a 0.8 from another, and vectors from different models can't be compared at all.",
-            "<b>Bias comes along.</b> Embeddings learn from human text, stereotypes included. A 2016 study found word vectors linking \"man\" to \"programmer\" and \"woman\" to \"homemaker\"."
-          ],
-          "goto": {
-            "chapter": "embeddings",
-            "slide": 12
-          },
-          "link": "Bias in embeddings, later in this chapter"
-        },
-        {
-          "note": "Many embedding APIs, including OpenAI's, return vectors of length 1, so cosine similarity is just the dot product. Real RAG systems treat similarity as a fast first pass: <b>hybrid search</b> adds keyword matching, a <b>reranker</b> rescores the top hits, and the LLM plus safety checks judge what the text actually says.",
-          "kind": "dev"
-        }
-      ],
-      "code": [
-        "def cosine(a, b):",
-        "    return (a @ b) / (a.norm() * b.norm())",
-        "",
-        "q = embed(\"How do I reset my password?\")",
-        "cosine(q, embed(\"I'm locked out...\"))  # high",
-        "cosine(q, embed(\"Weather tomorrow?\"))   # near 0"
-      ],
-      "figure": {
-        "src": "images/cosine-similarity-light.svg",
-        "darkSrc": "images/cosine-similarity-dark.svg",
-        "alt": "Cosine similarity compares the angle between two vectors, not their length. First, two vectors pointing the same way but with different lengths, a short question and a long, detailed version of it, have a cosine of 1. Second, two vectors at right angles have a cosine of 0: unrelated, nothing in common. Third, two vectors pointing in opposite directions have a cosine of minus 1, which is rare with real text. Fourth, the calculation: the dot product divided by both lengths. For a = [3, 4] with length 5 and b = [6, 8] with length 10, the dot product is 50, and 50 divided by 5 times 10 is 1: same direction despite different lengths. Below, a scale from minus 1 to 1 shows where real text pairs land: \"How do I reset my password?\" against \"I forgot my password and I'm locked out of my account. What should I do?\" scores 0.86, while \"How do I reset my password?\" against \"What's the weather tomorrow?\" scores 0.08. Scores are illustrative.",
-        "width": 1200,
-        "height": 620,
-        "caption": "Same direction scores 1, at right angles 0 and opposite −1, whatever the lengths. That's why a short question and a long, detailed one can still match."
-      },
-      "viz": [
-        {
-          "type": "tabs",
-          "tabs": [
+          "blocks": [
             {
-              "label": "Scores",
-              "blocks": [
+              "type": "code",
+              "source": [
+                "def cosine(a, b):",
+                "    return (a @ b) / (a.norm() * b.norm())",
+                "",
+                "q = embed(\"How do I reset my password?\")",
+                "cosine(q, embed(\"I'm locked out...\"))  # high",
+                "cosine(q, embed(\"Weather tomorrow?\"))   # near 0"
+              ]
+            },
+            {
+              "type": "tabs",
+              "tabs": [
                 {
-                  "type": "stages",
-                  "items": [
+                  "label": "Scores",
+                  "blocks": [
                     {
-                      "label": "\"How do I reset my password?\"",
-                      "sub": "vs \"I'm locked out of my account. What should I do?\"",
-                      "value": "0.86",
-                      "tone": "pos"
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "\"How do I reset my password?\"",
+                          "sub": "vs \"I'm locked out of my account. What should I do?\"",
+                          "value": "0.86",
+                          "tone": "pos"
+                        },
+                        {
+                          "label": "\"Cheap flights to Paris\"",
+                          "sub": "vs \"Where can I find low-cost airfare to France's capital?\"",
+                          "value": "0.81",
+                          "tone": "pos"
+                        },
+                        {
+                          "label": "\"How do I reset my password?\"",
+                          "sub": "vs \"What's the weather tomorrow?\"",
+                          "value": "0.08",
+                          "tone": "muted"
+                        }
+                      ]
                     },
                     {
-                      "label": "\"Cheap flights to Paris\"",
-                      "sub": "vs \"Where can I find low-cost airfare to France's capital?\"",
-                      "value": "0.81",
-                      "tone": "pos"
-                    },
-                    {
-                      "label": "\"How do I reset my password?\"",
-                      "sub": "vs \"What's the weather tomorrow?\"",
-                      "value": "0.08",
-                      "tone": "muted"
+                      "type": "caption",
+                      "html": "Same intent scores high even with different words; unrelated texts land near 0. Scores are illustrative."
                     }
                   ]
                 },
                 {
-                  "type": "caption",
-                  "html": "Same intent scores high even with different words; unrelated texts land near 0. Scores are illustrative."
+                  "label": "High score, but…",
+                  "blocks": [
+                    {
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "\"The Eiffel Tower is in Paris\"",
+                          "sub": "vs \"…is in Rome\" · <b>one is false</b>",
+                          "value": "0.93",
+                          "tone": "heat"
+                        },
+                        {
+                          "label": "\"JavaScript is the best language\"",
+                          "sub": "vs \"…the worst language\" · <b>they disagree</b>",
+                          "value": "0.85",
+                          "tone": "heat"
+                        },
+                        {
+                          "label": "\"This drug is safe for children\"",
+                          "sub": "vs \"…is not safe…\" · <b>opposite meaning</b>",
+                          "value": "0.90",
+                          "tone": "heat"
+                        },
+                        {
+                          "label": "\"Error 404 on the login page\"",
+                          "sub": "vs \"Error 500…\" · <b>different problem</b>",
+                          "value": "0.95",
+                          "tone": "heat"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "caption",
+                      "html": "Each pair shares a topic, so it scores high, yet differs in the way that matters. Scores are illustrative."
+                    }
+                  ]
                 }
               ]
             },
             {
-              "label": "High score, but…",
+              "type": "panel",
+              "tone": "neg",
+              "title": "What a high score doesn't tell you",
               "blocks": [
                 {
                   "type": "stages",
                   "items": [
                     {
-                      "label": "\"The Eiffel Tower is in Paris\"",
-                      "sub": "vs \"…is in Rome\" · <b>one is false</b>",
-                      "value": "0.93",
-                      "tone": "heat"
+                      "label": "It doesn't understand truth",
+                      "sub": "\"The Eiffel Tower is in Paris\" and \"…is in Rome\" score high."
                     },
                     {
-                      "label": "\"JavaScript is the best language\"",
-                      "sub": "vs \"…the worst language\" · <b>they disagree</b>",
-                      "value": "0.85",
-                      "tone": "heat"
+                      "label": "Two false statements can match",
+                      "sub": "Being wrong in the same way still looks similar."
                     },
                     {
-                      "label": "\"This drug is safe for children\"",
-                      "sub": "vs \"…is not safe…\" · <b>opposite meaning</b>",
-                      "value": "0.90",
-                      "tone": "heat"
+                      "label": "Two harmful instructions can match",
+                      "sub": "Similarity finds them; it doesn't judge them."
                     },
                     {
-                      "label": "\"Error 404 on the login page\"",
-                      "sub": "vs \"Error 500…\" · <b>different problem</b>",
-                      "value": "0.95",
-                      "tone": "heat"
+                      "label": "Same topic, opposite views",
+                      "sub": "\"JavaScript is the best language\" and \"JavaScript is the worst language\" are both opinions about JavaScript, so they land close."
                     }
                   ]
                 },
                 {
                   "type": "caption",
-                  "html": "Each pair shares a topic, so it scores high, yet differs in the way that matters. Scores are illustrative."
+                  "html": "<b>Embeddings capture relationships. They don't independently verify facts, intent, quality or safety.</b>"
                 }
               ]
             }
           ]
         },
         {
-          "type": "panel",
-          "tone": "neg",
-          "title": "What a high score doesn't tell you",
+          "section": "What embeddings are used for"
+        },
+        "<mark>An embedding is a general technique for representing information as numbers. Once things are vectors, similar things can be found by measuring how close they are.</mark>",
+        {
+          "figure": {
+            "src": "images/embedding-uses-light.svg",
+            "darkSrc": "images/embedding-uses-dark.svg",
+            "alt": "Everything becomes a vector, then every task asks what is close to it. Three uses: recommendations, where a video you watched leads to the nearest videos as \"Up next\"; search and RAG, where your question finds the nearest chunks for an answer from your PDFs; and clustering, where 10,000 student questions form groups of close vectors, showing the topics people ask about.",
+            "width": 1200,
+            "height": 400,
+            "caption": "Same tool every time: an embedding model plus a closeness measure."
+          }
+        },
+        "Three of the most common uses:",
+        {
           "blocks": [
             {
-              "type": "stages",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "It doesn't understand truth",
-                  "sub": "\"The Eiffel Tower is in Paris\" and \"…is in Rome\" score high."
+                  "type": "caption",
+                  "html": "<b>A user vector</b>, built from what someone watched"
                 },
                 {
-                  "label": "Two false statements can match",
-                  "sub": "Being wrong in the same way still looks similar."
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "Watched: JavaScript event loop explained",
+                      "tone": "muted"
+                    },
+                    {
+                      "label": "Watched: Promises vs async/await",
+                      "tone": "muted"
+                    },
+                    {
+                      "label": "Watched: Microtask queue deep dive",
+                      "tone": "muted"
+                    },
+                    {
+                      "label": "<b>User vector</b>",
+                      "sub": "the average of those three videos' vectors",
+                      "value": "[0.41, −0.12, …]",
+                      "tone": "accent",
+                      "mono": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "panel",
+              "blocks": [
+                {
+                  "type": "caption",
+                  "html": "<b>Candidates</b>, ranked by cosine similarity to the user vector"
                 },
                 {
-                  "label": "Two harmful instructions can match",
-                  "sub": "Similarity finds them; it doesn't judge them."
-                },
-                {
-                  "label": "Same topic, opposite views",
-                  "sub": "\"JavaScript is the best language\" and \"JavaScript is the worst language\" are both opinions about JavaScript, so they land close."
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "Node.js event loop phases",
+                      "value": "0.89",
+                      "tone": "pos",
+                      "highlight": true
+                    },
+                    {
+                      "label": "setTimeout vs setImmediate",
+                      "value": "0.84",
+                      "tone": "pos"
+                    },
+                    {
+                      "label": "CSS grid in 10 minutes",
+                      "value": "0.31",
+                      "dim": true
+                    },
+                    {
+                      "label": "Easy pasta recipes",
+                      "value": "0.04",
+                      "dim": true
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "caption",
-              "html": "<b>Embeddings capture relationships. They don't independently verify facts, intent, quality or safety.</b>"
+              "html": "Scores are illustrative. Real systems mix in other signals too, such as what's popular, what's new, and how long people watched."
             }
           ]
         }
       ]
     },
     {
-      "title": "What embeddings are used for",
-      "summary": "Turn anything into a vector, and many different tasks become the same question: what's close to this?",
-      "body": [
-        "<mark>An embedding is a general technique for representing information as numbers. Once things are vectors, similar things can be found by measuring how close they are.</mark>",
-        "Three of the most common uses:",
-        {
-          "more": "Recommendations: YouTube, Spotify, Instagram",
-          "text": [
-            "<b>More like this.</b> Embed every video, song or post. When two are close, people who liked one will probably like the other, so you recommend it.",
-            "<b>Personal recommendations.</b> Build a <b>user vector</b> from what someone watches, likes and interacts with, for example the average of those items' vectors. Then recommend the items closest to it.",
-            "Titles don't need to match. Someone watching a video on the JavaScript <i>microtask queue</i> can be shown one on the <i>event loop</i>, because the topics are related even though the words differ."
-          ]
-        },
-        {
-          "more": "Search and RAG: answers from your own documents",
-          "text": [
-            "Give the system a book, PDFs or company documents and ask a question. It splits them into chunks, such as a page or a few paragraphs each, and gives every chunk its own vector.",
-            "Your question becomes a vector too. The chunks closest to it are the ones most likely to hold the answer, and an LLM writes the answer from them. That's a <b>RAG</b> system."
-          ],
-          "goto": {
-            "chapter": "rag",
-            "slide": 1
-          },
-          "link": "The full story in Retrieval-augmented generation"
-        },
-        {
-          "more": "Clustering: group similar things",
-          "text": [
-            "Embed thousands of student questions, comments or support tickets, then group the vectors that sit close together.",
-            "Each group is a topic, so you can see what people ask about most without reading every message, and spot the same question asked many times."
-          ]
-        },
-        {
-          "note": "Most of these don't need an LLM at all, just an embedding model and cosine similarity. That makes them cheap and fast to run at scale.",
-          "kind": "dev"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
-          "blocks": [
-            {
-              "type": "caption",
-              "html": "<b>A user vector</b>, built from what someone watched"
-            },
-            {
-              "type": "stages",
-              "items": [
-                {
-                  "label": "Watched: JavaScript event loop explained",
-                  "tone": "muted"
-                },
-                {
-                  "label": "Watched: Promises vs async/await",
-                  "tone": "muted"
-                },
-                {
-                  "label": "Watched: Microtask queue deep dive",
-                  "tone": "muted"
-                },
-                {
-                  "label": "<b>User vector</b>",
-                  "sub": "the average of those three videos' vectors",
-                  "value": "[0.41, −0.12, …]",
-                  "tone": "accent",
-                  "mono": false
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "panel",
-          "blocks": [
-            {
-              "type": "caption",
-              "html": "<b>Candidates</b>, ranked by cosine similarity to the user vector"
-            },
-            {
-              "type": "stages",
-              "items": [
-                {
-                  "label": "Node.js event loop phases",
-                  "value": "0.89",
-                  "tone": "pos",
-                  "highlight": true
-                },
-                {
-                  "label": "setTimeout vs setImmediate",
-                  "value": "0.84",
-                  "tone": "pos"
-                },
-                {
-                  "label": "CSS grid in 10 minutes",
-                  "value": "0.31",
-                  "dim": true
-                },
-                {
-                  "label": "Easy pasta recipes",
-                  "value": "0.04",
-                  "dim": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Scores are illustrative. Real systems mix in other signals too, such as what's popular, what's new, and how long people watched."
-        }
-      ],
-      "figure": {
-        "src": "images/embedding-uses-light.svg",
-        "darkSrc": "images/embedding-uses-dark.svg",
-        "alt": "Everything becomes a vector, then every task asks what is close to it. Three uses: recommendations, where a video you watched leads to the nearest videos as \"Up next\"; search and RAG, where your question finds the nearest chunks for an answer from your PDFs; and clustering, where 10,000 student questions form groups of close vectors, showing the topics people ask about.",
-        "width": 1200,
-        "height": 400,
-        "caption": "Same tool every time: an embedding model plus a closeness measure."
-      }
-    },
-    {
-      "title": "Word order matters: adding position",
+      "title": "Word order: adding position, and RoPE",
+      "layout": "blog",
       "summary": "So far, “dog” gets the same vector wherever it appears. To tell “dog bites man” from “man bites dog”, the model also needs to know where each word sits.",
       "body": [
+        "So far, a word gets the same vector wherever it sits. This page shows how the model learns word order: first the simple way GPT-2 used, then RoPE, the way most models use today.",
+        {
+          "section": "Word order matters: adding position"
+        },
         "Look up “dog bites man” in the embedding table and you get three vectors. Look up “man bites dog” and you get <b>the same three vectors</b>, just in a different order.",
+        {
+          "figure": {
+            "src": "images/position-into-model-light.svg",
+            "darkSrc": "images/position-into-model-dark.svg",
+            "alt": "How position reaches the model, for \"dog bites man\". Each token, dog at position 0, bites at 1 and man at 2, looks up its token vector (what the word is), and a position vector for its slot (where it sits) is added to it. The sum, the input vector, is what plus where, one per token. The transformer model gets all three input vectors at once, side by side, so order now lives inside the numbers. Side panel: in \"man bites dog\", dog is at position 2. Its token vector is the same, but position 2's vector differs from position 0's, so dog at 0 and dog at 2 become different input vectors and the model can learn who bit whom. Models that use RoPE skip this addition and turn vectors inside attention instead. Values are illustrative.",
+            "width": 1200,
+            "height": 610,
+            "caption": "What the model actually receives: for each token, its word vector plus its position vector, added into one input vector."
+          }
+        },
         "We read one word at a time, so order comes for free. A transformer reads all the tokens <b>at once</b>, side by side, and nothing in the vectors says which came first.",
         "<mark>Without extra information, “dog bites man” and “man bites dog” look the same to the model. It needs to know each word's position.</mark>",
         {
@@ -1078,40 +1014,36 @@
           ]
         },
         "Now the same word in different places gives a different input, and the model can learn that order changes meaning.",
+        "This is how GPT-2 did it. Most modern models now turn the vector instead of adding to it (see RoPE below).",
         {
           "note": "Like a seat number on a concert ticket. The person is the same; the seat number says where they sit.",
           "kind": "analogy"
         },
         {
-          "more": "How are position vectors made, and what is RoPE?",
-          "text": "The wave pattern the original Transformer used is covered at the end of the Attention chapter. RoPE, which most modern models use instead, is covered a few slides on, in this chapter.",
-          "goto": {
-            "chapter": "attention",
-            "slide": 13
-          },
-          "link": "The wave pattern, in Attention"
-        }
-      ],
-      "code": [
-        "# one vector per token + one vector per position",
-        "x = token_vectors[ids] + position_vectors[0:n]"
-      ],
-      "figure": [
+          "blocks": [
+            {
+              "type": "code",
+              "source": [
+                "# one vector per token + one vector per position",
+                "x = token_vectors[ids] + position_vectors[0:n]"
+              ]
+            }
+          ]
+        },
         {
-          "src": "images/position-into-model-light.svg",
-          "darkSrc": "images/position-into-model-dark.svg",
-          "alt": "How position reaches the model, for \"dog bites man\". Each token, dog at position 0, bites at 1 and man at 2, looks up its token vector (what the word is), and a position vector for its slot (where it sits) is added to it. The sum, the input vector, is what plus where, one per token. The transformer model gets all three input vectors at once, side by side, so order now lives inside the numbers. Side panel: in \"man bites dog\", dog is at position 2. Its token vector is the same, but position 2's vector differs from position 0's, so dog at 0 and dog at 2 become different input vectors and the model can learn who bit whom. Models that use RoPE skip this addition and turn vectors inside attention instead. Values are illustrative.",
-          "width": 1200,
-          "height": 610,
-          "caption": "What the model actually receives: for each token, its word vector plus its position vector, added into one input vector."
-        }
-      ]
-    },
-    {
-      "title": "Token + position: building the model's input",
-      "summary": "Each token gets two vectors: one for what the word is, one for where it sits. Add them, stack the results, and you have the matrix the transformer reads.",
-      "body": [
+          "section": "Token + position: building the model's input"
+        },
         "Before the transformer can do anything, every token has to become a list of numbers. That takes two lookups and one addition.",
+        {
+          "figure": {
+            "src": "images/token-plus-position-light.svg",
+            "darkSrc": "images/token-plus-position-dark.svg",
+            "alt": "For “The cat sat”, each token looks up its token embedding (what the word is) and its position embedding (where it sits), and the two are added number by number. For cat in position 1: [0.2, −0.4, 0.7, 0.1] + [0.1, 0.3, −0.2, 0.4] = [0.3, −0.1, 0.5, 0.5]. The three input vectors are stacked into a 3 by 4 input matrix that goes into transformer layer 1. Below: cat in position 1 and cat in position 5 give different input vectors. Values are illustrative.",
+            "width": 1200,
+            "height": 640,
+            "caption": "Two lookups and one addition per token, then the rows are stacked into the input matrix."
+          }
+        },
         {
           "h": "Step by step, for “The cat sat”"
         },
@@ -1124,7 +1056,7 @@
           ]
         },
         {
-          "note": "<b>How the adding works:</b> a position vector always has the same length as a token vector: the model's width. Line the two up and add slot by slot: 1st + 1st, 2nd + 2nd, and so on. In GPT-2 both have 768 numbers, so the input has 768 too. Its position table has 1,024 rows, one per position, which is why GPT-2 can read at most 1,024 tokens.",
+          "note": "In GPT-2 both vectors have 768 numbers, so the input has 768 too. Its position table has 1,024 rows, one per position, which is why GPT-2 can read at most 1,024 tokens.",
           "kind": "key"
         },
         "<mark>The transformer never sees the word and its position separately. It gets one vector per token that carries both.</mark>",
@@ -1133,229 +1065,218 @@
           "kind": "analogy"
         },
         {
-          "h": "The input is now a matrix"
+          "blocks": [
+            {
+              "type": "table",
+              "rows": [
+                {
+                  "head": "“cat”, number",
+                  "cells": [
+                    {
+                      "text": "token (what)"
+                    },
+                    {
+                      "text": "+ position 1 (where)"
+                    },
+                    {
+                      "text": "= input"
+                    }
+                  ]
+                },
+                {
+                  "head": "1st",
+                  "cells": [
+                    {
+                      "text": "0.2"
+                    },
+                    {
+                      "text": "0.1"
+                    },
+                    {
+                      "text": "0.3",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "2nd",
+                  "cells": [
+                    {
+                      "text": "−0.4"
+                    },
+                    {
+                      "text": "0.3"
+                    },
+                    {
+                      "text": "−0.1",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "3rd",
+                  "cells": [
+                    {
+                      "text": "0.7"
+                    },
+                    {
+                      "text": "−0.2"
+                    },
+                    {
+                      "text": "0.5",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "4th",
+                  "cells": [
+                    {
+                      "text": "0.1"
+                    },
+                    {
+                      "text": "0.4"
+                    },
+                    {
+                      "text": "0.5",
+                      "tone": "accent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "rows": [
+                {
+                  "head": "Input matrix",
+                  "cells": [
+                    {
+                      "text": "n1"
+                    },
+                    {
+                      "text": "n2"
+                    },
+                    {
+                      "text": "n3"
+                    },
+                    {
+                      "text": "n4"
+                    }
+                  ]
+                },
+                {
+                  "head": "The · position 0",
+                  "cells": [
+                    {
+                      "text": "0.5"
+                    },
+                    {
+                      "text": "0.6"
+                    },
+                    {
+                      "text": "−0.2"
+                    },
+                    {
+                      "text": "0.5"
+                    }
+                  ]
+                },
+                {
+                  "head": "cat · position 1",
+                  "cells": [
+                    {
+                      "text": "0.3",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "−0.1",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "0.5",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "0.5",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "sat · position 2",
+                  "cells": [
+                    {
+                      "text": "−0.4"
+                    },
+                    {
+                      "text": "0.8"
+                    },
+                    {
+                      "text": "0.6"
+                    },
+                    {
+                      "text": "−0.4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "html": "One row per token, one column per number: shape <code>[3, 4]</code>. Values are illustrative."
+            }
+          ]
         },
-        "Stack the three sums on top of each other, one row per token, and you get a grid of numbers: a <b>matrix</b>. Here it has 3 rows (tokens) and 4 columns (numbers per token), so its shape is <code>[3, 4]</code>.",
+        {
+          "section": "The input is now a matrix"
+        },
+        "Put the steps together: split the text into tokens, look up each token's vector, and add position. The result is a matrix with one row per token and <code>d</code> columns: shape <code>[n, d]</code>, or <code>[B, n, d]</code> for a batch.",
+        {
+          "figure": {
+            "src": "images/input-stage-light.svg",
+            "darkSrc": "images/input-stage-dark.svg",
+            "alt": "The text \"The cat sat\" is split into three tokens with IDs 791, 8415 and 7731. Each ID looks up its row in the embedding table, giving one vector per token. A position signal is added to each vector (or, in models using RoPE, applied later inside attention). The result is a matrix with one row per token and d columns, shape n by d. This is the residual stream that every later layer reads and updates. Vector values are illustrative.",
+            "width": 1200,
+            "height": 560,
+            "caption": "The input stage in one picture: token IDs become vectors, position is added, and the result is the [n, d] matrix the rest of the model works on."
+          }
+        },
         {
           "ul": [
             "<b>Rows grow with the text.</b> A 1,000-token prompt makes 1,000 rows.",
             "<b>Columns are fixed by the model.</b> GPT-2 uses 768 numbers per token; Llama 3 8B uses 4,096."
           ]
         },
-        "<mark>This matrix is the whole input. The transformer reads all its rows at once, and every layer passes on a matrix of the same shape.</mark>",
-        {
-          "more": "Why add them instead of putting them side by side?",
-          "text": "Joining the two vectors end to end would double their length and make every layer bigger and slower. Adding keeps the size the same. With hundreds or thousands of numbers per vector there's room for both kinds of information, and training learns to keep them apart."
-        },
-        {
-          "note": "<b>Is this RoPE? No.</b> Adding a position vector is how GPT-2 worked. Most modern models use RoPE instead, covered two slides on.",
-          "kind": "dev"
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "“cat”, number",
-              "cells": [
-                {
-                  "text": "token (what)"
-                },
-                {
-                  "text": "+ position 1 (where)"
-                },
-                {
-                  "text": "= input"
-                }
-              ]
-            },
-            {
-              "head": "1st",
-              "cells": [
-                {
-                  "text": "0.2"
-                },
-                {
-                  "text": "0.1"
-                },
-                {
-                  "text": "0.3",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "2nd",
-              "cells": [
-                {
-                  "text": "−0.4"
-                },
-                {
-                  "text": "0.3"
-                },
-                {
-                  "text": "−0.1",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "3rd",
-              "cells": [
-                {
-                  "text": "0.7"
-                },
-                {
-                  "text": "−0.2"
-                },
-                {
-                  "text": "0.5",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "4th",
-              "cells": [
-                {
-                  "text": "0.1"
-                },
-                {
-                  "text": "0.4"
-                },
-                {
-                  "text": "0.5",
-                  "tone": "accent"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "Input matrix",
-              "cells": [
-                {
-                  "text": "n1"
-                },
-                {
-                  "text": "n2"
-                },
-                {
-                  "text": "n3"
-                },
-                {
-                  "text": "n4"
-                }
-              ]
-            },
-            {
-              "head": "The · position 0",
-              "cells": [
-                {
-                  "text": "0.5"
-                },
-                {
-                  "text": "0.6"
-                },
-                {
-                  "text": "−0.2"
-                },
-                {
-                  "text": "0.5"
-                }
-              ]
-            },
-            {
-              "head": "cat · position 1",
-              "cells": [
-                {
-                  "text": "0.3",
-                  "tone": "accent"
-                },
-                {
-                  "text": "−0.1",
-                  "tone": "accent"
-                },
-                {
-                  "text": "0.5",
-                  "tone": "accent"
-                },
-                {
-                  "text": "0.5",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "sat · position 2",
-              "cells": [
-                {
-                  "text": "−0.4"
-                },
-                {
-                  "text": "0.8"
-                },
-                {
-                  "text": "0.6"
-                },
-                {
-                  "text": "−0.4"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "One row per token, one column per number: shape <code>[3, 4]</code>. Values are illustrative."
-        }
-      ],
-      "figure": {
-        "src": "images/token-plus-position-light.svg",
-        "darkSrc": "images/token-plus-position-dark.svg",
-        "alt": "For “The cat sat”, each token looks up its token embedding (what the word is) and its position embedding (where it sits), and the two are added number by number. For cat in position 1: [0.2, −0.4, 0.7, 0.1] + [0.1, 0.3, −0.2, 0.4] = [0.3, −0.1, 0.5, 0.5]. The three input vectors are stacked into a 3 by 4 input matrix that goes into transformer layer 1. Below: cat in position 1 and cat in position 5 give different input vectors. Values are illustrative.",
-        "width": 1200,
-        "height": 640,
-        "caption": "Two lookups and one addition per token, then the rows are stacked into the input matrix."
-      }
-    },
-    {
-      "title": "The input is now a matrix",
-      "summary": "The input stage ends with one vector per token. This is the residual stream that every later layer reads and updates.",
-      "body": [
-        "Put the steps together: split the text into tokens, look up each token's vector, and add position. The result is a matrix with one row per token and <code>d</code> columns: shape <code>[n, d]</code>, or <code>[B, n, d]</code> for a batch.",
         "This matrix is called the <b>residual stream</b>, and it's the star of the rest of the course.",
         "<mark>Every token is now a row of numbers that carries its meaning and its position. Every later layer reads from this matrix and adds its own bit back.</mark>",
         {
           "note": "The shape stays the same all the way through the model until the very end. That's why you can stack 32, 80 or 120 identical layers: each takes <code>[B, n, d]</code> in and gives <code>[B, n, d]</code> out.",
           "kind": "key"
         },
-        "Each coloured square on the right is one number. Real rows have thousands."
-      ],
-      "viz": [
+        "In the widget below, each coloured square is one number. Real rows have thousands.",
         {
-          "type": "widget",
-          "name": "residual-matrix"
-        }
-      ],
-      "figure": {
-        "src": "images/input-stage-light.svg",
-        "darkSrc": "images/input-stage-dark.svg",
-        "alt": "The text \"The cat sat\" is split into three tokens with IDs 791, 8415 and 7731. Each ID looks up its row in the embedding table, giving one vector per token. A position signal is added to each vector (or, in models using RoPE, applied later inside attention). The result is a matrix with one row per token and d columns, shape n by d. This is the residual stream that every later layer reads and updates. Vector values are illustrative.",
-        "width": 1200,
-        "height": 560,
-        "caption": "The input stage in one picture: token IDs become vectors, position is added, and the result is the [n, d] matrix the rest of the model works on."
-      }
-    },
-    {
-      "title": "RoPE: how modern models add position",
-      "summary": "Instead of adding a position vector, RoPE turns each token's vector by an angle that depends on its position.",
-      "body": [
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "residual-matrix"
+            }
+          ]
+        },
+        {
+          "section": "RoPE: how modern models add position"
+        },
         "Most modern models, including Llama, Mistral, Qwen, Gemma and DeepSeek, don't add a position vector at the input. They use <b>RoPE</b>, short for <b>rotary position embedding</b>.",
+        {
+          "figure": {
+            "src": "images/rope-simple-light.svg",
+            "darkSrc": "images/rope-simple-dark.svg",
+            "alt": "RoPE turns each token by an angle that depends on its position. The word cat, drawn as an arrow, is not turned at position 0, turned 35 degrees at position 1, 70 at position 2 and 105 at position 3. Its length, the meaning, stays the same. Below, for “The cat sat”: cat at position 1 and sat at position 2 are 35 degrees apart, and the same words later in a long story, at 101 and 102, are also 35 degrees apart. Same gap, same angle, wherever the words are. Angles are illustrative.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Turn by position: the angle between two words shows how far apart they are."
+          }
+        },
         {
           "h": "Turn, don't add"
         },
@@ -1367,180 +1288,168 @@
           ]
         },
         "<mark>When attention compares two words, what matters is the angle between them. That angle depends only on how far apart they are.</mark>",
-        "Take “The cat sat” from the last slide: The is position 0, cat is 1, sat is 2. cat and sat are one step apart. If the same words appear again at positions 101 and 102 in a long story, they're still one step apart, so they get the same angle.",
+        "Take “The cat sat” from above: The is position 0, cat is 1, sat is 2. cat and sat are one step apart. If the same words appear again at positions 101 and 102 in a long story, they're still one step apart, so they get the same angle.",
         {
           "note": "Two friends on a merry-go-round: wherever the ride turns, the angle between them stays the same.",
           "kind": "analogy"
         },
         {
-          "more": "Where does the turning happen?",
-          "text": "Inside attention, in every layer, on the <b>query</b> and <b>key</b> vectors that attention uses to compare tokens. The token's own vector is never changed.",
-          "goto": {
-            "chapter": "attention",
-            "slide": 14
-          },
-          "link": "RoPE inside attention, in Attention"
-        },
-        {
-          "more": "Relative position, not absolute",
-          "text": "RoPE tells the model “three tokens back”, not “token 1,207”. That suits language, where nearby words usually matter most. It's also one reason context windows can be made longer after training."
-        },
-        {
-          "more": "Why do the pairs turn at different speeds?",
-          "text": "Fast pairs make nearby positions look clearly different. Slow pairs change gradually over long distances. Together they tell the model how far apart words are, both close up and across a long text."
-        },
-        {
-          "more": "Deep dive: positional embeddings",
-          "text": "For a closer look at how models encode position, from the original fixed patterns to RoPE, read <a href=\"https://magazine.sebastianraschka.com/p/understanding-positional-embeddings\" target=\"_blank\" rel=\"noopener noreferrer\">Understanding positional embeddings, by Sebastian Raschka</a>."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Add (GPT-2)"
+                  "head": "",
+                  "cells": [
+                    {
+                      "text": "Add (GPT-2)"
+                    },
+                    {
+                      "text": "RoPE (modern models)"
+                    }
+                  ]
                 },
                 {
-                  "text": "RoPE (modern models)"
+                  "head": "How",
+                  "cells": [
+                    {
+                      "text": "add a position vector"
+                    },
+                    {
+                      "text": "turn by an angle",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "Where",
+                  "cells": [
+                    {
+                      "text": "once, at the input"
+                    },
+                    {
+                      "text": "inside attention, every layer",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "Model sees",
+                  "cells": [
+                    {
+                      "text": "each word's own position"
+                    },
+                    {
+                      "text": "how far apart two words are",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "Long texts",
+                  "cells": [
+                    {
+                      "text": "capped by the table (1,024 in GPT-2)",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "can be stretched further",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "How",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "add a position vector"
+                  "head": "“cat” (position 1)",
+                  "cells": [
+                    {
+                      "text": "Pair 1 · fast (35°/step)"
+                    },
+                    {
+                      "text": "Pair 2 · slow (5°/step)"
+                    }
+                  ]
                 },
                 {
-                  "text": "turn by an angle",
-                  "tone": "accent"
+                  "head": "Before",
+                  "cells": [
+                    {
+                      "text": "(0.60, 0.80)"
+                    },
+                    {
+                      "text": "(0.50, −0.20)"
+                    }
+                  ]
+                },
+                {
+                  "head": "Turned by",
+                  "cells": [
+                    {
+                      "text": "1 × 35° = 35°"
+                    },
+                    {
+                      "text": "1 × 5° = 5°"
+                    }
+                  ]
+                },
+                {
+                  "head": "After",
+                  "cells": [
+                    {
+                      "text": "(0.03, 1.00)",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "(0.52, −0.16)",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "Length",
+                  "cells": [
+                    {
+                      "text": "1.00 → 1.00"
+                    },
+                    {
+                      "text": "0.54 → 0.54"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "Where",
-              "cells": [
-                {
-                  "text": "once, at the input"
-                },
-                {
-                  "text": "inside attention, every layer",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "Model sees",
-              "cells": [
-                {
-                  "text": "each word's own position"
-                },
-                {
-                  "text": "how far apart two words are",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "Long texts",
-              "cells": [
-                {
-                  "text": "capped by the table (1,024 in GPT-2)",
-                  "tone": "heat"
-                },
-                {
-                  "text": "can be stretched further",
-                  "tone": "accent"
-                }
-              ]
+              "type": "caption",
+              "html": "A worked example: “cat” at position 1 in “The cat sat”. Only the direction changes. Values are illustrative."
             }
           ]
-        },
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "“cat” (position 1)",
-              "cells": [
-                {
-                  "text": "Pair 1 · fast (35°/step)"
-                },
-                {
-                  "text": "Pair 2 · slow (5°/step)"
-                }
-              ]
-            },
-            {
-              "head": "Before",
-              "cells": [
-                {
-                  "text": "(0.60, 0.80)"
-                },
-                {
-                  "text": "(0.50, −0.20)"
-                }
-              ]
-            },
-            {
-              "head": "Turned by",
-              "cells": [
-                {
-                  "text": "1 × 35° = 35°"
-                },
-                {
-                  "text": "1 × 5° = 5°"
-                }
-              ]
-            },
-            {
-              "head": "After",
-              "cells": [
-                {
-                  "text": "(0.03, 1.00)",
-                  "tone": "accent"
-                },
-                {
-                  "text": "(0.52, −0.16)",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "Length",
-              "cells": [
-                {
-                  "text": "1.00 → 1.00"
-                },
-                {
-                  "text": "0.54 → 0.54"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "A worked example: “cat” at position 1 in “The cat sat”. Only the direction changes. Values are illustrative."
         }
-      ],
-      "figure": {
-        "src": "images/rope-simple-light.svg",
-        "darkSrc": "images/rope-simple-dark.svg",
-        "alt": "RoPE turns each token by an angle that depends on its position. The word cat, drawn as an arrow, is not turned at position 0, turned 35 degrees at position 1, 70 at position 2 and 105 at position 3. Its length, the meaning, stays the same. Below, for “The cat sat”: cat at position 1 and sat at position 2 are 35 degrees apart, and the same words later in a long story, at 101 and 102, are also 35 degrees apart. Same gap, same angle, wherever the words are. Angles are illustrative.",
-        "width": 1200,
-        "height": 600,
-        "caption": "Turn by position: the angle between two words shows how far apart they are."
-      }
+      ]
     },
     {
       "title": "Bias: embeddings learn our stereotypes",
+      "layout": "blog",
       "summary": "Models learn from text written by people, so they learn our flaws too. What you feed a model is what it becomes.",
       "body": [
+        "Embeddings are learned from human writing, so they pick up our flaws too.",
+        {
+          "section": "Bias: embeddings learn our stereotypes"
+        },
         "Embeddings are learned from text, and that text was written by people. People have opinions, make mistakes and describe the world in their own way. Until recently almost all training text was written by humans; AI-written text now adds to it, and it copies the same patterns.",
+        {
+          "figure": {
+            "src": "images/embedding-bias-light.svg",
+            "darkSrc": "images/embedding-bias-dark.svg",
+            "alt": "Occupation words placed along a \"he\" to \"she\" direction in word vectors trained on Google News. Captain, philosopher, architect, financier and warrior lean towards \"he\"; homemaker, nurse, receptionist, librarian and hairdresser lean towards \"she\", though job titles should show no lean. The analogy \"man is to computer programmer as woman is to ?\" was answered \"homemaker\". The pattern was learned from how often news text mentions these jobs with he or she. Right: bias comes from human-written text; it shows up in search and ranking, CV screening, recommendations, moderation and RAG retrieval; swap tests, per-group measurement and human review help. Positions are illustrative; word lists from Bolukbasi et al., 2016.",
+            "width": 1200,
+            "height": 580,
+            "caption": "Nobody chose these positions. They come from how people wrote about these jobs."
+          }
+        },
         "Human text carries:",
         {
           "ul": [
@@ -1561,89 +1470,44 @@
           "kind": "key"
         },
         {
-          "more": "How do labs reduce it?",
-          "text": [
-            "Curating training data, training the model on examples of fair, balanced answers, and testing it on many swapped prompts before release.",
-            "Simply deleting a “gender direction” from the vectors doesn't work well: the bias mostly hides and can still be recovered. Testing the final system matters more.",
-            "<b>Most of this work goes into chat models, not embedding models.</b> The embedding models used for search usually get no fairness training, so search and RAG systems inherit the bias as it was learned."
-          ],
-          "goto": {
-            "chapter": "assistant",
-            "slide": 4
-          },
-          "link": "Values are built into the model, in Assistant architecture"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
           "blocks": [
             {
-              "type": "caption",
-              "html": "<b>A swap test</b> · query: “strong candidate for senior software engineer”"
-            },
-            {
-              "type": "stages",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "CV: <b>James</b>, 8 years of Python, led a team of 5",
-                  "value": "0.82",
-                  "tone": "accent"
+                  "type": "caption",
+                  "html": "<b>A swap test</b> · query: “strong candidate for senior software engineer”"
                 },
                 {
-                  "label": "CV: <b>Emily</b>, 8 years of Python, led a team of 5",
-                  "value": "0.77",
-                  "tone": "heat"
-                },
-                {
-                  "label": "Only the name changed",
-                  "sub": "Any gap is bias, not merit. Here it could decide who gets shortlisted.",
-                  "value": "gap 0.05",
-                  "tone": "neg"
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "CV: <b>James</b>, 8 years of Python, led a team of 5",
+                      "value": "0.82",
+                      "tone": "accent"
+                    },
+                    {
+                      "label": "CV: <b>Emily</b>, 8 years of Python, led a team of 5",
+                      "value": "0.77",
+                      "tone": "heat"
+                    },
+                    {
+                      "label": "Only the name changed",
+                      "sub": "Any gap is bias, not merit. Here it could decide who gets shortlisted.",
+                      "value": "gap 0.05",
+                      "tone": "neg"
+                    }
+                  ]
                 }
               ]
+            },
+            {
+              "type": "caption",
+              "html": "Scores are illustrative. Run tests like this on your own system: many swapped pairs, then compare the averages."
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Scores are illustrative. Run tests like this on your own system: many swapped pairs, then compare the averages."
         }
-      ],
-      "figure": {
-        "src": "images/embedding-bias-light.svg",
-        "darkSrc": "images/embedding-bias-dark.svg",
-        "alt": "Occupation words placed along a \"he\" to \"she\" direction in word vectors trained on Google News. Captain, philosopher, architect, financier and warrior lean towards \"he\"; homemaker, nurse, receptionist, librarian and hairdresser lean towards \"she\", though job titles should show no lean. The analogy \"man is to computer programmer as woman is to ?\" was answered \"homemaker\". The pattern was learned from how often news text mentions these jobs with he or she. Right: bias comes from human-written text; it shows up in search and ranking, CV screening, recommendations, moderation and RAG retrieval; swap tests, per-group measurement and human review help. Positions are illustrative; word lists from Bolukbasi et al., 2016.",
-        "width": 1200,
-        "height": 580,
-        "caption": "Nobody chose these positions. They come from how people wrote about these jobs."
-      }
-    },
-    {
-      "title": "Recap: embeddings in one picture",
-      "summary": "Token IDs pick rows from a learned table, become vectors that capture relationships, get position added, and form the matrix the rest of the model works on.",
-      "body": [
-        "<mark>An embedding is a learned list of numbers for a token. Its meaning comes from where it sits relative to other tokens, not from any single number.</mark>",
-        {
-          "ul": [
-            "<b>The table:</b> one row per token in the vocabulary, learned during training.",
-            "<b>The width</b> <code>d</code>: a design choice, made before training, that sets the width of the whole model.",
-            "<b>The geometry:</b> related words sit close, and cosine similarity measures how close.",
-            "<b>Two kinds:</b> token embeddings feed the LLM; sentence embeddings power search and RAG.",
-            "<b>Position:</b> added separately, so word order counts. Modern models use RoPE.",
-            "<b>Bias:</b> learned from human text along with everything else."
-          ]
-        },
-        "Next, in <i>Transformer architecture</i>: how the model turns these vectors into an answer, one token at a time. Then <i>Attention</i> lets tokens look at each other, so “Apple” in “I love Apple” and in “Apple shares fell” can end up meaning different things."
-      ],
-      "figure": {
-        "src": "images/embeddings-recap-light.svg",
-        "darkSrc": "images/embeddings-recap-dark.svg",
-        "alt": "The path: token IDs from the tokenizer, such as 40, 3021, 8325 for \"I love Apple\", pick rows from the embedding table, vocab by d, learned during training. Each gives a vector of d numbers with no context yet. Position is added so word order counts, using RoPE in modern models. The result is a matrix with one row per token, the residual stream, which goes to attention. What this means: relationships, not definitions; width is a design choice, 768 in GPT-2 and 12,288 in GPT-3; close means similar, measured by cosine, but similar isn't true or safe; token embeddings feed the LLM while sentence embeddings power search and RAG; order is added separately; and bias comes along from human text.",
-        "width": 1200,
-        "height": 630,
-        "caption": "The top row is the path every token takes. The cards below are what follows from it, one per idea in this chapter."
-      }
+      ]
     }
   ]
 }

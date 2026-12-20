@@ -7,12 +7,9 @@
       "src": "videos/output/choosing_next_token.mp4",
       "title": "Choosing the next token",
       "description": "How the model’s scores become a weighted wheel, why greedy decoding gets stuck, random sampling, how temperature sharpens or flattens the wheel, cutting thin slices with top-k and top-p, and seeds.",
-      "slides": [1, 4],
+      "slides": [1, 1],
       "at": {
-        "1": 0,
-        "2": 50,
-        "3": 81,
-        "4": 142
+        "1": 0
       },
       "marks": [
         {
@@ -68,133 +65,174 @@
           "label": "Recap"
         }
       ]
+    },
+    {
+      "src": "videos/output/structured_outputs.mp4",
+      "title": "Structured outputs",
+      "description": "Why asking for JSON isn’t enough, JSON mode vs structured outputs with a schema, how constrained decoding masks tokens that would break the format, why it’s fast, and why it guarantees the shape but not the values.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Why asking nicely breaks"
+        },
+        {
+          "at": 22,
+          "label": "Prompt, JSON mode, schema"
+        },
+        {
+          "at": 44,
+          "label": "Masking before the pick"
+        },
+        {
+          "at": 93,
+          "label": "Fast enough"
+        },
+        {
+          "at": 109,
+          "label": "Format, not facts"
+        }
+      ]
     }
   ],
   "slides": [
     {
-      "title": "From scores to a choice",
+      "title": "Choosing the next token: the wheel, temperature, top-k and top-p",
+      "layout": "blog",
       "summary": "The model outputs a score for every token it knows. Picking one is done by ordinary code outside the model, and you control how.",
       "body": [
+        "The model doesn’t pick a word. It gives every token a score, and plain code picks one. Here’s how that pick works, and the knobs you can turn.",
+        {
+          "section": "From scores to a choice"
+        },
         "After the last layer, the model gives every token in its vocabulary a score, a <b>logit</b> (see <i>Linear &amp; softmax</i> in <i>Transformer architecture</i>). Higher means more likely to come next.",
         "<mark>The scores are everything the model outputs. Choosing a token from them is up to the code that runs it.</mark>",
-        "The simplest choice is <b>greedy</b>: always take the top score. It’s predictable, but long answers get bland and can loop. So most chat apps add a little chance, using the next three slides."
-      ],
-      "viz": [
+        "The simplest choice is <b>greedy</b>: always take the top score. It’s predictable, but long answers get bland and can loop. So most chat apps add a little chance, as the sections below show.",
         {
-          "type": "panel",
           "blocks": [
             {
-              "type": "caption",
-              "html": "logits after \"I am learning artificial\" (top 8 of ~128,000)"
-            },
-            {
-              "type": "bars",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "intelligence",
-                  "value": 0.95,
-                  "display": "7.6"
+                  "type": "caption",
+                  "html": "logits after \"I am learning artificial\" (top 8 of ~128,000)"
                 },
                 {
-                  "label": "neural nets",
-                  "value": 0.575,
-                  "display": "4.6"
-                },
-                {
-                  "label": "life",
-                  "value": 0.525,
-                  "display": "4.2"
-                },
-                {
-                  "label": "languages",
-                  "value": 0.4875,
-                  "display": "3.9"
-                },
-                {
-                  "label": "sweeteners",
-                  "value": 0.425,
-                  "display": "3.4"
-                },
-                {
-                  "label": "flowers",
-                  "value": 0.325,
-                  "display": "2.6"
-                },
-                {
-                  "label": "grass",
-                  "value": 0.2,
-                  "display": "1.6"
-                },
-                {
-                  "label": "banana",
-                  "value": 0.1125,
-                  "display": "0.9"
+                  "type": "bars",
+                  "items": [
+                    {
+                      "label": "intelligence",
+                      "value": 0.95,
+                      "display": "7.6"
+                    },
+                    {
+                      "label": "neural nets",
+                      "value": 0.575,
+                      "display": "4.6"
+                    },
+                    {
+                      "label": "life",
+                      "value": 0.525,
+                      "display": "4.2"
+                    },
+                    {
+                      "label": "languages",
+                      "value": 0.4875,
+                      "display": "3.9"
+                    },
+                    {
+                      "label": "sweeteners",
+                      "value": 0.425,
+                      "display": "3.4"
+                    },
+                    {
+                      "label": "flowers",
+                      "value": 0.325,
+                      "display": "2.6"
+                    },
+                    {
+                      "label": "grass",
+                      "value": 0.2,
+                      "display": "1.6"
+                    },
+                    {
+                      "label": "banana",
+                      "value": 0.1125,
+                      "display": "0.9"
+                    }
+                  ]
                 }
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "title": "Spin a weighted wheel",
-      "summary": "Softmax turns the scores into shares of 100%. Picture them as slices of a wheel, and spin it.",
-      "body": [
+        },
+        {
+          "section": "Spin a weighted wheel"
+        },
         "<b>Softmax</b> turns the scores into shares that add up to 100%: after “I am learning artificial”, “intelligence” gets 88%, “neural nets” 4%, “life” 3%, and the rest share what’s left.",
         "Picture the shares as slices of a wheel and spin it. Most spins land on “intelligence”, but now and then a smaller slice wins.",
         "<mark>That’s random sampling: likely tokens win often, unlikely ones win sometimes.</mark>",
+        "Want the same answer twice? Fix the <b>seed</b>, and the same spins happen again (tiny rounding differences on GPUs can still change a result now and then).",
         {
-          "more": "Can I get the same answer twice?",
-          "text": "Fix the <b>seed</b>, and the same spins happen again. Even then, tiny rounding differences on GPUs can occasionally change a result."
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
           "blocks": [
             {
-              "type": "caption",
-              "html": "the wheel after “I am learning artificial” (T = 1)"
-            },
-            {
-              "type": "bars",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "intelligence",
-                  "value": 0.882,
-                  "display": "88%"
+                  "type": "caption",
+                  "html": "the wheel after “I am learning artificial” (T = 1)"
                 },
                 {
-                  "label": "neural nets",
-                  "value": 0.044,
-                  "display": "4.4%"
-                },
-                {
-                  "label": "life",
-                  "value": 0.029,
-                  "display": "2.9%"
-                },
-                {
-                  "label": "languages",
-                  "value": 0.022,
-                  "display": "2.2%"
-                },
-                {
-                  "label": "everything else",
-                  "value": 0.023,
-                  "display": "2.3%"
+                  "type": "bars",
+                  "items": [
+                    {
+                      "label": "intelligence",
+                      "value": 0.882,
+                      "display": "88%"
+                    },
+                    {
+                      "label": "neural nets",
+                      "value": 0.044,
+                      "display": "4.4%"
+                    },
+                    {
+                      "label": "life",
+                      "value": 0.029,
+                      "display": "2.9%"
+                    },
+                    {
+                      "label": "languages",
+                      "value": 0.022,
+                      "display": "2.2%"
+                    },
+                    {
+                      "label": "everything else",
+                      "value": 0.023,
+                      "display": "2.3%"
+                    }
+                  ]
                 }
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "title": "Temperature: sharpen or flatten the wheel",
-      "summary": "Every score is divided by the temperature before softmax. Low temperature sharpens the wheel; high temperature flattens it.",
-      "body": [
+        },
+        {
+          "section": "Temperature: sharpen or flatten the wheel"
+        },
         "Temperature reshapes the wheel before the spin: every score is divided by <b>T</b>, then softmax runs as usual.",
+        {
+          "figure": {
+            "src": "images/sampling-wheel-light.svg",
+            "darkSrc": "images/sampling-wheel-dark.svg",
+            "alt": "Three wheels for the next token after “I am learning artificial”, at three temperatures; each slice is one token’s probability. At temperature 0.5, “intelligence” takes 99.6% of the wheel. At temperature 1 it takes 88%, with “neural nets” 4.4%, “life” 2.9% and smaller slices. At temperature 2 it drops to 54%, with “neural nets” 12% and “life” 10%.",
+            "width": 1200,
+            "height": 530,
+            "caption": "Divide the scores by T, then softmax: low T sharpens the wheel, high T flattens it."
+          }
+        },
         {
           "ul": [
             "<b>T = 0.5</b> doubles the gaps between scores: “intelligence” grows to 99.6%, so the answer is nearly always the same.",
@@ -203,27 +241,18 @@
             "<b>T = 0</b> means always take the biggest slice: greedy."
           ]
         },
-        "<mark>Use a low temperature for code, facts and extraction; around 1 for chat; a little higher for brainstorming.</mark>"
-      ],
-      "viz": [
+        "<mark>Use a low temperature for code, facts and extraction; around 1 for chat; a little higher for brainstorming.</mark>",
         {
-          "type": "widget",
-          "name": "temperature"
-        }
-      ],
-      "figure": {
-        "src": "images/sampling-wheel-light.svg",
-        "darkSrc": "images/sampling-wheel-dark.svg",
-        "alt": "Three wheels for the next token after “I am learning artificial”, at three temperatures; each slice is one token’s probability. At temperature 0.5, “intelligence” takes 99.6% of the wheel. At temperature 1 it takes 88%, with “neural nets” 4.4%, “life” 2.9% and smaller slices. At temperature 2 it drops to 54%, with “neural nets” 12% and “life” 10%.",
-        "width": 1200,
-        "height": 530,
-        "caption": "Divide the scores by T, then softmax: low T sharpens the wheel, high T flattens it."
-      }
-    },
-    {
-      "title": "Top-k and top-p: cut the thin slices",
-      "summary": "With 100,000 tokens, the tiny slices add up. Cutting them off before the spin keeps the model from drifting into nonsense.",
-      "body": [
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "temperature"
+            }
+          ]
+        },
+        {
+          "section": "Top-k and top-p: cut the thin slices"
+        },
         "Each of 100,000 slices is tiny, but together they’re not, so now and then the wheel lands on something absurd, and one bad token can derail the sentence. So the thin slices are cut off first:",
         {
           "ul": [
@@ -231,46 +260,46 @@
             "<b>Top-p</b>: keep the fewest slices that together cover p, say 90%. Here that’s just “intelligence” and “neural nets”. When the model is unsure, more slices make the cut."
           ]
         },
-        "<mark>The kept slices are stretched to fill the wheel, and then it’s spun.</mark>"
-      ],
-      "viz": [
+        "<mark>The kept slices are stretched to fill the wheel, and then it’s spun.</mark>",
         {
-          "type": "widget",
-          "name": "sampling"
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "sampling"
+            }
+          ]
         }
       ]
     },
     {
       "title": "Structured outputs and streaming",
+      "layout": "blog",
       "summary": "Two things that happen in the token-picking loop: forcing the reply into a format, and sending it while it's written.",
       "body": [
+        "Two things happen in the loop that picks each token: forcing the reply into a format, and sending it while it’s written.",
         {
-          "h": "Structured outputs"
+          "section": "Structured outputs"
         },
         "Apps often need JSON that code can parse. Asking nicely works most of the time; <b>constrained decoding</b> makes it certain. The JSON schema is turned into a grammar, and at every step any token that would break it gets probability 0 before sampling.",
+        {
+          "figure": {
+            "src": "images/structured-streaming-light.svg",
+            "darkSrc": "images/structured-streaming-dark.svg",
+            "alt": "Left, structured output: after {\"city\": \"Paris\", \"temp\": the candidate next tokens are 21, a minus sign, \"warm\", a closing brace and cold. Only 21 and the minus sign can start a number, so the rest are masked to probability 0 before sampling. Right, streaming: without it the whole reply arrives at 6 seconds; with it the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Values are illustrative.",
+            "width": 1200,
+            "height": 480,
+            "caption": "Mask what breaks the format; send each token as soon as it exists."
+          }
+        },
         "After <code>{\"city\": \"Paris\", \"temp\":</code> only a number can come next, so “warm” is masked even if the model liked it.",
+        "This masking is fast: libraries compile the schema into a lookup table ahead of time, so each step costs only microseconds.",
         "<mark>Structured output guarantees the format, not that the values are right.</mark>",
+        "A very tight format can squeeze out the model's reasoning (a 2024 study found strict formats can hurt it), so give the schema a <code>reasoning</code> field before the answer, and still check the values in your code.",
         {
-          "h": "Streaming"
+          "section": "Streaming"
         },
-        "Without streaming, the app waits for the whole reply. With <b>streaming</b>, each token is sent the moment it's decoded, usually as server-sent events. The total time is the same, but the first words appear after the time to first token, so it feels far faster, and users can stop a reply early.",
-        {
-          "more": "How is the masking so fast?",
-          "text": "Libraries such as XGrammar, Outlines and llguidance compile the grammar into a state machine ahead of time, so masking costs only microseconds per token. Most APIs offer a strict JSON-schema mode built on this."
-        },
-        {
-          "more": "Logprobs: how sure was the model?",
-          "text": "Many APIs can also return each token's probability (its logprob). It works as a confidence score: useful for classification, for spotting uncertain parts of an answer, and in evals."
-        }
-      ],
-      "figure": {
-        "src": "images/structured-streaming-light.svg",
-        "darkSrc": "images/structured-streaming-dark.svg",
-        "alt": "Left, structured output: after {\"city\": \"Paris\", \"temp\": the candidate next tokens are 21, a minus sign, \"warm\", a closing brace and cold. Only 21 and the minus sign can start a number, so the rest are masked to probability 0 before sampling. Right, streaming: without it the whole reply arrives at 6 seconds; with it the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Values are illustrative.",
-        "width": 1200,
-        "height": 480,
-        "caption": "Mask what breaks the format; send each token as soon as it exists."
-      }
+        "Without streaming, the app waits for the whole reply. With <b>streaming</b>, each token is sent the moment it's decoded, usually as server-sent events. The total time is the same, but the first words appear after the time to first token, so it feels far faster, and users can stop a reply early."
+      ]
     }
   ]
 }

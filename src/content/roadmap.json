@@ -23,14 +23,14 @@
               "name": "Context windows",
               "goto": {
                 "chapter": "tokens",
-                "slide": 6
+                "slide": 2
               }
             },
             {
               "name": "Temperature and top-p",
               "goto": {
                 "chapter": "output",
-                "slide": 3
+                "slide": 1
               }
             },
             {
@@ -79,7 +79,7 @@
               "name": "Structured outputs",
               "goto": {
                 "chapter": "output",
-                "slide": 5
+                "slide": 2
               }
             },
             {
@@ -146,7 +146,7 @@
               "name": "Streaming responses",
               "goto": {
                 "chapter": "output",
-                "slide": 5
+                "slide": 2
               }
             },
             {
@@ -167,7 +167,7 @@
               "name": "Token pricing",
               "goto": {
                 "chapter": "tokens",
-                "slide": 7
+                "slide": 2
               }
             },
             {
@@ -237,7 +237,7 @@
               "name": "Transformer architecture",
               "goto": {
                 "chapter": "transformer",
-                "slide": 4
+                "slide": 1
               }
             },
             {
@@ -251,42 +251,42 @@
               "name": "Matrix multiplication: rows times columns",
               "goto": {
                 "chapter": "attention",
-                "slide": 3
+                "slide": 2
               }
             },
             {
               "name": "Causal attention and pronouns (“it” → cat or mat)",
               "goto": {
                 "chapter": "attention",
-                "slide": 8
+                "slide": 4
               }
             },
             {
               "name": "Why attention slows with more tokens",
               "goto": {
                 "chapter": "attention",
-                "slide": 10
+                "slide": 3
               }
             },
             {
               "name": "Positional encoding and RoPE",
               "goto": {
                 "chapter": "attention",
-                "slide": 14
+                "slide": 7
               }
             },
             {
               "name": "KV cache",
               "goto": {
                 "chapter": "attention",
-                "slide": 11
+                "slide": 5
               }
             },
             {
               "name": "Mixture of experts: stored vs active parameters",
               "goto": {
                 "chapter": "block",
-                "slide": 7
+                "slide": 2
               }
             },
             {
@@ -335,7 +335,7 @@
               "name": "Logprobs",
               "goto": {
                 "chapter": "output",
-                "slide": 5
+                "slide": 2
               }
             }
           ]
@@ -347,7 +347,7 @@
               "name": "Why transformers train in parallel",
               "goto": {
                 "chapter": "transformer",
-                "slide": 3
+                "slide": 1
               }
             },
             {
@@ -659,7 +659,7 @@
               "name": "PagedAttention",
               "goto": {
                 "chapter": "attention",
-                "slide": 12
+                "slide": 6
               }
             },
             {
@@ -912,7 +912,7 @@
               "name": "Cosine similarity",
               "goto": {
                 "chapter": "embeddings",
-                "slide": 6
+                "slide": 2
               }
             },
             {
@@ -1278,7 +1278,7 @@
               "name": "Quantization",
               "goto": {
                 "chapter": "block",
-                "slide": 5
+                "slide": 2
               }
             },
             {

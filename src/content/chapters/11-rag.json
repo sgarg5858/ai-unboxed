@@ -225,7 +225,7 @@
           "text": "No. The table inside an LLM gives each <i>token</i> a starting vector, before any context. An embedding model runs a whole transformer over the text and combines the result into one vector for the <i>whole text</i>.",
           "goto": {
             "chapter": "embeddings",
-            "slide": 5
+            "slide": 2
           },
           "link": "Token vs sentence embeddings in Embeddings"
         },
