@@ -59,6 +59,11 @@ import { CourseNav } from '../course-nav';
     [aria-current] {
       color: var(--accent-ink);
     }
+    /* A side topic: faded until hovered or open. */
+    .dim:not([aria-current]):not(:hover) {
+      opacity: 0.6;
+      font-weight: 500;
+    }
     /* Pulsing dot on sections whose chapters are all still to come. */
     .soon {
       align-self: center;
@@ -97,6 +102,7 @@ import { CourseNav } from '../course-nav';
           <li>
             <button
               type="button"
+              [class.dim]="sec.dim"
               [attr.aria-current]="i === nav.sectionIndex() ? 'page' : null"
               (click)="open(sec, i)"
             >

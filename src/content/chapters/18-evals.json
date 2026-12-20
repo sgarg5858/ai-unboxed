@@ -2,38 +2,445 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "evals",
   "name": "Evals: measuring AI quality",
+  "videos": [
+    {
+      "src": "videos/evals/why_testing_ai_is_different.mp4",
+      "title": "Why testing AI is different",
+      "description": "Why normal tests don’t fit AI, and the habit that does: read real traces, note the first failure in each, then group and count them.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Better or worse? Guessing"
+        },
+        {
+          "at": 14,
+          "label": "Normal tests vs AI"
+        },
+        {
+          "at": 52,
+          "label": "Error analysis: read the traces"
+        },
+        {
+          "at": 88,
+          "label": "Group and count"
+        },
+        {
+          "at": 118,
+          "label": "Who reads?"
+        },
+        {
+          "at": 134,
+          "label": "Realistic test data"
+        },
+        {
+          "at": 164,
+          "label": "Skip the generic scores"
+        }
+      ]
+    },
+    {
+      "src": "videos/evals/failures_to_checks.mp4",
+      "title": "From failures to checks",
+      "description": "Turn each failure type into a check: code first, then one LLM judge per failure, pairwise or rubric, and test the judge against your own labels.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "From failures to checks"
+        },
+        {
+          "at": 13,
+          "label": "Code checks first"
+        },
+        {
+          "at": 41,
+          "label": "One LLM judge per failure"
+        },
+        {
+          "at": 81,
+          "label": "Pairwise or rubric?"
+        },
+        {
+          "at": 111,
+          "label": "Test the judge against people"
+        },
+        {
+          "at": 172,
+          "label": "Next: RAG and agents"
+        }
+      ]
+    },
+    {
+      "src": "videos/evals/rag_and_agents.mp4",
+      "title": "Evaluating RAG and agents",
+      "description": "Grade RAG search and answers separately, grade agents on the outcome rather than their words, run tasks more than once (pass@k vs pass^k), and read the transcripts.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Many steps, many places to fail"
+        },
+        {
+          "at": 13,
+          "label": "RAG: search vs answer"
+        },
+        {
+          "at": 56,
+          "label": "Tasks, trials and transcripts"
+        },
+        {
+          "at": 98,
+          "label": "Grade the outcome, then the steps"
+        },
+        {
+          "at": 122,
+          "label": "pass@k and pass^k"
+        },
+        {
+          "at": 157,
+          "label": "Read the transcripts"
+        }
+      ]
+    },
+    {
+      "src": "videos/evals/evals_in_production.mp4",
+      "title": "Evals in production",
+      "description": "Tracing, capability vs regression sets, evals in CI, monitoring live traffic and user feedback, the loop that adds every new failure to the eval set, and A/B tests.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Not a one-time job"
+        },
+        {
+          "at": 13,
+          "label": "Tracing"
+        },
+        {
+          "at": 48,
+          "label": "Capability vs regression evals"
+        },
+        {
+          "at": 80,
+          "label": "Regression evals in CI"
+        },
+        {
+          "at": 115,
+          "label": "Monitoring production"
+        },
+        {
+          "at": 158,
+          "label": "The loop"
+        },
+        {
+          "at": 175,
+          "label": "A/B testing prompts"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: Evals",
-      "summary": "Tests for AI systems, so every change is measured, not guessed. This chapter is on its way.",
+      "title": "Why testing AI is different: start with error analysis",
+      "layout": "blog",
+      "summary": "Normal tests need the right answer written down first. AI answers vary, so you start by reading them.",
       "body": [
-        "An <b>eval</b> is a test for an AI system: a set of inputs, what a good output looks like, and a way to grade it. Without evals, every prompt or model change is a guess.",
+        "You changed a prompt. Is the app better now, or worse? Without evals, you're guessing. This page shows why normal tests don't fit AI, and the habit that does: reading real outputs.",
         {
-          "h": "What this chapter will cover"
+          "section": "Why normal tests don't fit"
+        },
+        "A normal test checks one input against one right answer: <code>add(2, 2)</code> must return 4. AI breaks this in three ways:",
+        {
+          "ul": [
+            "<b>Many good answers.</b> “Give me a quick vegan dinner” has hundreds of right replies, so there is no single answer to compare with.",
+            "<b>Different every time.</b> The same prompt can give a different reply on each run, so one passing run proves little.",
+            "<b>Failures you can't predict.</b> A normal bug is something you can imagine in advance. An AI app fails in ways nobody thought of until they read the outputs."
+          ]
+        },
+        "<mark>So you can't write AI tests up front. You first find out what goes wrong, then you test for that.</mark>",
+        "An <b>eval</b> is a test for an AI system: example inputs, a way to grade each output, and a score you can track over time.",
+        {
+          "section": "Read the traces first"
+        },
+        "A <b>trace</b> is the full record of one request: the user's message, the prompt, any tool calls or retrieved text, and the reply. <b>Error analysis</b> means reading traces one by one and noting what went wrong. Take a recipe assistant as the example:",
+        {
+          "ol": [
+            "<b>Collect about 100 traces.</b> Use real ones if you have users. If not, write realistic test messages (see the next section).",
+            "<b>Write a short note on each bad one.</b> This is called <i>open coding</i>. Note only the first thing that went wrong, since later problems often follow from it: “suggested butter to a vegan user”.",
+            "<b>Group the notes and count them.</b> This is called <i>axial coding</i>: similar notes become one failure type.",
+            "<b>Stop when nothing new shows up.</b> When another 20 traces give no new failure type, you have seen enough for now."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/evals-error-analysis-light.svg",
+            "darkSrc": "images/evals-error-analysis-dark.svg",
+            "alt": "Error analysis for a recipe assistant. Step 1: read 100 traces. Step 2: write a short note on each bad one, such as “butter for a vegan user”, “answer far too long” and “doubled the servings, not the salt”. Step 3: group and count the notes. The counts: ignores the user's diet 14, answer far too long 9, wrong amounts when scaling 6, invents an ingredient 4, other 3. The biggest group is fixed first and gets its own check. Counts are illustrative.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Read, note, group, count: the biggest group is where to start. (Illustrative counts.)"
+          }
+        },
+        "The counts tell you where to start. Here, ignoring the user's diet is the biggest problem, so it is fixed first and gets its own check.",
+        "Who should read? Someone who knows what a good answer looks like, such as the product owner or a domain expert. A model can help group notes, but only after you have read at least 30 traces yourself.",
+        {
+          "section": "No users yet? Make realistic test data"
+        },
+        "Don't just ask a model for “50 test questions”: you get 50 similar, easy ones. Instead:",
+        {
+          "ol": [
+            "<b>Pick the dimensions</b> that change the answer: diet (vegan, gluten-free, none), cuisine (Italian, Indian) and size of the request (one dish, a week of meals).",
+            "<b>Write about 20 combinations by hand</b>, like (vegan, Italian, a week of meals).",
+            "<b>Ask a model to turn each one into a real-sounding message</b>, one at a time: “Plan a week of Italian dinners for two. I'm vegan.”"
+          ]
+        },
+        "Then run them through your app and read the traces, just like real ones. Made-up data is weaker for expert fields such as medicine or law, and for rare languages. There, get real examples from experts.",
+        {
+          "section": "Skip the generic scores"
+        },
+        "Many tools offer ready-made scores, like “helpfulness: 4.2 out of 5”. They look scientific, but they don't say what is broken or what to fix. A score for “ignores the user's diet” does.",
+        "<mark>Good evals measure the failures you actually found, not general qualities like “helpful”.</mark>",
+        "The next part of this chapter turns each failure type into a check that runs by itself."
+      ]
+    },
+    {
+      "title": "From failures to checks: code checks and LLM judges",
+      "layout": "blog",
+      "summary": "Turn each failure type into an automatic check, and test the judge before you trust it.",
+      "body": [
+        "Error analysis gave you a list of failure types. Now you turn each one into a check that runs by itself, so you can rerun them all after every change.",
+        {
+          "section": "Code checks first"
+        },
+        "Some failures can be checked with plain code. Use code whenever you can: it's fast, free and gives the same result every time.",
+        {
+          "ul": [
+            "<b>Format</b>: does the reply parse as JSON? Is it under 300 words?",
+            "<b>Facts you can look up</b>: is every ingredient in the recipe also in the shopping list?",
+            "<b>Keywords</b>: does a vegan recipe mention butter, cheese or eggs?"
+          ]
+        },
+        "But a diet mistake isn't always a keyword. “Add a splash of fish sauce” in a vegetarian curry needs judgement. For that, you use a model as the judge.",
+        {
+          "section": "One LLM judge for each failure"
+        },
+        "An <b>LLM judge</b> is a second model that reads a trace and answers one question. Write one judge per failure type, not one judge for “quality”.",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "A judge prompt for one failure type",
+              "source": [
+                "You check replies from a recipe assistant.",
+                "Failure: the recipe breaks the user's diet",
+                "(for example meat for a vegetarian, or gluten for gluten-free).",
+                "",
+                "User message: {message}",
+                "Reply: {reply}",
+                "",
+                "Explain your reasoning in one or two sentences,",
+                "then answer PASS or FAIL."
+              ]
+            }
+          ]
+        },
+        "Three habits make judges much more useful:",
+        {
+          "ul": [
+            "<b>Pass or fail, not 1 to 5.</b> Nobody agrees on what separates a 3 from a 4, and judges drift to the middle. For a finer score, use several pass/fail checks, like “4 of 5 required facts included”.",
+            "<b>Show examples.</b> Put a few labelled passes and fails in the prompt.",
+            "<b>Reasoning first, verdict last</b>, so the model thinks before it decides."
+          ]
+        },
+        {
+          "section": "Pairwise or rubric?"
+        },
+        "Sometimes the question is not “pass or fail?” but “which is better?”.",
+        {
+          "ul": [
+            "<b>Pairwise comparison</b>: the judge sees two replies and picks the better one. Good for comparing two prompts or two models. Judges tend to prefer whichever reply comes first, so run each pair twice with the order swapped, and count only verdicts that agree.",
+            "<b>Rubric scoring</b>: the judge checks one reply against a written list of criteria, like “says the cooking time” and “uses only listed ingredients”. Good for tracking one version over time. Keep each criterion pass/fail."
+          ]
+        },
+        "Judges also tend to prefer longer answers, and answers written in their own style. <i>Reinforcement learning</i> covers these biases, since the same judges score answers during training.",
+        {
+          "section": "Test the judge before you trust it"
+        },
+        "A judge is just another model, so it can be wrong. Before you trust its scores, compare it with people:",
+        {
+          "ol": [
+            "<b>Label examples yourself.</b> Mark about 100 traces as pass or fail by hand, with at least 30 to 50 of each.",
+            "<b>Split them.</b> Use a few as examples in the judge's prompt. Use about half to improve the prompt (the <i>dev set</i>), and keep the rest unseen (the <i>test set</i>).",
+            "<b>Compare.</b> Run the judge on the dev set and count where it agrees with you."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/evals-judge-check-light.svg",
+            "darkSrc": "images/evals-judge-check-dark.svg",
+            "alt": "Checking an LLM judge against human labels on 100 replies. People marked 40 replies as failures and 60 as good. Of the 40 failures, the judge flagged 32 and missed 8: it catches 80% of failures (the true positive rate). Of the 60 good replies, the judge passed 57 and wrongly flagged 3: it passes 95% of good replies (the true negative rate). Beside it, a lazy judge that always says PASS agrees with people 60% of the time but catches 0% of failures. Numbers are illustrative.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Two numbers, not one: how many failures it catches, and how many good replies it lets through. (Illustrative.)"
+          }
         },
         {
           "ul": [
-            "Why “it looked fine” isn't enough",
-            "Building a test set from real cases",
-            "Graders: code checks, an LLM as judge, human review",
-            "Evaluating agents: did it finish, and how",
-            "Benchmarks and their limits",
-            "Running evals on every change"
+            "<b>Failures caught</b> (the <i>true positive rate</i>): people found 40 bad replies, and the judge flagged 32 of them. That is 80%.",
+            "<b>Good replies passed</b> (the <i>true negative rate</i>): people found 60 good replies, and the judge passed 57. That is 95%."
           ]
-        }
-      ],
-      "viz": [
+        },
+        "<mark>Check both numbers. A judge that always says PASS still agrees with you on every good reply, but it catches no failures at all.</mark>",
+        "When both numbers are good on the dev set, run the judge once on the unseen test set. If the numbers drop there, you tuned the prompt too closely to the dev examples."
+      ]
+    },
+    {
+      "title": "Evaluating RAG and agents",
+      "layout": "blog",
+      "summary": "When a system takes several steps, check each part, and grade agents on what they actually did.",
+      "body": [
+        "A chatbot gives one reply. A RAG app searches first, and an agent takes many steps with tools. Each step is a new place to fail, so you grade the parts as well as the end result.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "07",
-            "title": "Evals",
-            "orbit": ["Test sets", "Graders", "LLM judge", "Agents", "Benchmarks", "CI"],
-            "status": ["Grading the graders", "Writing test cases", "Drafting slides"],
-            "progress": 0.1
+          "section": "RAG: grade search and answer separately"
+        },
+        "A RAG answer can go wrong in search (the right text never arrived) or in the answer (it arrived, and the model misused it). Grade the two separately:",
+        {
+          "ul": [
+            "<b>Search</b>: for each test question, note which chunks hold the answer. <b>Recall@k</b> asks how often a needed chunk is in the top <i>k</i> results. <b>Context precision</b> asks how many of the retrieved chunks are actually useful, since extra noise can distract the model.",
+            "<b>Answer</b>: <b>faithfulness</b> asks whether every claim comes from the retrieved text, and <b>relevance</b> asks whether it answers the question. Both are usually scored by an LLM judge."
+          ]
+        },
+        "Check search first: if the right text never reached the model, no prompt change can fix the answer. To build search test questions quickly, take facts from your documents and ask a model to write a question that each fact answers. <i>RAG</i> covers these measures in more detail.",
+        {
+          "section": "Agents: tasks, trials and transcripts"
+        },
+        "Anthropic's guide to agent evals uses a few plain words. Take a support agent that can cancel orders:",
+        {
+          "ul": [
+            "<b>Task</b>: one test, with an input and a clear way to tell success. “Cancel order 1042 for this customer.”",
+            "<b>Trial</b>: one attempt at the task. Agents vary, so each task runs several times.",
+            "<b>Transcript</b> (also called a trace or trajectory): everything that happened in one trial, including messages, tool calls and their results.",
+            "<b>Outcome</b>: the state of the world at the end. Is order 1042 actually cancelled in the database?"
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/evals-agent-light.svg",
+            "darkSrc": "images/evals-agent-dark.svg",
+            "alt": "Evaluating one agent task: “cancel order 1042”. The transcript shows the steps: look up the customer, call cancel_order(1042), the tool returns an error, and the agent replies “Your order is cancelled”. A check on the reply alone would pass. The outcome check looks in the database: order 1042 is still active, so the trial fails. Below: the same task run 3 times at 75% success per try. pass@3, at least one success, is about 98%. pass^3, all three succeed, is about 42%.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Grade the outcome, not the words. And run each task more than once."
           }
-        }
+        },
+        "<mark>Grade the outcome, not just what the agent says. An agent that says “Your order is cancelled” when the cancel tool failed has failed.</mark>",
+        {
+          "section": "Check the steps too"
+        },
+        "When the outcome is wrong, the transcript shows where it went wrong. Check each tool call:",
+        {
+          "ul": [
+            "<b>Right tool?</b> Did it call <code>cancel_order</code>, not <code>refund_order</code>?",
+            "<b>Right arguments?</b> Order 1042, not 1024.",
+            "<b>Errors handled?</b> When the tool failed, did it retry or tell the user, rather than pretend it worked?"
+          ]
+        },
+        "But don't demand one exact path. Agents often find valid routes you didn't expect. Grade the outcome, and use the step checks to find out why a trial failed.",
+        "With many failed transcripts, note for each one the last step that worked and the first step that failed, then count the pairs. If most failures happen between “write the database query” and “run it”, that is where to look.",
+        {
+          "section": "Once is not enough: pass@k and pass^k"
+        },
+        "Because agents vary, run each task several times. Two numbers sum up the trials:",
+        {
+          "ul": [
+            "<b>pass@k</b>: did <i>at least one</i> of k tries succeed? It fits tools where one good result is enough, like a coding agent whose work you test anyway.",
+            "<b>pass^k</b>: did <i>all</i> k tries succeed? It fits agents that customers rely on, which must work every time."
+          ]
+        },
+        "With a 75% chance of success per try and 3 tries, pass@3 is about 98%, but pass^3 is only about 42% (0.75 × 0.75 × 0.75).",
+        "And read the transcripts, because the grader can be wrong too. When Anthropic fixed grading bugs in one benchmark, a model’s score rose from 42% to 95%: one grader had rejected “96.12” because it expected “96.124991…”. A task that fails on every trial is more often a broken task than a weak agent."
+      ]
+    },
+    {
+      "title": "Evals in production: tracing, CI and monitoring",
+      "layout": "blog",
+      "summary": "Record every request, stop old failures from coming back, and find new ones in real traffic.",
+      "body": [
+        "Evals aren't a one-time job. Users find new ways to break your app, and any change can break something that used to work. This page shows the loop that keeps quality up.",
+        {
+          "section": "Tracing: record every request"
+        },
+        "You can't read traces you never saved. <b>Tracing</b> records each request as a tree of steps called <b>spans</b>: the model call, each tool call and each search, with its inputs, outputs, time and cost.",
+        "<b>OpenTelemetry</b>, the common standard for monitoring apps, now has shared names for AI steps (its GenAI conventions), so one setup can send traces to different tools. Popular ones:",
+        {
+          "ul": [
+            "<b>Langfuse</b>: open source, and you can run it on your own servers. Tracing, test sets and evals in one place.",
+            "<b>LangSmith</b>, <b>Braintrust</b> and <b>Arize Phoenix</b>: similar features. Braintrust is strong at running evals on every code change."
+          ]
+        },
+        "Any of them works. What matters is that someone reads the traces.",
+        {
+          "section": "Two kinds of eval set"
+        },
+        {
+          "ul": [
+            "<b>Capability evals</b> ask “what can it do?”. They start with a low pass rate, a hill to climb, and show progress as you improve.",
+            "<b>Regression evals</b> ask “does it still do what it did?”. They should pass close to 100% of the time, and any drop is a bug."
+          ]
+        },
+        "When a capability eval passes reliably, move it into the regression set. And if a set always scores 100%, it has stopped teaching you anything, so add harder cases.",
+        {
+          "section": "Regression evals in CI"
+        },
+        "<b>CI</b> (continuous integration) runs checks automatically on every code change. Put your regression set in it:",
+        {
+          "ol": [
+            "A change to a prompt, a model or a tool is proposed.",
+            "CI runs the eval set: the code checks and the tested LLM judges.",
+            "If a score drops below its bar, the change is blocked, just like a failing unit test."
+          ]
+        },
+        "Keep the CI set small and fast, mostly code checks, so it can run on every change. Bigger, slower evals can run once a night.",
+        {
+          "figure": {
+            "src": "images/evals-loop-light.svg",
+            "darkSrc": "images/evals-loop-dark.svg",
+            "alt": "The eval loop. A change is proposed; CI runs the regression evals; if a score drops, the change is blocked, otherwise it ships to production. In production, traces are recorded, cheap checks and a sample of LLM judges run on live traffic, and user feedback (thumbs down, retries, rephrased questions) flags traces to read. Reading them finds new failures, which are added to the eval set, so CI catches them next time.",
+            "width": 1200,
+            "height": 600,
+            "caption": "CI stops known failures. Production finds new ones, and they go back into the eval set."
+          }
+        },
+        {
+          "section": "Monitoring: find new failures in real traffic"
+        },
+        "CI only catches failures you already know about. New ones appear in real use, so watch production too:",
+        {
+          "ul": [
+            "<b>Run checks on live traffic.</b> Run the cheap code checks on everything and the LLM judges on a sample, and chart the failure rates over time.",
+            "<b>Use user feedback.</b> Thumbs down, retries, users rephrasing the same question, and hand-offs to a human all point to traces worth reading.",
+            "<b>Catch hallucinations.</b> For RAG answers, run the faithfulness judge on a sample and get an alert when its failure rate jumps.",
+            "<b>Keep reading fresh traces.</b> A few each week, and a bigger batch every few weeks."
+          ]
+        },
+        "<mark>Every new failure you find goes into the eval set, so it can never quietly come back.</mark>",
+        {
+          "section": "A/B testing prompts"
+        },
+        "Offline evals tell you whether a new prompt is safe to ship. An <b>A/B test</b> tells you whether users actually prefer it: send part of the traffic to the new version, keep the rest on the old one, and compare real signals such as finished tasks, thumbs up and retries. Ship the winner, and keep its traces for the next round of error analysis."
       ]
     }
   ]

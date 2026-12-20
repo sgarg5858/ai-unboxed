@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Grade the outcome, not the words</title>
+  <desc id="d">One agent task: cancel order 1042. The transcript: look up the customer, call cancel_order(1042), the tool returns an error, and the agent replies “Your order is cancelled”. A check on the reply passes. The outcome check looks in the database: order 1042 is still active, so the trial fails. Below: the same task run 3 times with a 75% chance of success per try. pass@3, at least one success, is about 98%. pass^3, all three succeed, is about 42%.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Grade the outcome, not the words</text>
+  <text x="40" y="78" class="muted" font-size="15">Task: “Cancel order 1042 for this customer.” One trial, one transcript.</text>
+  <rect class="card" x="40" y="100" width="560" height="300" rx="16"/>
+  <text x="60" y="130" class="accink head">THE TRANSCRIPT</text>
+  <rect class="row" x="60" y="146" width="520" height="40" rx="8"/><text x="76" y="172" class="ink mono" font-size="14">1  find_customer("Maya Lee") → id 77</text>
+  <rect class="row" x="60" y="194" width="520" height="40" rx="8"/><text x="76" y="220" class="ink mono" font-size="14">2  cancel_order(1042)</text>
+  <rect class="negsoft" x="60" y="242" width="520" height="40" rx="8"/><text x="76" y="268" class="negink mono" font-size="14">3  → error: order already shipped</text>
+  <rect class="hit" x="60" y="290" width="520" height="52" rx="8"/><text x="76" y="322" class="ink" font-size="16">4  Agent: “Done! Your order is cancelled.”</text>
+  <text x="60" y="378" class="muted" font-size="14">The words sound right. The step before them failed.</text>
+  <path class="line" d="M606 250 H630"/><path class="arrowhead" d="M630 244 L640 250 L630 256 Z"/>
+  <rect class="possoft" x="650" y="100" width="510" height="132" rx="16"/>
+  <text x="670" y="130" class="posink head">CHECK THE REPLY</text>
+  <text x="670" y="166" class="ink" font-size="16">Does it say the order is cancelled?</text>
+  <text x="670" y="204" class="posink" font-size="22" font-weight="700">✓ passes, but it's wrong</text>
+  <rect class="negsoft" x="650" y="248" width="510" height="152" rx="16"/>
+  <text x="670" y="278" class="negink head">CHECK THE OUTCOME</text>
+  <text x="670" y="312" class="ink mono" font-size="15">SELECT status FROM orders WHERE id=1042</text>
+  <text x="670" y="344" class="ink" font-size="16">→ <tspan font-weight="700">active</tspan></text>
+  <text x="670" y="380" class="negink" font-size="22" font-weight="700">✗ trial failed</text>
+  <rect class="card" x="40" y="416" width="1120" height="156" rx="16"/>
+  <text x="60" y="446" class="accink head">RUN IT 3 TIMES · 75% SUCCESS PER TRY</text>
+  <text x="60" y="491" class="ink" font-size="16"><tspan font-weight="700">pass@3</tspan>  at least one works</text>
+  <rect class="sunk" x="300" y="474" width="560" height="22" rx="5"/><rect class="pos" x="300" y="474" width="551" height="22" rx="5"/>
+  <text x="874" y="491" class="posink" font-size="16" font-weight="700">≈ 98%</text>
+  <text x="60" y="539" class="ink" font-size="16"><tspan font-weight="700">pass^3</tspan>  all three work</text>
+  <rect class="sunk" x="300" y="522" width="560" height="22" rx="5"/><rect class="heatfill" x="300" y="522" width="236" height="22" rx="5"/>
+  <text x="874" y="539" class="heatink" font-size="16" font-weight="700">≈ 42%</text>
+  <text x="950" y="491" class="muted" font-size="14">one good result is enough</text>
+  <text x="950" y="539" class="muted" font-size="14">must work every time</text>
+</svg>

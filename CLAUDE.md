@@ -101,7 +101,7 @@ Based on angular.dev's official best-practices guide (`/assets/context/best-prac
 ### Navigation
 
 - The **URL is the only source of truth** for the current slide and the Watch/Combined mode (`?mode=`). Navigate through `CourseNav` (`goto`, `gotoSlide`, `step`). Never store "current slide" in a component.
-- New readers land on `START_CHAPTER` in `course.ts` (Assistant architecture), not on the first chapter: the Roadmap is the first tab but not the starting page. The bare URL and unknown chapter ids redirect there.
+- New readers land on `START_CHAPTER` in `course.ts` (the Roadmap, in Combined mode). The bare URL and unknown chapter ids redirect there.
 - Routing uses hash URLs (`#/chapterId/slide`, 1-based slide number) so GitHub Pages works without rewrites. The `:chapter/:slide` route's `chapterResolver` loads that chapter's JSON and widget code (via `ChapterStore`) before the shell renders, so `CourseNav.chapter()` is always loaded inside the shell. Other chapters prefetch in the background after the first render.
 
 ### TypeScript

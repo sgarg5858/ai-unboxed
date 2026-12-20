@@ -3,7 +3,7 @@ import { START_CHAPTER } from '../content/course';
 import { chapterResolver } from './course/chapter.resolver';
 import { CourseShell } from './course/course-shell/course-shell';
 
-const start = `/${START_CHAPTER}/1`;
+const start = `/${START_CHAPTER}/1?mode=combined`;
 
 /**
  * #/chapterId/slide (1-based). The resolver loads that chapter's content (and its widgets)

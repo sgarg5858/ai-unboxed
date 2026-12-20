@@ -10,7 +10,7 @@ export const chapterResolver: ResolveFn<ChapterContent> = (route) => {
   const id = route.paramMap.get('chapter') ?? '';
   if (!chapters.some((c) => c.id === id)) {
     const start = chapters.some((c) => c.id === START_CHAPTER) ? START_CHAPTER : chapters[0].id;
-    return new RedirectCommand(inject(Router).parseUrl(`/${start}/1`));
+    return new RedirectCommand(inject(Router).parseUrl(`/${start}/1?mode=combined`));
   }
   return inject(ChapterStore).load(id);
 };

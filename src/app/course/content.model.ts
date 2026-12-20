@@ -161,6 +161,8 @@ export interface SectionContent {
   chapters: ChapterRef[];
   /** Optional nesting for the outline; navigation and numbering still use `chapters`. */
   groups?: ChapterGroup[];
+  /** Shown faded in the tabs: a side topic, outside the main path. */
+  dim?: boolean;
 }
 
 /**

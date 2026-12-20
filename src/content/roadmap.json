@@ -107,8 +107,8 @@
             {
               "name": "Agent skills",
               "goto": {
-                "chapter": "skills",
-                "slide": 2
+                "chapter": "agent-skills-cli",
+                "slide": 1
               }
             },
             {
@@ -1394,7 +1394,11 @@
           "title": "Why traditional testing fails, and how to evaluate properly",
           "topics": [
             {
-              "name": "Why traditional testing fails for AI"
+              "name": "Why traditional testing fails for AI",
+              "goto": {
+                "chapter": "evals",
+                "slide": 1
+              }
             },
             {
               "name": "Golden datasets",
@@ -1404,20 +1408,32 @@
               }
             },
             {
-              "name": "Error analysis"
+              "name": "Error analysis",
+              "goto": {
+                "chapter": "evals",
+                "slide": 1
+              }
             },
             {
               "name": "LLM as a judge",
               "goto": {
-                "chapter": "rag",
-                "slide": 10
+                "chapter": "evals",
+                "slide": 2
               }
             },
             {
-              "name": "Pairwise comparison"
+              "name": "Pairwise comparison",
+              "goto": {
+                "chapter": "evals",
+                "slide": 2
+              }
             },
             {
-              "name": "Rubric scoring"
+              "name": "Rubric scoring",
+              "goto": {
+                "chapter": "evals",
+                "slide": 2
+              }
             },
             {
               "name": "Faithfulness",
@@ -1434,19 +1450,46 @@
               }
             },
             {
-              "name": "Context precision"
+              "name": "Context precision",
+              "goto": {
+                "chapter": "evals",
+                "slide": 3
+              }
             },
             {
-              "name": "Tool call accuracy"
+              "name": "Tool call accuracy",
+              "goto": {
+                "chapter": "evals",
+                "slide": 3
+              }
             },
             {
-              "name": "Trajectory evals"
+              "name": "Trajectory evals",
+              "goto": {
+                "chapter": "evals",
+                "slide": 3
+              }
             },
             {
-              "name": "Human labeling"
+              "name": "Human labeling",
+              "goto": {
+                "chapter": "evals",
+                "slide": 2
+              }
             },
             {
-              "name": "Synthetic test data"
+              "name": "Synthetic test data",
+              "goto": {
+                "chapter": "evals",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Grading agents: outcomes, pass@k and pass^k",
+              "goto": {
+                "chapter": "evals",
+                "slide": 3
+              }
             }
           ]
         },
@@ -1454,22 +1497,38 @@
           "title": "Observability, monitoring and popular platforms",
           "topics": [
             {
-              "name": "Observability and monitoring"
+              "name": "Observability and monitoring",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             },
             {
               "name": "LLM observability platforms compared"
             },
             {
-              "name": "Tracing"
+              "name": "Tracing",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             },
             {
               "name": "Langfuse"
             },
             {
-              "name": "OpenTelemetry for LLMs"
+              "name": "OpenTelemetry for LLMs",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             },
             {
-              "name": "User feedback loops"
+              "name": "User feedback loops",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             }
           ]
         },
@@ -1477,16 +1536,39 @@
           "title": "Production eval loops that catch regressions early",
           "topics": [
             {
-              "name": "Continuous eval loops in production"
+              "name": "Continuous eval loops in production",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             },
             {
-              "name": "Regression evals in CI"
+              "name": "Regression evals in CI",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             },
             {
-              "name": "A/B testing prompts"
+              "name": "A/B testing prompts",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             },
             {
-              "name": "Catching hallucinations in production"
+              "name": "Catching hallucinations in production",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Capability vs regression evals",
+              "goto": {
+                "chapter": "evals",
+                "slide": 4
+              }
             }
           ]
         }

@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "observability",
+  "name": "Observability: watching agents in production",
+  "slides": [
+    {
+      "title": "Coming soon: observability",
+      "summary": "Once an agent is live, you need to see what it did, step by step, to find and fix what goes wrong. This chapter is on its way.",
+      "body": [
+        "<b>Observability</b> means recording what an agent does (every model call, tool call and result) so you can look back and see why it gave the answer it did.",
+        {
+          "h": "What this chapter will cover"
+        },
+        {
+          "ul": [
+            "Traces and spans: one record per step",
+            "OpenTelemetry for LLM apps",
+            "Cost, speed and error dashboards",
+            "Popular observability platforms compared",
+            "Turning production traces into new evals"
+          ]
+        }
+      ],
+      "viz": [
+        {
+          "type": "widget",
+          "name": "coming-soon",
+          "props": {
+            "num": "05",
+            "title": "Observability",
+            "orbit": ["Traces", "Spans", "Costs", "Latency", "Errors", "Feedback"],
+            "status": ["Collecting traces", "Drafting slides", "Drawing a trace"],
+            "progress": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}

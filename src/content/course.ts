@@ -18,11 +18,17 @@ import type {
 const json = (file: Promise<{ default: unknown }>) => file.then((m) => m.default as ChapterContent);
 
 /** A section whose chapters are nested in groups: `chapters` is the groups joined in order. */
-const grouped = (id: string, name: string, groups: ChapterGroup[]): SectionContent => ({
+const grouped = (
+  id: string,
+  name: string,
+  groups: ChapterGroup[],
+  opts: Pick<SectionContent, 'dim'> = {},
+): SectionContent => ({
   id,
   name,
   groups,
   chapters: groups.flatMap((g) => g.chapters),
+  ...opts,
 });
 
 export const SECTIONS: readonly SectionContent[] = [
@@ -274,6 +280,75 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
   ]),
+  // Agents end to end: the loop and its context, the tools it calls, then how to test, secure and
+  // watch it in production.
+  grouped('agents', 'AI agents', [
+    {
+      name: 'Agents',
+      chapters: [
+        {
+          id: 'agents',
+          name: 'AI agents: models that act',
+          load: () => json(import('./chapters/16-agents.json')),
+          soon: true,
+        },
+        {
+          id: 'context',
+          name: 'Context engineering',
+          load: () => json(import('./chapters/17-context-engineering.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Tools & MCP',
+      chapters: [
+        {
+          id: 'tool-calling',
+          name: 'Tool calling: how models use tools',
+          load: () => json(import('./chapters/21-tool-calling.json')),
+          soon: true,
+        },
+        {
+          id: 'mcp',
+          name: 'MCP: connecting AI to tools and data',
+          load: () => json(import('./chapters/15-mcp.json')),
+          soon: true,
+        },
+      ],
+    },
+    {
+      name: 'Evals',
+      chapters: [
+        {
+          id: 'evals',
+          name: 'Evals: measuring AI quality',
+          load: () => json(import('./chapters/18-evals.json')),
+        },
+      ],
+    },
+    {
+      name: 'Security',
+      chapters: [
+        {
+          id: 'security',
+          name: 'AI security: attacks and defences',
+          load: () => json(import('./chapters/19-ai-security.json')),
+        },
+      ],
+    },
+    {
+      name: 'Observability',
+      chapters: [
+        {
+          id: 'observability',
+          name: 'Observability: watching agents in production',
+          load: () => json(import('./chapters/51-observability.json')),
+          soon: true,
+        },
+      ],
+    },
+  ]),
   {
     id: 'rag',
     name: 'RAG',
@@ -285,155 +360,89 @@ export const SECTIONS: readonly SectionContent[] = [
       },
     ],
   },
-  {
-    id: 'tools',
-    name: 'Tools & MCP',
-    chapters: [
-      {
-        id: 'tool-calling',
-        name: 'Tool calling: how models use tools',
-        load: () => json(import('./chapters/21-tool-calling.json')),
-        soon: true,
-      },
-      {
-        id: 'mcp',
-        name: 'MCP: connecting AI to tools and data',
-        load: () => json(import('./chapters/15-mcp.json')),
-        soon: true,
-      },
-    ],
-  },
-  {
-    id: 'agents',
-    name: 'AI agents',
-    chapters: [
-      {
-        id: 'agents',
-        name: 'AI agents: models that act',
-        load: () => json(import('./chapters/16-agents.json')),
-        soon: true,
-      },
-      {
-        id: 'context',
-        name: 'Context engineering',
-        load: () => json(import('./chapters/17-context-engineering.json')),
-        soon: true,
-      },
-    ],
-  },
   // World models: AI that predicts how the world changes, not just the next word.
-  grouped('world-models', 'World models', [
-    {
-      name: 'Foundations',
-      chapters: [
-        {
-          id: 'world-models-intro',
-          name: 'What is a world model?',
-          load: () => json(import('./chapters/39-world-models-intro.json')),
-        },
-        {
-          id: 'model-based-rl',
-          name: 'Learning in imagination',
-          load: () => json(import('./chapters/40-model-based-rl.json')),
-          soon: true,
-        },
-      ],
-    },
-    {
-      name: 'Kinds of world models',
-      chapters: [
-        {
-          id: 'video-world-models',
-          name: 'Video models as world simulators',
-          load: () => json(import('./chapters/41-video-world-models.json')),
-          soon: true,
-        },
-        {
-          id: 'interactive-worlds',
-          name: 'Playable worlds',
-          load: () => json(import('./chapters/42-interactive-worlds.json')),
-          soon: true,
-        },
-        {
-          id: 'jepa',
-          name: 'Predicting in latent space: JEPA',
-          load: () => json(import('./chapters/43-jepa.json')),
-          soon: true,
-        },
-        {
-          id: 'spatial-world-models',
-          name: '3D and spatial world models',
-          load: () => json(import('./chapters/44-spatial-world-models.json')),
-          soon: true,
-        },
-      ],
-    },
-    {
-      name: 'Using world models',
-      chapters: [
-        {
-          id: 'world-models-robots',
-          name: 'Robots and self-driving cars',
-          load: () => json(import('./chapters/45-world-models-robots.json')),
-          soon: true,
-        },
-        {
-          id: 'world-models-agents',
-          name: 'Training agents in simulated worlds',
-          load: () => json(import('./chapters/46-world-models-agents.json')),
-          soon: true,
-        },
-        {
-          id: 'world-models-limits',
-          name: 'Limits and open problems',
-          load: () => json(import('./chapters/47-world-models-limits.json')),
-          soon: true,
-        },
-      ],
-    },
-  ]),
-  {
-    id: 'evals',
-    name: 'Evals',
-    chapters: [
+  grouped(
+    'world-models',
+    'World models',
+    [
       {
-        id: 'evals',
-        name: 'Evals: measuring AI quality',
-        load: () => json(import('./chapters/18-evals.json')),
-        soon: true,
+        name: 'Foundations',
+        chapters: [
+          {
+            id: 'world-models-intro',
+            name: 'What is a world model?',
+            load: () => json(import('./chapters/39-world-models-intro.json')),
+          },
+          {
+            id: 'model-based-rl',
+            name: 'Learning in imagination',
+            load: () => json(import('./chapters/40-model-based-rl.json')),
+            soon: true,
+          },
+        ],
+      },
+      {
+        name: 'Kinds of world models',
+        chapters: [
+          {
+            id: 'video-world-models',
+            name: 'Video models as world simulators',
+            load: () => json(import('./chapters/41-video-world-models.json')),
+            soon: true,
+          },
+          {
+            id: 'interactive-worlds',
+            name: 'Playable worlds',
+            load: () => json(import('./chapters/42-interactive-worlds.json')),
+            soon: true,
+          },
+          {
+            id: 'jepa',
+            name: 'Predicting in latent space: JEPA',
+            load: () => json(import('./chapters/43-jepa.json')),
+            soon: true,
+          },
+          {
+            id: 'spatial-world-models',
+            name: '3D and spatial world models',
+            load: () => json(import('./chapters/44-spatial-world-models.json')),
+            soon: true,
+          },
+        ],
+      },
+      {
+        name: 'Using world models',
+        chapters: [
+          {
+            id: 'world-models-robots',
+            name: 'Robots and self-driving cars',
+            load: () => json(import('./chapters/45-world-models-robots.json')),
+            soon: true,
+          },
+          {
+            id: 'world-models-agents',
+            name: 'Training agents in simulated worlds',
+            load: () => json(import('./chapters/46-world-models-agents.json')),
+            soon: true,
+          },
+          {
+            id: 'world-models-limits',
+            name: 'Limits and open problems',
+            load: () => json(import('./chapters/47-world-models-limits.json')),
+            soon: true,
+          },
+        ],
       },
     ],
-  },
-  {
-    id: 'security',
-    name: 'AI security',
-    chapters: [
-      {
-        id: 'security',
-        name: 'AI security: attacks and defences',
-        load: () => json(import('./chapters/19-ai-security.json')),
-      },
-    ],
-  },
-  {
-    id: 'engineering',
-    name: 'AI-assisted engineering',
-    chapters: [
-      {
-        id: 'skills',
-        name: 'Skills: from idea to shipped code',
-        load: () => json(import('./chapters/13-ai-skills.json')),
-        soon: true,
-      },
-    ],
-  },
+    { dim: true },
+  ),
 ];
 
 /**
- * Where a new reader lands (the bare URL, and unknown chapter ids). It isn't the first chapter:
- * the Roadmap comes first in the tabs, but the course itself starts here.
+ * Where a new reader lands (the bare URL, and unknown chapter ids): the Roadmap, opened in
+ * Combined mode.
  */
-export const START_CHAPTER = 'assistant';
+export const START_CHAPTER = 'roadmap';
 
 /** Every chapter in reading order. URLs and navigation use this flat list. */
 export const CHAPTERS: readonly ChapterRef[] = SECTIONS.flatMap((s) => s.chapters);

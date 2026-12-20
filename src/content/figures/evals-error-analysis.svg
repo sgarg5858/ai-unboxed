@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Error analysis: read, note, group, count</title>
+  <desc id="d">Read about 100 traces of a recipe assistant, write a short note on the first failure in each bad one, then group the notes and count them. Ignores the user's diet 14, answer far too long 9, wrong amounts when scaling 6, invents an ingredient 4, other 3. Fix the biggest group first and give it its own check. Counts are illustrative.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Error analysis: read, note, group, count</text>
+  <text x="40" y="78" class="muted" font-size="15">A recipe assistant, 100 traces. You find the failure types by reading, not by guessing. (Illustrative counts.)</text>
+  <rect class="card" x="40" y="100" width="320" height="404" rx="16"/>
+  <text x="60" y="130" class="accink head">1 · READ ABOUT 100 TRACES</text>
+  <rect class="row" x="60" y="148" width="280" height="25" rx="6"/>
+  <text x="72" y="165" class="muted mono" font-size="12">trace 001</text>
+  <rect class="thin" x="150" y="156" width="95" height="8" rx="4"/>
+  <rect class="negsoft" x="60" y="180" width="280" height="25" rx="6"/>
+  <text x="72" y="197" class="muted mono" font-size="12">trace 002</text>
+  <rect class="thin" x="150" y="188" width="99" height="8" rx="4"/>
+  <text x="322" y="198" class="negink" font-size="14" font-weight="700" text-anchor="middle">✗</text>
+  <rect class="row" x="60" y="212" width="280" height="25" rx="6"/>
+  <text x="72" y="229" class="muted mono" font-size="12">trace 003</text>
+  <rect class="thin" x="150" y="220" width="86" height="8" rx="4"/>
+  <rect class="negsoft" x="60" y="244" width="280" height="25" rx="6"/>
+  <text x="72" y="261" class="muted mono" font-size="12">trace 004</text>
+  <rect class="thin" x="150" y="252" width="126" height="8" rx="4"/>
+  <text x="322" y="262" class="negink" font-size="14" font-weight="700" text-anchor="middle">✗</text>
+  <rect class="negsoft" x="60" y="276" width="280" height="25" rx="6"/>
+  <text x="72" y="293" class="muted mono" font-size="12">trace 005</text>
+  <rect class="thin" x="150" y="284" width="105" height="8" rx="4"/>
+  <text x="322" y="294" class="negink" font-size="14" font-weight="700" text-anchor="middle">✗</text>
+  <rect class="row" x="60" y="308" width="280" height="25" rx="6"/>
+  <text x="72" y="325" class="muted mono" font-size="12">trace 006</text>
+  <rect class="thin" x="150" y="316" width="110" height="8" rx="4"/>
+  <rect class="row" x="60" y="340" width="280" height="25" rx="6"/>
+  <text x="72" y="357" class="muted mono" font-size="12">trace 007</text>
+  <rect class="thin" x="150" y="348" width="89" height="8" rx="4"/>
+  <rect class="negsoft" x="60" y="372" width="280" height="25" rx="6"/>
+  <text x="72" y="389" class="muted mono" font-size="12">trace 008</text>
+  <rect class="thin" x="150" y="380" width="85" height="8" rx="4"/>
+  <text x="322" y="390" class="negink" font-size="14" font-weight="700" text-anchor="middle">✗</text>
+  <rect class="row" x="60" y="404" width="280" height="25" rx="6"/>
+  <text x="72" y="421" class="muted mono" font-size="12">trace 009</text>
+  <rect class="thin" x="150" y="412" width="84" height="8" rx="4"/>
+  <rect class="negsoft" x="60" y="436" width="280" height="25" rx="6"/>
+  <text x="72" y="453" class="muted mono" font-size="12">trace 010</text>
+  <rect class="thin" x="150" y="444" width="81" height="8" rx="4"/>
+  <text x="322" y="454" class="negink" font-size="14" font-weight="700" text-anchor="middle">✗</text>
+  <text x="60" y="488" class="muted" font-size="13">… and 90 more. Stop when nothing new shows up.</text>
+  <path class="line" d="M366 300 H390"/><path class="arrowhead" d="M390 294 L400 300 L390 306 Z"/>
+  <rect class="card" x="408" y="100" width="344" height="404" rx="16"/>
+  <text x="428" y="130" class="accink head">2 · NOTE THE FIRST FAILURE</text>
+  <rect class="heat" x="428" y="148" width="304" height="50" rx="8"/>
+  <text x="444" y="179" class="ink" font-size="15">“butter for a vegan user”</text>
+  <rect class="heat" x="428" y="212" width="304" height="50" rx="8"/>
+  <text x="444" y="243" class="ink" font-size="15">“answer far too long”</text>
+  <rect class="heat" x="428" y="276" width="304" height="50" rx="8"/>
+  <text x="444" y="307" class="ink" font-size="15">“doubled the servings, not the salt”</text>
+  <rect class="heat" x="428" y="340" width="304" height="50" rx="8"/>
+  <text x="444" y="371" class="ink" font-size="15">“wheat pasta for a gluten-free user”</text>
+  <rect class="heat" x="428" y="404" width="304" height="50" rx="8"/>
+  <text x="444" y="435" class="ink" font-size="15">“invented “vegan ghee flakes””</text>
+  <text x="428" y="488" class="muted" font-size="13">One free-text note per bad trace: “open coding”.</text>
+  <path class="line" d="M758 300 H782"/><path class="arrowhead" d="M782 294 L792 300 L782 306 Z"/>
+  <rect class="card" x="800" y="100" width="360" height="404" rx="16"/>
+  <text x="820" y="130" class="accink head">3 · GROUP AND COUNT</text>
+  <text x="820" y="160" class="ink" font-size="15" font-weight="700">ignores the user's diet</text>
+  <rect class="neg" x="820" y="170" width="266" height="22" rx="5"/>
+  <text x="1096" y="187" class="negink" font-size="15" font-weight="700">14</text>
+  <text x="820" y="222" class="ink" font-size="15">answer far too long</text>
+  <rect class="acc" x="820" y="232" width="171" height="22" rx="5"/>
+  <text x="1001" y="249" class="ink" font-size="15" font-weight="700">9</text>
+  <text x="820" y="284" class="ink" font-size="15">wrong amounts when scaling</text>
+  <rect class="acc" x="820" y="294" width="114" height="22" rx="5"/>
+  <text x="944" y="311" class="ink" font-size="15" font-weight="700">6</text>
+  <text x="820" y="346" class="ink" font-size="15">invents an ingredient</text>
+  <rect class="acc" x="820" y="356" width="76" height="22" rx="5"/>
+  <text x="906" y="373" class="ink" font-size="15" font-weight="700">4</text>
+  <text x="820" y="408" class="ink" font-size="15">other</text>
+  <rect class="acc" x="820" y="418" width="57" height="22" rx="5"/>
+  <text x="887" y="435" class="ink" font-size="15" font-weight="700">3</text>
+  <text x="820" y="488" class="muted" font-size="13">Similar notes become one type: “axial coding”.</text>
+  <rect class="hit" x="40" y="520" width="1120" height="52" rx="14"/>
+  <text x="600" y="552" class="ink" font-size="17" text-anchor="middle"><tspan font-weight="700">The biggest group is where to start: </tspan>fix it first, and give it its own check.</text>
+</svg>
