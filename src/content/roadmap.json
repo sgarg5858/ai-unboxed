@@ -1,1696 +1,1948 @@
 {
-  "$comment": "The course roadmap: every topic the course aims to cover, grouped by area. A topic with `goto` is covered and links to the slide that teaches it; one without is shown as coming soon. `slide` is the Roadmap chapter slide that lists the group. course.spec.ts checks every link.",
-  "groups": [
+  "$comment": "The course roadmap, as modules. Each module has a few items (a short title and its topics). A topic with `goto` is covered and links to the slide that teaches it; one without is shown as coming soon. course.spec checks every link, and that each topic name appears once.",
+  "modules": [
     {
-      "id": "llm",
-      "name": "LLM concepts",
-      "slide": 2,
-      "topics": [
+      "id": "building-blocks",
+      "name": "Gen AI building blocks",
+      "summary": "How LLMs work, the modern AI stack, and the limits you design around.",
+      "items": [
         {
-          "name": "Tokenization",
-          "goto": {
-            "chapter": "tokens",
-            "slide": 1
-          }
+          "title": "How LLMs work",
+          "topics": [
+            {
+              "name": "Prompting basics"
+            },
+            {
+              "name": "Tokenization",
+              "goto": {
+                "chapter": "tokens",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Context windows",
+              "goto": {
+                "chapter": "tokens",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Temperature and top-p",
+              "goto": {
+                "chapter": "output",
+                "slide": 3
+              }
+            },
+            {
+              "name": "System prompts",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Chat templates and special tokens",
+              "goto": {
+                "chapter": "post-training",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Few-shot prompting",
+              "goto": {
+                "chapter": "context",
+                "slide": 2
+              }
+            },
+            {
+              "name": "In-context learning",
+              "goto": {
+                "chapter": "context",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Chain of thought",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Tool calling (function calling)",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Structured outputs",
+              "goto": {
+                "chapter": "output",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Multimodal inputs",
+              "goto": {
+                "chapter": "multimodal",
+                "slide": 1
+              }
+            }
+          ]
         },
         {
-          "name": "Transformer architecture",
-          "goto": {
-            "chapter": "transformer",
-            "slide": 4
-          }
+          "title": "The modern AI stack",
+          "topics": [
+            {
+              "name": "Open vs closed models",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Model providers and platforms"
+            },
+            {
+              "name": "Agent skills",
+              "goto": {
+                "chapter": "skills",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Vibe coding"
+            },
+            {
+              "name": "Inference serving with vLLM",
+              "goto": {
+                "chapter": "serving",
+                "slide": 11
+              }
+            },
+            {
+              "name": "The AI tools landscape"
+            }
+          ]
         },
         {
-          "name": "Why transformers train in parallel",
-          "goto": {
-            "chapter": "transformer",
-            "slide": 3
-          }
+          "title": "Practical constraints: latency, cost, reliability",
+          "topics": [
+            {
+              "name": "Latency budgets"
+            },
+            {
+              "name": "Reliability basics"
+            },
+            {
+              "name": "Time to first token",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Streaming responses",
+              "goto": {
+                "chapter": "output",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Time per output token",
+              "goto": {
+                "chapter": "serving",
+                "slide": 10
+              }
+            },
+            {
+              "name": "P95 latency",
+              "goto": {
+                "chapter": "serving",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Token pricing",
+              "goto": {
+                "chapter": "tokens",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Input vs output token cost",
+              "goto": {
+                "chapter": "serving",
+                "slide": 14
+              }
+            },
+            {
+              "name": "Token budgets",
+              "goto": {
+                "chapter": "context-window",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Cost per request"
+            },
+            {
+              "name": "Cost optimization"
+            },
+            {
+              "name": "Prompt caching",
+              "goto": {
+                "chapter": "context-window",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Provider rate limits",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Model routing",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Model fallbacks",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Retries, timeouts and idempotency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inside-llm",
+      "name": "Inside an LLM",
+      "summary": "How the model is built, trained and taught to reason.",
+      "items": [
+        {
+          "title": "Architecture",
+          "topics": [
+            {
+              "name": "Transformer architecture",
+              "goto": {
+                "chapter": "transformer",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Self-attention",
+              "goto": {
+                "chapter": "attention",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Matrix multiplication: rows times columns",
+              "goto": {
+                "chapter": "attention",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Causal attention and pronouns (“it” → cat or mat)",
+              "goto": {
+                "chapter": "attention",
+                "slide": 8
+              }
+            },
+            {
+              "name": "Why attention slows with more tokens",
+              "goto": {
+                "chapter": "attention",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Positional encoding and RoPE",
+              "goto": {
+                "chapter": "attention",
+                "slide": 14
+              }
+            },
+            {
+              "name": "KV cache",
+              "goto": {
+                "chapter": "attention",
+                "slide": 11
+              }
+            },
+            {
+              "name": "Mixture of experts: stored vs active parameters",
+              "goto": {
+                "chapter": "block",
+                "slide": 7
+              }
+            },
+            {
+              "name": "MoE routing: top-k router, small and shared experts",
+              "goto": {
+                "chapter": "serving",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Image patches and vision encoders",
+              "goto": {
+                "chapter": "multimodal",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Image token costs",
+              "goto": {
+                "chapter": "multimodal",
+                "slide": 4
+              }
+            },
+            {
+              "name": "PDF input",
+              "goto": {
+                "chapter": "multimodal",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Audio and speech input",
+              "goto": {
+                "chapter": "multimodal",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Video input",
+              "goto": {
+                "chapter": "multimodal",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Logprobs",
+              "goto": {
+                "chapter": "output",
+                "slide": 5
+              }
+            }
+          ]
         },
         {
-          "name": "Self-attention",
-          "goto": {
-            "chapter": "attention",
-            "slide": 1
-          }
+          "title": "Pre-training",
+          "topics": [
+            {
+              "name": "Why transformers train in parallel",
+              "goto": {
+                "chapter": "transformer",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Bits, bytes and number formats (FP32, BF16, FP8, 4-bit)",
+              "goto": {
+                "chapter": "map",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Why training can use BF16: same range, fewer digits",
+              "goto": {
+                "chapter": "map",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Training memory and parallelism",
+              "goto": {
+                "chapter": "training",
+                "slide": 11
+              }
+            },
+            {
+              "name": "Frontier training clusters",
+              "goto": {
+                "chapter": "training",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Extending the context window (RoPE scaling, YaRN)",
+              "goto": {
+                "chapter": "training",
+                "slide": 13
+              }
+            }
+          ]
         },
         {
-          "name": "Matrix multiplication: rows times columns",
-          "goto": {
-            "chapter": "attention",
-            "slide": 3
-          }
+          "title": "Post-training and alignment",
+          "topics": [
+            {
+              "name": "What reinforcement learning is",
+              "goto": {
+                "chapter": "rl",
+                "slide": 1
+              }
+            },
+            {
+              "name": "RLHF and reward models",
+              "goto": {
+                "chapter": "rl",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Reward hacking and Goodhart’s law",
+              "goto": {
+                "chapter": "rl",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Sycophancy",
+              "goto": {
+                "chapter": "rl",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Programs, people and model judges",
+              "goto": {
+                "chapter": "rl",
+                "slide": 4
+              }
+            }
+          ]
         },
         {
-          "name": "Causal attention and pronouns (“it” → cat or mat)",
-          "goto": {
-            "chapter": "attention",
-            "slide": 8
-          }
+          "title": "Reasoning models",
+          "topics": [
+            {
+              "name": "Reasoning models",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 1
+              }
+            },
+            {
+              "name": "How reasoning models learn to think (reinforcement learning)",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Thinking budgets",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Test-time compute",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 2
+              }
+            },
+            {
+              "name": "When to use a reasoning model",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Prompting reasoning models",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inference",
+      "name": "GPUs and inference engineering",
+      "summary": "The chips models run on, and how to serve them fast and cheaply.",
+      "items": [
+        {
+          "title": "The hardware",
+          "topics": [
+            {
+              "name": "GPU memory, cores and the link",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "On-chip memory (SRAM vs HBM)",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "CPU vs GPU: what each chip is built for",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "CPU vs GPU vs TPU: which chip for which job",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "How a TPU works: matrix unit, vector unit, compiler-planned memory",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Tensor cores and SMs",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "The GPU memory ladder: registers, shared memory, L2, HBM",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "CUDA and kernels",
+              "goto": {
+                "chapter": "map",
+                "slide": 5
+              }
+            },
+            {
+              "name": "GPU and TPU generations: memory, bandwidth and compute",
+              "goto": {
+                "chapter": "map",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Choosing a GPU",
+              "goto": {
+                "chapter": "serving",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Racks, power and cooling",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            }
+          ]
         },
         {
-          "name": "Why attention slows with more tokens",
-          "goto": {
-            "chapter": "attention",
-            "slide": 10
-          }
+          "title": "How a model runs",
+          "topics": [
+            {
+              "name": "Prefill vs decode",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Compute-bound vs memory-bound",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Roofline: arithmetic intensity and the ridge point",
+              "goto": {
+                "chapter": "serving",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Tokens a second: the memory-speed ceiling",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "KV cache size per token",
+              "goto": {
+                "chapter": "map",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Quantization for faster decode",
+              "goto": {
+                "chapter": "serving",
+                "slide": 5
+              }
+            },
+            {
+              "name": "FlashAttention",
+              "goto": {
+                "chapter": "serving",
+                "slide": 8
+              }
+            },
+            {
+              "name": "Inference engineering: latency, throughput and cost",
+              "goto": {
+                "chapter": "serving",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Throughput vs latency",
+              "goto": {
+                "chapter": "serving",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Goodput under latency targets",
+              "goto": {
+                "chapter": "serving",
+                "slide": 4
+              }
+            }
+          ]
         },
         {
-          "name": "Positional encoding and RoPE",
-          "goto": {
-            "chapter": "attention",
-            "slide": 14
-          }
+          "title": "Serving many users",
+          "topics": [
+            {
+              "name": "Continuous batching",
+              "goto": {
+                "chapter": "serving",
+                "slide": 2
+              }
+            },
+            {
+              "name": "PagedAttention",
+              "goto": {
+                "chapter": "attention",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Prefix caching",
+              "goto": {
+                "chapter": "serving",
+                "slide": 3
+              }
+            },
+            {
+              "name": "KV cache compression (GQA, MLA, FP8)",
+              "goto": {
+                "chapter": "serving",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Grouped-query and multi-query attention",
+              "goto": {
+                "chapter": "serving",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Multi-head latent attention (MLA)",
+              "goto": {
+                "chapter": "serving",
+                "slide": 13
+              }
+            },
+            {
+              "name": "Sparse attention (DeepSeek Sparse Attention)",
+              "goto": {
+                "chapter": "serving",
+                "slide": 3
+              }
+            },
+            {
+              "name": "KV cache offloading to CPU and SSD",
+              "goto": {
+                "chapter": "serving",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Speculative decoding",
+              "goto": {
+                "chapter": "serving",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Speculative decoding: lossless rejection sampling",
+              "goto": {
+                "chapter": "serving",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Draft models, Medusa, EAGLE and n-gram drafting",
+              "goto": {
+                "chapter": "serving",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Chunked prefill and disaggregation",
+              "goto": {
+                "chapter": "serving",
+                "slide": 8
+              }
+            },
+            {
+              "name": "Heterogeneous disaggregation: GPUs for prefill, wafer-scale chips for decode",
+              "goto": {
+                "chapter": "serving",
+                "slide": 8
+              }
+            }
+          ]
         },
         {
-          "name": "Context windows",
-          "goto": {
-            "chapter": "tokens",
-            "slide": 6
-          }
+          "title": "Splitting models across GPUs",
+          "topics": [
+            {
+              "name": "Sizing a deployment",
+              "goto": {
+                "chapter": "serving",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Tensor parallel inference",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Pipeline parallel inference and bubbles",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Expert parallelism and all-to-all routing",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Context parallelism and ring attention",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            },
+            {
+              "name": "NVLink and InfiniBand",
+              "goto": {
+                "chapter": "serving",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Serving mixture of experts",
+              "goto": {
+                "chapter": "serving",
+                "slide": 7
+              }
+            }
+          ]
         },
         {
-          "name": "Extending the context window (RoPE scaling, YaRN)",
-          "goto": {
-            "chapter": "training",
-            "slide": 13
-          }
-        },
-        {
-          "name": "KV cache",
-          "goto": {
-            "chapter": "attention",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Temperature and top-p",
-          "goto": {
-            "chapter": "output",
-            "slide": 3
-          }
-        },
-        {
-          "name": "System prompts",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Chat templates and special tokens",
-          "goto": {
-            "chapter": "post-training",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Few-shot prompting",
-          "goto": {
-            "chapter": "context",
-            "slide": 2
-          }
-        },
-        {
-          "name": "In-context learning",
-          "goto": {
-            "chapter": "context",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Chain of thought",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Reasoning models",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 1
-          }
-        },
-        {
-          "name": "What reinforcement learning is",
-          "goto": {
-            "chapter": "rl",
-            "slide": 1
-          }
-        },
-        {
-          "name": "RLHF and reward models",
-          "goto": {
-            "chapter": "rl",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Reward hacking and Goodhart’s law",
-          "goto": {
-            "chapter": "rl",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Sycophancy",
-          "goto": {
-            "chapter": "rl",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Programs, people and model judges",
-          "goto": {
-            "chapter": "rl",
-            "slide": 4
-          }
-        },
-        {
-          "name": "How reasoning models learn to think (reinforcement learning)",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Thinking budgets",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 4
-          }
-        },
-        {
-          "name": "When to use a reasoning model",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Test-time compute",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Prompting reasoning models",
-          "goto": {
-            "chapter": "reasoning",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Structured outputs",
-          "goto": {
-            "chapter": "output",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Prompt caching",
-          "goto": {
-            "chapter": "context-window",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Token pricing",
-          "goto": {
-            "chapter": "tokens",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Hallucinations",
-          "goto": {
-            "chapter": "hallucination",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Multimodal inputs",
-          "goto": {
-            "chapter": "multimodal",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Image patches and vision encoders",
-          "goto": {
-            "chapter": "multimodal",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Image token costs",
-          "goto": {
-            "chapter": "multimodal",
-            "slide": 4
-          }
-        },
-        {
-          "name": "PDF input",
-          "goto": {
-            "chapter": "multimodal",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Audio and speech input",
-          "goto": {
-            "chapter": "multimodal",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Video input",
-          "goto": {
-            "chapter": "multimodal",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Fine-tuning with LoRA",
-          "goto": {
-            "chapter": "fine-tuning",
-            "slide": 6
-          }
-        },
-        {
-          "name": "QLoRA",
-          "goto": {
-            "chapter": "fine-tuning",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Bits, bytes and number formats (FP32, BF16, FP8, 4-bit)",
-          "goto": {
-            "chapter": "map",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Why training can use BF16: same range, fewer digits",
-          "goto": {
-            "chapter": "map",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Quantization",
-          "goto": {
-            "chapter": "block",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Quantization in depth: scales, zero points and integer maths",
-          "goto": {
-            "chapter": "map",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Mixture of experts: stored vs active parameters",
-          "goto": {
-            "chapter": "block",
-            "slide": 7
-          }
-        },
-        {
-          "name": "MoE routing: top-k router, small and shared experts",
-          "goto": {
-            "chapter": "serving",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Distillation",
-          "goto": {
-            "chapter": "fine-tuning",
-            "slide": 8
-          }
-        },
-        {
-          "name": "Open vs closed models",
-          "goto": {
-            "chapter": "fine-tuning",
-            "slide": 1
-          }
+          "title": "Running it in production",
+          "topics": [
+            {
+              "name": "One request through the whole serving stack",
+              "goto": {
+                "chapter": "serving",
+                "slide": 13
+              }
+            },
+            {
+              "name": "Load balancing LLM requests",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Cache-aware routing",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Load testing and capacity planning",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Cold starts and autoscaling",
+              "goto": {
+                "chapter": "serving",
+                "slide": 11
+              }
+            },
+            {
+              "name": "GPU vs API cost",
+              "goto": {
+                "chapter": "serving",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Batch inference",
+              "goto": {
+                "chapter": "serving",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Async job pipelines"
+            },
+            {
+              "name": "Multi-tenant design"
+            },
+            {
+              "name": "Semantic caching"
+            }
+          ]
         }
       ]
     },
     {
       "id": "rag",
-      "name": "RAG",
-      "slide": 3,
-      "topics": [
+      "name": "Grounding AI with RAG and context engineering",
+      "summary": "Giving the model the right information, and anchoring answers in it.",
+      "items": [
         {
-          "name": "Embeddings",
-          "goto": {
-            "chapter": "embeddings",
-            "slide": 1
-          }
+          "title": "Context engineering: beyond simple prompts",
+          "topics": [
+            {
+              "name": "Context engineering",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Context window management",
+              "goto": {
+                "chapter": "context-window",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Context compaction",
+              "goto": {
+                "chapter": "context-window",
+                "slide": 7
+              }
+            },
+            {
+              "name": "The context tax: when to compact",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 3
+              }
+            }
+          ]
         },
         {
-          "name": "Cosine similarity",
-          "goto": {
-            "chapter": "embeddings",
-            "slide": 6
-          }
+          "title": "RAG: vector databases, chunking, embeddings, retrieval",
+          "topics": [
+            {
+              "name": "Embeddings",
+              "goto": {
+                "chapter": "embeddings",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Cosine similarity",
+              "goto": {
+                "chapter": "embeddings",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Chunking strategies",
+              "goto": {
+                "chapter": "rag",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Parent-child chunking"
+            },
+            {
+              "name": "Document parsing"
+            },
+            {
+              "name": "Vector databases",
+              "goto": {
+                "chapter": "rag",
+                "slide": 5
+              }
+            },
+            {
+              "name": "pgvector",
+              "goto": {
+                "chapter": "rag",
+                "slide": 5
+              }
+            },
+            {
+              "name": "HNSW indexes",
+              "goto": {
+                "chapter": "rag",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Metadata filtering",
+              "goto": {
+                "chapter": "rag",
+                "slide": 5
+              }
+            },
+            {
+              "name": "BM25 keyword search",
+              "goto": {
+                "chapter": "rag",
+                "slide": 6
+              }
+            },
+            {
+              "name": "Hybrid search",
+              "goto": {
+                "chapter": "rag",
+                "slide": 6
+              }
+            }
+          ]
         },
         {
-          "name": "Chunking strategies",
-          "goto": {
-            "chapter": "rag",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Vector databases",
-          "goto": {
-            "chapter": "rag",
-            "slide": 5
-          }
-        },
-        {
-          "name": "pgvector",
-          "goto": {
-            "chapter": "rag",
-            "slide": 5
-          }
-        },
-        {
-          "name": "HNSW indexes",
-          "goto": {
-            "chapter": "rag",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Metadata filtering",
-          "goto": {
-            "chapter": "rag",
-            "slide": 5
-          }
-        },
-        {
-          "name": "BM25 keyword search",
-          "goto": {
-            "chapter": "rag",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Hybrid search",
-          "goto": {
-            "chapter": "rag",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Reranking",
-          "goto": {
-            "chapter": "rag",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Query rewriting",
-          "goto": {
-            "chapter": "rag",
-            "slide": 9
-          }
-        },
-        {
-          "name": "HyDE",
-          "goto": {
-            "chapter": "rag",
-            "slide": 9
-          }
-        },
-        {
-          "name": "Contextual retrieval",
-          "goto": {
-            "chapter": "rag",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Parent-child chunking"
-        },
-        {
-          "name": "Document parsing"
-        },
-        {
-          "name": "Citations",
-          "goto": {
-            "chapter": "rag",
-            "slide": 8
-          }
-        },
-        {
-          "name": "GraphRAG",
-          "goto": {
-            "chapter": "rag",
-            "slide": 9
-          }
-        },
-        {
-          "name": "Agentic RAG",
-          "goto": {
-            "chapter": "rag",
-            "slide": 9
-          }
-        },
-        {
-          "name": "Recall@k",
-          "goto": {
-            "chapter": "rag",
-            "slide": 10
-          }
-        },
-        {
-          "name": "MRR and nDCG",
-          "goto": {
-            "chapter": "rag",
-            "slide": 10
-          }
-        }
-      ]
-    },
-    {
-      "id": "system-design",
-      "name": "AI system design",
-      "slide": 4,
-      "topics": [
-        {
-          "name": "Model routing",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Model fallbacks",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Load balancing LLM requests",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Load testing and capacity planning",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Logprobs",
-          "goto": {
-            "chapter": "output",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Semantic caching"
-        },
-        {
-          "name": "Prefix caching",
-          "goto": {
-            "chapter": "serving",
-            "slide": 3
-          }
-        },
-        {
-          "name": "KV cache compression (GQA, MLA, FP8)",
-          "goto": {
-            "chapter": "serving",
-            "slide": 3
-          }
-        },
-        {
-          "name": "KV cache offloading to CPU and SSD",
-          "goto": {
-            "chapter": "serving",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Cache-aware routing",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Token budgets",
-          "goto": {
-            "chapter": "context-window",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Streaming responses",
-          "goto": {
-            "chapter": "output",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Time to first token",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Throughput vs latency",
-          "goto": {
-            "chapter": "serving",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Roofline: arithmetic intensity and the ridge point",
-          "goto": {
-            "chapter": "serving",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Goodput under latency targets",
-          "goto": {
-            "chapter": "serving",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Inference engineering: latency, throughput and cost",
-          "goto": {
-            "chapter": "serving",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Inference serving with vLLM",
-          "goto": {
-            "chapter": "serving",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Continuous batching",
-          "goto": {
-            "chapter": "serving",
-            "slide": 2
-          }
-        },
-        {
-          "name": "PagedAttention",
-          "goto": {
-            "chapter": "attention",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Speculative decoding",
-          "goto": {
-            "chapter": "serving",
-            "slide": 9
-          }
-        },
-        {
-          "name": "Speculative decoding: lossless rejection sampling",
-          "goto": {
-            "chapter": "serving",
-            "slide": 9
-          }
-        },
-        {
-          "name": "Draft models, Medusa, EAGLE and n-gram drafting",
-          "goto": {
-            "chapter": "serving",
-            "slide": 9
-          }
-        },
-        {
-          "name": "GPU vs API cost",
-          "goto": {
-            "chapter": "serving",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Batch inference",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Async job pipelines"
-        },
-        {
-          "name": "Provider rate limits",
-          "goto": {
-            "chapter": "serving",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Multi-tenant design"
-        },
-        {
-          "name": "RAG vs fine-tuning",
-          "goto": {
-            "chapter": "rag",
-            "slide": 12
-          }
-        },
-        {
-          "name": "Context window management",
-          "goto": {
-            "chapter": "context-window",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Cost optimization"
+          "title": "Advanced RAG patterns",
+          "topics": [
+            {
+              "name": "Reranking",
+              "goto": {
+                "chapter": "rag",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Query rewriting",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "HyDE",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Contextual retrieval",
+              "goto": {
+                "chapter": "rag",
+                "slide": 3
+              }
+            },
+            {
+              "name": "GraphRAG",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Agentic RAG",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Citations",
+              "goto": {
+                "chapter": "rag",
+                "slide": 8
+              }
+            },
+            {
+              "name": "Recall@k",
+              "goto": {
+                "chapter": "rag",
+                "slide": 10
+              }
+            },
+            {
+              "name": "MRR and nDCG",
+              "goto": {
+                "chapter": "rag",
+                "slide": 10
+              }
+            }
+          ]
         }
       ]
     },
     {
       "id": "agents",
-      "name": "AI agents",
-      "slide": 5,
-      "topics": [
+      "name": "The agentic leap",
+      "summary": "What makes a system agentic, and how agents are built and connected.",
+      "items": [
         {
-          "name": "Tool calling",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          }
+          "title": "What makes a system agentic: architecture patterns",
+          "topics": [
+            {
+              "name": "The agent loop",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "ReAct pattern",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Planning"
+            },
+            {
+              "name": "Reflection"
+            },
+            {
+              "name": "Short-term memory"
+            },
+            {
+              "name": "Long-term memory"
+            },
+            {
+              "name": "Stop conditions",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Orchestrator-worker pattern"
+            },
+            {
+              "name": "Multi-agent handoffs"
+            },
+            {
+              "name": "State and checkpoints"
+            },
+            {
+              "name": "Human in the loop"
+            }
+          ]
         },
         {
-          "name": "The agent loop",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
+          "title": "Model Context Protocol (MCP) and Agent-to-Agent (A2A)",
+          "topics": [
+            {
+              "name": "MCP servers",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 4
+              }
+            },
+            {
+              "name": "MCP clients",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 4
+              }
+            },
+            {
+              "name": "MCP transports",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 4
+              }
+            },
+            {
+              "name": "A2A protocol"
+            },
+            {
+              "name": "Skills vs MCP vs CLI tools",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 2
+              }
+            }
+          ]
         },
         {
-          "name": "ReAct pattern",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
+          "title": "Orchestration with agentic frameworks",
+          "topics": [
+            {
+              "name": "LangChain"
+            },
+            {
+              "name": "LangGraph"
+            },
+            {
+              "name": "OpenAI Agents SDK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fine-tuning",
+      "name": "Fine-tuning and local models",
+      "summary": "When fine-tuning pays off, how to do it cheaply, and running models yourself.",
+      "items": [
+        {
+          "title": "Fundamentals: when fine-tuning pays off, and when it doesn’t",
+          "topics": [
+            {
+              "name": "What fine-tuning changes",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 4
+              }
+            },
+            {
+              "name": "RAG vs fine-tuning",
+              "goto": {
+                "chapter": "rag",
+                "slide": 12
+              }
+            },
+            {
+              "name": "Distillation",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 8
+              }
+            }
+          ]
         },
         {
-          "name": "Planning"
+          "title": "Parameter-efficient methods: LoRA and QLoRA",
+          "topics": [
+            {
+              "name": "Fine-tuning with LoRA",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 6
+              }
+            },
+            {
+              "name": "QLoRA",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Serving many LoRA adapters",
+              "goto": {
+                "chapter": "serving",
+                "slide": 11
+              }
+            },
+            {
+              "name": "Quantization",
+              "goto": {
+                "chapter": "block",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Quantization in depth: scales, zero points and integer maths",
+              "goto": {
+                "chapter": "map",
+                "slide": 6
+              }
+            }
+          ]
         },
         {
-          "name": "Reflection"
+          "title": "Running models locally",
+          "topics": [
+            {
+              "name": "Running models locally with Ollama"
+            },
+            {
+              "name": "Fine-tuning on a Mac with MLX"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "name": "AI evals, observability and monitoring",
+      "summary": "Measuring whether it works, and keeping it working in production.",
+      "items": [
+        {
+          "title": "Why traditional testing fails, and how to evaluate properly",
+          "topics": [
+            {
+              "name": "Why traditional testing fails for AI"
+            },
+            {
+              "name": "Golden datasets",
+              "goto": {
+                "chapter": "rag",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Error analysis"
+            },
+            {
+              "name": "LLM as a judge",
+              "goto": {
+                "chapter": "rag",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Pairwise comparison"
+            },
+            {
+              "name": "Rubric scoring"
+            },
+            {
+              "name": "Faithfulness",
+              "goto": {
+                "chapter": "rag",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Answer relevance",
+              "goto": {
+                "chapter": "rag",
+                "slide": 10
+              }
+            },
+            {
+              "name": "Context precision"
+            },
+            {
+              "name": "Tool call accuracy"
+            },
+            {
+              "name": "Trajectory evals"
+            },
+            {
+              "name": "Human labeling"
+            },
+            {
+              "name": "Synthetic test data"
+            }
+          ]
         },
         {
-          "name": "Short-term memory"
+          "title": "Observability, monitoring and popular platforms",
+          "topics": [
+            {
+              "name": "Observability and monitoring"
+            },
+            {
+              "name": "LLM observability platforms compared"
+            },
+            {
+              "name": "Tracing"
+            },
+            {
+              "name": "Langfuse"
+            },
+            {
+              "name": "OpenTelemetry for LLMs"
+            },
+            {
+              "name": "User feedback loops"
+            }
+          ]
         },
         {
-          "name": "Long-term memory"
+          "title": "Production eval loops that catch regressions early",
+          "topics": [
+            {
+              "name": "Continuous eval loops in production"
+            },
+            {
+              "name": "Regression evals in CI"
+            },
+            {
+              "name": "A/B testing prompts"
+            },
+            {
+              "name": "Catching hallucinations in production"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "AI security and safety",
+      "summary": "The attacks AI systems face, and the guardrails that stop them.",
+      "items": [
+        {
+          "title": "Understanding the AI threat surface",
+          "topics": [
+            {
+              "name": "The AI threat surface"
+            },
+            {
+              "name": "OWASP Top 10 for LLMs"
+            },
+            {
+              "name": "Data poisoning",
+              "goto": {
+                "chapter": "rag",
+                "slide": 11
+              }
+            },
+            {
+              "name": "MCP server trust"
+            },
+            {
+              "name": "Agent security platforms",
+              "goto": {
+                "chapter": "security",
+                "slide": 1
+              }
+            }
+          ]
         },
         {
-          "name": "MCP servers",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 4
-          }
+          "title": "Hallucinations, prompt injection and attacks; privacy and PII",
+          "topics": [
+            {
+              "name": "Hallucinations",
+              "goto": {
+                "chapter": "hallucination",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Prompt injection",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Indirect prompt injection",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Jailbreaks",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Data leakage",
+              "goto": {
+                "chapter": "rag",
+                "slide": 11
+              }
+            },
+            {
+              "name": "PII redaction"
+            },
+            {
+              "name": "Secrets management"
+            },
+            {
+              "name": "API key rotation"
+            },
+            {
+              "name": "Access control in RAG",
+              "goto": {
+                "chapter": "rag",
+                "slide": 11
+              }
+            },
+            {
+              "name": "Data privacy"
+            },
+            {
+              "name": "Secure data handling"
+            }
+          ]
         },
         {
-          "name": "MCP clients",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 4
-          }
+          "title": "Guardrails, policy controls and runtime checks; red teaming and governance",
+          "topics": [
+            {
+              "name": "Policy controls"
+            },
+            {
+              "name": "Runtime checks"
+            },
+            {
+              "name": "Instruction hierarchy",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Input guardrails",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Output validation"
+            },
+            {
+              "name": "Content moderation",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Least-privilege tools",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Tool sandboxing",
+              "goto": {
+                "chapter": "security",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Authorization for agents",
+              "goto": {
+                "chapter": "security",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Human approval for actions",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Audit logging"
+            },
+            {
+              "name": "Red teaming",
+              "goto": {
+                "chapter": "assistant",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Governance and production readiness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-engineering",
+      "name": "AI-assisted software engineering",
+      "summary": "Building software with coding agents, from the inside out.",
+      "items": [
+        {
+          "title": "How coding agents work",
+          "topics": [
+            {
+              "name": "Building a coding agent from scratch",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Core coding tools: read, write, edit, bash",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "How a tool call runs: permission, results and limits",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "How agents find code: search vs index",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Coding agent harnesses",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Anatomy of an agent request",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Writing tool definitions",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Coding agent system prompts",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Designing tools for agents",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Tool search and code mode",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Sub-agents",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Coding agent benchmarks",
+              "goto": {
+                "chapter": "software-factory",
+                "slide": 2
+              }
+            }
+          ]
         },
         {
-          "name": "Agent skills",
-          "goto": {
-            "chapter": "skills",
-            "slide": 2
-          }
+          "title": "Prompting and specs",
+          "topics": [
+            {
+              "name": "Plan mode",
+              "goto": {
+                "chapter": "coding-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Prompting coding agents (goal, context, constraints, done when)",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Prompting habits that backfire",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Spec-driven development",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Spec-driven frameworks compared (Spec Kit, Kiro, Superpowers)",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 2
+              }
+            },
+            {
+              "name": "RePPIT workflow",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 2
+              }
+            }
+          ]
         },
         {
-          "name": "Multi-agent handoffs"
+          "title": "Setting up your agent",
+          "topics": [
+            {
+              "name": "Writing a SKILL.md: frontmatter, scripts and references",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Skill triggering and description budgets",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Verification skills",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Composing skills (router skills)",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Web skills",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Working from the CLI",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Headless agents in scripts and CI",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 3
+              }
+            },
+            {
+              "name": "CLAUDE.md and AGENTS.md",
+              "goto": {
+                "chapter": "customising-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Hooks",
+              "goto": {
+                "chapter": "customising-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Permission modes",
+              "goto": {
+                "chapter": "agent-security",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Custom sub-agents",
+              "goto": {
+                "chapter": "customising-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Plugins"
+            },
+            {
+              "name": "Agent-ready codebases",
+              "goto": {
+                "chapter": "agent-ready",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Agent readiness audits",
+              "goto": {
+                "chapter": "agent-ready",
+                "slide": 3
+              }
+            }
+          ]
         },
         {
-          "name": "Orchestrator-worker pattern"
+          "title": "Reviewing and securing",
+          "topics": [
+            {
+              "name": "Layered checks: CI, merge queue and rollback",
+              "goto": {
+                "chapter": "agentic-review",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Agentic code review",
+              "goto": {
+                "chapter": "agentic-review",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Custom review rules",
+              "goto": {
+                "chapter": "agentic-review",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Risk-based human review",
+              "goto": {
+                "chapter": "agentic-review",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Improving an AI reviewer with evals",
+              "goto": {
+                "chapter": "agentic-review",
+                "slide": 3
+              }
+            },
+            {
+              "name": "SAST and SCA scanning",
+              "goto": {
+                "chapter": "agent-security",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Secret leak detection",
+              "goto": {
+                "chapter": "agent-security",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Agent-assisted vulnerability triage",
+              "goto": {
+                "chapter": "agent-security",
+                "slide": 3
+              }
+            }
+          ]
         },
         {
-          "name": "LangGraph"
-        },
-        {
-          "name": "OpenAI Agents SDK"
-        },
-        {
-          "name": "State and checkpoints"
-        },
-        {
-          "name": "Human in the loop"
-        },
-        {
-          "name": "Context engineering",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Context compaction",
-          "goto": {
-            "chapter": "context-window",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Stop conditions",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "A2A protocol"
+          "title": "Scaling up, and building AI products",
+          "topics": [
+            {
+              "name": "Background agents",
+              "goto": {
+                "chapter": "background-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Parallel agent fleets",
+              "goto": {
+                "chapter": "background-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Issue-to-PR pipelines",
+              "goto": {
+                "chapter": "background-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "The software factory",
+              "goto": {
+                "chapter": "software-factory",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Self-improving software",
+              "goto": {
+                "chapter": "software-factory",
+                "slide": 2
+              }
+            },
+            {
+              "name": "MCP portals",
+              "goto": {
+                "chapter": "advanced-context",
+                "slide": 4
+              }
+            },
+            {
+              "name": "LLM gateways"
+            },
+            {
+              "name": "Rolling out agents across a team"
+            },
+            {
+              "name": "Software taste"
+            },
+            {
+              "name": "Generative UI: interfaces the model designs (Intelligent UI)",
+              "goto": {
+                "chapter": "intelligent-ui",
+                "slide": 1
+              }
+            }
+          ]
         }
       ]
     },
     {
       "id": "world-models",
       "name": "World models",
-      "slide": 6,
-      "topics": [
-        {
-          "name": "What a world model is: observation, action, next state",
-          "goto": {
-            "chapter": "world-models-intro",
-            "slide": 1
-          }
-        },
-        {
-          "name": "World models vs LLMs",
-          "goto": {
-            "chapter": "world-models-intro",
-            "slide": 2
-          }
-        },
-        {
-          "name": "The first World Models paper: learning in a dream",
-          "goto": {
-            "chapter": "world-models-intro",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Learning in imagination: Dreamer and MuZero"
-        },
-        {
-          "name": "Video generation as world simulation"
-        },
-        {
-          "name": "Playable worlds: Genie and neural game engines"
-        },
-        {
-          "name": "JEPA: predicting in latent space"
-        },
-        {
-          "name": "3D and spatial world models"
-        },
-        {
-          "name": "World models for robots and self-driving cars"
-        },
-        {
-          "name": "Training agents in generated worlds"
-        },
-        {
-          "name": "Limits of world models: physics, memory, evaluation"
-        }
-      ]
-    },
-    {
-      "id": "evals",
-      "name": "Evals",
-      "slide": 7,
-      "topics": [
-        {
-          "name": "Golden datasets",
-          "goto": {
-            "chapter": "rag",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Error analysis"
-        },
-        {
-          "name": "LLM as a judge",
-          "goto": {
-            "chapter": "rag",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Pairwise comparison"
-        },
-        {
-          "name": "Rubric scoring"
-        },
-        {
-          "name": "Faithfulness",
-          "goto": {
-            "chapter": "rag",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Answer relevance",
-          "goto": {
-            "chapter": "rag",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Context precision"
-        },
-        {
-          "name": "Tool call accuracy"
-        },
-        {
-          "name": "Trajectory evals"
-        },
-        {
-          "name": "Regression evals in CI"
-        },
-        {
-          "name": "A/B testing prompts"
-        },
-        {
-          "name": "Human labeling"
-        },
-        {
-          "name": "Synthetic test data"
-        },
-        {
-          "name": "Tracing"
-        },
-        {
-          "name": "Langfuse"
-        },
-        {
-          "name": "OpenTelemetry for LLMs"
-        },
-        {
-          "name": "P95 latency",
-          "goto": {
-            "chapter": "serving",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Cost per request"
-        },
-        {
-          "name": "User feedback loops"
-        }
-      ]
-    },
-    {
-      "id": "security",
-      "name": "AI security",
-      "slide": 8,
-      "topics": [
-        {
-          "name": "Prompt injection",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Indirect prompt injection",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Jailbreaks",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Instruction hierarchy",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 4
-          }
-        },
-        {
-          "name": "OWASP Top 10 for LLMs"
-        },
-        {
-          "name": "Input guardrails",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Output validation"
-        },
-        {
-          "name": "PII redaction"
-        },
-        {
-          "name": "Data leakage",
-          "goto": {
-            "chapter": "rag",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Least-privilege tools",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Tool sandboxing",
-          "goto": {
-            "chapter": "security",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Secrets management"
-        },
-        {
-          "name": "API key rotation"
-        },
-        {
-          "name": "Authorization for agents",
-          "goto": {
-            "chapter": "security",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Human approval for actions",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Content moderation",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Data poisoning",
-          "goto": {
-            "chapter": "rag",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Access control in RAG",
-          "goto": {
-            "chapter": "rag",
-            "slide": 11
-          }
-        },
-        {
-          "name": "MCP server trust"
-        },
-        {
-          "name": "Audit logging"
-        },
-        {
-          "name": "Red teaming",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Agent security platforms",
-          "goto": {
-            "chapter": "security",
-            "slide": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "serving",
-      "name": "GPUs and serving",
-      "slide": 9,
-      "topics": [
-        {
-          "name": "GPU memory, cores and the link",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "On-chip memory (SRAM vs HBM)",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "CPU vs GPU vs TPU: which chip for which job",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Tensor cores and SMs",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "CPU vs GPU: what each chip is built for",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "The GPU memory ladder: registers, shared memory, L2, HBM",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "How a TPU works: matrix unit, vector unit, compiler-planned memory",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "CUDA and kernels",
-          "goto": {
-            "chapter": "map",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Prefill vs decode",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Compute-bound vs memory-bound",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "KV cache size per token",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Tokens a second: the memory-speed ceiling",
-          "goto": {
-            "chapter": "map",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Sizing a deployment",
-          "goto": {
-            "chapter": "serving",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Quantization for faster decode",
-          "goto": {
-            "chapter": "serving",
-            "slide": 5
-          }
-        },
-        {
-          "name": "Choosing a GPU",
-          "goto": {
-            "chapter": "serving",
-            "slide": 5
-          }
-        },
-        {
-          "name": "GPU and TPU generations: memory, bandwidth and compute",
-          "goto": {
-            "chapter": "map",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Tensor parallel inference",
-          "goto": {
-            "chapter": "serving",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Pipeline parallel inference and bubbles",
-          "goto": {
-            "chapter": "serving",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Expert parallelism and all-to-all routing",
-          "goto": {
-            "chapter": "serving",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Context parallelism and ring attention",
-          "goto": {
-            "chapter": "serving",
-            "slide": 6
-          }
-        },
-        {
-          "name": "NVLink and InfiniBand",
-          "goto": {
-            "chapter": "serving",
-            "slide": 6
-          }
-        },
-        {
-          "name": "Serving mixture of experts",
-          "goto": {
-            "chapter": "serving",
-            "slide": 7
-          }
-        },
-        {
-          "name": "Racks, power and cooling",
-          "goto": {
-            "chapter": "serving",
-            "slide": 6
-          }
-        },
-        {
-          "name": "FlashAttention",
-          "goto": {
-            "chapter": "serving",
-            "slide": 8
-          }
-        },
-        {
-          "name": "Chunked prefill and disaggregation",
-          "goto": {
-            "chapter": "serving",
-            "slide": 8
-          }
-        },
-        {
-          "name": "Heterogeneous disaggregation: GPUs for prefill, wafer-scale chips for decode",
-          "goto": {
-            "chapter": "serving",
-            "slide": 8
-          }
-        },
-        {
-          "name": "Grouped-query and multi-query attention",
-          "goto": {
-            "chapter": "serving",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Sparse attention (DeepSeek Sparse Attention)",
-          "goto": {
-            "chapter": "serving",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Multi-head latent attention (MLA)",
-          "goto": {
-            "chapter": "serving",
-            "slide": 13
-          }
-        },
-        {
-          "name": "One request through the whole serving stack",
-          "goto": {
-            "chapter": "serving",
-            "slide": 13
-          }
-        },
-        {
-          "name": "Time per output token",
-          "goto": {
-            "chapter": "serving",
-            "slide": 10
-          }
-        },
-        {
-          "name": "Input vs output token cost",
-          "goto": {
-            "chapter": "serving",
-            "slide": 14
-          }
-        },
-        {
-          "name": "Cold starts and autoscaling",
-          "goto": {
-            "chapter": "serving",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Serving many LoRA adapters",
-          "goto": {
-            "chapter": "serving",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Training memory and parallelism",
-          "goto": {
-            "chapter": "training",
-            "slide": 11
-          }
-        },
-        {
-          "name": "Frontier training clusters",
-          "goto": {
-            "chapter": "training",
-            "slide": 12
-          }
-        }
-      ]
-    },
-    {
-      "id": "modern-dev",
-      "name": "Modern software dev",
-      "slide": 10,
-      "topics": [
-        {
-          "name": "Building a coding agent from scratch",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Core coding tools: read, write, edit, bash",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "How a tool call runs: permission, results and limits",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "How agents find code: search vs index",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Coding agent harnesses",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Anatomy of an agent request",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Writing tool definitions",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Coding agent system prompts",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Plan mode",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Prompting coding agents (goal, context, constraints, done when)",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Prompting habits that backfire",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Spec-driven frameworks compared (Spec Kit, Kiro, Superpowers)",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 2
-          }
-        },
-        {
-          "name": "The context tax: when to compact",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Tool search and code mode",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Designing tools for agents",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Sub-agents",
-          "goto": {
-            "chapter": "coding-agents",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Writing a SKILL.md: frontmatter, scripts and references",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Skill triggering and description budgets",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Verification skills",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Composing skills (router skills)",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Headless agents in scripts and CI",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Spec-driven development",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 2
-          }
-        },
-        {
-          "name": "RePPIT workflow",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 2
-          }
-        },
-        {
-          "name": "MCP transports",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 4
-          }
-        },
-        {
-          "name": "Web skills",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Skills vs MCP vs CLI tools",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Working from the CLI",
-          "goto": {
-            "chapter": "agent-skills-cli",
-            "slide": 3
-          }
-        },
-        {
-          "name": "CLAUDE.md and AGENTS.md",
-          "goto": {
-            "chapter": "customising-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Hooks",
-          "goto": {
-            "chapter": "customising-agents",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Permission modes",
-          "goto": {
-            "chapter": "agent-security",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Custom sub-agents",
-          "goto": {
-            "chapter": "customising-agents",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Plugins"
-        },
-        {
-          "name": "Agent-ready codebases",
-          "goto": {
-            "chapter": "agent-ready",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Agent readiness audits",
-          "goto": {
-            "chapter": "agent-ready",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Layered checks: CI, merge queue and rollback",
-          "goto": {
-            "chapter": "agentic-review",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Agentic code review",
-          "goto": {
-            "chapter": "agentic-review",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Custom review rules",
-          "goto": {
-            "chapter": "agentic-review",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Risk-based human review",
-          "goto": {
-            "chapter": "agentic-review",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Improving an AI reviewer with evals",
-          "goto": {
-            "chapter": "agentic-review",
-            "slide": 3
-          }
-        },
-        {
-          "name": "SAST and SCA scanning",
-          "goto": {
-            "chapter": "agent-security",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Secret leak detection",
-          "goto": {
-            "chapter": "agent-security",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Agent-assisted vulnerability triage",
-          "goto": {
-            "chapter": "agent-security",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Background agents",
-          "goto": {
-            "chapter": "background-agents",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Parallel agent fleets",
-          "goto": {
-            "chapter": "background-agents",
-            "slide": 3
-          }
-        },
-        {
-          "name": "Issue-to-PR pipelines",
-          "goto": {
-            "chapter": "background-agents",
-            "slide": 2
-          }
-        },
-        {
-          "name": "The software factory",
-          "goto": {
-            "chapter": "software-factory",
-            "slide": 1
-          }
-        },
-        {
-          "name": "Self-improving software",
-          "goto": {
-            "chapter": "software-factory",
-            "slide": 2
-          }
-        },
-        {
-          "name": "Coding agent benchmarks",
-          "goto": {
-            "chapter": "software-factory",
-            "slide": 2
-          }
-        },
-        {
-          "name": "MCP portals",
-          "goto": {
-            "chapter": "advanced-context",
-            "slide": 4
-          }
-        },
-        {
-          "name": "LLM gateways"
-        },
-        {
-          "name": "Rolling out agents across a team"
-        },
-        {
-          "name": "Software taste"
-        },
-        {
-          "name": "Generative UI: interfaces the model designs (Intelligent UI)",
-          "goto": {
-            "chapter": "intelligent-ui",
-            "slide": 1
-          }
+      "summary": "AI that predicts how the world changes, for video, games, robots and cars.",
+      "items": [
+        {
+          "title": "Foundations",
+          "topics": [
+            {
+              "name": "What a world model is: observation, action, next state",
+              "goto": {
+                "chapter": "world-models-intro",
+                "slide": 1
+              }
+            },
+            {
+              "name": "World models vs LLMs",
+              "goto": {
+                "chapter": "world-models-intro",
+                "slide": 2
+              }
+            },
+            {
+              "name": "The first World Models paper: learning in a dream",
+              "goto": {
+                "chapter": "world-models-intro",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Learning in imagination: Dreamer and MuZero"
+            }
+          ]
+        },
+        {
+          "title": "Kinds of world models",
+          "topics": [
+            {
+              "name": "Video generation as world simulation"
+            },
+            {
+              "name": "Playable worlds: Genie and neural game engines"
+            },
+            {
+              "name": "JEPA: predicting in latent space"
+            },
+            {
+              "name": "3D and spatial world models"
+            }
+          ]
+        },
+        {
+          "title": "Using world models",
+          "topics": [
+            {
+              "name": "World models for robots and self-driving cars"
+            },
+            {
+              "name": "Training agents in generated worlds"
+            },
+            {
+              "name": "Limits of world models: physics, memory, evaluation"
+            }
+          ]
         }
       ]
     }

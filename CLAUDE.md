@@ -39,12 +39,12 @@ Before calling a task done:
   - Leave out "more" accordions, dev notes, and tables that repeat a figure. Styling lives in `slide-view/slide-blog.css` (a second stylesheet, to stay in the 4 kB budget).
 - **Cross-chapter links:** use `goto: { chapter: "<id>", slide: n }` and refer to the chapter by **name** in prose, never by number.
 - **New chapter:** write it as blog slides (above), one per video. Add the JSON file with its `$schema` line, add an entry `{ id, name, load: () => json(import('./chapters/…json')) }` to a section in `src/content/course.ts` (id and name must match the JSON; a test checks); in a grouped section (`grouped(...)`, e.g. LLM architecture), add it to the right group, since the outline nests chapters by group, update the chapter table in `README.md`, and update the roadmap (below). Never import chapter JSON statically in app code: it would pull every chapter back into the initial bundle.
-- **Roadmap:** `src/content/roadmap.json` is the course's topic checklist, shown in the Roadmap section (first tab). **Whenever you add or change content, update it in the same task:**
+- **Roadmap:** `src/content/roadmap.json` is the course's topic checklist, shown in the Roadmap section (first tab) as a syllabus: **modules** (e.g. "The agentic leap"), each with a few **items** (a short bullet title), each listing its **topics**. **Whenever you add or change content, update it in the same task:**
   - A topic the new slide teaches: add `goto: { chapter, slide }` (1-based) pointing at that slide. Without `goto`, the topic shows as "Coming soon".
-  - A new topic that fits no existing entry: add it to the right group. An area that fits no group: add a group and a matching slide to `chapters/23-roadmap.json` (the group's `slide` must point at it).
+  - A new topic that fits no existing entry: add it to the right item. A new theme: add an item to the right module (keep 3 to 5 items per module). An area that fits no module: add a module (`id`, `name`, `summary`, `items`).
   - Moved slides: inserting, deleting or reordering slides shifts slide numbers, so fix every `goto` in `roadmap.json` that points into that chapter. A test checks each link resolves, not that it lands on the right topic.
   - Tick a topic only when a slide really explains it, not when one sentence mentions it.
-  - List each topic once across the whole roadmap: before adding one, check no other area already has it (a test checks names).
+  - List each topic once across the whole roadmap: before adding one, check no other module already has it (a test checks names).
 - **Planning content (before writing any slide or script):** find the topic's **central point**, the one or two questions the topic (or the source the user gave) exists to answer, and build around it.
   - Write the central point down in one sentence first, e.g. "Why not quantize weights on the fly? Because reading memory is the slow part, and you'd still read every 16-bit weight."
   - Give it the most room: its own slide section (or slide) with a `<mark>`, its own figure, and its own video scene with a worked example and an animation, not one bullet in a list.
@@ -58,7 +58,7 @@ Before calling a task done:
   - Prefer plain words over jargon and units ("quadrillion operations a second", not "PFLOPS"). Explain any technical term you must use, in a few words, where it first appears.
   - No "more" accordions, long tables or source notes unless the user asks. Cut anything a beginner doesn't need.
   - Don't repeat what another slide already explains; refer to it by chapter name instead.
-  - Keep the prose in `23-roadmap.json` in step (it names what is still to come); never hard-code counts there, the widget computes them.
+  - `23-roadmap.json` is one slide holding the roadmap widget; never hard-code counts in its prose, the widget computes them.
 
 ## Angular 21 conventions (follow strictly)
 

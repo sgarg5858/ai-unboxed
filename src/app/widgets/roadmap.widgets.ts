@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import roadmap from '../../content/roadmap.json';
 import { Goto } from '../course/content.model';
 import { CourseNav } from '../course/course-nav';
@@ -8,15 +8,23 @@ export interface RoadmapTopic {
   /** The slide that teaches it. No link means it's coming soon. */
   goto?: Goto;
 }
-export interface RoadmapGroup {
-  id: string;
-  name: string;
-  /** The Roadmap chapter slide (1-based) that lists this group. */
-  slide: number;
+/** One bullet of a module: a short title, then its topics. */
+export interface RoadmapItem {
+  title: string;
   topics: RoadmapTopic[];
 }
+export interface RoadmapModule {
+  id: string;
+  name: string;
+  summary: string;
+  items: RoadmapItem[];
+}
 
-export const ROADMAP: readonly RoadmapGroup[] = roadmap.groups;
+export const ROADMAP: readonly RoadmapModule[] = roadmap.modules;
+
+/** Every topic of a module (or of the whole roadmap). */
+export const topicsOf = (mods: readonly RoadmapModule[]) =>
+  mods.flatMap((m) => m.items.flatMap((i) => i.topics));
 
 /** How many of a list of topics the course already covers. */
 export const coverage = (topics: readonly RoadmapTopic[]) => {
@@ -24,296 +32,231 @@ export const coverage = (topics: readonly RoadmapTopic[]) => {
   return { done, total: topics.length, pct: topics.length ? (100 * done) / topics.length : 0 };
 };
 
-type Filter = 'all' | 'done' | 'soon';
-
-const STYLES = `
-  .bar {
-    display: block;
-    height: 8px;
-    border-radius: 99px;
-    background: var(--sunk);
-    overflow: hidden;
-  }
-  .bar i {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--pos);
-  }
-  .count {
-    font-family: var(--f-mono);
-    font-size: 12.5px;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .count b {
-    color: var(--pos-ink);
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 4px;
-  }
-  .row {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 38px;
-    padding: 6px 10px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14.5px;
-    text-align: left;
-  }
-  button.row {
-    cursor: pointer;
-  }
-  button.row:hover {
-    border-color: var(--accent);
-  }
-  button.row:focus-visible {
-    outline: 2px solid var(--accent-ink);
-    outline-offset: 1px;
-  }
-  .row.soon {
-    background: var(--sunk);
-    border-style: dashed;
-  }
-  .tick {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: var(--pos);
-    color: var(--surface);
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .soon .tick,
-  .tick.open {
-    background: none;
-    border: 1.5px dashed var(--muted);
-  }
-  .where {
-    font-family: var(--f-mono);
-    font-size: 12px;
-    color: var(--accent-ink);
-    white-space: nowrap;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 9px;
-    border-radius: 99px;
-    background: var(--heat-soft);
-    color: var(--heat-ink);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--heat);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    50% {
-      opacity: 0.3;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .badge::before {
-      animation: none;
-    }
-  }
-`;
-
 /**
- * The course roadmap. With `group`, that area's topics as a checklist: covered ones link to the
- * slide that teaches them, the rest say "coming soon". Without it, every area's progress.
+ * The course roadmap as modules, like a syllabus: each module is a card with a few bullet lines.
+ * Open a line to see its topics as bullets: covered ones are ticked and link to the slide that
+ * teaches them; the rest are greyed out as coming soon.
  */
 @Component({
   selector: 'w-topic-checklist',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'stack' },
-  styles: [
-    STYLES,
-    `
-      .head {
-        display: grid;
-        gap: 8px;
-      }
-      .head .top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 12px;
-      }
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .filters button {
-        padding: 5px 12px;
-        border: 1px solid var(--line);
-        border-radius: 99px;
-        background: var(--surface);
-        color: var(--muted);
-        font: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .filters button[aria-pressed='true'] {
-        background: var(--pill-bg);
-        border-color: var(--pill-bg);
-        color: var(--pill-fg);
-      }
-      .filters button:focus-visible {
-        outline: 2px solid var(--accent-ink);
-        outline-offset: 2px;
-      }
-      .area {
-        font-weight: 600;
-      }
-      .area-row {
-        display: grid;
-        gap: 6px;
-        font-weight: 600;
-      }
-    `,
-  ],
-  template: `
-    @if (group(); as g) {
-      <div class="head">
-        <div class="top">
-          <span class="area">{{ g.name }}</span>
-          <span class="count"
-            ><b>{{ stats().done }}</b> of {{ stats().total }} covered</span
-          >
-        </div>
-        <div class="bar" role="img" [attr.aria-label]="barLabel()">
-          <i [style.width.%]="stats().pct"></i>
-        </div>
-        <div class="filters" role="group" aria-label="Show topics">
-          @for (f of filters; track f.id) {
-            <button
-              type="button"
-              [attr.aria-pressed]="filter() === f.id"
-              (click)="filter.set(f.id)"
-            >
-              {{ f.label }} · {{ countOf(f.id) }}
-            </button>
-          }
-        </div>
-      </div>
-      <ul [attr.aria-label]="g.name + ' topics'">
-        @for (t of shown(); track t.name) {
-          <li>
-            @if (t.goto; as to) {
-              <button type="button" class="row" (click)="go(to)">
-                <span class="tick" aria-hidden="true">✓</span>
-                <span>{{ t.name }}<span class="sr-only"> (covered)</span></span>
-                <span class="where">{{ where(to) }} →</span>
-              </button>
-            } @else {
-              <div class="row soon">
-                <span class="tick" aria-hidden="true"></span>
-                <span>{{ t.name }}</span>
-                <span class="badge">Coming soon</span>
-              </div>
-            }
-          </li>
-        } @empty {
-          <li class="count">Nothing here yet.</li>
-        }
-      </ul>
-    } @else {
-      <div class="head">
-        <div class="top">
-          <span class="area">Whole course</span>
-          <span class="count"
-            ><b>{{ stats().done }}</b> of {{ stats().total }} topics covered</span
-          >
-        </div>
-        <div class="bar" role="img" [attr.aria-label]="barLabel()">
-          <i [style.width.%]="stats().pct"></i>
-        </div>
-      </div>
-      <ul aria-label="Areas">
-        @for (a of areas(); track a.id) {
-          <li>
-            <button type="button" class="row" (click)="open(a.slide)">
-              <span class="tick" [class.open]="a.done < a.total" aria-hidden="true">{{
-                a.done === a.total ? '✓' : ''
-              }}</span>
-              <span class="area-row">
-                {{ a.name }}
-                <span class="bar" aria-hidden="true"><i [style.width.%]="a.pct"></i></span>
-              </span>
-              <span class="count"
-                ><b>{{ a.done }}</b> / {{ a.total }}</span
-              >
-            </button>
-          </li>
-        }
-      </ul>
+  styles: `
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
     }
+    .bar {
+      flex: 1 1 160px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--sunk);
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--pos);
+    }
+    .count {
+      font-family: var(--f-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .count b {
+      color: var(--pos-ink);
+    }
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 2px;
+    }
+    .mods {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+      gap: 12px;
+    }
+    .mod {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .mh {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .mh .count {
+      margin-left: auto;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      width: 100%;
+      padding: 6px 0;
+      font-size: 15.5px;
+    }
+    .line:hover .lt {
+      color: var(--accent-ink);
+    }
+    .dot {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      transform: translateY(-1px);
+    }
+    .lt {
+      flex: 1;
+    }
+    .chev {
+      color: var(--muted);
+      transition: transform 0.15s;
+    }
+    .open .chev {
+      transform: rotate(90deg);
+    }
+    .topics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px 18px;
+      margin: 2px 0 10px 18px;
+      padding-left: 12px;
+      border-left: 2px solid var(--line);
+    }
+    .topics li {
+      display: flex;
+      gap: 8px;
+      padding: 3px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .tick {
+      flex: none;
+      width: 16px;
+      color: var(--pos-ink);
+      font-weight: 700;
+    }
+    .t {
+      color: var(--accent-ink);
+    }
+    .t:hover {
+      text-decoration: underline;
+    }
+    .soon {
+      color: var(--muted);
+    }
+    .soon .tick {
+      color: var(--muted);
+    }
+  `,
+  template: `
+    <div class="top">
+      <span class="count"
+        ><b>{{ total().done }}</b> of {{ total().total }} topics covered</span
+      >
+      <span
+        class="bar"
+        role="img"
+        [attr.aria-label]="total().done + ' of ' + total().total + ' topics covered'"
+        ><i [style.width.%]="total().pct"></i
+      ></span>
+    </div>
+    <div class="mods">
+      @for (m of modules(); track m.id) {
+        <section class="mod">
+          <h3 class="mh">
+            {{ m.name }}
+            <span class="count"
+              ><b>{{ m.done }}</b> / {{ m.total }}</span
+            >
+          </h3>
+          <ul>
+            @for (it of m.items; track it.key) {
+              <li [class.open]="it.open">
+                <button
+                  type="button"
+                  class="line"
+                  [attr.aria-expanded]="it.open"
+                  [attr.aria-controls]="it.key"
+                  (click)="toggle(it.key)"
+                >
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="lt">{{ it.title }}</span>
+                  <span class="count">{{ it.done }}/{{ it.total }}</span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </button>
+                @if (it.open) {
+                  <ul class="topics" [id]="it.key">
+                    @for (t of it.topics; track t.name) {
+                      @if (t.goto; as to) {
+                        <li>
+                          <span class="tick" aria-hidden="true">✓</span>
+                          <button type="button" class="t" (click)="go(to)">{{ t.name }}</button>
+                        </li>
+                      } @else {
+                        <li class="soon">
+                          <span class="tick" aria-hidden="true">○</span>
+                          <span>{{ t.name }}<span class="sr-only"> (coming soon)</span></span>
+                        </li>
+                      }
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
   `,
 })
 export class TopicChecklistWidget {
-  readonly props = input<{ group?: string }>({});
   private readonly nav = inject(CourseNav);
+  /** Open bullet lines, by key. All start closed, so each module reads like a short syllabus. */
+  private readonly opened = signal<ReadonlySet<string>>(new Set());
 
-  protected readonly filters: { id: Filter; label: string }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'done', label: 'Covered' },
-    { id: 'soon', label: 'Coming soon' },
-  ];
-  protected readonly filter = signal<Filter>('all');
-
-  protected readonly group = computed(() => ROADMAP.find((g) => g.id === this.props().group));
-  private readonly topics = computed(
-    () => this.group()?.topics ?? ROADMAP.flatMap((g) => g.topics),
-  );
-  protected readonly stats = computed(() => coverage(this.topics()));
-  protected readonly barLabel = computed(
-    () => `${this.stats().done} of ${this.stats().total} topics covered`,
-  );
-  protected readonly shown = computed(() => {
-    const f = this.filter();
-    return this.topics().filter((t) => f === 'all' || (f === 'done') === !!t.goto);
-  });
-  protected readonly areas = computed(() =>
-    ROADMAP.map((g) => ({ id: g.id, name: g.name, slide: g.slide, ...coverage(g.topics) })),
+  protected readonly total = computed(() => coverage(topicsOf(ROADMAP)));
+  protected readonly modules = computed(() =>
+    ROADMAP.map((m) => ({
+      ...m,
+      ...coverage(topicsOf([m])),
+      items: m.items.map((it, i) => {
+        const key = `rm-${m.id}-${i}`;
+        return { ...it, ...coverage(it.topics), key, open: this.opened().has(key) };
+      }),
+    })),
   );
 
-  protected countOf(f: Filter) {
-    const s = this.stats();
-    return f === 'all' ? s.total : f === 'done' ? s.done : s.total - s.done;
-  }
-  /** "Tokens · 6": the chapter's name and slide number. */
-  protected where(g: Goto) {
-    const name = this.nav.chapters.find((c) => c.id === g.chapter)?.name ?? g.chapter;
-    return `${name.split(':')[0]} · ${g.slide ?? 1}`;
+  protected toggle(key: string) {
+    this.opened.update((s) => {
+      const next = new Set(s);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
   }
   protected go(g: Goto) {
     this.nav.goto(g.chapter, (g.slide ?? 1) - 1);
-  }
-  protected open(slide: number) {
-    this.nav.goto('roadmap', slide - 1);
   }
 }
