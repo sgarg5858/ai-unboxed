@@ -1684,6 +1684,13 @@
         },
         {
           "name": "Software taste"
+        },
+        {
+          "name": "Generative UI: interfaces the model designs (Intelligent UI)",
+          "goto": {
+            "chapter": "intelligent-ui",
+            "slide": 1
+          }
         }
       ]
     }

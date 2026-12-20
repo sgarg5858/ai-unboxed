@@ -258,6 +258,16 @@ export const SECTIONS: readonly SectionContent[] = [
         },
       ],
     },
+    {
+      name: 'Building AI products',
+      chapters: [
+        {
+          id: 'intelligent-ui',
+          name: 'Intelligent UI: when the model builds the interface',
+          load: () => json(import('./chapters/49-intelligent-ui.json')),
+        },
+      ],
+    },
   ]),
   {
     id: 'rag',

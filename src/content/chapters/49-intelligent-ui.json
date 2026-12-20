@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "intelligent-ui",
+  "name": "Intelligent UI: when the model builds the interface",
+  "videos": [
+    {
+      "src": "videos/intelligent-ui/intelligent_ui.mp4",
+      "title": "Intelligent UI: when the model builds the interface",
+      "description": "Why Markdown, HTML and prebuilt cards each fall short; the new format (Markdown + JSX + JavaScript) and its five design choices; the compiler, sandboxed runtime and native renderers; red-teaming; and cutting the CPU cost.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "An interface for every answer"
+        },
+        {
+          "at": 34,
+          "label": "Markdown, HTML, cards: each fails"
+        },
+        {
+          "at": 106,
+          "label": "A new response format"
+        },
+        {
+          "at": 155,
+          "label": "Five design choices"
+        },
+        {
+          "at": 233,
+          "label": "Compiler, runtime, native renderer"
+        },
+        {
+          "at": 297,
+          "label": "Model-written code, safely"
+        },
+        {
+          "at": 343,
+          "label": "Making it cheap"
+        },
+        {
+          "at": 368,
+          "label": "The model designs the interface"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "Intelligent UI: when the model builds the interface",
+      "summary": "ChatGPT now answers with an interface designed for each answer: a compact, familiar UI language with good defaults, compiled while it streams, run in a sandbox and drawn with native components.",
+      "body": [
+        "In December 2026 OpenAI explained how ChatGPT learned to answer with interfaces, not just Markdown. Watch the video for the whole story, or read the original post: <a href=\"https://openai.com/index/how-we-built-intelligent-ui/\" target=\"_blank\" rel=\"noopener noreferrer\">How we built Intelligent UI in ChatGPT, by OpenAI</a>.",
+        "<mark>Give the model a compact, familiar UI language with good defaults, so it spends tokens only on what's unique to each answer. Then compile it while it streams, run it in a sandbox, and draw it natively.</mark>"
+      ]
+    }
+  ]
+}
