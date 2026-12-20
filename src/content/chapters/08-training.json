@@ -4,15 +4,19 @@
   "name": "Pre-training",
   "videos": [
     {
-      "src": "videos/training/training_how_a_model_learns.mp4",
+      "src": "videos/training/pretraining_how_a_model_learns.mp4",
       "title": "Pre-training 1 · How a model learns",
-      "description": "Parameters as knobs, text as its own answer key, the forward pass on “The sky is”, and how the loss scores a guess.",
-      "slides": [1, 4],
+      "description": "Parameters as knobs, text as its own answer key, the forward pass, the loss, backpropagation, gradient descent, batches and the training loop.",
+      "slides": [1, 8],
       "at": {
         "1": 10,
         "2": 57,
         "3": 85,
-        "4": 109
+        "4": 109,
+        "5": 147,
+        "6": 269,
+        "7": 313,
+        "8": 348
       },
       "marks": [
         {
@@ -42,236 +46,138 @@
         {
           "at": 140,
           "label": "The goal: lower the loss"
-        }
-      ]
-    },
-    {
-      "src": "videos/training/training_backprop_gradient_descent.mp4",
-      "title": "Pre-training 2 · Backprop and gradient descent",
-      "description": "How backpropagation finds each weight's gradient, how gradient descent steps downhill, batch vs SGD vs mini-batch, and the full training loop.",
-      "slides": [5, 8],
-      "at": {
-        "5": 12,
-        "6": 134,
-        "7": 178,
-        "8": 213
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Backprop and gradient descent"
         },
         {
-          "at": 12,
+          "at": 147,
           "label": "Backpropagation"
         },
         {
-          "at": 34,
+          "at": 169,
           "label": "Reading a gradient"
         },
         {
-          "at": 45,
+          "at": 180,
           "label": "Embeddings learn too"
         },
         {
-          "at": 53,
+          "at": 188,
           "label": "loss.backward()"
         },
         {
-          "at": 62,
+          "at": 197,
           "label": "1,000 guesses, one backward pass"
         },
         {
-          "at": 91,
+          "at": 226,
           "label": "Shared weights add up their blame"
         },
         {
-          "at": 134,
+          "at": 269,
           "label": "Gradient descent"
         },
         {
-          "at": 150,
+          "at": 285,
           "label": "One step, with numbers"
         },
         {
-          "at": 166,
+          "at": 301,
           "label": "The learning rate"
         },
         {
-          "at": 178,
+          "at": 313,
           "label": "Batch, SGD and mini-batch"
         },
         {
-          "at": 213,
+          "at": 348,
           "label": "The training loop"
         },
         {
-          "at": 229,
+          "at": 364,
           "label": "Batches and epochs"
         },
         {
-          "at": 241,
+          "at": 376,
           "label": "The loss curve"
         }
       ]
     },
     {
-      "src": "videos/training/training_trained_model_to_assistant.mp4",
-      "title": "Pre-training 3 · Generalising, inference and scale",
-      "description": "Generalising vs overfitting, training vs inference, and distributed training at Llama 3.1 scale.",
-      "slides": [9, 10],
+      "src": "videos/training/pretraining_generalising_and_scale.mp4",
+      "title": "Pre-training 2 · Generalising, and training at scale",
+      "description": "Overfitting and when to stop, training vs inference, then training a 405B model: memory, time, splitting the work across 16,384 GPUs, sharding, and the five hard problems.",
+      "slides": [9, 12],
       "at": {
-        "9": 13,
-        "10": 52
+        "9": 0,
+        "10": 40,
+        "11": 79,
+        "12": 56
       },
       "marks": [
         {
           "at": 0,
-          "label": "From trained model to assistant"
-        },
-        {
-          "at": 13,
           "label": "Generalising vs overfitting"
         },
         {
-          "at": 28,
+          "at": 16,
           "label": "The sunny-days test"
         },
         {
-          "at": 39,
+          "at": 27,
           "label": "Validation set: when to stop"
         },
         {
-          "at": 52,
+          "at": 40,
           "label": "Training vs inference"
         },
         {
-          "at": 68,
-          "label": "Distributed training"
-        },
-        {
-          "at": 81,
-          "label": "Llama 3.1 at scale"
-        }
-      ]
-    },
-    {
-      "src": "videos/training/where_weights_live_gpus.mp4",
-      "title": "Pre-training 4 · Where the weights live, and how GPUs share them",
-      "description": "Disk, main memory and GPU memory, why training Llama 2 7B needs about 108 GB, and four ways to share the work: full copies, sharding, strips and stages.",
-      "slides": [11, 11],
-      "at": {
-        "11": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Where do the weights live?"
-        },
-        {
-          "at": 19,
-          "label": "Shelf, desk, hands"
-        },
-        {
-          "at": 48,
-          "label": "Grids of numbers: 13.5 GB"
-        },
-        {
-          "at": 70,
-          "label": "GPU, server, cluster"
-        },
-        {
-          "at": 91,
-          "label": "Does it fit on one GPU?"
-        },
-        {
-          "at": 100,
-          "label": "Training: 16 bytes per weight"
-        },
-        {
-          "at": 124,
-          "label": "Way 1: full copies"
-        },
-        {
-          "at": 147,
-          "label": "Way 2: share it out"
-        },
-        {
-          "at": 168,
-          "label": "Way 3: cut a table into strips"
-        },
-        {
-          "at": 191,
-          "label": "Way 4: split by layers"
-        },
-        {
-          "at": 208,
-          "label": "All of them at once"
-        }
-      ]
-    },
-    {
-      "src": "videos/training/frontier_distributed_training.mp4",
-      "title": "Pre-training 5 · Training a frontier model",
-      "description": "Why training Llama 3.1 405B takes 16,384 GPUs, how the work is split 8 × 16 × 128, and the five distributed-systems problems that come with scale: network, failures, stragglers, loss spikes and power.",
-      "slides": [12, 12],
-      "at": {
-        "12": 0
-      },
-      "marks": [
-        {
-          "at": 0,
+          "at": 56,
           "label": "From 7B to 405B"
         },
         {
-          "at": 22,
-          "label": "Memory: 80× too much"
+          "at": 79,
+          "label": "Memory and time"
         },
         {
-          "at": 36,
-          "label": "Time: 3,500 GPU-years"
-        },
-        {
-          "at": 56,
+          "at": 120,
           "label": "The machine: 16,384 GPUs"
         },
         {
-          "at": 74,
+          "at": 139,
           "label": "Splitting the work: 8 × 16 × 128"
         },
         {
-          "at": 124,
+          "at": 206,
           "label": "The hard part"
         },
         {
-          "at": 135,
+          "at": 217,
           "label": "1 · The network"
         },
         {
-          "at": 153,
+          "at": 235,
           "label": "2 · Failures and checkpoints"
         },
         {
-          "at": 182,
+          "at": 264,
           "label": "3 · Stragglers"
         },
         {
-          "at": 196,
+          "at": 278,
           "label": "4 · Loss spikes"
         },
         {
-          "at": 213,
+          "at": 295,
           "label": "5 · Power"
         },
         {
-          "at": 230,
+          "at": 312,
           "label": "Same loop, whole data centre"
         }
       ]
     },
     {
-      "src": "videos/training/stretching_context.mp4",
-      "title": "Stretching the context window",
+      "src": "videos/training/pretraining_stretching_context.mp4",
+      "title": "Pre-training 3 · Stretching the context window",
       "description": "Why a model can’t read past its training length, squeezing positions vs slowing only the slow pairs (YaRN, Llama 3.1), training on long documents in stages, how labs check it worked, and how to do it on an open model.",
       "slides": [13, 13],
       "at": {
@@ -329,10 +235,6 @@
         {
           "at": 268,
           "label": "Doing it yourself"
-        },
-        {
-          "at": 286,
-          "label": "Recap"
         }
       ]
     }
