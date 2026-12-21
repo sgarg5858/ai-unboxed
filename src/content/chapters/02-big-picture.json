@@ -7,9 +7,9 @@
       "src": "videos/map/prefill_decode_roofline.mp4",
       "title": "Prefill, decode and the roofline: how a GPU serves an LLM",
       "description": "Where the weights, memory and compute cores live, why prefill is compute-bound and decode waits on memory, then the roofline, batching and the metrics that matter.",
-      "slides": [3, 3],
+      "slides": [2, 2],
       "at": {
-        "3": 0
+        "2": 0
       },
       "marks": [
         {
@@ -102,9 +102,9 @@
       "src": "videos/map/inside_a_gpu.mp4",
       "title": "Inside a GPU, and how a TPU compares",
       "description": "What a CPU and a GPU are each built for, the SM that the GPU repeats 132 times, and its two ceilings: tensor cores for maths and memory for bandwidth.",
-      "slides": [4, 4],
+      "slides": [3, 3],
       "at": {
-        "4": 0
+        "3": 0
       },
       "marks": [
         {
@@ -188,9 +188,9 @@
     {
       "src": "videos/map/what_goes_in_each_step.mp4",
       "title": "What goes in on each step",
-      "slides": [2, 2],
+      "slides": [1, 1],
       "at": {
-        "2": 0
+        "1": 0
       },
       "marks": [
         {
@@ -235,9 +235,9 @@
       "src": "videos/map/gpu_chip_cuda_kernels.mp4",
       "title": "Kernels and CUDA: how software drives the chip",
       "description": "What a kernel is, what CUDA is, how PyTorch and vLLM call ready-made kernels, and why FlashAttention, lower precision and CUDA’s lead follow from them.",
-      "slides": [5, 5],
+      "slides": [4, 4],
       "at": {
-        "5": 0
+        "4": 0
       },
       "marks": [
         {
@@ -283,9 +283,9 @@
       "src": "videos/block/bits_and_quantization.mp4",
       "title": "Bits, number formats and quantization",
       "description": "What a bit and a byte are, how whole numbers and floats are stored, and FP32, BF16, FP16, FP8 and 4-bit compared on one weight: what each keeps, what it costs, and why fewer bits means faster tokens. Plus why training can use BF16: same range, fewer digits. Then inside quantization: why it saves memory, bandwidth and energy, why rounding errors cancel, why weights are quantized once, and how scales and zero points work. Based on Arpit Bhayani’s “Quantization fundamentals”.",
-      "slides": [6, 6],
+      "slides": [5, 5],
       "at": {
-        "6": 0
+        "5": 0
       },
       "marks": [
         {
@@ -485,13 +485,27 @@
   ],
   "slides": [
     {
-      "title": "The whole machine on one screen",
+      "title": "The whole machine, and what goes in on each step",
+      "layout": "blog",
       "summary": "Putting it all together: an LLM reads some text and guesses what comes next. That is all it does.",
       "body": [
+        {
+          "section": "The whole machine on one screen"
+        },
         "You've now met every part: tokens, embeddings, attention, the MLP and the output. Here they are together on one screen, and next, how they actually run on a GPU.",
+        {
+          "figure": {
+            "src": "images/forward-pass-light.svg",
+            "darkSrc": "images/forward-pass-dark.svg",
+            "alt": "Text is split into token IDs, each ID becomes a vector of d numbers, the vectors flow through N transformer blocks, and the final layer gives a score for every vocabulary token. Softmax turns the last position's scores into probabilities, one token is picked, appended to the text, and the whole pass runs again.",
+            "width": 1200,
+            "height": 560,
+            "caption": "The whole model on one page. Follow the shapes: <code>[n]</code> → <code>[n, d]</code> → <code>[n, V]</code>. Numbers are illustrative."
+          }
+        },
         "An LLM does one simple job: it reads some text and guesses the next word.",
         "Give it “The cat sat on the”. It gives every possible next word a score: “mat” scores high, “moon” scores low.",
-        "<mark>To write a full answer, it repeats that job: guess one word, add it to the text, guess again.</mark> The next slide shows what goes in on each step.",
+        "<mark>To write a full answer, it repeats that job: guess one word, add it to the text, guess again.</mark> The next section shows what goes in on each step.",
         {
           "h": "How to read the shapes"
         },
@@ -503,22 +517,21 @@
             "<code>d</code>, model width: how many numbers describe each token. Usually 4,096 or more.",
             "<code>V</code>, vocabulary size: how many different tokens the model knows. Often 100,000 or more."
           ]
-        }
-      ],
-      "figure": {
-        "src": "images/forward-pass-light.svg",
-        "darkSrc": "images/forward-pass-dark.svg",
-        "alt": "Text is split into token IDs, each ID becomes a vector of d numbers, the vectors flow through N transformer blocks, and the final layer gives a score for every vocabulary token. Softmax turns the last position's scores into probabilities, one token is picked, appended to the text, and the whole pass runs again.",
-        "width": 1200,
-        "height": 560,
-        "caption": "The whole model on one page. Follow the shapes: <code>[n]</code> → <code>[n, d]</code> → <code>[n, V]</code>. Numbers are illustrative."
-      }
-    },
-    {
-      "title": "What goes in on each step",
-      "summary": "After the first pass, each step feeds the model one new token and its position. Everything else it knows about the text is read from the KV cache.",
-      "body": [
+        },
+        {
+          "section": "What goes in on each step"
+        },
         "It’s easy to picture the model re-reading the whole conversation for every new word. It doesn’t.",
+        {
+          "figure": {
+            "src": "images/decode-input-light.svg",
+            "darkSrc": "images/decode-input-dark.svg",
+            "width": 1200,
+            "height": 440,
+            "alt": "Prefill: a table of 1,000 prompt rows enters the layers; every layer stores 1,000 keys and values in its KV cache; only the last output row is used, predicting token 1,001. Decode step 1: a table of a single row, token 1,001 with its position, enters the layers; in each layer it adds its key and value to the cache and its query reads all 1,001 cached keys and values; norms and the MLP work on that one row; the output predicts token 1,002. Step 2 repeats with token 1,002 alone.",
+            "caption": "One token in per step; the rest of the text comes from the cache."
+          }
+        },
         {
           "ul": [
             "<b>Prefill</b>: the whole prompt (say 1,000 tokens) goes in at once. Each layer saves every token’s <b>key</b> and <b>value</b> (from attention) in a store called the <b>KV cache</b>. Only the last row of output is used, to predict token 1,001.",
@@ -527,20 +540,8 @@
         },
         "<mark>After prefill, the input is one token and its position; the rest of the text lives in the KV cache.</mark>",
         "Without the cache, every step would recompute the keys and values of the whole text and use only the last row: the same answer, far slower. In Hugging Face, <code>use_cache=False</code> does exactly that.",
-        "It’s also why decode waits on memory: each step reads all the weights just to process one row. The next slide shows where that time goes.",
-        {
-          "more": "What exactly is the position number for?",
-          "text": "The model has no other way to know where the new token sits. Models with RoPE (such as Llama) use the position to rotate the token’s query and key, so attention scores depend on how far apart tokens are; the cached keys were rotated with their own positions when they were saved. See <i>RoPE inside attention</i> in <i>Attention</i>."
-        }
-      ],
-      "figure": {
-        "src": "images/decode-input-light.svg",
-        "darkSrc": "images/decode-input-dark.svg",
-        "width": 1200,
-        "height": 440,
-        "alt": "Prefill: a table of 1,000 prompt rows enters the layers; every layer stores 1,000 keys and values in its KV cache; only the last output row is used, predicting token 1,001. Decode step 1: a table of a single row, token 1,001 with its position, enters the layers; in each layer it adds its key and value to the cache and its query reads all 1,001 cached keys and values; norms and the MLP work on that one row; the output predicts token 1,002. Step 2 repeats with token 1,002 alone.",
-        "caption": "One token in per step; the rest of the text comes from the cache."
-      }
+        "It’s also why decode waits on memory: each step reads all the weights just to process one row. <i>Prefill, decode and the roofline</i> shows where that time goes."
+      ]
     },
     {
       "title": "Prefill, decode and the roofline: how a GPU serves an LLM",
@@ -1140,7 +1141,7 @@
               "sub": "GPUs and TPUs, generation by generation",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
@@ -1148,7 +1149,7 @@
               "sub": "Inside the chip: tensor cores, CUDA and kernels",
               "goto": {
                 "chapter": "map",
-                "slide": 5
+                "slide": 4
               }
             },
             {
@@ -1156,7 +1157,7 @@
               "sub": "Bits, bytes and number formats",
               "goto": {
                 "chapter": "map",
-                "slide": 6
+                "slide": 5
               }
             },
             {
@@ -1180,7 +1181,7 @@
               "sub": "Running it in production",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
@@ -1527,9 +1528,23 @@
     },
     {
       "title": "Kernels and CUDA: how software drives the chip",
+      "layout": "blog",
       "summary": "A kernel is a small program the GPU runs as thousands of copies at once. CUDA is how you write one.",
       "body": [
+        {
+          "section": "Kernels and CUDA: how software drives the chip"
+        },
         "The previous post showed the hardware: SMs, tensor cores and memory. Here’s how a program like PyTorch gets all of that working.",
+        {
+          "figure": {
+            "src": "images/kernel-stack-light.svg",
+            "darkSrc": "images/kernel-stack-dark.svg",
+            "alt": "PyTorch or vLLM calls a kernel such as matrix multiplication, attention or softmax. Kernels are written in CUDA, which a compiler turns into GPU machine code. That code runs as thousands of copies on the SMs, one per tile of data.",
+            "width": 1200,
+            "height": 340,
+            "caption": "You rarely write CUDA yourself: the framework calls kernels that experts already wrote."
+          }
+        },
         {
           "ul": [
             "A <b>kernel</b> is a small program the GPU runs as thousands of copies at once, one per tile of data: one kernel for matrix multiplication, one for attention, one for softmax.",
@@ -1537,24 +1552,8 @@
             "PyTorch and vLLM call kernels that experts have already written, so you rarely write CUDA yourself. One decode step launches hundreds of them."
           ]
         },
-        "<mark>CUDA is how you program an NVIDIA GPU; the tensor cores are where the maths actually happens.</mark>",
-        {
-          "more": "What this explains",
-          "text": [
-            "<b>FlashAttention</b> is a smarter kernel: it keeps attention’s tiles in on-chip memory instead of writing big grids out to GPU memory and reading them back.",
-            "<b>Lower precision is faster:</b> tensor cores do about twice as many 8-bit operations a second as 16-bit ones, one more reason quantization speeds things up.",
-            "<b>NVIDIA’s lead:</b> CUDA only runs on NVIDIA GPUs. AMD has ROCm, Apple has Metal and Google’s TPUs use XLA, but years of CUDA kernels are a big part of why NVIDIA leads in AI. Tools like Triton let people write kernels in Python instead."
-          ]
-        }
-      ],
-      "figure": {
-        "src": "images/kernel-stack-light.svg",
-        "darkSrc": "images/kernel-stack-dark.svg",
-        "alt": "PyTorch or vLLM calls a kernel such as matrix multiplication, attention or softmax. Kernels are written in CUDA, which a compiler turns into GPU machine code. That code runs as thousands of copies on the SMs, one per tile of data.",
-        "width": 1200,
-        "height": 340,
-        "caption": "You rarely write CUDA yourself: the framework calls kernels that experts already wrote."
-      }
+        "<mark>CUDA is how you program an NVIDIA GPU; the tensor cores are where the maths actually happens.</mark>"
+      ]
     },
     {
       "title": "Bits, number formats and quantization",
@@ -1639,7 +1638,7 @@
         {
           "section": "4-bit needs a scale"
         },
-        "A weight like 0.3 is not between −8 and 7 in any useful way. So each group of 32 weights shares one scale, stored in 16 bits. With a largest weight of 0.45, the scale is 0.45 ÷ 7 ≈ 0.064; 0.3 ÷ 0.064 = 4.67 rounds to 5, and reads back as 5 × 0.064 ≈ 0.321. The scale adds half a bit per weight, so 4-bit costs about 4.5 bits in total. The next slides show how quantization keeps that rounding error small.",
+        "A weight like 0.3 is not between −8 and 7 in any useful way. So each group of 32 weights shares one scale, stored in 16 bits. With a largest weight of 0.45, the scale is 0.45 ÷ 7 ≈ 0.064; 0.3 ÷ 0.064 = 4.67 rounds to 5, and reads back as 5 × 0.064 ≈ 0.321. The scale adds half a bit per weight, so 4-bit costs about 4.5 bits in total. The next sections show how quantization keeps that rounding error small.",
         {
           "section": "Why it matters"
         },
@@ -1876,9 +1875,13 @@
     },
     {
       "title": "A short glossary",
+      "layout": "blog",
       "summary": "The few words that come up on almost every slide.",
       "body": [
-        "Each term is explained fully the first time it matters. Come back to this list if a word on a later slide feels unfamiliar.",
+        {
+          "section": "A short glossary"
+        },
+        "Each term is explained fully the first time it matters. Come back to this list if a word elsewhere in the course feels unfamiliar.",
         "Two ideas matter more than any single definition:",
         {
           "ul": [
@@ -1887,72 +1890,70 @@
           ]
         },
         {
-          "note": "A handy comparison with software: <b>training</b> is like a very long, very expensive build that produces a file (the weights). <b>Inference</b> is running that file. Most of this course is about inference; the <i>Pre-training</i> and post-training chapters cover the build.",
-          "kind": "dev"
-        }
-      ],
-      "viz": [
-        {
-          "type": "stages",
-          "items": [
+          "blocks": [
             {
-              "label": "<b>Token</b>",
-              "sub": "A piece of text: a word, part of a word, or a symbol.",
-              "value": "\"␣learning\""
-            },
-            {
-              "label": "<b>Vocabulary</b>",
-              "sub": "The fixed list of every token the model knows, each with a number as its ID.",
-              "value": "~100k tokens"
-            },
-            {
-              "label": "<b>Vector / tensor</b>",
-              "sub": "A list of numbers / a block of numbers with several dimensions.",
-              "value": "[B, n, d]"
-            },
-            {
-              "label": "<b>Embedding</b>",
-              "sub": "The vector that represents one token inside the model.",
-              "value": "d numbers"
-            },
-            {
-              "label": "<b>Parameter (weight)</b>",
-              "sub": "One learned number inside the model. Model sizes count these.",
-              "value": "7B, 70B…"
-            },
-            {
-              "label": "<b>Layer (block)</b>",
-              "sub": "One repeated unit of the model: attention, then an MLP (a small neural network).",
-              "value": "× N"
-            },
-            {
-              "label": "<b>Forward pass</b>",
-              "sub": "One run of the model, from token IDs in to scores out.",
-              "value": "1 per token"
-            },
-            {
-              "label": "<b>Logit</b>",
-              "sub": "The raw score the model gives each possible next token.",
-              "value": "7.6"
-            },
-            {
-              "label": "<b>Softmax</b>",
-              "sub": "Turns a list of scores into probabilities that add up to 1.",
-              "value": "→ 92%"
-            },
-            {
-              "label": "<b>Hallucination</b>",
-              "sub": "Fluent, confident text that isn't true.",
-              "value": "→",
-              "goto": {
-                "chapter": "hallucination",
-                "slide": 1
-              }
-            },
-            {
-              "label": "<b>Training / inference</b>",
-              "sub": "Learning the parameters / using them to generate text.",
-              "value": "build / run"
+              "type": "stages",
+              "items": [
+                {
+                  "label": "<b>Token</b>",
+                  "sub": "A piece of text: a word, part of a word, or a symbol.",
+                  "value": "\"␣learning\""
+                },
+                {
+                  "label": "<b>Vocabulary</b>",
+                  "sub": "The fixed list of every token the model knows, each with a number as its ID.",
+                  "value": "~100k tokens"
+                },
+                {
+                  "label": "<b>Vector / tensor</b>",
+                  "sub": "A list of numbers / a block of numbers with several dimensions.",
+                  "value": "[B, n, d]"
+                },
+                {
+                  "label": "<b>Embedding</b>",
+                  "sub": "The vector that represents one token inside the model.",
+                  "value": "d numbers"
+                },
+                {
+                  "label": "<b>Parameter (weight)</b>",
+                  "sub": "One learned number inside the model. Model sizes count these.",
+                  "value": "7B, 70B…"
+                },
+                {
+                  "label": "<b>Layer (block)</b>",
+                  "sub": "One repeated unit of the model: attention, then an MLP (a small neural network).",
+                  "value": "× N"
+                },
+                {
+                  "label": "<b>Forward pass</b>",
+                  "sub": "One run of the model, from token IDs in to scores out.",
+                  "value": "1 per token"
+                },
+                {
+                  "label": "<b>Logit</b>",
+                  "sub": "The raw score the model gives each possible next token.",
+                  "value": "7.6"
+                },
+                {
+                  "label": "<b>Softmax</b>",
+                  "sub": "Turns a list of scores into probabilities that add up to 1.",
+                  "value": "→ 92%"
+                },
+                {
+                  "label": "<b>Hallucination</b>",
+                  "sub": "Fluent, confident text that isn't true.",
+                  "value": "→",
+                  "goto": {
+                    "chapter": "hallucination",
+                    "slide": 1
+                  }
+                },
+                {
+                  "label": "<b>Training / inference</b>",
+                  "sub": "Learning the parameters / using them to generate text.",
+                  "value": "build / run"
+                }
+              ]
             }
           ]
         }

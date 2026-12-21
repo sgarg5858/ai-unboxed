@@ -77,9 +77,23 @@
   "slides": [
     {
       "title": "From text predictor to assistant",
+      "layout": "blog",
       "summary": "Pretraining gives a model that continues text. A few more training stages turn it into a helpful assistant.",
       "body": [
+        {
+          "section": "From text predictor to assistant"
+        },
         "Everything in <i>Pre-training</i> produces a <b>base model</b>. It is great at continuing text, but it is not an assistant: ask it a question and it may reply with more questions, as if continuing a quiz.",
+        {
+          "figure": {
+            "src": "images/training-base-vs-assistant-light.svg",
+            "darkSrc": "images/training-base-vs-assistant-dark.svg",
+            "alt": "You ask “What colour is the sky?”. Left, a base model that has only been pretrained continues the text as if it were a quiz: “What colour is the grass? What colour is the sea? What colour is a banana?”. Right, an assistant after post-training answers: “Usually blue. Sunlight scatters off the air, and blue light scatters the most. At sunset it turns orange and red.” Both have the same knowledge; post-training changes how it is used.",
+            "width": 1200,
+            "height": 440,
+            "caption": "A base model completes the pattern it sees. An assistant answers the person."
+          }
+        },
         "<b>Post-training</b> fixes that, in three stages:",
         {
           "ul": [
@@ -90,76 +104,68 @@
         },
         "<mark>Pretraining provides the knowledge; post-training shapes how it is used.</mark>",
         {
-          "note": "Fine-tuning a model on your own examples, through an API or on an open model, is this same SFT step. On open models it often trains only a small add-on to the weights (<b>LoRA</b>) instead of all of them.",
-          "kind": "dev"
-        },
-        {
-          "more": "RLHF, RLAIF and DPO?",
-          "text": [
-            "<b>RLHF</b> uses human rankings to train a scoring model, then improves the assistant with reinforcement learning. <b>RLAIF</b> uses AI feedback instead, for example judging answers against written principles, as in Anthropic's Constitutional AI. <b>DPO</b> skips the scoring model and learns from the pairs directly.",
-            "Reinforcement learning on checkable tasks is also what creates <i>Reasoning models</i>, the next chapter."
-          ],
-          "goto": {
-            "chapter": "rl",
-            "slide": 2
-          },
-          "link": "RLHF step by step, in Reinforcement learning"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
           "blocks": [
             {
-              "type": "stages",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "<b>Pretraining</b>",
-                  "sub": "trillions of tokens of text",
-                  "value": "→ base model",
-                  "highlight": true
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "<b>Pretraining</b>",
+                      "sub": "trillions of tokens of text",
+                      "value": "→ base model",
+                      "highlight": true
+                    },
+                    {
+                      "label": "<b>SFT</b>",
+                      "sub": "example chats",
+                      "value": "→ follows instructions",
+                      "highlight": false
+                    },
+                    {
+                      "label": "<b>Preference tuning</b>",
+                      "sub": "ranked pairs of answers",
+                      "value": "→ helpful, safer style",
+                      "highlight": false
+                    },
+                    {
+                      "label": "<b>RL on tasks</b>",
+                      "sub": "checkable rewards",
+                      "value": "→ better reasoning",
+                      "highlight": false
+                    }
+                  ]
                 },
                 {
-                  "label": "<b>SFT</b>",
-                  "sub": "example chats",
-                  "value": "→ follows instructions",
-                  "highlight": false
-                },
-                {
-                  "label": "<b>Preference tuning</b>",
-                  "sub": "ranked pairs of answers",
-                  "value": "→ helpful, safer style",
-                  "highlight": false
-                },
-                {
-                  "label": "<b>RL on tasks</b>",
-                  "sub": "checkable rewards",
-                  "value": "→ better reasoning",
-                  "highlight": false
+                  "type": "caption",
+                  "html": "Pretraining uses by far the most computing. The later stages are small in comparison, but change behaviour hugely."
                 }
               ]
-            },
-            {
-              "type": "caption",
-              "html": "Pretraining uses by far the most computing. The later stages are small in comparison, but change behaviour hugely."
             }
           ]
         }
-      ],
-      "figure": {
-        "src": "images/training-base-vs-assistant-light.svg",
-        "darkSrc": "images/training-base-vs-assistant-dark.svg",
-        "alt": "You ask “What colour is the sky?”. Left, a base model that has only been pretrained continues the text as if it were a quiz: “What colour is the grass? What colour is the sea? What colour is a banana?”. Right, an assistant after post-training answers: “Usually blue. Sunlight scatters off the air, and blue light scatters the most. At sunset it turns orange and red.” Both have the same knowledge; post-training changes how it is used.",
-        "width": 1200,
-        "height": 440,
-        "caption": "A base model completes the pattern it sees. An assistant answers the person."
-      }
+      ]
     },
     {
       "title": "How a model learns the chat format",
+      "layout": "blog",
       "summary": "Chat markers start as blank tokens. Post-training gives them meaning, by training on example chats where only the assistant's words count.",
       "body": [
+        {
+          "section": "How a model learns the chat format"
+        },
         "A chat reaches the model as one line of tokens, with special markers around each speaker (see <i>Tokens</i>). The model isn't born knowing what they mean. Open models like Meta's Llama 3 publish how they teach it; closed labs don't publish theirs, but are believed to work in a similar way.",
+        {
+          "figure": {
+            "src": "images/chat-format-training-light.svg",
+            "darkSrc": "images/chat-format-training-dark.svg",
+            "alt": "How a model learns the chat format. One training example in Llama 3 style: start-header, system, end-header, the system text \"Be brief.\", end of turn; then the user header and \"Hi!\", end of turn; then the assistant header and \"Hello!\", end of turn. Under the assistant line, the loss row shows that only the assistant's tokens, including the final end-of-turn token, are trained, so the model learns when to speak and when to stop. Below, the stages: pretraining on plain text, where markers are rarely seen; supervised fine-tuning on example chats with the loss on the assistant only; training on clashing instructions to follow the higher-ranked role; and preference tuning, reinforcement learning and tool use with the same template throughout. A serving guard turns markers that users type into plain characters.",
+            "width": 1200,
+            "height": 400,
+            "caption": "The loss counts only the assistant's tokens, including the end-of-turn marker."
+          }
+        },
         {
           "ul": [
             "<b>New tokens</b>: each marker is a token of its own. Llama 3 uses <code>&lt;|begin_of_text|&gt;</code>, <code>&lt;|start_header_id|&gt;</code> and <code>&lt;|end_header_id|&gt;</code> around the speaker's name, and <code>&lt;|eot_id|&gt;</code> to end a turn. Each gets an embedding row that starts out meaningless.",
@@ -175,15 +181,7 @@
             "<b>A guard outside the model</b>: only the serving code creates special tokens. If a user types a marker's text, it becomes ordinary characters, so nobody can pose as the system."
           ]
         }
-      ],
-      "figure": {
-        "src": "images/chat-format-training-light.svg",
-        "darkSrc": "images/chat-format-training-dark.svg",
-        "alt": "How a model learns the chat format. One training example in Llama 3 style: start-header, system, end-header, the system text \"Be brief.\", end of turn; then the user header and \"Hi!\", end of turn; then the assistant header and \"Hello!\", end of turn. Under the assistant line, the loss row shows that only the assistant's tokens, including the final end-of-turn token, are trained, so the model learns when to speak and when to stop. Below, the stages: pretraining on plain text, where markers are rarely seen; supervised fine-tuning on example chats with the loss on the assistant only; training on clashing instructions to follow the higher-ranked role; and preference tuning, reinforcement learning and tool use with the same template throughout. A serving guard turns markers that users type into plain characters.",
-        "width": 1200,
-        "height": 400,
-        "caption": "The loss counts only the assistant's tokens, including the end-of-turn marker."
-      }
+      ]
     }
   ]
 }

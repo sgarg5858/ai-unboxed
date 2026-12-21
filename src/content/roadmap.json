@@ -65,7 +65,7 @@
               "name": "Chain of thought",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 2
+                "slide": 1
               }
             },
             {
@@ -118,7 +118,7 @@
               "name": "Inference serving with vLLM",
               "goto": {
                 "chapter": "serving",
-                "slide": 11
+                "slide": 10
               }
             },
             {
@@ -139,7 +139,7 @@
               "name": "Time to first token",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
@@ -174,7 +174,7 @@
               "name": "Input vs output token cost",
               "goto": {
                 "chapter": "serving",
-                "slide": 14
+                "slide": 12
               }
             },
             {
@@ -194,28 +194,28 @@
               "name": "Prompt caching",
               "goto": {
                 "chapter": "context-window",
-                "slide": 2
+                "slide": 1
               }
             },
             {
               "name": "Provider rate limits",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
               "name": "Model routing",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
               "name": "Model fallbacks",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
@@ -300,35 +300,35 @@
               "name": "Image patches and vision encoders",
               "goto": {
                 "chapter": "multimodal",
-                "slide": 2
+                "slide": 1
               }
             },
             {
               "name": "Image token costs",
               "goto": {
                 "chapter": "multimodal",
-                "slide": 4
+                "slide": 2
               }
             },
             {
               "name": "PDF input",
               "goto": {
                 "chapter": "multimodal",
-                "slide": 5
+                "slide": 2
               }
             },
             {
               "name": "Audio and speech input",
               "goto": {
                 "chapter": "multimodal",
-                "slide": 6
+                "slide": 3
               }
             },
             {
               "name": "Video input",
               "goto": {
                 "chapter": "multimodal",
-                "slide": 7
+                "slide": 3
               }
             },
             {
@@ -354,14 +354,14 @@
               "name": "Bits, bytes and number formats (FP32, BF16, FP8, 4-bit)",
               "goto": {
                 "chapter": "map",
-                "slide": 6
+                "slide": 5
               }
             },
             {
               "name": "Why training can use BF16: same range, fewer digits",
               "goto": {
                 "chapter": "map",
-                "slide": 6
+                "slide": 5
               }
             },
             {
@@ -448,35 +448,35 @@
               "name": "How reasoning models learn to think (reinforcement learning)",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 3
+                "slide": 2
               }
             },
             {
               "name": "Thinking budgets",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "Test-time compute",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 2
+                "slide": 1
               }
             },
             {
               "name": "When to use a reasoning model",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 5
+                "slide": 3
               }
             },
             {
               "name": "Prompting reasoning models",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 5
+                "slide": 3
               }
             }
           ]
@@ -495,70 +495,70 @@
               "name": "GPU memory, cores and the link",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
               "name": "On-chip memory (SRAM vs HBM)",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
               "name": "CPU vs GPU: what each chip is built for",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "CPU vs GPU vs TPU: which chip for which job",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "TPU vs GPU: systolic arrays and why TPUs can be cheaper",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "How a TPU works: matrix unit, vector unit, compiler-planned memory",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "Tensor cores and SMs",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "The GPU memory ladder: registers, shared memory, L2, HBM",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
               "name": "CUDA and kernels",
               "goto": {
                 "chapter": "map",
-                "slide": 5
+                "slide": 4
               }
             },
             {
               "name": "GPU and TPU generations: memory, bandwidth and compute",
               "goto": {
                 "chapter": "map",
-                "slide": 4
+                "slide": 3
               }
             },
             {
@@ -584,14 +584,14 @@
               "name": "Prefill vs decode",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
               "name": "Compute-bound vs memory-bound",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
@@ -605,14 +605,14 @@
               "name": "Tokens a second: the memory-speed ceiling",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
               "name": "KV cache size per token",
               "goto": {
                 "chapter": "map",
-                "slide": 3
+                "slide": 2
               }
             },
             {
@@ -694,7 +694,7 @@
               "name": "Multi-head latent attention (MLA)",
               "goto": {
                 "chapter": "serving",
-                "slide": 13
+                "slide": 11
               }
             },
             {
@@ -809,35 +809,35 @@
               "name": "One request through the whole serving stack",
               "goto": {
                 "chapter": "serving",
-                "slide": 13
+                "slide": 11
               }
             },
             {
               "name": "Load balancing LLM requests",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
               "name": "Cache-aware routing",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
               "name": "Load testing and capacity planning",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
               "name": "Cold starts and autoscaling",
               "goto": {
                 "chapter": "serving",
-                "slide": 11
+                "slide": 10
               }
             },
             {
@@ -851,7 +851,7 @@
               "name": "Batch inference",
               "goto": {
                 "chapter": "serving",
-                "slide": 12
+                "slide": 11
               }
             },
             {
@@ -886,14 +886,14 @@
               "name": "Context window management",
               "goto": {
                 "chapter": "context-window",
-                "slide": 6
+                "slide": 1
               }
             },
             {
               "name": "Context compaction",
               "goto": {
                 "chapter": "context-window",
-                "slide": 7
+                "slide": 1
               }
             },
             {
@@ -1168,7 +1168,7 @@
               "name": "What fine-tuning changes",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 4
+                "slide": 2
               }
             },
             {
@@ -1189,56 +1189,56 @@
               "name": "Catastrophic forgetting: learning vs forgetting",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 4
+                "slide": 2
               }
             },
             {
               "name": "Evals before fine-tuning: target and don’t-break sets",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 4
+                "slide": 2
               }
             },
             {
               "name": "SFT data: chat format and answer-only loss",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 3
               }
             },
             {
               "name": "How many examples: LIMA and quality over quantity",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 3
               }
             },
             {
               "name": "Rejection sampling for synthetic SFT data",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 3
               }
             },
             {
               "name": "Spotting overfitting with a validation set",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 3
               }
             },
             {
               "name": "Leak-free splits and fair metrics (macro-F1)",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 8
+                "slide": 6
               }
             },
             {
               "name": "Agents that fine-tune for you: Model Specializer",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 8
+                "slide": 6
               }
             }
           ]
@@ -1250,49 +1250,49 @@
               "name": "Fine-tuning with LoRA",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 6
+                "slide": 4
               }
             },
             {
               "name": "LoRA without regret: matching full fine-tuning",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 5
               }
             },
             {
               "name": "LoRA on every layer, especially the MLP",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 5
               }
             },
             {
               "name": "LoRA learning rate, rank and batch size",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 5
               }
             },
             {
               "name": "LoRA for RL: why rank 1 is enough",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 5
               }
             },
             {
               "name": "QLoRA",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 6
+                "slide": 4
               }
             },
             {
               "name": "Serving many LoRA adapters",
               "goto": {
                 "chapter": "serving",
-                "slide": 11
+                "slide": 10
               }
             },
             {
@@ -1306,7 +1306,7 @@
               "name": "Quantization in depth: scales, zero points and integer maths",
               "goto": {
                 "chapter": "map",
-                "slide": 6
+                "slide": 5
               }
             }
           ]

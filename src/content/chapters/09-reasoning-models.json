@@ -7,10 +7,9 @@
       "src": "videos/reasoning/reasoning_thinking_before_answering.mp4",
       "title": "Reasoning models 1 · Thinking before answering",
       "description": "What a reasoning model is, the bat-and-ball puzzle, hidden and billed thinking, and three reasons thinking helps: more computing, a scratchpad, and a chance to check.",
-      "slides": [1, 2],
+      "slides": [1, 1],
       "at": {
-        "1": 0,
-        "2": 120
+        "1": 0
       },
       "marks": [
         {
@@ -55,9 +54,9 @@
       "src": "videos/reasoning/reasoning_how_they_learn.mp4",
       "title": "Reasoning models 2 · How they learn to think",
       "description": "Reinforcement learning with verifiable rewards, GRPO, what emerged in DeepSeek-R1, reward models and reward hacking, and distillation.",
-      "slides": [3, 3],
+      "slides": [2, 2],
       "at": {
-        "3": 0
+        "2": 0
       },
       "marks": [
         {
@@ -102,10 +101,9 @@
       "src": "videos/reasoning/reasoning_using_them_well.mp4",
       "title": "Reasoning models 3 · Using them well",
       "description": "Thinking longer vs parallel attempts, effort settings at OpenAI, Anthropic and Google, what thinking costs, thinking between tool calls, prompting, when to use them, and their limits.",
-      "slides": [4, 5],
+      "slides": [3, 3],
       "at": {
-        "4": 0,
-        "5": 123
+        "3": 0
       },
       "marks": [
         {
@@ -149,10 +147,24 @@
   ],
   "slides": [
     {
-      "title": "Thinking before answering",
+      "title": "Thinking before answering, and why it helps",
+      "layout": "blog",
       "summary": "A reasoning model is a normal LLM that has been trained to write out its thinking before it gives an answer.",
       "body": [
+        {
+          "section": "Thinking before answering"
+        },
         "A standard model starts its answer straight away. A <b>reasoning model</b> first writes a <b>thinking</b> section, working through the problem step by step, and only then writes the answer you see.",
+        {
+          "figure": {
+            "src": "images/reasoning-model-light.svg",
+            "darkSrc": "images/reasoning-model-dark.svg",
+            "alt": "The question: a bat and a ball cost 1 dollar 10 together, and the bat costs 1 dollar more than the ball; how much is the ball? Answering straight away gives the tempting wrong answer, 10 cents. A reasoning model first writes thinking tokens: let the ball be x and the bat x plus 1, so 2x equals 0.10 and x equals 0.05, then checks that 0.05 plus 1.05 equals 1.10. Its answer is 5 cents.",
+            "width": 1200,
+            "height": 560,
+            "caption": "The same question, answered two ways. Writing the working down catches the tempting mistake."
+          }
+        },
         "<mark>Underneath, it's the same transformer, predicting one token at a time.</mark> What's different is how it was trained, and how many tokens it spends before answering.",
         {
           "ul": [
@@ -162,55 +174,42 @@
           ]
         },
         {
-          "note": "Apps usually hide the raw thinking or show a summary of it. You still pay for those tokens.",
-          "kind": "dev"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
           "blocks": [
             {
-              "type": "stages",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "<b>Read the question</b>",
-                  "sub": "prompt tokens",
-                  "value": "same as any LLM"
-                },
-                {
-                  "label": "<b>Think</b>",
-                  "sub": "hundreds to thousands of tokens, often hidden",
-                  "value": "the new part",
-                  "highlight": true
-                },
-                {
-                  "label": "<b>Answer</b>",
-                  "sub": "the reply you see",
-                  "value": "same as any LLM"
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "<b>Read the question</b>",
+                      "sub": "prompt tokens",
+                      "value": "same as any LLM"
+                    },
+                    {
+                      "label": "<b>Think</b>",
+                      "sub": "hundreds to thousands of tokens, often hidden",
+                      "value": "the new part",
+                      "highlight": true
+                    },
+                    {
+                      "label": "<b>Answer</b>",
+                      "sub": "the reply you see",
+                      "value": "same as any LLM"
+                    }
+                  ]
                 }
               ]
+            },
+            {
+              "type": "caption",
+              "html": "A reasoning model adds one step in the middle. Everything else is the generation loop from <i>Transformer architecture</i>."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "A reasoning model adds one step in the middle. Everything else is the generation loop from <i>Transformer architecture</i>."
-        }
-      ],
-      "figure": {
-        "src": "images/reasoning-model-light.svg",
-        "darkSrc": "images/reasoning-model-dark.svg",
-        "alt": "The question: a bat and a ball cost 1 dollar 10 together, and the bat costs 1 dollar more than the ball; how much is the ball? Answering straight away gives the tempting wrong answer, 10 cents. A reasoning model first writes thinking tokens: let the ball be x and the bat x plus 1, so 2x equals 0.10 and x equals 0.05, then checks that 0.05 plus 1.05 equals 1.10. Its answer is 5 cents.",
-        "width": 1200,
-        "height": 560,
-        "caption": "The same question, answered two ways. Writing the working down catches the tempting mistake."
-      }
-    },
-    {
-      "title": "Why thinking helps",
-      "summary": "Every token gets the same amount of computing. More tokens means more computing, plus notes the model can read back.",
-      "body": [
+          "section": "Why thinking helps"
+        },
         "Each token comes from one run through the model: a fixed amount of work. A hard problem may need more steps than one run can do. Thinking tokens give the model more runs to spend on it.",
         {
           "ul": [
@@ -223,40 +222,46 @@
         {
           "note": "Like doing long division on paper instead of in your head. You're no smarter, but writing each step down means you don't have to hold it all at once.",
           "kind": "analogy"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
-          "blocks": [
-            {
-              "type": "stages",
-              "items": [
-                {
-                  "label": "<b>Answer straight away</b>",
-                  "sub": "\"10 cents\": about 5 tokens",
-                  "value": "≈ 5 runs of the model"
-                },
-                {
-                  "label": "<b>Think first</b>",
-                  "sub": "working + check + \"5 cents\": about 200 tokens",
-                  "value": "≈ 200 runs of the model",
-                  "highlight": true
-                }
-              ]
-            }
-          ]
         },
         {
-          "type": "caption",
-          "html": "Same model, same work per token. The thinking version simply spends about 40 times more computing on the question."
+          "blocks": [
+            {
+              "type": "panel",
+              "blocks": [
+                {
+                  "type": "stages",
+                  "items": [
+                    {
+                      "label": "<b>Answer straight away</b>",
+                      "sub": "\"10 cents\": about 5 tokens",
+                      "value": "≈ 5 runs of the model"
+                    },
+                    {
+                      "label": "<b>Think first</b>",
+                      "sub": "working + check + \"5 cents\": about 200 tokens",
+                      "value": "≈ 200 runs of the model",
+                      "highlight": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "caption",
+              "html": "Same model, same work per token. The thinking version simply spends about 40 times more computing on the question."
+            }
+          ]
         }
       ]
     },
     {
       "title": "How they learn to think",
+      "layout": "blog",
       "summary": "Reasoning comes from reinforcement learning on problems whose answers can be checked automatically.",
       "body": [
+        {
+          "section": "How they learn to think"
+        },
         "Start with a model that has already had normal training. Then give it lots of problems with checkable answers: maths with a known result, code with tests, puzzles.",
         {
           "ul": [
@@ -272,77 +277,69 @@
           "kind": "key"
         },
         {
-          "more": "GRPO, cold starts, reward hacking and distillation",
-          "text": [
-            "<b>GRPO</b> (group relative policy optimisation) scores each attempt against the other attempts at the same problem. One right answer among many wrong ones gets a big push; if every attempt is right, there's little to learn.",
-            "<b>Cold start:</b> DeepSeek's RL-only model, R1-Zero, thought in ways that were hard to read and mixed languages. For R1, they first trained it on a few thousand examples of clear, long thinking, then ran RL.",
-            "<b>No checkable answer?</b> For writing or advice, labs score answers with reward models or model-graded rubrics, which are easier to fool. Even test-based rewards can be gamed: a model may special-case the tests instead of fixing the code (<b>reward hacking</b>).",
-            "<b>Distillation:</b> a small model trained to copy a big reasoning model's thinking. For a 32-billion-parameter model, DeepSeek found this beat running RL on the small model directly."
-          ],
-          "goto": {
-            "chapter": "rl",
-            "slide": 3
-          },
-          "link": "Reward hacking and Goodhart’s law, in Reinforcement learning"
-        }
-      ],
-      "viz": [
-        {
-          "type": "stepper",
-          "accumulate": true,
-          "nextLabel": "Next step",
-          "restartLabel": "Start over",
-          "steps": [
+          "blocks": [
             {
-              "item": {
-                "label": "Problem: \"What is 17 × 24?\"",
-                "value": "task",
-                "tone": "muted"
-              },
-              "caption": "A problem with an answer a program can check."
-            },
-            {
-              "item": {
-                "label": "Attempt A: \"17×24 = 17×20 + 17×4 = 340 + 68 = 408\"",
-                "value": "✓ right",
-                "tone": "pos",
-                "mono": true
-              },
-              "caption": "The model writes its working. A checker compares the final number with the known answer."
-            },
-            {
-              "item": {
-                "label": "Attempt B: \"17×24 ≈ 400, so 418\"",
-                "value": "✗ wrong",
-                "tone": "neg",
-                "mono": true
-              },
-              "caption": "Another attempt at the same problem, which skips the working, gets it wrong."
-            },
-            {
-              "item": {
-                "label": "Update: make attempts like A more likely",
-                "value": "reward",
-                "tone": "accent"
-              },
-              "caption": "Training nudges the weights towards the kind of thinking that led to the right answer."
-            },
-            {
-              "item": {
-                "label": "Repeat across a huge number of problems",
-                "value": "habit",
-                "tone": "accent"
-              },
-              "caption": "Over time, careful step-by-step thinking and self-checking become the model's habit."
+              "type": "stepper",
+              "accumulate": true,
+              "nextLabel": "Next step",
+              "restartLabel": "Start over",
+              "steps": [
+                {
+                  "item": {
+                    "label": "Problem: \"What is 17 × 24?\"",
+                    "value": "task",
+                    "tone": "muted"
+                  },
+                  "caption": "A problem with an answer a program can check."
+                },
+                {
+                  "item": {
+                    "label": "Attempt A: \"17×24 = 17×20 + 17×4 = 340 + 68 = 408\"",
+                    "value": "✓ right",
+                    "tone": "pos",
+                    "mono": true
+                  },
+                  "caption": "The model writes its working. A checker compares the final number with the known answer."
+                },
+                {
+                  "item": {
+                    "label": "Attempt B: \"17×24 ≈ 400, so 418\"",
+                    "value": "✗ wrong",
+                    "tone": "neg",
+                    "mono": true
+                  },
+                  "caption": "Another attempt at the same problem, which skips the working, gets it wrong."
+                },
+                {
+                  "item": {
+                    "label": "Update: make attempts like A more likely",
+                    "value": "reward",
+                    "tone": "accent"
+                  },
+                  "caption": "Training nudges the weights towards the kind of thinking that led to the right answer."
+                },
+                {
+                  "item": {
+                    "label": "Repeat across a huge number of problems",
+                    "value": "habit",
+                    "tone": "accent"
+                  },
+                  "caption": "Over time, careful step-by-step thinking and self-checking become the model's habit."
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "title": "Thinking budgets: more thought, more cost",
+      "title": "Thinking budgets, when to use them, and their limits",
+      "layout": "blog",
       "summary": "You can usually choose how much a reasoning model thinks. More thinking helps on hard problems, but costs time and money.",
       "body": [
+        {
+          "section": "Thinking budgets: more thought, more cost"
+        },
         "On hard problems, accuracy keeps improving as the model is allowed to think longer, though each extra step helps less than the one before. On easy questions, extra thinking adds almost nothing, and thinking far too long can even hurt.",
         "Another way to spend more is in <b>parallel</b>: make several attempts and take the most common answer (a majority vote), or let a checker pick the best.",
         "Most APIs let you set how much it thinks:",
@@ -353,23 +350,22 @@
             "<b>Google Gemini:</b> a <code>thinking_level</code> from <code>minimal</code> to <code>high</code> (older models used a token budget)."
           ]
         },
-        "Thinking tokens are billed like output tokens, even when you only see a summary, and they count towards the response's token limit: set it too low and the model can run out before it answers. The answer can't start until the thinking ends. <mark>A hard maths problem may deserve thousands of thinking tokens; \"What's the capital of France?\" deserves none.</mark> Try both on the right."
-      ],
-      "viz": [
+        "Thinking tokens are billed like output tokens, even when you only see a summary, and they count towards the response's token limit: set it too low and the model can run out before it answers. The answer can't start until the thinking ends. <mark>A hard maths problem may deserve thousands of thinking tokens; \"What's the capital of France?\" deserves none.</mark> Try both on the right.",
         {
-          "type": "widget",
-          "name": "thinking-budget"
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "thinking-budget"
+            },
+            {
+              "type": "caption",
+              "html": "Illustrative numbers: accuracy curves are made up, at about 100 tokens per second and $10 per million tokens."
+            }
+          ]
         },
         {
-          "type": "caption",
-          "html": "Illustrative numbers: accuracy curves are made up, at about 100 tokens per second and $10 per million tokens."
-        }
-      ]
-    },
-    {
-      "title": "When to use them, and their limits",
-      "summary": "Use reasoning for problems with several steps. For simple questions it's slower and costs more, and it doesn't stop mistakes.",
-      "body": [
+          "section": "When to use them, and their limits"
+        },
         "Reasoning pays off when a problem needs several steps that build on each other, where one slip ruins the answer.",
         {
           "h": "Using them well"
@@ -393,60 +389,62 @@
         {
           "note": "<mark>Treat the visible thinking as a helpful explanation, not proof of how the answer was reached.</mark>",
           "kind": "warn"
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "panel",
           "blocks": [
             {
-              "type": "table",
-              "rows": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "head": "Good fit",
-                  "cells": [
+                  "type": "table",
+                  "rows": [
                     {
-                      "text": "maths",
-                      "tone": "accent"
+                      "head": "Good fit",
+                      "cells": [
+                        {
+                          "text": "maths",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "code & debugging",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "multi-step plans",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "agents",
+                          "tone": "accent"
+                        }
+                      ]
                     },
                     {
-                      "text": "code & debugging",
-                      "tone": "accent"
-                    },
-                    {
-                      "text": "multi-step plans",
-                      "tone": "accent"
-                    },
-                    {
-                      "text": "agents",
-                      "tone": "accent"
-                    }
-                  ]
-                },
-                {
-                  "head": "Not worth it",
-                  "cells": [
-                    {
-                      "text": "quick facts"
-                    },
-                    {
-                      "text": "chat"
-                    },
-                    {
-                      "text": "rewriting text"
-                    },
-                    {
-                      "text": "when speed matters"
+                      "head": "Not worth it",
+                      "cells": [
+                        {
+                          "text": "quick facts"
+                        },
+                        {
+                          "text": "chat"
+                        },
+                        {
+                          "text": "rewriting text"
+                        },
+                        {
+                          "text": "when speed matters"
+                        }
+                      ]
                     }
                   ]
                 }
               ]
+            },
+            {
+              "type": "caption",
+              "html": "Many apps now decide for you, thinking longer only when a question looks hard."
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Many apps now decide for you, thinking longer only when a question looks hard."
         }
       ]
     }

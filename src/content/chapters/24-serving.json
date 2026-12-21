@@ -509,10 +509,9 @@
       "src": "videos/serving/measure_and_run.mp4",
       "title": "Measuring, paying and running it",
       "description": "Time to first token, time per output token, throughput and P95; cost per million tokens; APIs vs self-hosting; inference engines, a request's path, cold starts, autoscaling and LoRA adapters.",
-      "slides": [10, 11],
+      "slides": [10, 10],
       "at": {
-        "10": 0,
-        "11": 139
+        "10": 0
       },
       "marks": [
         {
@@ -561,10 +560,9 @@
       "src": "videos/serving/running_in_production.mp4",
       "title": "Running it in production: the fleet and one request",
       "description": "The fleet: uneven requests, routing by load and cache, cascades and fallbacks, rate limits and queues, batch jobs, load testing and what to watch. Then one request through the whole stack: cache hit vs miss at the gateway, prefill and decode on different machines, multi-head latent attention, RDMA, and decode.",
-      "slides": [12, 13],
+      "slides": [11, 11],
       "at": {
-        "12": 0,
-        "13": 257
+        "11": 0
       },
       "marks": [
         {
@@ -665,9 +663,9 @@
       "src": "videos/serving/output_tokens_cost.mp4",
       "title": "Why output tokens cost more",
       "description": "At GPU level: input is read in one parallel pass, while each output token needs its own pass that reads all the weights and the KV cache. Batching, the price gap, and what it means for prompts.",
-      "slides": [14, 14],
+      "slides": [12, 12],
       "at": {
-        "14": 0
+        "12": 0
       },
       "marks": [
         {
@@ -704,9 +702,23 @@
   "slides": [
     {
       "title": "What is inference engineering?",
+      "layout": "blog",
       "summary": "Inference engineering is making a trained model answer fast, cheaply and reliably, by trading off latency, throughput and cost.",
       "body": [
+        {
+          "section": "What is inference engineering?"
+        },
         "Training produces the weights. <b>Inference engineering</b> decides how they're served: on which chips, in what number format, to how many users at once, and with which software.",
+        {
+          "figure": {
+            "src": "images/inference-engineering-light.svg",
+            "darkSrc": "images/inference-engineering-dark.svg",
+            "alt": "Left, a triangle with latency, throughput and cost at its corners, labelled: they pull against each other. Right, one example of the trade-off, with illustrative numbers. With one user, each decode step reads all 16 GB of Llama 3 8B for one token. With 64 users batched, the same 16 GB read produces 64 tokens, about 0.25 GB per token each, so throughput and cost improve, while each user's tokens come a little slower. Below, the levers sorted into two groups: read fewer bytes (quantization, mixture of experts) and get more work per read (batching, speculative decoding).",
+            "width": 1200,
+            "height": 440,
+            "caption": "Three numbers that pull against each other, and two ways to win."
+          }
+        },
         "It's judged by three numbers:",
         {
           "ul": [
@@ -718,113 +730,121 @@
         "<mark>The three pull against each other: bigger batches raise throughput and cut cost, but each user's tokens arrive a little slower.</mark>",
         "Underneath is one fact from <i>How an LLM runs on one GPU</i>: writing tokens is memory-bound.",
         "<mark>Most inference tricks either read fewer bytes, or get more work out of each read.</mark>",
-        "It's a job title now. Inference engineers sit between machine learning and systems work: profiling GPUs, tuning serving engines such as vLLM and SGLang, and cutting the cost per token without hurting quality. The rest of this chapter covers their main tools."
-      ],
-      "viz": [
+        "It's a job title now. Inference engineers sit between machine learning and systems work: profiling GPUs, tuning serving engines such as vLLM and SGLang, and cutting the cost per token without hurting quality. The rest of this chapter covers their main tools.",
         {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "lever",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "how it helps"
+                  "head": "lever",
+                  "cells": [
+                    {
+                      "text": "how it helps"
+                    },
+                    {
+                      "text": "improves"
+                    }
+                  ]
                 },
                 {
-                  "text": "improves"
+                  "head": "batching",
+                  "cells": [
+                    {
+                      "text": "many users share each read"
+                    },
+                    {
+                      "text": "throughput, cost",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "quantization",
+                  "cells": [
+                    {
+                      "text": "fewer bytes per weight"
+                    },
+                    {
+                      "text": "speed, cost",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "speculative decoding",
+                  "cells": [
+                    {
+                      "text": "several tokens per read"
+                    },
+                    {
+                      "text": "latency",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "KV cache paging",
+                  "cells": [
+                    {
+                      "text": "more users fit in memory"
+                    },
+                    {
+                      "text": "throughput"
+                    }
+                  ]
+                },
+                {
+                  "head": "prompt caching",
+                  "cells": [
+                    {
+                      "text": "skip repeated work"
+                    },
+                    {
+                      "text": "latency, cost"
+                    }
+                  ]
+                },
+                {
+                  "head": "splitting across GPUs",
+                  "cells": [
+                    {
+                      "text": "big models fit; reads add up"
+                    },
+                    {
+                      "text": "fit, latency"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "batching",
-              "cells": [
-                {
-                  "text": "many users share each read"
-                },
-                {
-                  "text": "throughput, cost",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "quantization",
-              "cells": [
-                {
-                  "text": "fewer bytes per weight"
-                },
-                {
-                  "text": "speed, cost",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "speculative decoding",
-              "cells": [
-                {
-                  "text": "several tokens per read"
-                },
-                {
-                  "text": "latency",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "KV cache paging",
-              "cells": [
-                {
-                  "text": "more users fit in memory"
-                },
-                {
-                  "text": "throughput"
-                }
-              ]
-            },
-            {
-              "head": "prompt caching",
-              "cells": [
-                {
-                  "text": "skip repeated work"
-                },
-                {
-                  "text": "latency, cost"
-                }
-              ]
-            },
-            {
-              "head": "splitting across GPUs",
-              "cells": [
-                {
-                  "text": "big models fit; reads add up"
-                },
-                {
-                  "text": "fit, latency"
-                }
-              ]
+              "type": "caption",
+              "html": "Each lever is covered later in this chapter or in <i>How an LLM runs on one GPU</i>."
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Each lever is covered later in this chapter or in <i>How an LLM runs on one GPU</i>."
         }
-      ],
-      "figure": {
-        "src": "images/inference-engineering-light.svg",
-        "darkSrc": "images/inference-engineering-dark.svg",
-        "alt": "Left, a triangle with latency, throughput and cost at its corners, labelled: they pull against each other. Right, one example of the trade-off, with illustrative numbers. With one user, each decode step reads all 16 GB of Llama 3 8B for one token. With 64 users batched, the same 16 GB read produces 64 tokens, about 0.25 GB per token each, so throughput and cost improve, while each user's tokens come a little slower. Below, the levers sorted into two groups: read fewer bytes (quantization, mixture of experts) and get more work per read (batching, speculative decoding).",
-        "width": 1200,
-        "height": 440,
-        "caption": "Three numbers that pull against each other, and two ways to win."
-      }
+      ]
     },
     {
       "title": "Batching and the KV cache",
+      "layout": "blog",
       "summary": "An inference server keeps one copy of the weights and one KV cache per conversation, and puts one row per person into every decode step. Rows never mix, and attention reads only each person's own cache.",
       "body": [
+        {
+          "section": "Batching and the KV cache"
+        },
         "Decode leaves most of the GPU waiting (see <i>Prefill, decode and the roofline: how a GPU serves an LLM</i> in <i>How an LLM runs on one GPU</i>). Inference servers fix that with two tools: the <b>KV cache</b> and <b>batching</b>, answering many people at once.",
+        {
+          "figure": {
+            "src": "images/batching-kv-light.svg",
+            "darkSrc": "images/batching-kv-dark.svg",
+            "alt": "Batching and the KV cache on one GPU running Llama 3 8B for three people, Ana, Ben and Kai. Left, GPU memory of 80 GB: one copy of the 16 GB weights, shared by everyone, then a separate KV cache for each person, of different lengths, and free space with room for about 500,000 tokens of cache, at about 128 KB per token. Middle, one decode step: the newest token of each conversation is stacked into a batch table, one row per person, 64 by 4,096; it is multiplied by a tile of weights that crosses the link once, giving 64 results; row 1 of the result comes only from row 1 of the input. Right, attention: each person's query reads only that person's own cache, at token 50, token 3,000 and token 900; an arrow from Ana's query to Ben's cache is crossed out, because a row never reads another conversation's cache. Bottom, continuous batching over nine steps: Ana and Kai continue every step; Ben's answer ends at step 4 and Ben leaves; a new request is prefilled at step 6 and joins from step 7. PagedAttention keeps each cache in 16-token blocks with one block table per conversation, and identical starting text such as a shared system prompt can share its blocks.",
+            "width": 1200,
+            "height": 600,
+            "caption": "One copy of the weights, one cache per conversation, and one row per person in every step."
+          }
+        },
         {
           "h": "The KV cache"
         },
@@ -858,15 +878,7 @@
           ]
         },
         "<mark class=\"info\">The one exception to keeping caches apart: when requests start with exactly the same text, like an app's system prompt, that part's cache can be shared, because identical text gives identical keys and values.</mark>"
-      ],
-      "figure": {
-        "src": "images/batching-kv-light.svg",
-        "darkSrc": "images/batching-kv-dark.svg",
-        "alt": "Batching and the KV cache on one GPU running Llama 3 8B for three people, Ana, Ben and Kai. Left, GPU memory of 80 GB: one copy of the 16 GB weights, shared by everyone, then a separate KV cache for each person, of different lengths, and free space with room for about 500,000 tokens of cache, at about 128 KB per token. Middle, one decode step: the newest token of each conversation is stacked into a batch table, one row per person, 64 by 4,096; it is multiplied by a tile of weights that crosses the link once, giving 64 results; row 1 of the result comes only from row 1 of the input. Right, attention: each person's query reads only that person's own cache, at token 50, token 3,000 and token 900; an arrow from Ana's query to Ben's cache is crossed out, because a row never reads another conversation's cache. Bottom, continuous batching over nine steps: Ana and Kai continue every step; Ben's answer ends at step 4 and Ben leaves; a new request is prefilled at step 6 and joins from step 7. PagedAttention keeps each cache in 16-token blocks with one block table per conversation, and identical starting text such as a shared system prompt can share its blocks.",
-        "width": 1200,
-        "height": 600,
-        "caption": "One copy of the weights, one cache per conversation, and one row per person in every step."
-      }
+      ]
     },
     {
       "title": "KV cache at scale",
@@ -939,9 +951,23 @@
     },
     {
       "title": "Throughput vs speed: how big a batch?",
+      "layout": "blog",
       "summary": "One read of the weights serves the whole batch, so total throughput climbs with batch size while each user slows only a little, until the GPU runs out of memory or compute.",
       "body": [
+        {
+          "section": "Throughput vs speed: how big a batch?"
+        },
         "Two speeds matter, and they pull against each other:",
+        {
+          "figure": {
+            "src": "images/serve-throughput-light.svg",
+            "darkSrc": "images/serve-throughput-dark.svg",
+            "alt": "Left, two curves against batch size from 1 to 256 for Llama 3 8B on an H100: total throughput rises steeply, from about 200 to about 17,500 tokens per second, while per-user speed falls gently, from about 200 to about 70. Right, a roofline: performance rises with arithmetic intensity until the ridge point at about 300 operations per byte, then flattens; decode at batch B sits at about B operations per byte, on the memory-bound slope, and prefill sits far to the right, compute-bound. A note: KV memory usually runs out before the ridge, at roughly 400 users.",
+            "width": 1200,
+            "height": 460,
+            "caption": "More users per read: more total, a little slower each."
+          }
+        },
         {
           "ul": [
             "<b>Per-user speed</b> (time per output token): how fast one answer streams. What each person feels.",
@@ -968,107 +994,111 @@
         },
         "Push the batch too far and every answer gets slow. <b>Goodput</b> counts only requests that met your targets, say a first token within 1 second and at least 30 tokens a second each, so servers tune for goodput, not raw throughput.",
         {
-          "more": "Why is prefill compute-bound even for one user?",
-          "text": "Prefill processes the whole prompt at once: a 2,000-token prompt does 2,000 tokens’ worth of maths for each weight read, far above the ridge point. That’s why prefill is limited by compute and decode by memory, and why some servers run them on separate GPUs."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "batch",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "bytes read per step"
+                  "head": "batch",
+                  "cells": [
+                    {
+                      "text": "bytes read per step"
+                    },
+                    {
+                      "text": "per user"
+                    },
+                    {
+                      "text": "total"
+                    }
+                  ]
                 },
                 {
-                  "text": "per user"
+                  "head": "1",
+                  "cells": [
+                    {
+                      "text": "16.1 GB"
+                    },
+                    {
+                      "text": "~207 tok/s"
+                    },
+                    {
+                      "text": "~207 tok/s"
+                    }
+                  ]
                 },
                 {
-                  "text": "total"
+                  "head": "8",
+                  "cells": [
+                    {
+                      "text": "17.0 GB"
+                    },
+                    {
+                      "text": "~196 tok/s"
+                    },
+                    {
+                      "text": "~1,570 tok/s"
+                    }
+                  ]
+                },
+                {
+                  "head": "64",
+                  "cells": [
+                    {
+                      "text": "24.2 GB"
+                    },
+                    {
+                      "text": "~138 tok/s"
+                    },
+                    {
+                      "text": "~8,800 tok/s",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "256",
+                  "cells": [
+                    {
+                      "text": "48.8 GB"
+                    },
+                    {
+                      "text": "~69 tok/s"
+                    },
+                    {
+                      "text": "~17,500 tok/s",
+                      "tone": "heat"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "1",
-              "cells": [
-                {
-                  "text": "16.1 GB"
-                },
-                {
-                  "text": "~207 tok/s"
-                },
-                {
-                  "text": "~207 tok/s"
-                }
-              ]
-            },
-            {
-              "head": "8",
-              "cells": [
-                {
-                  "text": "17.0 GB"
-                },
-                {
-                  "text": "~196 tok/s"
-                },
-                {
-                  "text": "~1,570 tok/s"
-                }
-              ]
-            },
-            {
-              "head": "64",
-              "cells": [
-                {
-                  "text": "24.2 GB"
-                },
-                {
-                  "text": "~138 tok/s"
-                },
-                {
-                  "text": "~8,800 tok/s",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "256",
-              "cells": [
-                {
-                  "text": "48.8 GB"
-                },
-                {
-                  "text": "~69 tok/s"
-                },
-                {
-                  "text": "~17,500 tok/s",
-                  "tone": "heat"
-                }
-              ]
+              "type": "caption",
+              "html": "A simple model: Llama 3 8B on an H100, 1,000-token conversations (128 MB of KV cache each), step time = bytes ÷ 3.35 TB/s. Real servers reach less, but the shape is the same."
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "A simple model: Llama 3 8B on an H100, 1,000-token conversations (128 MB of KV cache each), step time = bytes ÷ 3.35 TB/s. Real servers reach less, but the shape is the same."
         }
-      ],
-      "figure": {
-        "src": "images/serve-throughput-light.svg",
-        "darkSrc": "images/serve-throughput-dark.svg",
-        "alt": "Left, two curves against batch size from 1 to 256 for Llama 3 8B on an H100: total throughput rises steeply, from about 200 to about 17,500 tokens per second, while per-user speed falls gently, from about 200 to about 70. Right, a roofline: performance rises with arithmetic intensity until the ridge point at about 300 operations per byte, then flattens; decode at batch B sits at about B operations per byte, on the memory-bound slope, and prefill sits far to the right, compute-bound. A note: KV memory usually runs out before the ridge, at roughly 400 users.",
-        "width": 1200,
-        "height": 460,
-        "caption": "More users per read: more total, a little slower each."
-      }
+      ]
     },
     {
       "title": "Will it fit? Sizing a deployment",
+      "layout": "blog",
       "summary": "GPU memory must hold the weights, everyone's KV cache and some working space.",
       "body": [
+        {
+          "section": "Will it fit? Sizing a deployment"
+        },
         "Add up three things: the <b>weights</b>, the <b>KV cache</b> for everyone being served, and 10–20% <b>working space</b>.",
+        {
+          "figure": {
+            "src": "images/serving-sizing-light.svg",
+            "darkSrc": "images/serving-sizing-dark.svg",
+            "alt": "Memory needed for model weights at three precisions, compared with GPU memory. Llama 3 8B: 16 GB in BF16, 8 GB in FP8, about 5 GB in 4-bit, all well under one 80 GB H100. Llama 3 70B: 140 GB in BF16, beyond one H100; 70 GB in FP8, which fits but leaves no room for the cache; about 40 GB in 4-bit. Llama 3.1 405B: 810 GB in BF16, 405 GB in FP8, which fits one server of 8 H100s with 640 GB, and about 220 GB in 4-bit. Below: the KV cache comes on top, about 128 KB per token for 8B, 320 KB for 70B and 500 KB for 405B; 100 people with 4,000 tokens each on the 70B model need about 128 GB. Plan memory as weights plus KV cache for everyone at once plus 10 to 20 percent working space.",
+            "width": 1200,
+            "height": 520,
+            "caption": "Weights at three precisions, against one GPU and one 8-GPU server."
+          }
+        },
         {
           "ul": [
             "Each weight is a number. In the usual format (BF16) it takes 2 bytes. Storing it less precisely, called <b>quantization</b>, cuts that to 1 byte (FP8) or about half a byte (4-bit).",
@@ -1078,99 +1108,89 @@
         },
         "<mark>Decode spends most of its time reading weights, so fewer bytes per weight means faster tokens, not just a smaller model.</mark>",
         {
-          "more": "Does quantization hurt quality?",
-          "text": "FP8 is close to lossless and a common default. 4-bit loses a little more, especially on small models and hard reasoning, so test it on your own tasks."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "GPU",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Memory"
+                  "head": "GPU",
+                  "cells": [
+                    {
+                      "text": "Memory"
+                    },
+                    {
+                      "text": "Read speed"
+                    }
+                  ]
                 },
                 {
-                  "text": "Read speed"
+                  "head": "NVIDIA L4",
+                  "cells": [
+                    {
+                      "text": "24 GB"
+                    },
+                    {
+                      "text": "0.3 TB/s"
+                    }
+                  ]
+                },
+                {
+                  "head": "NVIDIA H100",
+                  "cells": [
+                    {
+                      "text": "80 GB"
+                    },
+                    {
+                      "text": "3.35 TB/s",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "NVIDIA H200",
+                  "cells": [
+                    {
+                      "text": "141 GB"
+                    },
+                    {
+                      "text": "4.8 TB/s",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "AMD MI300X",
+                  "cells": [
+                    {
+                      "text": "192 GB"
+                    },
+                    {
+                      "text": "5.3 TB/s",
+                      "tone": "accent"
+                    }
+                  ]
+                },
+                {
+                  "head": "NVIDIA B200",
+                  "cells": [
+                    {
+                      "text": "≈ 180–192 GB"
+                    },
+                    {
+                      "text": "≈ 8 TB/s",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "NVIDIA L4",
-              "cells": [
-                {
-                  "text": "24 GB"
-                },
-                {
-                  "text": "0.3 TB/s"
-                }
-              ]
-            },
-            {
-              "head": "NVIDIA H100",
-              "cells": [
-                {
-                  "text": "80 GB"
-                },
-                {
-                  "text": "3.35 TB/s",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "NVIDIA H200",
-              "cells": [
-                {
-                  "text": "141 GB"
-                },
-                {
-                  "text": "4.8 TB/s",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "AMD MI300X",
-              "cells": [
-                {
-                  "text": "192 GB"
-                },
-                {
-                  "text": "5.3 TB/s",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "NVIDIA B200",
-              "cells": [
-                {
-                  "text": "≈ 180–192 GB"
-                },
-                {
-                  "text": "≈ 8 TB/s",
-                  "tone": "accent"
-                }
-              ]
+              "type": "caption",
+              "html": "Read speed is how fast a GPU can read its own memory, and it sets decode speed. Google TPUs and AWS chips are the other main options."
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Read speed is how fast a GPU can read its own memory, and it sets decode speed. Google TPUs and AWS chips are the other main options."
         }
-      ],
-      "figure": {
-        "src": "images/serving-sizing-light.svg",
-        "darkSrc": "images/serving-sizing-dark.svg",
-        "alt": "Memory needed for model weights at three precisions, compared with GPU memory. Llama 3 8B: 16 GB in BF16, 8 GB in FP8, about 5 GB in 4-bit, all well under one 80 GB H100. Llama 3 70B: 140 GB in BF16, beyond one H100; 70 GB in FP8, which fits but leaves no room for the cache; about 40 GB in 4-bit. Llama 3.1 405B: 810 GB in BF16, 405 GB in FP8, which fits one server of 8 H100s with 640 GB, and about 220 GB in 4-bit. Below: the KV cache comes on top, about 128 KB per token for 8B, 320 KB for 70B and 500 KB for 405B; 100 people with 4,000 tokens each on the 70B model need about 128 GB. Plan memory as weights plus KV cache for everyone at once plus 10 to 20 percent working space.",
-        "width": 1200,
-        "height": 520,
-        "caption": "Weights at three precisions, against one GPU and one 8-GPU server."
-      }
+      ]
     },
     {
       "title": "Parallelism: splitting a model across GPUs",
@@ -1438,9 +1458,23 @@
     },
     {
       "title": "Speculative decoding, in depth",
+      "layout": "blog",
       "summary": "A cheap guesser proposes several tokens and the big model checks them all in one pass. A careful accept rule keeps the output exactly what the big model alone would write.",
       "body": [
+        {
+          "section": "Speculative decoding, in depth"
+        },
         "Decode is limited by reading the weights, not by maths. Checking 5 tokens in one pass reads the weights once, just like generating 1, so it costs about the same. Speculative decoding uses that:",
+        {
+          "figure": {
+            "src": "images/serve-spec-light.svg",
+            "darkSrc": "images/serve-spec-dark.svg",
+            "alt": "Speculative decoding in one pass. A small draft model guesses four tokens: the, cat, sat, down. The big model checks all four positions at once. The first two are accepted, with p over q at least 1; the third is rejected with probability 1 minus p over q, and replaced by the big model’s own pick, on; the fourth guess is dropped. Result: three tokens from one big-model pass instead of one. Below, the accept rule: accept with probability min of 1 and p over q; otherwise sample from max of 0 and p minus q; the output distribution equals the big model’s.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Guess cheaply, check in one pass, keep exactly the big model’s answer."
+          }
+        },
         {
           "ul": [
             "<b>Guess</b>: a cheap guesser proposes the next few tokens, say 4.",
@@ -1466,87 +1500,81 @@
         },
         "<b>Tree verification</b> checks several guessed branches in one pass, using an attention mask shaped like a tree, and keeps the longest accepted path.",
         {
-          "more": "When doesn’t it help?",
-          "text": "Guessing and checking spend extra compute. At large batch sizes the GPU is already busy with maths, so the spare capacity that speculation uses is gone and the gain shrinks. It helps most when few users share a GPU and speed per user matters."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "guesser",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "how it guesses"
+                  "head": "guesser",
+                  "cells": [
+                    {
+                      "text": "how it guesses"
+                    },
+                    {
+                      "text": "trade-off"
+                    }
+                  ]
                 },
                 {
-                  "text": "trade-off"
-                }
-              ]
-            },
-            {
-              "head": "draft model",
-              "cells": [
-                {
-                  "text": "a small model, same tokenizer"
+                  "head": "draft model",
+                  "cells": [
+                    {
+                      "text": "a small model, same tokenizer"
+                    },
+                    {
+                      "text": "extra model to run and fit"
+                    }
+                  ]
                 },
                 {
-                  "text": "extra model to run and fit"
-                }
-              ]
-            },
-            {
-              "head": "Medusa / EAGLE",
-              "cells": [
-                {
-                  "text": "extra heads on the big model"
+                  "head": "Medusa / EAGLE",
+                  "cells": [
+                    {
+                      "text": "extra heads on the big model"
+                    },
+                    {
+                      "text": "needs training the heads",
+                      "tone": "accent"
+                    }
+                  ]
                 },
                 {
-                  "text": "needs training the heads",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "n-gram / prompt lookup",
-              "cells": [
-                {
-                  "text": "copy from the prompt"
+                  "head": "n-gram / prompt lookup",
+                  "cells": [
+                    {
+                      "text": "copy from the prompt"
+                    },
+                    {
+                      "text": "free, great for code edits",
+                      "tone": "heat"
+                    }
+                  ]
                 },
                 {
-                  "text": "free, great for code edits",
-                  "tone": "heat"
-                }
-              ]
-            },
-            {
-              "head": "self-speculation",
-              "cells": [
-                {
-                  "text": "the big model’s first layers"
-                },
-                {
-                  "text": "no extra model"
+                  "head": "self-speculation",
+                  "cells": [
+                    {
+                      "text": "the big model’s first layers"
+                    },
+                    {
+                      "text": "no extra model"
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
-      ],
-      "figure": {
-        "src": "images/serve-spec-light.svg",
-        "darkSrc": "images/serve-spec-dark.svg",
-        "alt": "Speculative decoding in one pass. A small draft model guesses four tokens: the, cat, sat, down. The big model checks all four positions at once. The first two are accepted, with p over q at least 1; the third is rejected with probability 1 minus p over q, and replaced by the big model’s own pick, on; the fourth guess is dropped. Result: three tokens from one big-model pass instead of one. Below, the accept rule: accept with probability min of 1 and p over q; otherwise sample from max of 0 and p minus q; the output distribution equals the big model’s.",
-        "width": 1200,
-        "height": 460,
-        "caption": "Guess cheaply, check in one pass, keep exactly the big model’s answer."
-      }
+      ]
     },
     {
-      "title": "Measuring and paying for inference",
+      "title": "Measuring, paying for and running inference",
+      "layout": "blog",
       "summary": "Users feel the wait and the typing speed; the bill depends on how busy each GPU is.",
       "body": [
+        {
+          "section": "Measuring and paying for inference"
+        },
         {
           "h": "What to measure"
         },
@@ -1562,22 +1590,31 @@
           "h": "What it costs"
         },
         "Cost per million tokens = GPU price per hour ÷ millions of tokens per hour. In the illustrative example below, the same GPU costs about $8 per million tokens serving one person, and about $0.33 when batching many.",
-        "<mark>An idle GPU costs as much as a busy one, so keeping GPUs full is what makes tokens cheap.</mark> That's why APIs, which batch many customers, are often cheaper than self-hosting at low traffic."
-      ],
-      "figure": {
-        "src": "images/serving-cost-light.svg",
-        "darkSrc": "images/serving-cost-dark.svg",
-        "alt": "What users feel and what it costs. Top, one request on a timeline: time in the queue, then prefill, together the time to first token; then tokens arrive one by one, and the gap between them is the time per output token, where more than 20 tokens a second reads as instant; the whole span is the total latency. Bottom left, a histogram of the latency of many requests with a long tail, marked at the median, P50, and at P95: report percentiles, not averages. Bottom right, illustrative cost on an H100 at 3 dollars an hour serving Llama 3 8B: one person at a time at 100 tokens a second costs about 8 dollars per million tokens; batched at 2,500 tokens a second in total it costs about 33 cents per million. Same GPU, same price: busy GPUs make cheap tokens.",
-        "width": 1200,
-        "height": 520,
-        "caption": "What users feel, and what the bill depends on."
-      }
-    },
-    {
-      "title": "Inference engines and operations",
-      "summary": "An inference engine turns a model into a fast, shared service; operations keep it running.",
-      "body": [
+        {
+          "figure": {
+            "src": "images/serving-cost-light.svg",
+            "darkSrc": "images/serving-cost-dark.svg",
+            "alt": "What users feel and what it costs. Top, one request on a timeline: time in the queue, then prefill, together the time to first token; then tokens arrive one by one, and the gap between them is the time per output token, where more than 20 tokens a second reads as instant; the whole span is the total latency. Bottom left, a histogram of the latency of many requests with a long tail, marked at the median, P50, and at P95: report percentiles, not averages. Bottom right, illustrative cost on an H100 at 3 dollars an hour serving Llama 3 8B: one person at a time at 100 tokens a second costs about 8 dollars per million tokens; batched at 2,500 tokens a second in total it costs about 33 cents per million. Same GPU, same price: busy GPUs make cheap tokens.",
+            "width": 1200,
+            "height": 520,
+            "caption": "What users feel, and what the bill depends on."
+          }
+        },
+        "<mark>An idle GPU costs as much as a busy one, so keeping GPUs full is what makes tokens cheap.</mark> That's why APIs, which batch many customers, are often cheaper than self-hosting at low traffic.",
+        {
+          "section": "Inference engines and operations"
+        },
         "You rarely write serving code yourself. An <b>inference engine</b> does the batching, the KV cache, fast GPU code and splitting across GPUs for you.",
+        {
+          "figure": {
+            "src": "images/serving-stack-light.svg",
+            "darkSrc": "images/serving-stack-dark.svg",
+            "alt": "The pieces of an inference service. Apps and users send requests to an API gateway, which handles sign-in, rate limits and routing, and passes them to one of many inference servers. Each server runs an inference engine such as vLLM, SGLang or TensorRT-LLM, with a scheduler for continuous batching and chunked prefill, a KV cache manager for PagedAttention and shared prefixes, and kernels such as FlashAttention and quantized maths, on top of 8 GPUs. On the right, an autoscaler watches the queue and time to first token and adds servers, which must load their weights first, a cold start; and a library of LoRA adapters lets one base model serve many fine-tuned versions. An engine makes one GPU server fast; the gateway, autoscaler and adapters keep a fleet available, full and affordable. On a laptop or one machine, llama.cpp or Ollama plays the engine's role for a single user.",
+            "width": 1200,
+            "height": 520,
+            "caption": "From an API call to the GPUs: the pieces of an inference service."
+          }
+        },
         {
           "ul": [
             "<b>vLLM</b>: the popular open-source default.",
@@ -1596,21 +1633,27 @@
             "<b>Many fine-tunes</b>: one base model can serve hundreds of small fine-tuned add-ons (LoRA adapters), switching per request."
           ]
         }
-      ],
-      "figure": {
-        "src": "images/serving-stack-light.svg",
-        "darkSrc": "images/serving-stack-dark.svg",
-        "alt": "The pieces of an inference service. Apps and users send requests to an API gateway, which handles sign-in, rate limits and routing, and passes them to one of many inference servers. Each server runs an inference engine such as vLLM, SGLang or TensorRT-LLM, with a scheduler for continuous batching and chunked prefill, a KV cache manager for PagedAttention and shared prefixes, and kernels such as FlashAttention and quantized maths, on top of 8 GPUs. On the right, an autoscaler watches the queue and time to first token and adds servers, which must load their weights first, a cold start; and a library of LoRA adapters lets one base model serve many fine-tuned versions. An engine makes one GPU server fast; the gateway, autoscaler and adapters keep a fleet available, full and affordable. On a laptop or one machine, llama.cpp or Ollama plays the engine's role for a single user.",
-        "width": 1200,
-        "height": 520,
-        "caption": "From an API call to the GPUs: the pieces of an inference service."
-      }
+      ]
     },
     {
-      "title": "Running it in production",
+      "title": "Running it in production: the whole stack",
+      "layout": "blog",
       "summary": "Production is a stream of uneven requests. Route each one well, protect your latency promise, batch what can wait, and find your limit with a load test.",
       "body": [
+        {
+          "section": "Running it in production"
+        },
         "One request at a time is easy. Production is thousands at once, and they’re uneven: “hi” next to a 50,000-token contract.",
+        {
+          "figure": {
+            "src": "images/production-light.svg",
+            "darkSrc": "images/production-dark.svg",
+            "alt": "A production pipeline. Requests of uneven sizes pass admission control (rate limits and a queue), then a router that chooses by load, by cache and by model: about 70 percent go to a small model and 30 percent to a big one, with a fallback provider. Batch work that can wait runs in big batches on idle GPUs, and batch APIs charge about half price within 24 hours. Monitoring watches P95 latency, queue length, KV cache use, error rate and cost per million tokens. A load test shows throughput flattening while P95 time per token shoots up past a 50 ms promise at about 32 users per server, so a peak of 2,000 users needs about 63 servers plus headroom. Numbers are illustrative.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Admit, route, serve, and know your limit."
+          }
+        },
         {
           "h": "Route"
         },
@@ -1635,25 +1678,6 @@
         },
         "A <b>load test</b> replays realistic traffic while raising the number of users at once. Throughput climbs, then flattens; P95 latency stays low, then shoots up. Run just below where it crosses your promise, and size the fleet from that, plus headroom.",
         "<mark>Route by load and cache, admit only what you can serve well, batch what can wait, and know your limit before your users find it.</mark>",
-        {
-          "more": "What to watch once it’s live",
-          "text": "P95 time to first token and time per output token (not averages), queue length, KV cache use, error rate and cost per million tokens. Add servers before the queue and cache fill; remove them when GPUs sit idle."
-        }
-      ],
-      "figure": {
-        "src": "images/production-light.svg",
-        "darkSrc": "images/production-dark.svg",
-        "alt": "A production pipeline. Requests of uneven sizes pass admission control (rate limits and a queue), then a router that chooses by load, by cache and by model: about 70 percent go to a small model and 30 percent to a big one, with a fallback provider. Batch work that can wait runs in big batches on idle GPUs, and batch APIs charge about half price within 24 hours. Monitoring watches P95 latency, queue length, KV cache use, error rate and cost per million tokens. A load test shows throughput flattening while P95 time per token shoots up past a 50 ms promise at about 32 users per server, so a peak of 2,000 users needs about 63 servers plus headroom. Numbers are illustrative.",
-        "width": 1200,
-        "height": 560,
-        "caption": "Admit, route, serve, and know your limit."
-      }
-    },
-    {
-      "title": "The whole stack: one request, start to finish",
-      "summary": "Follow one coding-assistant request through production: a gateway that routes by cached prefix, prefill on one machine, a KV cache shrunk by latent attention and copied over RDMA, then decode.",
-      "layout": "blog",
-      "body": [
         "The posts before this one each covered one piece. This one follows a single request through all of them, from arrival to the last token.",
         {
           "section": "The request"
@@ -1748,9 +1772,23 @@
     },
     {
       "title": "Why output tokens cost more",
+      "layout": "blog",
       "summary": "Providers charge several times more per output token than per input token, because the GPU produces output far more slowly.",
       "body": [
+        {
+          "section": "Why output tokens cost more"
+        },
         "API prices usually charge <b>several times more</b> for each output token than for each input token, often 3 to 5 times. The reason is how fast a GPU can produce each kind.",
+        {
+          "figure": {
+            "src": "images/serving-io-cost-light.svg",
+            "darkSrc": "images/serving-io-cost-dark.svg",
+            "alt": "Why output tokens cost more. Left, rough upper limits for Llama 3 8B on one H100: reading input in prefill reaches about 60,000 tokens a second; writing output for 64 people batched together reaches about 11,000 tokens a second; writing output for one person reaches about 200 tokens a second. Real numbers are lower; the gap is the point. Right, so the price differs: per token, output is often 3 to 5 times the price of input, and cached input is cheaper still, because input is read all at once while output is written one token at a time.",
+            "width": 1200,
+            "height": 420,
+            "caption": "Rough upper limits for Llama 3 8B on one H100; real numbers are lower, but the gap is the point."
+          }
+        },
         {
           "ul": [
             "<b>Input runs in parallel.</b> Prefill handles the whole prompt in one pass: each tile of weights does work for every prompt token at once, so the cores stay busy. For Llama 3 8B on an H100, the upper limit is about 60,000 input tokens a second.",
@@ -1771,15 +1809,7 @@
             "Thinking tokens from reasoning models are billed as output (see <i>Tokens</i>)."
           ]
         }
-      ],
-      "figure": {
-        "src": "images/serving-io-cost-light.svg",
-        "darkSrc": "images/serving-io-cost-dark.svg",
-        "alt": "Why output tokens cost more. Left, rough upper limits for Llama 3 8B on one H100: reading input in prefill reaches about 60,000 tokens a second; writing output for 64 people batched together reaches about 11,000 tokens a second; writing output for one person reaches about 200 tokens a second. Real numbers are lower; the gap is the point. Right, so the price differs: per token, output is often 3 to 5 times the price of input, and cached input is cheaper still, because input is read all at once while output is written one token at a time.",
-        "width": 1200,
-        "height": 420,
-        "caption": "Rough upper limits for Llama 3 8B on one H100; real numbers are lower, but the gap is the point."
-      }
+      ]
     }
   ]
 }

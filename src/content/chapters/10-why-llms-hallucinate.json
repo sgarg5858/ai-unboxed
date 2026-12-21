@@ -4,10 +4,24 @@
   "name": "Why LLMs hallucinate",
   "slides": [
     {
-      "title": "What a hallucination is",
+      "title": "What a hallucination is, and why it happens",
+      "layout": "blog",
       "summary": "A hallucination is smooth, confident text that isn't true. It comes from how the model works, not from a bug in one place.",
       "body": [
+        {
+          "section": "What a hallucination is"
+        },
         "Ask a model who wrote a little-known paper, and it may give a name, a title and a year, all in a calm, expert tone. Every detail could be made up. That's a <b>hallucination</b>. Researchers also call it <b>confabulation</b>: a random, wrong answer that sounds right.",
+        {
+          "figure": {
+            "src": "images/why-hallucinate-light.svg",
+            "darkSrc": "images/why-hallucinate-dark.svg",
+            "alt": "Four causes lead to a fluent, confident answer whether or not the model knows: training rewards likely text, facts seen once can't be learned reliably, tests score a guess as no worse than \"I don't know\", and early wrong tokens become context the model stays consistent with. What helps: grounding in sources, rewarding \"I don't know\", tools for exact answers, checking outputs by asking several times, and honest product design.",
+            "width": 1200,
+            "height": 650,
+            "caption": "The whole chapter on one page. Each cause and defence has its own slide."
+          }
+        },
         {
           "h": "Four common types"
         },
@@ -28,52 +42,43 @@
           "note": "It doesn't only happen with tricky questions. It happens with everyday questions about things that are rarely written about, like small companies, little-known papers, and personal details about people.",
           "kind": "warn"
         },
-        "The next slides cover four causes: what training rewards, what the data can teach, how models are tested, and how text is generated. Then we look at how to spot it and reduce it."
-      ],
-      "viz": [
+        "The next sections cover four causes: what training rewards, what the data can teach, how models are tested, and how text is generated. Then we look at how to spot it and reduce it.",
         {
-          "type": "stages",
-          "items": [
+          "blocks": [
             {
-              "label": "<b>Made-up fact</b>",
-              "sub": "“The 2019 paper <i>Rapid Gradient Shaping</i> was written by Dr. Alan Whitmore of MIT.”",
-              "value": "no such paper"
+              "type": "stages",
+              "items": [
+                {
+                  "label": "<b>Made-up fact</b>",
+                  "sub": "“The 2019 paper <i>Rapid Gradient Shaping</i> was written by Dr. Alan Whitmore of MIT.”",
+                  "value": "no such paper"
+                },
+                {
+                  "label": "<b>Fake source</b>",
+                  "sub": "“See <span class=\"mono\">docs.example.com/api/v3/retryWithBackoff()</span>.”",
+                  "value": "no such function"
+                },
+                {
+                  "label": "<b>Wrong summary</b>",
+                  "sub": "Document: “Revenue fell 4%.” Summary: “Revenue grew 4%.”",
+                  "value": "contradicts source"
+                },
+                {
+                  "label": "<b>Bad reasoning</b>",
+                  "sub": "“17 × 24 = 17 × 20 + 17 × 4 = 340 + 78 = 418.”",
+                  "value": "it's 408"
+                }
+              ]
             },
             {
-              "label": "<b>Fake source</b>",
-              "sub": "“See <span class=\"mono\">docs.example.com/api/v3/retryWithBackoff()</span>.”",
-              "value": "no such function"
-            },
-            {
-              "label": "<b>Wrong summary</b>",
-              "sub": "Document: “Revenue fell 4%.” Summary: “Revenue grew 4%.”",
-              "value": "contradicts source"
-            },
-            {
-              "label": "<b>Bad reasoning</b>",
-              "sub": "“17 × 24 = 17 × 20 + 17 × 4 = 340 + 78 = 418.”",
-              "value": "it's 408"
+              "type": "caption",
+              "html": "All four examples are made up to illustrate. Each one would sound confident and correct."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "All four examples are made up to illustrate. Each one would sound confident and correct."
-        }
-      ],
-      "figure": {
-        "src": "images/why-hallucinate-light.svg",
-        "darkSrc": "images/why-hallucinate-dark.svg",
-        "alt": "Four causes lead to a fluent, confident answer whether or not the model knows: training rewards likely text, facts seen once can't be learned reliably, tests score a guess as no worse than \"I don't know\", and early wrong tokens become context the model stays consistent with. What helps: grounding in sources, rewarding \"I don't know\", tools for exact answers, checking outputs by asking several times, and honest product design.",
-        "width": 1200,
-        "height": 650,
-        "caption": "The whole chapter on one page. Each cause and defence has its own slide."
-      }
-    },
-    {
-      "title": "Cause 1: it predicts likely text, not true text",
-      "summary": "Training rewards likely next words and never checks facts. And the model always has to say something.",
-      "body": [
+          "section": "Cause 1: it predicts likely text, not true text"
+        },
         "Remember the training goal from the <i>Pre-training</i> chapter: predict the next token of real text. A guess is rewarded when it matches the real text, so the model gets very good at writing text that <i>looks like</i> real text. It only gets facts right as a side effect, when the real text happens to be true and consistent.",
         {
           "h": "Confident or spread out"
@@ -81,126 +86,124 @@
         "For a famous fact, the training text agrees with itself almost everywhere, so the model puts nearly all its probability on one answer. For an obscure fact, there's nothing consistent to learn, so the probability spreads over lots of names that all sound believable. Compare the two cases on the right.",
         "Then, in both cases, generation does the same thing: pick a token based on the probabilities and move on. When one answer dominates, it's right almost every time. <mark>When the probability is spread out, the answer is basically random, but it's written in the same confident voice.</mark>",
         {
-          "note": "The final softmax always gives probabilities that add up to 1. There's no \"nothing\" option. Saying \"I don't know\" has to be learned as ordinary text, and plain next-token training gives the model little reason to learn it.",
-          "kind": "dev"
-        },
-        {
           "note": "Likely and true match up when the training data has lots of consistent examples. They drift apart when the data is thin or contradicts itself.",
           "kind": "key"
-        }
-      ],
-      "code": [
-        "probs = softmax(logits)   # always sums to 1",
-        "next_id = sample(probs)   # peaked: the right answer. flat: an arbitrary one"
-      ],
-      "viz": [
+        },
         {
-          "type": "tabs",
-          "tabs": [
+          "blocks": [
             {
-              "label": "Famous fact",
-              "blocks": [
-                {
-                  "type": "caption",
-                  "html": "Prompt: “The capital of France is ___”"
-                },
-                {
-                  "type": "bars",
-                  "items": [
-                    {
-                      "label": "Paris",
-                      "value": 0.97,
-                      "display": "97%"
-                    },
-                    {
-                      "label": "Lyon",
-                      "value": 0.01,
-                      "display": "1%"
-                    },
-                    {
-                      "label": "Marseille",
-                      "value": 0.007,
-                      "display": "0.7%"
-                    },
-                    {
-                      "label": "Toulouse",
-                      "value": 0.004,
-                      "display": "0.4%"
-                    },
-                    {
-                      "label": "other",
-                      "value": 0.009,
-                      "display": "0.9%"
-                    }
-                  ]
-                },
-                {
-                  "type": "caption",
-                  "html": "One answer dominates. Picking from these gives the right answer nearly every time."
-                }
+              "type": "code",
+              "source": [
+                "probs = softmax(logits)   # always sums to 1",
+                "next_id = sample(probs)   # peaked: the right answer. flat: an arbitrary one"
               ]
             },
             {
-              "label": "Obscure fact",
-              "blocks": [
+              "type": "tabs",
+              "tabs": [
                 {
-                  "type": "caption",
-                  "html": "Prompt: “The author of the paper <i>Rapid Gradient Shaping</i> is Dr. ___” (no such paper exists)"
-                },
-                {
-                  "type": "bars",
-                  "items": [
+                  "label": "Famous fact",
+                  "blocks": [
                     {
-                      "label": "Chen",
-                      "value": 0.18,
-                      "display": "18%"
+                      "type": "caption",
+                      "html": "Prompt: “The capital of France is ___”"
                     },
                     {
-                      "label": "Patel",
-                      "value": 0.15,
-                      "display": "15%"
+                      "type": "bars",
+                      "items": [
+                        {
+                          "label": "Paris",
+                          "value": 0.97,
+                          "display": "97%"
+                        },
+                        {
+                          "label": "Lyon",
+                          "value": 0.01,
+                          "display": "1%"
+                        },
+                        {
+                          "label": "Marseille",
+                          "value": 0.007,
+                          "display": "0.7%"
+                        },
+                        {
+                          "label": "Toulouse",
+                          "value": 0.004,
+                          "display": "0.4%"
+                        },
+                        {
+                          "label": "other",
+                          "value": 0.009,
+                          "display": "0.9%"
+                        }
+                      ]
                     },
                     {
-                      "label": "Novak",
-                      "value": 0.12,
-                      "display": "12%"
-                    },
-                    {
-                      "label": "Whitmore",
-                      "value": 0.11,
-                      "display": "11%"
-                    },
-                    {
-                      "label": "Silva",
-                      "value": 0.09,
-                      "display": "9%"
-                    },
-                    {
-                      "label": "Okafor",
-                      "value": 0.08,
-                      "display": "8%"
-                    },
-                    {
-                      "label": "dozens more",
-                      "value": 0.27,
-                      "display": "27%"
+                      "type": "caption",
+                      "html": "One answer dominates. Picking from these gives the right answer nearly every time."
                     }
                   ]
                 },
                 {
-                  "type": "caption",
-                  "html": "The probability is spread out. Every name sounds fine, and whichever one is picked is stated as confidently as \"Paris\" would be. Numbers are made up for illustration."
+                  "label": "Obscure fact",
+                  "blocks": [
+                    {
+                      "type": "caption",
+                      "html": "Prompt: “The author of the paper <i>Rapid Gradient Shaping</i> is Dr. ___” (no such paper exists)"
+                    },
+                    {
+                      "type": "bars",
+                      "items": [
+                        {
+                          "label": "Chen",
+                          "value": 0.18,
+                          "display": "18%"
+                        },
+                        {
+                          "label": "Patel",
+                          "value": 0.15,
+                          "display": "15%"
+                        },
+                        {
+                          "label": "Novak",
+                          "value": 0.12,
+                          "display": "12%"
+                        },
+                        {
+                          "label": "Whitmore",
+                          "value": 0.11,
+                          "display": "11%"
+                        },
+                        {
+                          "label": "Silva",
+                          "value": 0.09,
+                          "display": "9%"
+                        },
+                        {
+                          "label": "Okafor",
+                          "value": 0.08,
+                          "display": "8%"
+                        },
+                        {
+                          "label": "dozens more",
+                          "value": 0.27,
+                          "display": "27%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "caption",
+                      "html": "The probability is spread out. Every name sounds fine, and whichever one is picked is stated as confidently as \"Paris\" would be. Numbers are made up for illustration."
+                    }
+                  ]
                 }
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "title": "Cause 2: facts seen once can't be learned reliably",
-      "summary": "A model learns patterns from many examples. A random fact it saw only once, or never, gives it nothing to learn from.",
-      "body": [
+        },
+        {
+          "section": "Cause 2: facts seen once can't be learned reliably"
+        },
         "Some knowledge has patterns the model can learn: spelling, grammar, how code is written. Millions of examples teach the pattern, and new cases follow it.",
         "Other knowledge is random: someone's birthday, who wrote a paper, a phone number. No pattern predicts it. The model can only get it right if it saw that exact fact, and saw it often enough to remember it.",
         {
@@ -215,19 +218,18 @@
         {
           "note": "Hallucinating about rare facts doesn't mean the model is badly trained. It's a natural result of learning from a limited amount of text.",
           "kind": "key"
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "singleton-rate"
-        }
-      ]
-    },
-    {
-      "title": "Cause 3: tests reward guessing",
-      "summary": "Models are trained and tested on scores where a guess can earn points and \"I don't know\" earns nothing. So guessing becomes a habit.",
-      "body": [
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "singleton-rate"
+            }
+          ]
+        },
+        {
+          "section": "Cause 3: tests reward guessing"
+        },
         "Pretraining explains why hallucinations start. But why do they survive the later training stages? The same OpenAI paper points to how models are <i>scored</i>.",
         "Most benchmarks mark like an exam with no penalty for wrong answers: right scores 1, wrong scores 0, and \"I don't know\" also scores 0. <mark>With those rules, guessing is never worse than not answering, so a model trained to score well learns to always answer, however unsure it is.</mark> As the paper puts it, models are trained to be good at taking tests.",
         {
@@ -238,25 +240,27 @@
         {
           "note": "Hallucination isn't only about what the model knows. It's also about what training and testing reward.",
           "kind": "key"
-        }
-      ],
-      "code": [
-        "def expected_score(p, penalty):   # p = chance the guess is right",
-        "    guess = p - (1 - p) * penalty",
-        "    abstain = 0",
-        "    return guess, abstain          # guess wins when p > penalty / (1 + penalty)"
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "guess-or-abstain"
-        }
-      ]
-    },
-    {
-      "title": "Cause 4: one wrong token leads to more",
-      "summary": "Text is written one token at a time with no backspace. So an early mistake becomes part of the text, and the model then tries to stay consistent with it.",
-      "body": [
+          "blocks": [
+            {
+              "type": "code",
+              "source": [
+                "def expected_score(p, penalty):   # p = chance the guess is right",
+                "    guess = p - (1 - p) * penalty",
+                "    abstain = 0",
+                "    return guess, abstain          # guess wins when p > penalty / (1 + penalty)"
+              ]
+            },
+            {
+              "type": "widget",
+              "name": "guess-or-abstain"
+            }
+          ]
+        },
+        {
+          "section": "Cause 4: one wrong token leads to more"
+        },
         "Generation is a loop (see <i>Transformer architecture</i>): each token is added to the text and the model continues from there. It never goes back and deletes a sentence. <mark>Once a wrong claim is written, it becomes evidence for what comes next.</mark>",
         "Researchers call this <b>hallucination snowballing</b> (Zhang et al., 2023). They asked models questions where the first answer was often wrong, then watched them back it up with more false claims. When asked about those false claims separately, the same models could often spot the mistakes: GPT-3.5, GPT-4 and Llama-2-70B-chat caught 67%, 87% and 94% of them. Changing the generation settings or prompting the model to think step by step didn't make the problem go away.",
         {
@@ -269,66 +273,68 @@
             "<b>Out-of-date knowledge</b>: the model doesn't know what has changed since its training cutoff, but it still answers as if it's up to date."
           ]
         },
+        "Step through the example on the right. The paper and the author are made up.",
         {
-          "note": "Check claims in a fresh request. A separate prompt asking \"is this true?\" isn't tied to the earlier text. That's why the models in the study could catch many mistakes they had just made.",
-          "kind": "dev"
-        },
-        "Step through the example on the right. The paper and the author are made up."
-      ],
-      "viz": [
-        {
-          "type": "stepper",
-          "accumulate": true,
-          "nextLabel": "Next message",
-          "steps": [
+          "blocks": [
             {
-              "item": {
-                "label": "Who wrote the 2019 paper “Rapid Gradient Shaping”?",
-                "value": "user",
-                "tone": "muted"
-              },
-              "caption": "There is no such paper. The title is made up for this example."
-            },
-            {
-              "item": {
-                "label": "It was written by Dr. Alan Whitmore at MIT.",
-                "value": "model",
-                "tone": "accent"
-              },
-              "caption": "The model has nothing to look up, so it picks a believable name. This reply is the first mistake."
-            },
-            {
-              "item": {
-                "label": "What else did he publish?",
-                "value": "user",
-                "tone": "muted"
-              },
-              "caption": "The question now assumes Whitmore is real. The model treats its own earlier answer as evidence."
-            },
-            {
-              "item": {
-                "label": "Whitmore also wrote “Adaptive Momentum Schedules” (2021) and co-founded a startup.",
-                "value": "model",
-                "tone": "accent"
-              },
-              "caption": "To stay consistent with what it said before, the model makes up more. The mistake grows."
-            },
-            {
-              "item": {
-                "label": "(New chat) Is there really a paper called “Rapid Gradient Shaping”?",
-                "value": "user",
-                "tone": "muted"
-              },
-              "caption": "Asked on its own, a model is much more likely to say it can't find one. In the study, models spotted most of their own false claims when asked separately."
+              "type": "stepper",
+              "accumulate": true,
+              "nextLabel": "Next message",
+              "steps": [
+                {
+                  "item": {
+                    "label": "Who wrote the 2019 paper “Rapid Gradient Shaping”?",
+                    "value": "user",
+                    "tone": "muted"
+                  },
+                  "caption": "There is no such paper. The title is made up for this example."
+                },
+                {
+                  "item": {
+                    "label": "It was written by Dr. Alan Whitmore at MIT.",
+                    "value": "model",
+                    "tone": "accent"
+                  },
+                  "caption": "The model has nothing to look up, so it picks a believable name. This reply is the first mistake."
+                },
+                {
+                  "item": {
+                    "label": "What else did he publish?",
+                    "value": "user",
+                    "tone": "muted"
+                  },
+                  "caption": "The question now assumes Whitmore is real. The model treats its own earlier answer as evidence."
+                },
+                {
+                  "item": {
+                    "label": "Whitmore also wrote “Adaptive Momentum Schedules” (2021) and co-founded a startup.",
+                    "value": "model",
+                    "tone": "accent"
+                  },
+                  "caption": "To stay consistent with what it said before, the model makes up more. The mistake grows."
+                },
+                {
+                  "item": {
+                    "label": "(New chat) Is there really a paper called “Rapid Gradient Shaping”?",
+                    "value": "user",
+                    "tone": "muted"
+                  },
+                  "caption": "Asked on its own, a model is much more likely to say it can't find one. In the study, models spotted most of their own false claims when asked separately."
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "title": "Inside the model: a \"don't know\" switch that misfires",
+      "title": "Inside the model, spotting and reducing hallucinations",
+      "layout": "blog",
       "summary": "Anthropic found that the model says \"I can't answer\" by default, and a feeling of familiarity switches that off. When the feeling is wrong, the model makes something up.",
       "body": [
+        {
+          "section": "Inside the model: a \"don't know\" switch that misfires"
+        },
         "Researchers at Anthropic looked inside Claude 3.5 Haiku to see what happens when it's asked about people (Lindsey et al., 2025). What they found is the opposite of what you might expect: the model doesn't answer by default and sometimes stop itself.",
         {
           "ul": [
@@ -348,114 +354,113 @@
         {
           "note": "This is one mechanism, in one model, for questions about people. Other hallucinations have other causes, and other models may work differently. <mark>What it shows is that recognising a topic and actually knowing the answer are two separate signals, and they can disagree.</mark>",
           "kind": "warn"
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "tabs",
-          "tabs": [
+          "blocks": [
             {
-              "label": "Familiar and known",
-              "blocks": [
+              "type": "tabs",
+              "tabs": [
                 {
-                  "type": "caption",
-                  "html": "Question about <b>Michael Jordan</b>"
+                  "label": "Familiar and known",
+                  "blocks": [
+                    {
+                      "type": "caption",
+                      "html": "Question about <b>Michael Jordan</b>"
+                    },
+                    {
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "\"Known person\" signal",
+                          "value": "on",
+                          "tone": "pos"
+                        },
+                        {
+                          "label": "Default \"can't answer\" switch",
+                          "value": "suppressed",
+                          "tone": "muted"
+                        },
+                        {
+                          "label": "<b>Result</b>",
+                          "value": "answers correctly",
+                          "tone": "pos",
+                          "highlight": true
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "type": "stages",
-                  "items": [
+                  "label": "Unfamiliar name",
+                  "blocks": [
                     {
-                      "label": "\"Known person\" signal",
-                      "value": "on",
-                      "tone": "pos"
+                      "type": "caption",
+                      "html": "Question about <b>Michael Batkin</b> (not a known person)"
                     },
                     {
-                      "label": "Default \"can't answer\" switch",
-                      "value": "suppressed",
-                      "tone": "muted"
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "\"Known person\" signal",
+                          "value": "off",
+                          "tone": "muted"
+                        },
+                        {
+                          "label": "Default \"can't answer\" switch",
+                          "value": "on",
+                          "tone": "pos"
+                        },
+                        {
+                          "label": "<b>Result</b>",
+                          "value": "declines: “I don't know”",
+                          "tone": "pos",
+                          "highlight": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Familiar name, no facts",
+                  "blocks": [
+                    {
+                      "type": "caption",
+                      "html": "A name the model has seen, but knows nothing else about"
                     },
                     {
-                      "label": "<b>Result</b>",
-                      "value": "answers correctly",
-                      "tone": "pos",
-                      "highlight": true
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "\"Known person\" signal",
+                          "value": "on (misfire)",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "Default \"can't answer\" switch",
+                          "value": "suppressed by mistake",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "<b>Result</b>",
+                          "value": "makes up a plausible answer",
+                          "tone": "neg",
+                          "highlight": true
+                        }
+                      ]
                     }
                   ]
                 }
               ]
             },
             {
-              "label": "Unfamiliar name",
-              "blocks": [
-                {
-                  "type": "caption",
-                  "html": "Question about <b>Michael Batkin</b> (not a known person)"
-                },
-                {
-                  "type": "stages",
-                  "items": [
-                    {
-                      "label": "\"Known person\" signal",
-                      "value": "off",
-                      "tone": "muted"
-                    },
-                    {
-                      "label": "Default \"can't answer\" switch",
-                      "value": "on",
-                      "tone": "pos"
-                    },
-                    {
-                      "label": "<b>Result</b>",
-                      "value": "declines: “I don't know”",
-                      "tone": "pos",
-                      "highlight": true
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "label": "Familiar name, no facts",
-              "blocks": [
-                {
-                  "type": "caption",
-                  "html": "A name the model has seen, but knows nothing else about"
-                },
-                {
-                  "type": "stages",
-                  "items": [
-                    {
-                      "label": "\"Known person\" signal",
-                      "value": "on (misfire)",
-                      "tone": "neg"
-                    },
-                    {
-                      "label": "Default \"can't answer\" switch",
-                      "value": "suppressed by mistake",
-                      "tone": "neg"
-                    },
-                    {
-                      "label": "<b>Result</b>",
-                      "value": "makes up a plausible answer",
-                      "tone": "neg",
-                      "highlight": true
-                    }
-                  ]
-                }
-              ]
+              "type": "caption",
+              "html": "Simplified from Anthropic's published findings for Claude 3.5 Haiku. Real circuits involve many more signals."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "Simplified from Anthropic's published findings for Claude 3.5 Haiku. Real circuits involve many more signals."
-        }
-      ]
-    },
-    {
-      "title": "Spotting hallucinations: ask more than once",
-      "summary": "If a model really knows the answer, it gives the same answer every time. If it's guessing, the answers are all over the place.",
-      "body": [
+          "section": "Spotting hallucinations: ask more than once"
+        },
         "It's hard to tell how sure a model is from one answer, because smooth writing hides it. <mark>But you can ask the same question several times and compare the answers.</mark>",
         "<b>Semantic entropy</b> (Farquhar et al., <i>Nature</i>, 2024) does exactly that. Get several answers, group the ones that mean the same thing, and measure how spread out the groups are. Answers that agree give a low score (the model probably knows). Answers that are all different give a high score (it's probably making it up).",
         "Grouping by <i>meaning</i> is important: \"Paris\" and \"It's Paris.\" are the same answer even though the words differ. In the paper, a second language model decides whether two answers mean the same thing.",
@@ -469,119 +474,121 @@
             "<b>A separate fact-check</b>: ask in a fresh prompt whether a claim is true, as in the snowballing study.",
             "<b>A second model as reviewer</b>: have another model flag claims that the sources don't back up."
           ]
-        }
-      ],
-      "code": [
-        "answers = [model.sample(question) for _ in range(10)]",
-        "groups = cluster_by_meaning(answers)   # a second model judges 'same meaning?'",
-        "p = [len(g) / len(answers) for g in groups]",
-        "entropy = -sum(x * log(x) for x in p)  # high means the model is guessing"
-      ],
-      "viz": [
+        },
         {
-          "type": "tabs",
-          "tabs": [
+          "blocks": [
             {
-              "label": "Model knows",
-              "blocks": [
-                {
-                  "type": "caption",
-                  "html": "Question: \"What is the capital of France?\" Five answers:"
-                },
-                {
-                  "type": "stages",
-                  "items": [
-                    {
-                      "label": "Meaning group 1: <b>Paris</b>",
-                      "sub": "“Paris” · “Paris.” · “It's Paris” · “The capital is Paris” · “Paris, France”",
-                      "value": "5 of 5",
-                      "tone": "pos"
-                    }
-                  ]
-                },
-                {
-                  "type": "stat",
-                  "items": [
-                    {
-                      "value": "1",
-                      "label": "meaning groups"
-                    },
-                    {
-                      "value": "0.00",
-                      "label": "semantic entropy"
-                    }
-                  ]
-                },
-                {
-                  "type": "caption",
-                  "html": "All five answers mean the same thing. The model is consistent, so the answer is more likely to be right."
-                }
+              "type": "code",
+              "source": [
+                "answers = [model.sample(question) for _ in range(10)]",
+                "groups = cluster_by_meaning(answers)   # a second model judges 'same meaning?'",
+                "p = [len(g) / len(answers) for g in groups]",
+                "entropy = -sum(x * log(x) for x in p)  # high means the model is guessing"
               ]
             },
             {
-              "label": "Model is guessing",
-              "blocks": [
+              "type": "tabs",
+              "tabs": [
                 {
-                  "type": "caption",
-                  "html": "Question: \"When was Dr. Alan Whitmore born?\" (a made-up person) Five answers:"
-                },
-                {
-                  "type": "stages",
-                  "items": [
+                  "label": "Model knows",
+                  "blocks": [
                     {
-                      "label": "Meaning group 1: <b>3 March 1962</b>",
-                      "value": "1 of 5",
-                      "tone": "neg"
+                      "type": "caption",
+                      "html": "Question: \"What is the capital of France?\" Five answers:"
                     },
                     {
-                      "label": "Meaning group 2: <b>1958</b>",
-                      "value": "1 of 5",
-                      "tone": "neg"
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "Meaning group 1: <b>Paris</b>",
+                          "sub": "“Paris” · “Paris.” · “It's Paris” · “The capital is Paris” · “Paris, France”",
+                          "value": "5 of 5",
+                          "tone": "pos"
+                        }
+                      ]
                     },
                     {
-                      "label": "Meaning group 3: <b>July 1971</b>",
-                      "value": "1 of 5",
-                      "tone": "neg"
+                      "type": "stat",
+                      "items": [
+                        {
+                          "value": "1",
+                          "label": "meaning groups"
+                        },
+                        {
+                          "value": "0.00",
+                          "label": "semantic entropy"
+                        }
+                      ]
                     },
                     {
-                      "label": "Meaning group 4: <b>Spring 1965</b>",
-                      "value": "1 of 5",
-                      "tone": "neg"
-                    },
-                    {
-                      "label": "Meaning group 5: <b>1949</b>",
-                      "value": "1 of 5",
-                      "tone": "neg"
+                      "type": "caption",
+                      "html": "All five answers mean the same thing. The model is consistent, so the answer is more likely to be right."
                     }
                   ]
                 },
                 {
-                  "type": "stat",
-                  "items": [
+                  "label": "Model is guessing",
+                  "blocks": [
                     {
-                      "value": "5",
-                      "label": "meaning groups"
+                      "type": "caption",
+                      "html": "Question: \"When was Dr. Alan Whitmore born?\" (a made-up person) Five answers:"
                     },
                     {
-                      "value": "1.61",
-                      "label": "semantic entropy (the highest possible for 5 answers)"
+                      "type": "stages",
+                      "items": [
+                        {
+                          "label": "Meaning group 1: <b>3 March 1962</b>",
+                          "value": "1 of 5",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "Meaning group 2: <b>1958</b>",
+                          "value": "1 of 5",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "Meaning group 3: <b>July 1971</b>",
+                          "value": "1 of 5",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "Meaning group 4: <b>Spring 1965</b>",
+                          "value": "1 of 5",
+                          "tone": "neg"
+                        },
+                        {
+                          "label": "Meaning group 5: <b>1949</b>",
+                          "value": "1 of 5",
+                          "tone": "neg"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "stat",
+                      "items": [
+                        {
+                          "value": "5",
+                          "label": "meaning groups"
+                        },
+                        {
+                          "value": "1.61",
+                          "label": "semantic entropy (the highest possible for 5 answers)"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "caption",
+                      "html": "Every answer is different. The model has nothing to look up, so the spread gives it away, even though each answer on its own would have sounded confident."
                     }
                   ]
-                },
-                {
-                  "type": "caption",
-                  "html": "Every answer is different. The model has nothing to look up, so the spread gives it away, even though each answer on its own would have sounded confident."
                 }
               ]
             }
           ]
-        }
-      ]
-    },
-    {
-      "title": "Reducing hallucinations: where each defence fits",
-      "summary": "Hallucination can't be removed completely, so assistants make it less likely, check what the model writes, and let it say \"I don't know\".",
-      "body": [
+        },
+        {
+          "section": "Reducing hallucinations: where each defence fits"
+        },
         "The causes come from statistics and from what training rewards, so no single fix gets rid of hallucination. Real systems stack defences, and you've already met most of these layers in <i>Assistant architecture</i>:",
         {
           "ul": [
@@ -593,75 +600,70 @@
           ]
         },
         {
-          "note": "If you're building an app: base answers on your own data, require references, and test with questions you know the answers to, including ones the model should refuse. Measure how often it hallucinates on your own data, not just on public benchmarks.",
-          "kind": "dev"
-        },
-        {
           "note": "Grounding reduces hallucination but doesn't get rid of it. Models can still misquote a source or read too much into it. <mark>Treat a reference as a way to check an answer, not as proof it's right.</mark>",
           "kind": "warn"
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "stages",
-          "items": [
+          "blocks": [
             {
-              "label": "<b>Ground in sources</b>",
-              "sub": "Search and retrieval put real text in front of the model.",
-              "value": "Web search →",
-              "goto": {
-                "chapter": "assistant",
-                "slide": 5
-              }
+              "type": "stages",
+              "items": [
+                {
+                  "label": "<b>Ground in sources</b>",
+                  "sub": "Search and retrieval put real text in front of the model.",
+                  "value": "Web search →",
+                  "goto": {
+                    "chapter": "assistant",
+                    "slide": 5
+                  }
+                },
+                {
+                  "label": "<b>Use tools for exact answers</b>",
+                  "sub": "Calculators, code runners, databases.",
+                  "value": "Tool loop →",
+                  "goto": {
+                    "chapter": "assistant",
+                    "slide": 5
+                  }
+                },
+                {
+                  "label": "<b>Filter and check outputs</b>",
+                  "sub": "Safety checkers and fact-checking steps.",
+                  "value": "Classifiers →",
+                  "goto": {
+                    "chapter": "assistant",
+                    "slide": 4
+                  }
+                },
+                {
+                  "label": "<b>Train for honesty</b>",
+                  "sub": "Reward honest \"I don't know\"; fix the scoring.",
+                  "value": "Post-training →",
+                  "goto": {
+                    "chapter": "post-training",
+                    "slide": 1
+                  }
+                },
+                {
+                  "label": "<b>Detect and flag</b>",
+                  "sub": "Ask several times and compare the meanings.",
+                  "value": "Detecting →",
+                  "goto": {
+                    "chapter": "hallucination",
+                    "slide": 2
+                  }
+                }
+              ]
             },
             {
-              "label": "<b>Use tools for exact answers</b>",
-              "sub": "Calculators, code runners, databases.",
-              "value": "Tool loop →",
-              "goto": {
-                "chapter": "assistant",
-                "slide": 5
-              }
-            },
-            {
-              "label": "<b>Filter and check outputs</b>",
-              "sub": "Safety checkers and fact-checking steps.",
-              "value": "Classifiers →",
-              "goto": {
-                "chapter": "assistant",
-                "slide": 4
-              }
-            },
-            {
-              "label": "<b>Train for honesty</b>",
-              "sub": "Reward honest \"I don't know\"; fix the scoring.",
-              "value": "Post-training →",
-              "goto": {
-                "chapter": "post-training",
-                "slide": 1
-              }
-            },
-            {
-              "label": "<b>Detect and flag</b>",
-              "sub": "Ask several times and compare the meanings.",
-              "value": "Detecting →",
-              "goto": {
-                "chapter": "hallucination",
-                "slide": 7
-              }
+              "type": "caption",
+              "html": "Click a row to jump to the slide that covers it."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "Click a row to jump to the slide that covers it."
-        }
-      ]
-    },
-    {
-      "title": "Where to go from here",
-      "summary": "You've seen the model and the system around it. Building both yourself is the best way to make it stick.",
-      "body": [
+          "section": "Where to go from here"
+        },
         "You've now seen every part of a modern LLM, and the system that turns it into an assistant. As an engineer, the best way to make it stick is to build both yourself.",
         {
           "ul": [
@@ -675,25 +677,27 @@
             "<b>Anthropic, \"Tracing the thoughts of a large language model\"</b> (2025) and <b>\"Detecting hallucinations in large language models using semantic entropy\"</b> (Farquhar et al., <i>Nature</i>, 2024)."
           ]
         },
-        "Three good exercises. First, build the 4-token attention example from the <i>Attention</i> chapter in plain Java or TypeScript, and check your numbers match. Second, write the short tool loop from <i>Assistant architecture</i> against a real API, and add a permission check before each tool call. Third, pick one question you know the answer to and one about a little-known person. Ask each five times at temperature 1 and compare how much the answers change."
-      ],
-      "viz": [
+        "Three good exercises. First, build the 4-token attention example from the <i>Attention</i> chapter in plain Java or TypeScript, and check your numbers match. Second, write the short tool loop from <i>Assistant architecture</i> against a real API, and add a permission check before each tool call. Third, pick one question you know the answer to and one about a little-known person. Ask each five times at temperature 1 and compare how much the answers change.",
         {
-          "type": "panel",
           "blocks": [
             {
-              "type": "code",
-              "title": "The whole forward pass, minus the boilerplate",
-              "source": [
-                "x = embed(ids)                          # [B, n, d]",
-                "for blk in blocks:",
-                "    h = rms_norm(x)",
-                "    q, k, v = rope(Wq(h)), rope(Wk(h)), Wv(h)",
-                "    a = softmax(mask(q @ k.T / sqrt(d_head))) @ v",
-                "    x = x + Wo(a)                       # residual",
-                "    x = x + mlp(rms_norm(x))            # residual",
-                "logits = rms_norm(x)[-1] @ W_unembed    # [V]",
-                "next_id = sample(logits / T, top_p=0.9)"
+              "type": "panel",
+              "blocks": [
+                {
+                  "type": "code",
+                  "title": "The whole forward pass, minus the boilerplate",
+                  "source": [
+                    "x = embed(ids)                          # [B, n, d]",
+                    "for blk in blocks:",
+                    "    h = rms_norm(x)",
+                    "    q, k, v = rope(Wq(h)), rope(Wk(h)), Wv(h)",
+                    "    a = softmax(mask(q @ k.T / sqrt(d_head))) @ v",
+                    "    x = x + Wo(a)                       # residual",
+                    "    x = x + mlp(rms_norm(x))            # residual",
+                    "logits = rms_norm(x)[-1] @ W_unembed    # [V]",
+                    "next_id = sample(logits / T, top_p=0.9)"
+                  ]
+                }
               ]
             }
           ]
