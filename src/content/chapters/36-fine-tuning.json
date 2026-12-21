@@ -203,6 +203,49 @@
           "label": "The recipe"
         }
       ]
+    },
+    {
+      "src": "videos/fine-tuning/model_specializer.mp4",
+      "title": "Fine-tuning and open models 6 · Model Specializer",
+      "description": "Google Research's agent that fine-tunes for domain experts: the misleading-score and leaky-test traps, its steps, the Auditor's veto, results and limits.",
+      "slides": [8, 8],
+      "at": {
+        "8": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The easy part, and the hard part"
+        },
+        {
+          "at": 23,
+          "label": "Who it's for"
+        },
+        {
+          "at": 47,
+          "label": "Trap 1: a misleading score"
+        },
+        {
+          "at": 103,
+          "label": "Trap 2: a leaky test"
+        },
+        {
+          "at": 139,
+          "label": "How it works"
+        },
+        {
+          "at": 190,
+          "label": "The Auditor: no receipt, no result"
+        },
+        {
+          "at": 229,
+          "label": "Results"
+        },
+        {
+          "at": 273,
+          "label": "Limits, and the lesson"
+        }
+      ]
     }
   ],
   "slides": [
@@ -602,7 +645,7 @@
           "ul": [
             "<b>Learning rate:</b> with LoRA, around 1e-4 to 2e-4 is a common start, roughly ten times full fine-tuning's.",
             "<b>Passes:</b> one to three over the data, with small batches.",
-            "<b>A held-back slice</b> the model never trains on."
+            "<b>A held-back slice</b> the model never trains on. If one person or document has many rows, hold back whole groups, not random rows (see <i>Model Specializer</i>, the last slide of this chapter)."
           ]
         },
         "<mark>Watch two curves: training loss should fall, and so should the loss on the held-back slice; when that one starts rising, the model is memorising, so stop.</mark>",
@@ -732,6 +775,70 @@
           ]
         },
         "A bonus: each training step costs about two-thirds of full fine-tuning's compute, because the big frozen tables never need their own gradients."
+      ]
+    },
+    {
+      "title": "Model Specializer: an agent that fine-tunes for you",
+      "layout": "blog",
+      "summary": "Training is the easy part; knowing the result is real is the hard part. Google's Model Specializer is a team of agents that guards against misleading scores and leaky tests, and an Auditor rejects any number it can't trace to real code output.",
+      "body": [
+        "Fine-tuning code is the easy part. The hard part is knowing whether your result is real. In December 2026, Google Research showed <b>Model Specializer</b>, an experimental team of AI agents that fine-tunes a model on your data and checks its own work (<a href=\"https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/\" target=\"_blank\" rel=\"noopener noreferrer\">Beyond the bottleneck, by Google Research</a>).",
+        {
+          "section": "Why it exists"
+        },
+        "It's for domain experts: doctors, lawyers, policy researchers. They have good data and a clear question, but turning that into a model needs a machine learning engineer, and engineers are scarce, so many projects wait. An expert who tries alone can fall into two quiet traps that make a bad model look great.",
+        {
+          "section": "Two traps that make a bad model look great"
+        },
+        {
+          "figure": {
+            "src": "images/mspec-traps-light.svg",
+            "darkSrc": "images/mspec-traps-dark.svg",
+            "alt": "Trap 1, a misleading score: in 1,000 comments only 2 are toxic. A lazy model that calls every comment safe scores 99.8% accuracy but catches 0 of the 2 toxic comments. Macro-F1 scores each label on its own and averages them, so the same model gets about 50. Trap 2, a leaky test: each patient has many rows. A random split puts rows of the same patients in both training and testing, so the test score is too high. Splitting by patient keeps all of one patient's rows on one side, with zero overlap.",
+            "width": 1200,
+            "height": 600,
+            "caption": "A misleading score, and a leaky test."
+          }
+        },
+        {
+          "ul": [
+            "<b>A misleading score.</b> In the Civil Comments data, fewer than 2 in 1,000 comments are toxic. A model that calls everything “safe” gets 99.8% accuracy and catches nothing. <b>Macro-F1</b> scores each label on its own and averages them, so the rare label counts as much as the common one. Model Specializer refused raw accuracy here, and measured with macro-F1, fine-tuning a small open model gained about 29 points.",
+            "<b>A leaky test.</b> In clinical trial data, each patient has many rows. Split the rows at random and the same patient lands on both sides: the model has seen them, so the test score is too high, and it then fails on new patients. The fix is to split by patient, with zero overlap. The same goes for rows about one claim or one document."
+          ]
+        },
+        "<mark>Before you trust a score, check two things: what it really measures, and how the data was split.</mark>",
+        {
+          "section": "How it works"
+        },
+        {
+          "figure": {
+            "src": "images/mspec-flow-light.svg",
+            "darkSrc": "images/mspec-flow-dark.svg",
+            "alt": "You give it where your data is and your goal in plain words. 1, Profile: it looks for hazards such as lopsided labels, duplicates, leak risks, broken formats and texts too long for the model. 2, Prepare: it removes duplicates, rewrites number codes as words and makes a grouped split. 3, Choose a plan: fine-tune, improve the prompt automatically, train a simple classic model as a baseline, or keep the untuned model. 4, Run: a coding agent writes and runs the code in a sealed sandbox. 5, Audit: the Auditor checks every reported number against the real code output and vetoes any number without that receipt, or any ignored data hazard. Agents: Processor, Researcher, Coder and Auditor.",
+            "width": 1200,
+            "height": 600,
+            "caption": "Fixed steps, a check at each one, and an Auditor at the end."
+          }
+        },
+        "Inside, a few agents share the work: one handles your data and answers, one reads papers and best practices, and one writes and runs the code in a sealed sandbox. The plan it picks isn't always fine-tuning: it may just improve the prompt, or keep the untuned model if nothing beats it.",
+        {
+          "section": "The Auditor: no receipt, no result"
+        },
+        "An agent that grades its own work tends to believe it (<b>self-evaluation bias</b>). So a separate <b>Auditor</b> checks every reported number against the actual output of the code that ran.",
+        "<mark>If a number has no receipt in the code output, or a data hazard was ignored, the Auditor vetoes the result.</mark>",
+        "Sometimes the honest answer is “don't tune”. With a set of US bills, some were longer than 32,000 tokens, too long for the model, so it kept the untuned model instead of handing back worse summaries.",
+        {
+          "section": "Results, and limits"
+        },
+        {
+          "ul": [
+            "<b>13 datasets</b>, mostly medical. On the 5 main tasks, 3 runs in 4 improved the model: about +12 points on average for small open models, and +7.5 for an API model.",
+            "<b>Fast:</b> about 5 back-and-forth messages and under 1.5 hours per session.",
+            "<b>Tested against made-up users</b>, including a “confused expert” who pushes bad steps like testing on the training data. Across 150 runs, the safeguards cut failures from about 15% to about 5%."
+          ]
+        },
+        "<mark class=\"info\">All of this was tested in simulation, with small 4-billion-parameter open models, and it's an early research preview, not for medical use.</mark>",
+        "Next, in <i>Preference tuning, RL and distillation</i>: preference tuning and DPO."
       ]
     }
   ]

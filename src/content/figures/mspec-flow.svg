@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">How Model Specializer works</title>
+  <desc id="d">You give it where your data is and your goal in plain words. 1, Profile: it looks for hazards such as lopsided labels, duplicates, leak risks, broken formats and texts too long for the model. 2, Prepare: it removes duplicates, rewrites number codes as words and makes a grouped split. 3, Choose a plan: fine-tune, improve the prompt automatically, train a simple classic model as a baseline, or keep the untuned model. 4, Run: a coding agent writes and runs the code in a sealed sandbox. 5, Audit: the Auditor checks every reported number against the real code output and vetoes any number without that receipt, or any ignored data hazard. Agents: Processor for the data and your answers, Researcher for papers and best practices, Coder, and Auditor.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">How Model Specializer works</text>
+  <text x="40" y="78" class="muted" font-size="15">A team of agents follows fixed steps, with a check at each one. It takes about 5 messages and under 1.5 hours.</text>
+  <rect class="hit" x="40" y="104" width="160" height="250" rx="14"/>
+  <text x="54" y="134" class="accink head">YOU GIVE IT</text>
+  <text x="54" y="170" class="ink" font-size="15">where the data is</text>
+  <text x="54" y="200" class="ink" font-size="15">your goal, in</text>
+  <text x="54" y="230" class="ink" font-size="15">plain words</text>
+  <path class="line" d="M202 229 H220"/><path class="arrowhead" d="M220 223 L230 229 L220 235 Z"/>
+  <rect class="card" x="232" y="104" width="160" height="250" rx="14"/>
+  <text x="246" y="134" class="accink head">1 · PROFILE</text>
+  <text x="246" y="170" class="ink" font-size="15">lopsided labels</text>
+  <text x="246" y="200" class="ink" font-size="15">duplicates</text>
+  <text x="246" y="230" class="ink" font-size="15">leak risks</text>
+  <text x="246" y="260" class="ink" font-size="15">broken formats</text>
+  <text x="246" y="290" class="ink" font-size="15">texts too long</text>
+  <path class="line" d="M394 229 H412"/><path class="arrowhead" d="M412 223 L422 229 L412 235 Z"/>
+  <rect class="card" x="424" y="104" width="160" height="250" rx="14"/>
+  <text x="438" y="134" class="accink head">2 · PREPARE</text>
+  <text x="438" y="170" class="ink" font-size="15">remove duplicates</text>
+  <text x="438" y="200" class="ink" font-size="15">number codes</text>
+  <text x="438" y="230" class="ink" font-size="15">→ words</text>
+  <text x="438" y="260" class="ink" font-size="15">split by group</text>
+  <path class="line" d="M586 229 H604"/><path class="arrowhead" d="M604 223 L614 229 L604 235 Z"/>
+  <rect class="card" x="616" y="104" width="160" height="250" rx="14"/>
+  <text x="630" y="134" class="accink head">3 · CHOOSE</text>
+  <text x="630" y="170" class="ink" font-size="15">fine-tune</text>
+  <text x="630" y="200" class="ink" font-size="15">improve the prompt</text>
+  <text x="630" y="230" class="ink" font-size="15">simple classic model</text>
+  <text x="630" y="260" class="ink" font-size="15" font-weight="700">or keep untuned</text>
+  <path class="line" d="M778 229 H796"/><path class="arrowhead" d="M796 223 L806 229 L796 235 Z"/>
+  <rect class="card" x="808" y="104" width="160" height="250" rx="14"/>
+  <text x="822" y="134" class="accink head">4 · RUN</text>
+  <text x="822" y="170" class="ink" font-size="15">writes the code</text>
+  <text x="822" y="200" class="ink" font-size="15">runs it in a</text>
+  <text x="822" y="230" class="ink" font-size="15">sealed sandbox</text>
+  <text x="822" y="260" class="ink" font-size="15">keeps the output</text>
+  <path class="line" d="M970 229 H988"/><path class="arrowhead" d="M988 223 L998 229 L988 235 Z"/>
+  <rect class="heat" x="1000" y="104" width="160" height="250" rx="14"/>
+  <text x="1014" y="134" class="heatink head">5 · AUDIT</text>
+  <text x="1014" y="170" class="ink" font-size="15">every number vs</text>
+  <text x="1014" y="200" class="ink" font-size="15">the code output</text>
+  <text x="1014" y="230" class="ink" font-size="15">no receipt?</text>
+  <text x="1014" y="260" class="negink" font-size="15" font-weight="700">→ veto</text>
+  <text x="40" y="398" class="muted head">THE AGENTS</text>
+  <rect class="sunk" x="40" y="412" width="268" height="86" rx="12"/>
+  <text x="56" y="446" class="ink" font-size="18" font-weight="700">Processor</text>
+  <text x="56" y="474" class="muted" font-size="14">your data and your answers</text>
+  <rect class="sunk" x="324" y="412" width="268" height="86" rx="12"/>
+  <text x="340" y="446" class="ink" font-size="18" font-weight="700">Researcher</text>
+  <text x="340" y="474" class="muted" font-size="14">papers, benchmarks, best practice</text>
+  <rect class="sunk" x="608" y="412" width="268" height="86" rx="12"/>
+  <text x="624" y="446" class="ink" font-size="18" font-weight="700">Coder</text>
+  <text x="624" y="474" class="muted" font-size="14">writes and runs the code</text>
+  <rect class="heat" x="892" y="412" width="268" height="86" rx="12"/>
+  <text x="908" y="446" class="heatink" font-size="18" font-weight="700">Auditor</text>
+  <text x="908" y="474" class="muted" font-size="14">checks the others: real numbers only</text>
+  <rect class="hit" x="40" y="520" width="1120" height="52" rx="14"/>
+  <text x="600" y="552" class="ink" font-size="17" text-anchor="middle"><tspan font-weight="700">An agent grading its own work tends to believe it, </tspan>so a separate Auditor checks the receipts.</text>
+</svg>

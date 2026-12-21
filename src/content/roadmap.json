@@ -1219,6 +1219,20 @@
                 "chapter": "fine-tuning",
                 "slide": 5
               }
+            },
+            {
+              "name": "Leak-free splits and fair metrics (macro-F1)",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 8
+              }
+            },
+            {
+              "name": "Agents that fine-tune for you: Model Specializer",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 8
+              }
             }
           ]
         },
