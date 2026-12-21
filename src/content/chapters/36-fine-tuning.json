@@ -645,10 +645,10 @@
           "ul": [
             "<b>Learning rate:</b> with LoRA, around 1e-4 to 2e-4 is a common start, roughly ten times full fine-tuning's.",
             "<b>Passes:</b> one to three over the data, with small batches.",
-            "<b>A held-back slice</b> the model never trains on. If one person or document has many rows, hold back whole groups, not random rows (see <i>Model Specializer</i>, the last slide of this chapter)."
+            "<b>A validation set:</b> a slice the model never trains on, checked every few hundred steps (see <i>The validation set</i> in <i>Pre-training</i>). If one person or document has many rows, hold back whole groups, not random rows (see <i>Model Specializer</i>, the last slide of this chapter)."
           ]
         },
-        "<mark>Watch two curves: training loss should fall, and so should the loss on the held-back slice; when that one starts rising, the model is memorising, so stop.</mark>",
+        "<mark>Watch two curves: training loss should fall, and so should the validation loss; when that one starts rising, the model is memorising, so stop, and keep the checkpoint where the validation loss was lowest.</mark>",
         {
           "section": "Check, then ship"
         },

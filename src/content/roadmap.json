@@ -365,24 +365,31 @@
               }
             },
             {
+              "name": "Overfitting, and train, validation and test sets",
+              "goto": {
+                "chapter": "training",
+                "slide": 2
+              }
+            },
+            {
               "name": "Training memory and parallelism",
               "goto": {
                 "chapter": "training",
-                "slide": 11
+                "slide": 2
               }
             },
             {
               "name": "Frontier training clusters",
               "goto": {
                 "chapter": "training",
-                "slide": 12
+                "slide": 2
               }
             },
             {
               "name": "Extending the context window (RoPE scaling, YaRN)",
               "goto": {
                 "chapter": "training",
-                "slide": 13
+                "slide": 3
               }
             }
           ]
@@ -1214,7 +1221,7 @@
               }
             },
             {
-              "name": "Spotting overfitting with a held-back set",
+              "name": "Spotting overfitting with a validation set",
               "goto": {
                 "chapter": "fine-tuning",
                 "slide": 5

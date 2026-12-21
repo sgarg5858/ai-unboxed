@@ -7,16 +7,9 @@
       "src": "videos/training/pretraining_how_a_model_learns.mp4",
       "title": "Pre-training 1 · How a model learns",
       "description": "Parameters as knobs, text as its own answer key, the forward pass, the loss, backpropagation, gradient descent, batches and the training loop.",
-      "slides": [1, 8],
+      "slides": [1, 1],
       "at": {
-        "1": 10,
-        "2": 57,
-        "3": 85,
-        "4": 109,
-        "5": 147,
-        "6": 269,
-        "7": 313,
-        "8": 348
+        "1": 0
       },
       "marks": [
         {
@@ -104,13 +97,10 @@
     {
       "src": "videos/training/pretraining_generalising_and_scale.mp4",
       "title": "Pre-training 2 · Generalising, and training at scale",
-      "description": "Overfitting and when to stop, training vs inference, then training a 405B model: memory, time, splitting the work across 16,384 GPUs, sharding, and the five hard problems.",
-      "slides": [9, 12],
+      "description": "Overfitting and when to stop, train, validation and test sets (early stopping, picking settings), training vs inference, then training a 405B model: memory, time, splitting the work across 16,384 GPUs, sharding, and the five hard problems.",
+      "slides": [2, 2],
       "at": {
-        "9": 0,
-        "10": 40,
-        "11": 79,
-        "12": 56
+        "2": 0
       },
       "marks": [
         {
@@ -126,51 +116,55 @@
           "label": "Validation set: when to stop"
         },
         {
-          "at": 40,
+          "at": 38,
+          "label": "Train, validation and test sets"
+        },
+        {
+          "at": 138,
           "label": "Training vs inference"
         },
         {
-          "at": 56,
+          "at": 154,
           "label": "From 7B to 405B"
         },
         {
-          "at": 79,
+          "at": 177,
           "label": "Memory and time"
         },
         {
-          "at": 120,
+          "at": 218,
           "label": "The machine: 16,384 GPUs"
         },
         {
-          "at": 139,
+          "at": 237,
           "label": "Splitting the work: 8 × 16 × 128"
         },
         {
-          "at": 206,
+          "at": 304,
           "label": "The hard part"
         },
         {
-          "at": 217,
+          "at": 315,
           "label": "1 · The network"
         },
         {
-          "at": 235,
+          "at": 333,
           "label": "2 · Failures and checkpoints"
         },
         {
-          "at": 264,
+          "at": 362,
           "label": "3 · Stragglers"
         },
         {
-          "at": 278,
+          "at": 376,
           "label": "4 · Loss spikes"
         },
         {
-          "at": 295,
+          "at": 393,
           "label": "5 · Power"
         },
         {
-          "at": 312,
+          "at": 410,
           "label": "Same loop, whole data centre"
         }
       ]
@@ -179,9 +173,9 @@
       "src": "videos/training/pretraining_stretching_context.mp4",
       "title": "Pre-training 3 · Stretching the context window",
       "description": "Why a model can’t read past its training length, squeezing positions vs slowing only the slow pairs (YaRN, Llama 3.1), training on long documents in stages, how labs check it worked, and how to do it on an open model.",
-      "slides": [13, 13],
+      "slides": [3, 3],
       "at": {
-        "13": 0
+        "3": 0
       },
       "marks": [
         {
@@ -241,10 +235,24 @@
   ],
   "slides": [
     {
-      "title": "What learning means: turning knobs",
+      "title": "How a model learns",
+      "layout": "blog",
       "summary": "A model is a huge set of numbers called parameters. Training adjusts them until its guesses come out right.",
       "body": [
+        {
+          "section": "What learning means: turning knobs"
+        },
         "Everything a model does is maths on its <b>parameters</b>: billions of numbers, set at random when the model is created. Think of them as knobs on a DJ's mixing desk.",
+        {
+          "figure": {
+            "src": "images/training-knobs-light.svg",
+            "darkSrc": "images/training-knobs-dark.svg",
+            "alt": "Left, before training: six knobs pointing in random directions, and the model completes “The sky is …” with “banana”, which is wrong. An arrow labelled “training, many small turns” leads to the right: the same knobs, now set carefully, and the model answers “blue”, which is right. Each knob is one parameter, a weight or a bias. GPT-3 has 175 billion of them.",
+            "width": 1200,
+            "height": 450,
+            "caption": "Same model, same knobs. Training only changes where they point."
+          }
+        },
         {
           "ul": [
             "<b>Untrained:</b> the knobs are random, so the guesses are nonsense.",
@@ -258,133 +266,48 @@
           "kind": "key"
         },
         {
-          "note": "In normal code, you write the rules. Here you write the model's shape and a scoring rule, and training finds the numbers. The trained parameters are just a file of floats: an 8B model in 16-bit numbers is about 16 GB.",
-          "kind": "dev"
-        },
-        {
-          "more": "Do parameters store knowledge?",
-          "text": "Not like a database. No single number holds a fact such as “the sky is blue”. Patterns are spread across millions of parameters, and the model rebuilds an answer from them each time."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
-            {
-              "head": "Model",
-              "cells": [
-                {
-                  "text": "Parameters"
-                }
-              ]
-            },
-            {
-              "head": "GPT-2 small",
-              "cells": [
-                {
-                  "text": "124 million"
-                }
-              ]
-            },
-            {
-              "head": "Llama 3 8B",
-              "cells": [
-                {
-                  "text": "8 billion"
-                }
-              ]
-            },
-            {
-              "head": "GPT-3",
-              "cells": [
-                {
-                  "text": "175 billion",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "Llama 3.1 405B",
-              "cells": [
-                {
-                  "text": "405 billion"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "caption",
-          "html": "Most labs no longer publish sizes for their biggest models; the largest are thought to reach trillions."
-        }
-      ],
-      "figure": {
-        "src": "images/training-knobs-light.svg",
-        "darkSrc": "images/training-knobs-dark.svg",
-        "alt": "Left, before training: six knobs pointing in random directions, and the model completes “The sky is …” with “banana”, which is wrong. An arrow labelled “training, many small turns” leads to the right: the same knobs, now set carefully, and the model answers “blue”, which is right. Each knob is one parameter, a weight or a bias. GPT-3 has 175 billion of them.",
-        "width": 1200,
-        "height": 450,
-        "caption": "Same model, same knobs. Training only changes where they point."
-      }
-    },
-    {
-      "title": "Training data: text is its own answer key",
-      "summary": "The model learns from raw text by guessing each next word. The text already contains the answers.",
-      "body": [
-        "<b>Training data</b> is the collection of examples the model learns from: web pages, books, code. If parameters are the brain, training data is its food.",
-        "To learn, the model needs questions with answers. Text provides both: hide the next word (strictly, the next <b>token</b>), ask the model to guess it, then reveal it.",
-        "<mark>No person has to label anything, because the next word is the answer.</mark> This is called <b>self-supervised learning</b>, and it is why models can train on trillions of words.",
-        {
-          "note": "One sentence, “The sky is blue today”, gives four practice questions at once. Thanks to the causal mask, a 4,096-token text gives 4,096 guesses in a single pass.",
-          "kind": "example"
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
           "blocks": [
             {
               "type": "table",
               "rows": [
                 {
-                  "head": "model sees",
+                  "head": "Model",
                   "cells": [
                     {
-                      "text": "The",
-                      "tone": "accent"
-                    },
+                      "text": "Parameters"
+                    }
+                  ]
+                },
+                {
+                  "head": "GPT-2 small",
+                  "cells": [
                     {
-                      "text": "The sky",
-                      "tone": "accent"
-                    },
+                      "text": "124 million"
+                    }
+                  ]
+                },
+                {
+                  "head": "Llama 3 8B",
+                  "cells": [
                     {
-                      "text": "The sky is",
-                      "tone": "accent"
-                    },
+                      "text": "8 billion"
+                    }
+                  ]
+                },
+                {
+                  "head": "GPT-3",
+                  "cells": [
                     {
-                      "text": "… is blue",
+                      "text": "175 billion",
                       "tone": "accent"
                     }
                   ]
                 },
                 {
-                  "head": "must guess",
+                  "head": "Llama 3.1 405B",
                   "cells": [
                     {
-                      "text": "sky",
-                      "tone": "heat"
-                    },
-                    {
-                      "text": "is",
-                      "tone": "heat"
-                    },
-                    {
-                      "text": "blue",
-                      "tone": "heat"
-                    },
-                    {
-                      "text": "today",
-                      "tone": "heat"
+                      "text": "405 billion"
                     }
                   ]
                 }
@@ -392,25 +315,104 @@
             },
             {
               "type": "caption",
-              "html": "The answer column is just the same text, moved along by one word."
+              "html": "Most labs no longer publish sizes for their biggest models; the largest are thought to reach trillions."
             }
           ]
-        }
-      ],
-      "figure": {
-        "src": "images/training-self-supervised-light.svg",
-        "darkSrc": "images/training-self-supervised-dark.svg",
-        "alt": "Left: the sentence “The sky is blue today” becomes four practice questions. From “The”, guess “sky”. From “The sky”, guess “is”. From “The sky is”, guess “blue”. From “The sky is blue”, guess “today”. Right: labelled data needs a person to tag every example, which is slow and expensive. Self-supervised learning takes the answer from the text itself, the next word, so it is free and scales to trillions of words.",
-        "width": 1200,
-        "height": 460,
-        "caption": "Labelled data needs people. Self-supervised data only needs text."
-      }
-    },
-    {
-      "title": "The forward pass: make a guess",
-      "summary": "The prompt flows through the model once, front to back, and comes out as probabilities for the next word.",
-      "body": [
+        },
+        {
+          "section": "Training data: text is its own answer key"
+        },
+        "<b>Training data</b> is the collection of examples the model learns from: web pages, books, code. If parameters are the brain, training data is its food.",
+        {
+          "figure": {
+            "src": "images/training-self-supervised-light.svg",
+            "darkSrc": "images/training-self-supervised-dark.svg",
+            "alt": "Left: the sentence “The sky is blue today” becomes four practice questions. From “The”, guess “sky”. From “The sky”, guess “is”. From “The sky is”, guess “blue”. From “The sky is blue”, guess “today”. Right: labelled data needs a person to tag every example, which is slow and expensive. Self-supervised learning takes the answer from the text itself, the next word, so it is free and scales to trillions of words.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Labelled data needs people. Self-supervised data only needs text."
+          }
+        },
+        "To learn, the model needs questions with answers. Text provides both: hide the next word (strictly, the next <b>token</b>), ask the model to guess it, then reveal it.",
+        "<mark>No person has to label anything, because the next word is the answer.</mark> This is called <b>self-supervised learning</b>, and it is why models can train on trillions of words.",
+        {
+          "note": "One sentence, “The sky is blue today”, gives four practice questions at once. Thanks to the causal mask, a 4,096-token text gives 4,096 guesses in a single pass.",
+          "kind": "example"
+        },
+        {
+          "blocks": [
+            {
+              "type": "panel",
+              "blocks": [
+                {
+                  "type": "table",
+                  "rows": [
+                    {
+                      "head": "model sees",
+                      "cells": [
+                        {
+                          "text": "The",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "The sky",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "The sky is",
+                          "tone": "accent"
+                        },
+                        {
+                          "text": "… is blue",
+                          "tone": "accent"
+                        }
+                      ]
+                    },
+                    {
+                      "head": "must guess",
+                      "cells": [
+                        {
+                          "text": "sky",
+                          "tone": "heat"
+                        },
+                        {
+                          "text": "is",
+                          "tone": "heat"
+                        },
+                        {
+                          "text": "blue",
+                          "tone": "heat"
+                        },
+                        {
+                          "text": "today",
+                          "tone": "heat"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "caption",
+                  "html": "The answer column is just the same text, moved along by one word."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "section": "The forward pass: make a guess"
+        },
         "Every training step starts with a <b>forward pass</b>: the same journey the model makes when you chat with it.",
+        {
+          "figure": {
+            "src": "images/training-forward-light.svg",
+            "darkSrc": "images/training-forward-dark.svg",
+            "alt": "Four boxes left to right. Words in: “The sky is”. Numbers: each token becomes a vector. Layers: the vectors are multiplied by the weights, layer after layer. Guess out: a badly tuned model gives “banana” 85% and “blue” only 5%. An arrow underneath shows the data flows one way, input to output.",
+            "width": 1200,
+            "height": 400,
+            "caption": "The forward pass only moves one way: input to output."
+          }
+        },
         {
           "ul": [
             "<b>In:</b> the text “The sky is”, turned into token vectors.",
@@ -421,65 +423,72 @@
         "With badly tuned knobs, the guess can be absurd. On the right, the model puts 85% on “banana” and only 5% on “blue”.",
         "<mark>A wrong guess is useful: it tells training which way to turn the knobs.</mark>",
         {
-          "more": "Would a brand-new model really say “banana”?",
-          "text": "Not quite. With random knobs, a new model spreads its guesses almost evenly across all ~50,000 tokens, about 0.002% each. “Banana at 85%” is a badly trained model: confident and wrong."
-        }
-      ],
-      "viz": [
-        {
-          "type": "panel",
           "blocks": [
             {
-              "type": "bars",
-              "items": [
+              "type": "panel",
+              "blocks": [
                 {
-                  "label": "banana",
-                  "value": 0.85,
-                  "display": "85%"
+                  "type": "bars",
+                  "items": [
+                    {
+                      "label": "banana",
+                      "value": 0.85,
+                      "display": "85%"
+                    },
+                    {
+                      "label": "blue",
+                      "value": 0.05,
+                      "display": "5%"
+                    },
+                    {
+                      "label": "dark",
+                      "value": 0.04,
+                      "display": "4%"
+                    },
+                    {
+                      "label": "cloudy",
+                      "value": 0.03,
+                      "display": "3%"
+                    },
+                    {
+                      "label": "everything else",
+                      "value": 0.03,
+                      "display": "3%"
+                    }
+                  ]
                 },
                 {
-                  "label": "blue",
-                  "value": 0.05,
-                  "display": "5%"
-                },
-                {
-                  "label": "dark",
-                  "value": 0.04,
-                  "display": "4%"
-                },
-                {
-                  "label": "cloudy",
-                  "value": 0.03,
-                  "display": "3%"
-                },
-                {
-                  "label": "everything else",
-                  "value": 0.03,
-                  "display": "3%"
+                  "type": "caption",
+                  "html": "“The sky is …”: a badly tuned model's guesses."
                 }
               ]
-            },
-            {
-              "type": "caption",
-              "html": "“The sky is …”: a badly tuned model's guesses."
             }
           ]
-        }
-      ],
-      "figure": {
-        "src": "images/training-forward-light.svg",
-        "darkSrc": "images/training-forward-dark.svg",
-        "alt": "Four boxes left to right. Words in: “The sky is”. Numbers: each token becomes a vector. Layers: the vectors are multiplied by the weights, layer after layer. Guess out: a badly tuned model gives “banana” 85% and “blue” only 5%. An arrow underneath shows the data flows one way, input to output.",
-        "width": 1200,
-        "height": 400,
-        "caption": "The forward pass only moves one way: input to output."
-      }
-    },
-    {
-      "title": "The loss: one number for how wrong",
-      "summary": "The loss turns the quality of a guess into a single number. Small means good, big means very wrong.",
-      "body": [
+        },
+        {
+          "section": "The loss: one number for how wrong"
+        },
         "To improve, the model needs a score. The <b>loss function</b> looks at the probability the model gave to the word that really came next, and takes <code>−log</code> of it. This is called <b>cross-entropy loss</b>.",
+        {
+          "figure": {
+            "src": "images/training-loss-light.svg",
+            "darkSrc": "images/training-loss-dark.svg",
+            "alt": "Formula at the top: loss equals minus the log of the probability the model gave to the right answer. Left, a badly tuned model gives “blue” a probability of 0.05 after “The sky is”: loss 3.00, high. Right, a better tuned model gives “blue” 0.70: loss 0.36, low. Being confidently wrong costs the most: a probability of 0.0001 gives a loss of 9.2.",
+            "width": 1200,
+            "height": 430,
+            "caption": "Same prompt, same right answer. Only the probability changes, and the loss follows."
+          }
+        },
+        {
+          "figure": {
+            "src": "images/training-loss-curve-light.svg",
+            "darkSrc": "images/training-loss-curve-dark.svg",
+            "alt": "A chart of loss against the probability the model gave to the right word, from 0 to 1. A dashed curve shows log p: 0 at p = 1, dropping below zero and diving steeply as p nears 0. The solid curve, loss = minus log p, is the same curve flipped upwards: 0 at p = 1, 0.36 at p = 0.70, 3.00 at p = 0.05, and shooting up as p nears 0. At p = 0.0001 the loss is 9.2, off the top of the chart. The minus sign is there because log p is negative for every probability below 1.",
+            "width": 1200,
+            "height": 470,
+            "caption": "The log curve, flipped. Near p = 1 it is almost flat; near 0 it shoots up, which is why confident mistakes cost the most."
+          }
+        },
         {
           "ul": [
             "<b>“blue” got 0.05:</b> loss 3.00. Big.",
@@ -492,40 +501,27 @@
         "Only the right word's probability is scored. That is enough: the probabilities add up to 1, so pushing “blue” up pushes “banana” down.",
         "Drag the slider to see the loss change.",
         {
-          "more": "What is perplexity?",
-          "text": "Perplexity is <code>e^loss</code>: roughly how many words the model is torn between. A loss of 2 means a perplexity of about 7.4. Random guessing over 50,000 tokens gives a loss of about 10.8."
-        }
-      ],
-      "viz": [
-        {
-          "type": "widget",
-          "name": "cross-entropy"
-        }
-      ],
-      "figure": [
-        {
-          "src": "images/training-loss-light.svg",
-          "darkSrc": "images/training-loss-dark.svg",
-          "alt": "Formula at the top: loss equals minus the log of the probability the model gave to the right answer. Left, a badly tuned model gives “blue” a probability of 0.05 after “The sky is”: loss 3.00, high. Right, a better tuned model gives “blue” 0.70: loss 0.36, low. Being confidently wrong costs the most: a probability of 0.0001 gives a loss of 9.2.",
-          "width": 1200,
-          "height": 430,
-          "caption": "Same prompt, same right answer. Only the probability changes, and the loss follows."
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "cross-entropy"
+            }
+          ]
         },
         {
-          "src": "images/training-loss-curve-light.svg",
-          "darkSrc": "images/training-loss-curve-dark.svg",
-          "alt": "A chart of loss against the probability the model gave to the right word, from 0 to 1. A dashed curve shows log p: 0 at p = 1, dropping below zero and diving steeply as p nears 0. The solid curve, loss = minus log p, is the same curve flipped upwards: 0 at p = 1, 0.36 at p = 0.70, 3.00 at p = 0.05, and shooting up as p nears 0. At p = 0.0001 the loss is 9.2, off the top of the chart. The minus sign is there because log p is negative for every probability below 1.",
-          "width": 1200,
-          "height": 470,
-          "caption": "The log curve, flipped. Near p = 1 it is almost flat; near 0 it shoots up, which is why confident mistakes cost the most."
-        }
-      ]
-    },
-    {
-      "title": "Backpropagation: who is to blame?",
-      "summary": "Starting from the loss, backpropagation works backwards through the layers and finds each weight's gradient.",
-      "body": [
+          "section": "Backpropagation: who is to blame?"
+        },
         "The loss says <i>how</i> wrong the guess was, not <i>which</i> knobs caused it. <b>Backpropagation</b> (the <b>backward pass</b>) finds out, starting at the last layer and moving back one layer at a time.",
+        {
+          "figure": {
+            "src": "images/training-backprop-light.svg",
+            "darkSrc": "images/training-backprop-dark.svg",
+            "alt": "Top arrow, left to right: the forward pass takes “The sky is” through layers A, B and C and guesses “banana”, with loss 3.00. Bottom arrow, right to left: the backward pass goes from the loss back through layer C, then B, then A, and finds each weight’s gradient. In layer C, weight 1 has gradient +2.0, so turn it down, and weight 2 has −0.4, so turn it up. Layer B has +0.9 and −1.1; layer A has +0.1 and −0.3. A gradient of +2.0 means raising this weight raises the loss, so it should go down. A bigger number means more blame.",
+            "width": 1200,
+            "height": 440,
+            "caption": "Forward to guess, backward to assign blame."
+          }
+        },
         "For every weight it computes a <b>gradient</b>: if this weight goes up a little, how much does the loss change?",
         {
           "ul": [
@@ -537,103 +533,91 @@
         "<mark>Backpropagation only measures. It does not change any weights; that is the next step.</mark>",
         "The embedding table gets gradients too: the rows for “The”, “sky” and “is” are nudged like any other weight. That is how embeddings learn.",
         {
-          "more": "1,000 guesses, but only one backward pass?",
-          "text": [
-            "Yes. One forward pass makes a guess at every position, so a 1,000-token text gives 1,000 guesses (see <i>Training data</i>). Each guess gets its own loss, and those are <b>averaged into one number</b>. Backprop starts from that one number and runs once, not 1,000 times.",
-            "<b>The same weights are used at every position:</b> there's one query table and one MLP, not a copy per word. So each weight collects a little blame from every guess and adds it up into one gradient.",
-            "<b>The backward pass is parallel too.</b> It's made of the same big matrix multiplications as the forward pass, so every position is handled at once.",
-            "<b>Blame flows back through attention.</b> The guess made after “The cat sat” used those three words, so its blame reaches them too, but never the words the mask hid from it. Then every weight takes one step, together."
-          ]
-        },
-        {
-          "more": "How does it do this for billions of weights?",
-          "text": "It uses the chain rule from calculus, reusing each layer's result for the layer before it. One backward pass costs roughly twice a forward pass. You never write it yourself: in PyTorch, this whole slide is one call, <code>loss.backward()</code>."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "Weight",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Gradient"
+                  "head": "Weight",
+                  "cells": [
+                    {
+                      "text": "Gradient"
+                    },
+                    {
+                      "text": "Meaning"
+                    }
+                  ]
                 },
                 {
-                  "text": "Meaning"
+                  "head": "C · w1",
+                  "cells": [
+                    {
+                      "text": "+2.0",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "turn down a lot"
+                    }
+                  ]
+                },
+                {
+                  "head": "C · w2",
+                  "cells": [
+                    {
+                      "text": "−0.4",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "turn up a little"
+                    }
+                  ]
+                },
+                {
+                  "head": "B · w2",
+                  "cells": [
+                    {
+                      "text": "−1.1",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "turn up"
+                    }
+                  ]
+                },
+                {
+                  "head": "A · w1",
+                  "cells": [
+                    {
+                      "text": "+0.1",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "barely matters"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "C · w1",
-              "cells": [
-                {
-                  "text": "+2.0",
-                  "tone": "heat"
-                },
-                {
-                  "text": "turn down a lot"
-                }
-              ]
-            },
-            {
-              "head": "C · w2",
-              "cells": [
-                {
-                  "text": "−0.4",
-                  "tone": "heat"
-                },
-                {
-                  "text": "turn up a little"
-                }
-              ]
-            },
-            {
-              "head": "B · w2",
-              "cells": [
-                {
-                  "text": "−1.1",
-                  "tone": "heat"
-                },
-                {
-                  "text": "turn up"
-                }
-              ]
-            },
-            {
-              "head": "A · w1",
-              "cells": [
-                {
-                  "text": "+0.1",
-                  "tone": "heat"
-                },
-                {
-                  "text": "barely matters"
-                }
-              ]
+              "type": "caption",
+              "html": "Example gradients for “The sky is” → banana. Values are illustrative."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "Example gradients for “The sky is” → banana. Values are illustrative."
-        }
-      ],
-      "figure": {
-        "src": "images/training-backprop-light.svg",
-        "darkSrc": "images/training-backprop-dark.svg",
-        "alt": "Top arrow, left to right: the forward pass takes “The sky is” through layers A, B and C and guesses “banana”, with loss 3.00. Bottom arrow, right to left: the backward pass goes from the loss back through layer C, then B, then A, and finds each weight’s gradient. In layer C, weight 1 has gradient +2.0, so turn it down, and weight 2 has −0.4, so turn it up. Layer B has +0.9 and −1.1; layer A has +0.1 and −0.3. A gradient of +2.0 means raising this weight raises the loss, so it should go down. A bigger number means more blame.",
-        "width": 1200,
-        "height": 440,
-        "caption": "Forward to guess, backward to assign blame."
-      }
-    },
-    {
-      "title": "Gradient descent: step downhill",
-      "summary": "An optimiser uses the gradients to move every weight a small step in the direction that lowers the loss.",
-      "body": [
+          "section": "Gradient descent: step downhill"
+        },
         "Picture walking down a foggy mountain. You can't see the valley, but you can feel the slope, so you step downhill. The loss is the height; the gradient is the slope.",
+        {
+          "figure": {
+            "src": "images/training-descent-light.svg",
+            "darkSrc": "images/training-descent-dark.svg",
+            "alt": "Left: a U-shaped curve of loss against one weight’s value. A ball starts high on the left and takes five steps, each smaller than the last, down to the lowest loss at the bottom. Right, one step with numbers: the weight is 0.50, its gradient is +2.0, meaning uphill is to the right, and the learning rate is 0.1. The step is 0.1 times 2.0, which is 0.2, to the left, so the new weight is 0.30. Every weight takes a step like this, millions of times.",
+            "width": 1200,
+            "height": 450,
+            "caption": "Each step is smaller as the slope flattens near the bottom."
+          }
+        },
         "<b>Gradient descent</b> moves each weight against its gradient: <code>new = old − learning rate × gradient</code>. With a weight of 0.50, a gradient of +2.0 and a learning rate of 0.1, the new weight is 0.30.",
         "<mark>The learning rate sets the step size, and it is the most important setting.</mark>",
         {
@@ -644,30 +628,27 @@
           ]
         },
         {
-          "more": "What do real models use?",
-          "text": "Usually <b>AdamW</b>, a smarter gradient descent. It gives each weight its own step size based on its recent gradients, and slowly shrinks weights so they don't grow too large. In PyTorch, the update is <code>optimizer.step()</code>."
-        }
-      ],
-      "viz": [
+          "blocks": [
+            {
+              "type": "widget",
+              "name": "gradient-descent"
+            }
+          ]
+        },
         {
-          "type": "widget",
-          "name": "gradient-descent"
-        }
-      ],
-      "figure": {
-        "src": "images/training-descent-light.svg",
-        "darkSrc": "images/training-descent-dark.svg",
-        "alt": "Left: a U-shaped curve of loss against one weight’s value. A ball starts high on the left and takes five steps, each smaller than the last, down to the lowest loss at the bottom. Right, one step with numbers: the weight is 0.50, its gradient is +2.0, meaning uphill is to the right, and the learning rate is 0.1. The step is 0.1 times 2.0, which is 0.2, to the left, so the new weight is 0.30. Every weight takes a step like this, millions of times.",
-        "width": 1200,
-        "height": 450,
-        "caption": "Each step is smaller as the slope flattens near the bottom."
-      }
-    },
-    {
-      "title": "How much data per step?",
-      "summary": "Each update can use all the data, one example, or a small batch. Small batches win.",
-      "body": [
+          "section": "How much data per step?"
+        },
         "Before each update, the model averages the gradients over some examples. How many is a trade-off between speed and steadiness.",
+        {
+          "figure": {
+            "src": "images/training-batches-light.svg",
+            "darkSrc": "images/training-batches-dark.svg",
+            "alt": "Three panels, each a valley seen from above with a path from a start point to the lowest point. Batch gradient descent looks at all 1,000,000 sentences before each update: one update per pass, a smooth path, but slow. Stochastic gradient descent looks at one random sentence per update: 1,000,000 updates per pass, a fast but zig-zagging path. Mini-batch looks at a group of 32: 31,250 updates per pass, a fairly smooth, fast path. This is the one used in practice.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Same valley, three ways down."
+          }
+        },
         {
           "ul": [
             "<b>Batch:</b> the whole dataset per update. Steady, but very slow and memory-hungry.",
@@ -677,81 +658,78 @@
         },
         "<mark>Mini-batches are the standard, because GPUs process a whole batch in parallel.</mark>",
         {
-          "note": "Real LLM batches are far bigger than 32 sentences: GPT-3 used about 3.2 million tokens per update. And in practice “SGD”, as in PyTorch's <code>optim.SGD</code>, usually means mini-batch.",
-          "kind": "dev"
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Per update"
+                  "head": "",
+                  "cells": [
+                    {
+                      "text": "Per update"
+                    },
+                    {
+                      "text": "Updates per pass"
+                    }
+                  ]
                 },
                 {
-                  "text": "Updates per pass"
+                  "head": "Batch",
+                  "cells": [
+                    {
+                      "text": "1,000,000"
+                    },
+                    {
+                      "text": "1"
+                    }
+                  ]
+                },
+                {
+                  "head": "SGD",
+                  "cells": [
+                    {
+                      "text": "1"
+                    },
+                    {
+                      "text": "1,000,000"
+                    }
+                  ]
+                },
+                {
+                  "head": "Mini-batch",
+                  "cells": [
+                    {
+                      "text": "32",
+                      "tone": "accent"
+                    },
+                    {
+                      "text": "31,250",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             },
             {
-              "head": "Batch",
-              "cells": [
-                {
-                  "text": "1,000,000"
-                },
-                {
-                  "text": "1"
-                }
-              ]
-            },
-            {
-              "head": "SGD",
-              "cells": [
-                {
-                  "text": "1"
-                },
-                {
-                  "text": "1,000,000"
-                }
-              ]
-            },
-            {
-              "head": "Mini-batch",
-              "cells": [
-                {
-                  "text": "32",
-                  "tone": "accent"
-                },
-                {
-                  "text": "31,250",
-                  "tone": "accent"
-                }
-              ]
+              "type": "caption",
+              "html": "For a dataset of 1,000,000 sentences."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "For a dataset of 1,000,000 sentences."
-        }
-      ],
-      "figure": {
-        "src": "images/training-batches-light.svg",
-        "darkSrc": "images/training-batches-dark.svg",
-        "alt": "Three panels, each a valley seen from above with a path from a start point to the lowest point. Batch gradient descent looks at all 1,000,000 sentences before each update: one update per pass, a smooth path, but slow. Stochastic gradient descent looks at one random sentence per update: 1,000,000 updates per pass, a fast but zig-zagging path. Mini-batch looks at a group of 32: 31,250 updates per pass, a fairly smooth, fast path. This is the one used in practice.",
-        "width": 1200,
-        "height": 460,
-        "caption": "Same valley, three ways down."
-      }
-    },
-    {
-      "title": "The training loop",
-      "summary": "Forward pass, loss, backprop, update. Repeat millions of times, one batch at a time.",
-      "body": [
+          "section": "The training loop"
+        },
         "Put the pieces together and you get one <b>training step</b>: guess, score, find the blame, update. Then the next batch arrives and it all happens again.",
+        {
+          "figure": {
+            "src": "images/training-loop-light.svg",
+            "darkSrc": "images/training-loop-dark.svg",
+            "alt": "Left: a loop of four steps. 1, forward pass: guess the next words. 2, loss: score the guesses. 3, backprop: find every gradient. 4, update: step every weight. Then the next batch starts the loop again. Right, the words you will hear, with an example: dataset, all the training text, say 1,000,000 sentences. Batch, the examples handled together, 32 sentences. Step, one lap of the loop, one update. Epoch, one full pass over the dataset, 31,250 steps.",
+            "width": 1200,
+            "height": 460,
+            "caption": "One lap of the loop is one step. Enough steps to see every example once is one epoch."
+          }
+        },
         {
           "ul": [
             "<b>Dataset:</b> all the training text.",
@@ -763,123 +741,82 @@
         "The curve on the right is typical. It starts near 10.8, the score of random guessing, drops steeply as easy patterns are learned, then improves slowly for a long time.",
         "<mark>Doing this over trillions of tokens is why training needs so many GPUs and so much money.</mark>",
         {
-          "more": "How many epochs do LLMs train for?",
-          "text": "Small models on small datasets often train for many epochs. Big LLMs see most of their text only about once, with a few high-quality sources repeated a few times. There is so much text that repeating it is less useful than reading something new."
-        },
-        {
-          "more": "What else does a real training run add?",
-          "text": [
-            "The same loop, plus engineering to keep it fast and stable:",
-            "<b>Learning-rate schedule</b>: small steps at first (warm-up), then slowly smaller ones. <b>Mixed precision</b>: most maths in 16-bit numbers for speed. <b>Gradient clipping</b>: shrink a suddenly huge gradient so one bad batch can't wreck the model. <b>Checkpoints</b>: save the weights regularly, so a crashed GPU doesn't lose weeks of work."
-          ]
-        },
-        {
-          "more": "What are scaling laws?",
-          "text": "Loss falls smoothly and predictably as you add parameters, data and computing. Labs train small models first, fit the curve, and predict how a huge run will do before paying for it."
-        }
-      ],
-      "viz": [
-        {
-          "type": "widget",
-          "name": "loss-curve"
-        }
-      ],
-      "figure": {
-        "src": "images/training-loop-light.svg",
-        "darkSrc": "images/training-loop-dark.svg",
-        "alt": "Left: a loop of four steps. 1, forward pass: guess the next words. 2, loss: score the guesses. 3, backprop: find every gradient. 4, update: step every weight. Then the next batch starts the loop again. Right, the words you will hear, with an example: dataset, all the training text, say 1,000,000 sentences. Batch, the examples handled together, 32 sentences. Step, one lap of the loop, one update. Epoch, one full pass over the dataset, 31,250 steps.",
-        "width": 1200,
-        "height": 460,
-        "caption": "One lap of the loop is one step. Enough steps to see every example once is one epoch."
-      }
-    },
-    {
-      "title": "Generalising vs overfitting",
-      "summary": "A good model learns patterns that work on new text. An overfit one memorises its training examples.",
-      "body": [
-        "<b>Generalisation</b> is doing well on examples the model never saw. That is the whole point of training.",
-        "<b>Overfitting</b> is the opposite: the model gets very good at its training examples by memorising them, and does badly on anything new.",
-        "It happens when a model sees the same examples too many times, or has far more parameters than its data needs.",
-        "To catch it, keep some text aside and never train on it (a <b>validation set</b>). If its loss starts rising while the training loss keeps falling, the model is memorising.",
-        "<mark>Good learning means finding patterns that stay useful beyond the exact training examples.</mark>",
-        {
-          "more": "Do LLMs overfit?",
-          "text": "Rarely in the classic sense, because they see most text only once. But they do memorise text repeated many times on the web, like software licences or famous quotes, and can recite it word for word."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "Prompt",
-              "cells": [
-                {
-                  "text": "Memorised"
-                },
-                {
-                  "text": "Generalised"
-                }
-              ]
-            },
-            {
-              "head": "sunny day: “the sky is”",
-              "cells": [
-                {
-                  "text": "blue"
-                },
-                {
-                  "text": "blue"
-                }
-              ]
-            },
-            {
-              "head": "stormy night: “the sky is”",
-              "cells": [
-                {
-                  "text": "blue ✗",
-                  "tone": "heat"
-                },
-                {
-                  "text": "dark ✓",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "at sunset: “the sky is”",
-              "cells": [
-                {
-                  "text": "blue ✗",
-                  "tone": "heat"
-                },
-                {
-                  "text": "orange ✓",
-                  "tone": "accent"
-                }
-              ]
+              "type": "widget",
+              "name": "loss-curve"
             }
           ]
-        },
-        {
-          "type": "caption",
-          "html": "Two models trained only on sunny days, tested on new scenes."
         }
-      ],
-      "figure": {
-        "src": "images/training-overfitting-light.svg",
-        "darkSrc": "images/training-overfitting-dark.svg",
-        "alt": "Left, a chart of loss over training time. Loss on the training text keeps falling. Loss on new, held-back text falls at first, then starts rising again: that is where overfitting starts, so training should stop there. Right, a model trained only on sunny days is asked “On a stormy night, the sky is …”. The model that memorised says “blue”, which is wrong, because it learned that “the sky is” is always followed by “blue”. The model that generalised says “dark”, which is right, because it learned that the sky’s colour depends on the scene.",
-        "width": 1200,
-        "height": 460,
-        "caption": "Stop when the loss on new text stops falling."
-      }
+      ]
     },
     {
-      "title": "Training vs inference",
-      "summary": "Training builds the model once, at huge cost. Inference uses the finished model for every request.",
+      "title": "Generalising, and training at scale",
+      "layout": "blog",
+      "summary": "A good model learns patterns that work on new text. An overfit one memorises its training examples.",
       "body": [
+        {
+          "section": "Generalising vs overfitting"
+        },
+        "<b>Generalisation</b> is doing well on examples the model never saw. That is the whole point of training.",
+        {
+          "figure": {
+            "src": "images/training-overfitting-light.svg",
+            "darkSrc": "images/training-overfitting-dark.svg",
+            "alt": "Left, a chart of loss over training time. Loss on the training text keeps falling. Loss on new, held-back text falls at first, then starts rising again: that is where overfitting starts, so training should stop there. Right, a model trained only on sunny days is asked “On a stormy night, the sky is …”. The model that memorised says “blue”, which is wrong, because it learned that “the sky is” is always followed by “blue”. The model that generalised says “dark”, which is right, because it learned that the sky’s colour depends on the scene.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Stop when the loss on new text stops falling."
+          }
+        },
+        "<b>Overfitting</b> is the opposite: the model gets very good at its training examples by memorising them, and does badly on anything new.",
+        "It happens when a model sees the same examples too many times, or has far more parameters than its data needs.",
+        "To catch it, keep some text aside and never train on it (a <b>validation set</b>). If its loss starts rising while the training loss keeps falling, the model is memorising. The next section shows when and how it's used.",
+        "<mark>Good learning means finding patterns that stay useful beyond the exact training examples.</mark>",
+        {
+          "section": "The validation set: when and how it's used"
+        },
+        "Before training starts, the data is split three ways, once:",
+        {
+          "figure": {
+            "src": "images/training-validation-light.svg",
+            "darkSrc": "images/training-validation-dark.svg",
+            "alt": "Before training, the data is split three ways. The training set, about 80%, is the only data the model learns from, every step. The validation set, about 10%, is checked every few hundred steps and never changes a weight. The test set, about 10%, stays locked until the end and is used once. Right, the validation loss is measured at each check and a checkpoint is saved each time; the checkpoint with the lowest validation loss is kept, before the loss starts rising.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Split once; check the validation set as you go; open the test set at the end."
+          }
+        },
+        {
+          "ul": [
+            "<b>Training set</b> (most of it, often about 80%): the only data the model learns from.",
+            "<b>Validation set</b> (about 10%): checked during training. It never changes a weight.",
+            "<b>Test set</b> (about 10%): locked away, and used once, at the very end."
+          ]
+        },
+        "Every few hundred steps, training pauses and measures the loss on the validation set. That's the second curve in the overfitting chart above. It's used for two decisions:",
+        {
+          "ol": [
+            "<b>When to stop.</b> At each check, save a <b>checkpoint</b> (a copy of the weights). At the end, keep the one with the lowest validation loss, not the last one. This is called <b>early stopping</b>.",
+            "<b>Which settings.</b> Try a few learning rates, or model sizes, and keep the one with the lowest validation loss."
+          ]
+        },
+        "<mark>Because you made choices using the validation set, its score ends up a little too kind; the untouched test set gives the honest final number.</mark>",
+        "A twist for big language models: pre-training sees most of its text only once, so the validation loss rarely turns upward. There it mostly tracks progress, and benchmarks play the role of the test set. (Models do still memorise text repeated many times on the web, like software licences or famous quotes.) It matters most in fine-tuning, where a model sees a small dataset again and again: see <i>Supervised fine-tuning in practice</i> in <i>Fine-tuning and open models</i>.",
+        {
+          "section": "Training vs inference"
+        },
         "<b>Training</b> runs forward, backward and update, changing the weights every step. <b>Inference</b> is what happens when you chat: only the forward pass, with the weights frozen.",
+        {
+          "figure": {
+            "src": "images/training-vs-inference-light.svg",
+            "darkSrc": "images/training-vs-inference-dark.svg",
+            "alt": "Left, a comparison. Training runs the forward pass, the backward pass and the update; inference runs only the forward pass. In training the weights change every step; in inference they are frozen. Training takes weeks to months, once; inference takes a moment, for every request. Training needs thousands of GPUs working together; inference needs a few GPUs per reply. Right, distributed training: four GPUs each process part of the batch, then share and average their gradients, and every GPU applies the same update. Big models are also split across GPUs, layer by layer.",
+            "width": 1200,
+            "height": 460,
+            "caption": "Inference only ever runs the forward pass."
+          }
+        },
         "<mark>Training is the expensive part: it needs thousands of GPUs working together for weeks or months.</mark>",
         "One GPU is far too slow and too small, so training is <b>distributed</b>. Each GPU handles part of every batch, then they share and average their gradients so all copies make the same update. Big models are also split across GPUs, layer by layer.",
         {
@@ -887,47 +824,44 @@
           "kind": "analogy"
         },
         {
-          "more": "How expensive is one GPU?",
-          "text": "A single NVIDIA H100 costs tens of thousands of dollars (₹25–40 lakh), and frontier models train on thousands of them at once."
-        }
-      ],
-      "viz": [
-        {
-          "type": "stat",
-          "items": [
+          "blocks": [
             {
-              "value": "405B",
-              "label": "parameters"
+              "type": "stat",
+              "items": [
+                {
+                  "value": "405B",
+                  "label": "parameters"
+                },
+                {
+                  "value": "15.6T",
+                  "label": "training tokens"
+                },
+                {
+                  "value": "16,384",
+                  "label": "H100 GPUs"
+                }
+              ]
             },
             {
-              "value": "15.6T",
-              "label": "training tokens"
-            },
-            {
-              "value": "16,384",
-              "label": "H100 GPUs"
+              "type": "caption",
+              "html": "Llama 3.1 405B, from Meta's Llama 3 paper."
             }
           ]
         },
         {
-          "type": "caption",
-          "html": "Llama 3.1 405B, from Meta's Llama 3 paper."
-        }
-      ],
-      "figure": {
-        "src": "images/training-vs-inference-light.svg",
-        "darkSrc": "images/training-vs-inference-dark.svg",
-        "alt": "Left, a comparison. Training runs the forward pass, the backward pass and the update; inference runs only the forward pass. In training the weights change every step; in inference they are frozen. Training takes weeks to months, once; inference takes a moment, for every request. Training needs thousands of GPUs working together; inference needs a few GPUs per reply. Right, distributed training: four GPUs each process part of the batch, then share and average their gradients, and every GPU applies the same update. Big models are also split across GPUs, layer by layer.",
-        "width": 1200,
-        "height": 460,
-        "caption": "Inference only ever runs the forward pass."
-      }
-    },
-    {
-      "title": "Where the weights live, and how GPUs share them",
-      "summary": "Training needs far more memory than one GPU has, so the work is shared across many GPUs in four ways.",
-      "body": [
+          "section": "Where the weights live, and how GPUs share them"
+        },
         "A model's weights start as a file on disk. For training, they are copied into <b>GPU memory</b>, right next to the chips that do the maths, because they are read again for every token.",
+        {
+          "figure": {
+            "src": "images/training-gpus-light.svg",
+            "darkSrc": "images/training-gpus-dark.svg",
+            "alt": "Top left, where the weights live: a file on disk, the shelf, is read into main memory, the desk, then copied into GPU memory, the cook's hands, right next to the chips that do the maths. Top right, why one GPU isn't enough, for Llama 2 7B with 6.7 billion weights: running it needs 2 bytes per weight, 13.5 GB, which fits under one GPU's 80 GB. Training needs 16 bytes per weight, about 108 GB, which goes past 80 GB. Bottom, four ways to share the work. Full copies (data parallel): every GPU holds the whole model and takes a quarter of the batch, then they average gradients. Share it out (sharded): each GPU stores one quarter and borrows the rest when needed. Strips (tensor parallel): one big table is cut into column strips, one per GPU, inside one server. Stages (pipeline parallel): GPU 1 runs layers 1 to 8, GPU 2 layers 9 to 16, and so on, like an assembly line.",
+            "width": 1200,
+            "height": 500,
+            "caption": "One GPU can run the model, but not train it. Training shares the work across many."
+          }
+        },
         "Llama 2 7B has 6.7 billion weights at 2 bytes each: 13.5 GB. That fits easily on one 80 GB GPU.",
         "<mark>Training needs about 16 bytes per weight (the weight, its gradient, a precise copy and two optimiser notes), so about 108 GB, more than one GPU can hold.</mark>",
         "So the work is shared:",
@@ -943,22 +877,21 @@
         {
           "note": "Like a kitchen: the recipe book goes from the shelf to the desk to the cook's hands. When the book is too big for one cook, the cooks share it.",
           "kind": "analogy"
-        }
-      ],
-      "figure": {
-        "src": "images/training-gpus-light.svg",
-        "darkSrc": "images/training-gpus-dark.svg",
-        "alt": "Top left, where the weights live: a file on disk, the shelf, is read into main memory, the desk, then copied into GPU memory, the cook's hands, right next to the chips that do the maths. Top right, why one GPU isn't enough, for Llama 2 7B with 6.7 billion weights: running it needs 2 bytes per weight, 13.5 GB, which fits under one GPU's 80 GB. Training needs 16 bytes per weight, about 108 GB, which goes past 80 GB. Bottom, four ways to share the work. Full copies (data parallel): every GPU holds the whole model and takes a quarter of the batch, then they average gradients. Share it out (sharded): each GPU stores one quarter and borrows the rest when needed. Strips (tensor parallel): one big table is cut into column strips, one per GPU, inside one server. Stages (pipeline parallel): GPU 1 runs layers 1 to 8, GPU 2 layers 9 to 16, and so on, like an assembly line.",
-        "width": 1200,
-        "height": 500,
-        "caption": "One GPU can run the model, but not train it. Training shares the work across many."
-      }
-    },
-    {
-      "title": "Training a frontier model: a distributed-systems problem",
-      "summary": "At frontier scale the maths stays the same. The hard part is keeping thousands of GPUs working as one.",
-      "body": [
+        },
+        {
+          "section": "Training a frontier model: a distributed-systems problem"
+        },
         "Meta's Llama 3.1 has 405 billion weights. Training it needs about 6.5 TB of memory and about 31 million GPU hours: roughly 3,500 years on one GPU.",
+        {
+          "figure": {
+            "src": "images/training-frontier-light.svg",
+            "darkSrc": "images/training-frontier-dark.svg",
+            "alt": "Training Meta's Llama 3.1, with 405 billion weights. Top left, why one GPU can't do it: training needs about 6.5 TB of memory, but one GPU holds 80 GB, 80 times too small; and about 31 million GPU hours, which is about 3,500 years on one GPU or about two and a half months on 16,384. Top right, the machine: 16,384 GPUs in 2,048 servers of 8, joined by one network, reading about 15 trillion tokens. Middle, splitting the work: inside each server the 8 GPUs share every big table, cut into strips; the 126 layers are split into 16 stages, one server each, so 16 servers hold one full copy; and that copy is repeated 128 times, each reading different text. 8 times 16 times 128 is 16,384 GPUs. Bottom, five distributed-systems problems: the network (overlap sending with computing), failures (466 interruptions in 54 days, so save checkpoints and restart), stragglers (one slow GPU makes thousands wait, so swap it out), loss spikes (go back to a checkpoint and skip the bad batches), and power (tens of megawatts, with sudden swings).",
+            "width": 1200,
+            "height": 600,
+            "caption": "Same loop as always, spread across a whole data centre."
+          }
+        },
         "So Meta used <b>16,384 GPUs</b> in 2,048 servers, splitting the work in several ways at once: tables cut into strips inside each server (× 8), layers split into 16 stages (× 16), and 128 copies of the whole setup (× 128).",
         "<mark>The training loop is the same as always. The hard part is keeping thousands of GPUs in step.</mark>",
         {
@@ -970,26 +903,28 @@
             "<b>Power:</b> tens of megawatts, with sudden swings when every GPU pauses at once."
           ]
         },
-        "<mark class=\"info\">Even so, Meta kept its GPUs doing useful training more than 90% of the time.</mark>",
-        {
-          "more": "Where do these numbers come from?",
-          "text": "Meta's Llama 3 paper (2024): 16,384 H100 GPUs, about 15 trillion tokens, 3.8 × 10²⁵ calculations, and 466 interruptions in a 54-day stretch. The 31 million GPU hours come from the Llama 3.1 model card. The loss-spike fix (rewind and skip batches) is from Google's PaLM paper."
-        }
-      ],
-      "figure": {
-        "src": "images/training-frontier-light.svg",
-        "darkSrc": "images/training-frontier-dark.svg",
-        "alt": "Training Meta's Llama 3.1, with 405 billion weights. Top left, why one GPU can't do it: training needs about 6.5 TB of memory, but one GPU holds 80 GB, 80 times too small; and about 31 million GPU hours, which is about 3,500 years on one GPU or about two and a half months on 16,384. Top right, the machine: 16,384 GPUs in 2,048 servers of 8, joined by one network, reading about 15 trillion tokens. Middle, splitting the work: inside each server the 8 GPUs share every big table, cut into strips; the 126 layers are split into 16 stages, one server each, so 16 servers hold one full copy; and that copy is repeated 128 times, each reading different text. 8 times 16 times 128 is 16,384 GPUs. Bottom, five distributed-systems problems: the network (overlap sending with computing), failures (466 interruptions in 54 days, so save checkpoints and restart), stragglers (one slow GPU makes thousands wait, so swap it out), loss spikes (go back to a checkpoint and skip the bad batches), and power (tens of megawatts, with sudden swings).",
-        "width": 1200,
-        "height": 600,
-        "caption": "Same loop as always, spread across a whole data centre."
-      }
+        "<mark class=\"info\">Even so, Meta kept its GPUs doing useful training more than 90% of the time.</mark>"
+      ]
     },
     {
       "title": "Stretching the context window",
+      "layout": "blog",
       "summary": "A model can only read positions it has practised. Labs stretch the position encoding, then keep training on long documents, in stages.",
       "body": [
+        {
+          "section": "Stretching the context window"
+        },
         "Llama 3 read 8,000 tokens; Llama 3.1, three months later, read 128,000. Same architecture: the difference is one extra stage at the end of pretraining.",
+        {
+          "figure": {
+            "src": "images/long-context-light.svg",
+            "darkSrc": "images/long-context-dark.svg",
+            "alt": "Three panels. Left, squeeze (position interpolation): every pair of the position encoding is slowed 16 times, so all angles are familiar but neighbouring tokens blur together. Middle, slow only the slow pairs (YaRN, Llama 3.1): fast pairs untouched, pairs in between blended, slow pairs turn 8 times more slowly, so close-up order stays sharp and long distances land on familiar angles. Right, then train in six stages from 8K to 128K tokens: about 800 billion tokens, roughly 5 percent of the run, on books, reports and code mixed with short text, moving on only when short tasks have recovered and a hidden fact is found anywhere.",
+            "width": 1200,
+            "height": 490,
+            "caption": "Stretch the slow pairs, keep the fast ones sharp, then practise on long documents."
+          }
+        },
         {
           "h": "Why it can’t just read further"
         },
@@ -1009,81 +944,63 @@
         "Books, long reports and whole code repositories, weighted up and mixed with normal short text. Llama 3.1 raised the length in 6 stages, about 800 billion tokens (≈ 5% of the run), moving on only when short-task scores had recovered and it could find a hidden fact anywhere in a long text.",
         "<mark>Stretching makes long distances look familiar; training on long documents teaches the model to use them.</mark>",
         {
-          "more": "Why not train long from the start?",
-          "text": "Attention work grows with the square of the length: a text 16× longer needs about 256× the attention work. And most documents are short anyway, so labs train short first and stretch at the end."
-        },
-        {
-          "more": "Does 128K on the box mean 128K?",
-          "text": "Not always. Finding one hidden sentence (needle in a haystack) is easy now, but tests that combine several facts across the text, such as RULER, show many models are reliable only up to a fraction of their advertised window."
-        },
-        {
-          "more": "Doing it on an open model",
-          "text": "Some open models, such as Qwen, let you switch on YaRN in their config (<code>rope_scaling</code>) to run past their trained length, at a small cost on short texts. Stretching and fine-tuning a model yourself often takes just a few hundred training steps."
-        }
-      ],
-      "viz": [
-        {
-          "type": "table",
-          "rows": [
+          "blocks": [
             {
-              "head": "",
-              "cells": [
+              "type": "table",
+              "rows": [
                 {
-                  "text": "Squeeze"
+                  "head": "",
+                  "cells": [
+                    {
+                      "text": "Squeeze"
+                    },
+                    {
+                      "text": "Slow only the slow pairs"
+                    }
+                  ]
                 },
                 {
-                  "text": "Slow only the slow pairs"
-                }
-              ]
-            },
-            {
-              "head": "fast pairs",
-              "cells": [
-                {
-                  "text": "slowed 16×",
-                  "tone": "heat"
+                  "head": "fast pairs",
+                  "cells": [
+                    {
+                      "text": "slowed 16×",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "untouched",
+                      "tone": "accent"
+                    }
+                  ]
                 },
                 {
-                  "text": "untouched",
-                  "tone": "accent"
-                }
-              ]
-            },
-            {
-              "head": "slow pairs",
-              "cells": [
-                {
-                  "text": "slowed 16×"
+                  "head": "slow pairs",
+                  "cells": [
+                    {
+                      "text": "slowed 16×"
+                    },
+                    {
+                      "text": "slowed 8×"
+                    }
+                  ]
                 },
                 {
-                  "text": "slowed 8×"
-                }
-              ]
-            },
-            {
-              "head": "close-up order",
-              "cells": [
-                {
-                  "text": "blurred",
-                  "tone": "heat"
-                },
-                {
-                  "text": "sharp",
-                  "tone": "accent"
+                  "head": "close-up order",
+                  "cells": [
+                    {
+                      "text": "blurred",
+                      "tone": "heat"
+                    },
+                    {
+                      "text": "sharp",
+                      "tone": "accent"
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
-      ],
-      "figure": {
-        "src": "images/long-context-light.svg",
-        "darkSrc": "images/long-context-dark.svg",
-        "alt": "Three panels. Left, squeeze (position interpolation): every pair of the position encoding is slowed 16 times, so all angles are familiar but neighbouring tokens blur together. Middle, slow only the slow pairs (YaRN, Llama 3.1): fast pairs untouched, pairs in between blended, slow pairs turn 8 times more slowly, so close-up order stays sharp and long distances land on familiar angles. Right, then train in six stages from 8K to 128K tokens: about 800 billion tokens, roughly 5 percent of the run, on books, reports and code mixed with short text, moving on only when short tasks have recovered and a hidden fact is found anywhere.",
-        "width": 1200,
-        "height": 490,
-        "caption": "Stretch the slow pairs, keep the fast ones sharp, then practise on long documents."
-      }
+      ]
     }
   ]
 }
