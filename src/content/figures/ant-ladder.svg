@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">The closer a benchmark gets to taste, the lower the best score</title>
+  <desc id="d">Four coding benchmarks and the best score in December 2026. SWE-Bench Pro, about 1,800 tasks in 41 repositories, asks whether hidden tests pass: 99% or more. Terminal Bench 4.1, 66 tasks where solved ones get replaced, asks whether the agent finished a task in a terminal: about 75%. Frontier Code 2.0, 132 long tasks written by 20 open-source maintainers, asks whether the maintainer would merge the change: 50%. SlopCodeBench, 36 problems with 196 checkpoints, asks whether the code stays correct and clean as it grows: 16.3%.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="470" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">The closer the test gets to taste, the lower the score</text>
+  <text x="40" y="78" class="muted" font-size="15">Best score on each coding benchmark, from the CS146S lecture, December 2026.</text>
+  <text x="40" y="118" class="muted head">BENCHMARK</text><text x="330" y="118" class="muted head">WHAT IT ASKS</text><text x="700" y="118" class="muted head">BEST SCORE</text>
+  <rect class="card" x="30" y="132" width="1140" height="64" rx="12"/>
+  <text x="48" y="160" class="ink" font-size="17" font-weight="800">SWE-Bench Pro</text>
+  <text x="48" y="181" class="muted" font-size="13">~1,800 tasks in 41 repos</text>
+  <text x="330" y="170" class="ink" font-size="16">Do the hidden tests pass?</text>
+  <rect class="sunk" x="700" y="154" width="370" height="20" rx="5"/>
+  <rect class="acc" x="700" y="154" width="366" height="20" rx="5"/>
+  <text x="1156" y="170" class="ink mono" font-size="17" font-weight="800" text-anchor="end">99%+</text>
+  <rect class="card" x="30" y="206" width="1140" height="64" rx="12"/>
+  <text x="48" y="234" class="ink" font-size="17" font-weight="800">Terminal Bench 4.1</text>
+  <text x="48" y="255" class="muted" font-size="13">66 tasks; solved ones get replaced</text>
+  <text x="330" y="244" class="ink" font-size="16">Did it finish the task in a terminal?</text>
+  <rect class="sunk" x="700" y="228" width="370" height="20" rx="5"/>
+  <rect class="acc" x="700" y="228" width="278" height="20" rx="5"/>
+  <text x="1156" y="244" class="ink mono" font-size="17" font-weight="800" text-anchor="end">~75%</text>
+  <rect class="card" x="30" y="280" width="1140" height="64" rx="12"/>
+  <text x="48" y="308" class="ink" font-size="17" font-weight="800">Frontier Code 2.0</text>
+  <text x="48" y="329" class="muted" font-size="13">132 long tasks, written by 20 maintainers</text>
+  <text x="330" y="318" class="ink" font-size="16">Would the maintainer merge it?</text>
+  <rect class="sunk" x="700" y="302" width="370" height="20" rx="5"/>
+  <rect class="heatfill" x="700" y="302" width="185" height="20" rx="5"/>
+  <text x="1156" y="318" class="ink mono" font-size="17" font-weight="800" text-anchor="end">50%</text>
+  <rect class="card" x="30" y="354" width="1140" height="64" rx="12"/>
+  <text x="48" y="382" class="ink" font-size="17" font-weight="800">SlopCodeBench</text>
+  <text x="48" y="403" class="muted" font-size="13">36 problems, 196 checkpoints</text>
+  <text x="330" y="392" class="ink" font-size="16">Still correct and clean as it grows?</text>
+  <rect class="sunk" x="700" y="376" width="370" height="20" rx="5"/>
+  <rect class="neg" x="700" y="376" width="60" height="20" rx="5"/>
+  <text x="1156" y="392" class="ink mono" font-size="17" font-weight="800" text-anchor="end">16.3%</text>
+  <text x="40" y="452" class="ink" font-size="15" font-weight="700">Passing tests is nearly solved. Writing code a maintainer would keep, and that stays easy to change, is not.</text>
+</svg>

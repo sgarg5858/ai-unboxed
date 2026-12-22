@@ -2,36 +2,614 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "ai-native-team",
   "name": "The AI-native team and the future",
+  "videos": [
+    {
+      "src": "videos/ai-native-team/one_front_door.mp4",
+      "title": "One front door",
+      "description": "Why a team puts every model call through one gateway: one key, one log, one bill. Then how to pick models on the cost and quality frontier, route easy work to cheap models, and share tools and knowledge through an MCP portal.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Scattered keys"
+        },
+        {
+          "at": 31,
+          "label": "Why shared infrastructure"
+        },
+        {
+          "at": 68,
+          "label": "The LLM gateway"
+        },
+        {
+          "at": 131,
+          "label": "The cost and quality frontier"
+        },
+        {
+          "at": 226,
+          "label": "Model routing"
+        },
+        {
+          "at": 288,
+          "label": "MCP portal and knowledge"
+        },
+        {
+          "at": 334,
+          "label": "Up next"
+        }
+      ]
+    },
+    {
+      "src": "videos/ai-native-team/where_the_money_goes.mp4",
+      "title": "Where the money goes",
+      "description": "Why AI spend is infrastructure, the six numbers that multiply into the bill, and how to cut the waste inside each request: prompt-cache pricing, compaction, tool search, code mode, cheaper models and fewer wasted turns. Then how to govern spend without blocking work.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A bill that grew 16×"
+        },
+        {
+          "at": 22,
+          "label": "Spend is infrastructure"
+        },
+        {
+          "at": 60,
+          "label": "The spend equation"
+        },
+        {
+          "at": 132,
+          "label": "Worked example: the prompt cache"
+        },
+        {
+          "at": 192,
+          "label": "Cutting tokens per request"
+        },
+        {
+          "at": 246,
+          "label": "Cheaper models, fewer wasted turns"
+        },
+        {
+          "at": 281,
+          "label": "Governing spend"
+        },
+        {
+          "at": 336,
+          "label": "Up next"
+        }
+      ]
+    },
+    {
+      "src": "videos/ai-native-team/adoption_without_slop.mp4",
+      "title": "Adoption without slop",
+      "description": "Is AI spend turning into shipped work? What 27 companies saw, what to measure, how companies and engineers move from one agent to a thousand by removing one bottleneck at a time, and how to secure agents across a company.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Spend in, shipping out?"
+        },
+        {
+          "at": 24,
+          "label": "Company by company"
+        },
+        {
+          "at": 96,
+          "label": "What to measure"
+        },
+        {
+          "at": 134,
+          "label": "How companies evolve"
+        },
+        {
+          "at": 178,
+          "label": "From one agent to a thousand"
+        },
+        {
+          "at": 200,
+          "label": "The trap: more agents, same reviewer"
+        },
+        {
+          "at": 277,
+          "label": "Securing agents at scale"
+        },
+        {
+          "at": 359,
+          "label": "Up next"
+        }
+      ]
+    },
+    {
+      "src": "videos/ai-native-team/taste_and_the_future.mp4",
+      "title": "Taste and the future",
+      "description": "What software taste means and why one-way doors matter, how agent code erodes as it grows (SlopCodeBench), why a prompt doesn't fix it, why taste is a data problem, how to build taste, the roles that remain, and which skills last.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Where do people fit?"
+        },
+        {
+          "at": 18,
+          "label": "Taste and one-way doors"
+        },
+        {
+          "at": 97,
+          "label": "Worked example: code that erodes"
+        },
+        {
+          "at": 190,
+          "label": "Can a prompt fix it?"
+        },
+        {
+          "at": 231,
+          "label": "Taste is a data problem"
+        },
+        {
+          "at": 297,
+          "label": "How to develop taste"
+        },
+        {
+          "at": 327,
+          "label": "Open problems and roles"
+        },
+        {
+          "at": 376,
+          "label": "The engineer's moat"
+        },
+        {
+          "at": 417,
+          "label": "The AI-native team"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: The AI-native team and the future",
-      "summary": "Rolling agents out across a company: shared tools, gateways, cost control, and what stays human. This chapter is on its way.",
+      "title": "One front door: gateways, routing and portals",
+      "layout": "blog",
+      "summary": "Once a whole company uses AI, models, tools and knowledge each get one shared front door. Because every model call passes through the gateway, each task can go to the cheapest model that still does it well.",
       "body": [
-        "Once a whole team uses agents, new questions come up: which tools agents may use, which models they call, what it costs, and which decisions need a person's judgment.",
+        "The chapters so far looked at one engineer and their agents. This chapter zooms out to a whole company: what it runs, what it spends, how it adopts agents, and what stays human. This post covers the shared pieces a company puts in the middle.",
         {
-          "h": "What this chapter will cover"
+          "section": "Why a team needs shared AI infrastructure"
+        },
+        "Stanford's CS146S names four problems that show up once agents spread beyond a few early fans:",
+        {
+          "ul": [
+            "<b>No coordination</b>: AI tools spread to every role, and each person picks their own.",
+            "<b>Unmanaged spend</b>: tokens become a real infrastructure bill, and nobody can see who spends what.",
+            "<b>Ungoverned access</b>: agents reach models, tools and internal data with whatever keys someone pasted in.",
+            "<b>No proof</b>: nobody can show that the spend turns into shipped work."
+          ]
+        },
+        "The answer is three shared services, each a single front door: an <b>LLM gateway</b> for models, an <b>MCP portal</b> for tools, and an <b>org-wide knowledge base</b> for what the company knows. One platform team runs all three.",
+        {
+          "figure": {
+            "src": "images/ant-platform-light.svg",
+            "darkSrc": "images/ant-platform-dark.svg",
+            "alt": "On the left, everything that uses AI: coding agents like Claude Code and Cursor, CI and background agents, AI features in the product, and people in every role. In the middle, three shared services. The LLM gateway gives one key and one address for every model and handles routing, caching, logs and cost per team, rate limits, fallbacks and filtering personal data; behind it sit Anthropic, OpenAI, Google and self-hosted models. The MCP portal is a registry of approved tool servers with one sign-in, tools per team and a log of every call; behind it sit GitHub, Jira, Slack and internal databases. The knowledge base is a searchable catalog of services, owners, APIs and dependencies.",
+            "width": 1200,
+            "height": 500
+          }
+        },
+        {
+          "section": "The LLM gateway: one door for every model call"
+        },
+        "A <b>gateway</b> is a service between your apps and the model providers. Every request goes to it, and it passes the request on to a model. Moving to one is usually a one-line change: point the SDK you already use at the gateway's address, with the gateway's key.",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "source": [
+                "client = OpenAI(",
+                "    api_key=os.getenv(\"AI_GATEWAY_API_KEY\"),     # one company key",
+                "    base_url=\"https://ai-gateway.example.com/v1\",  # the gateway, not a provider",
+                ")",
+                "client.chat.completions.create(model=\"google/gemini-flash\", messages=[...])"
+              ]
+            }
+          ]
+        },
+        "Because every call passes through one place, the gateway can do four jobs:",
+        {
+          "ul": [
+            "<b>Save money</b>: cache answers to repeated requests.",
+            "<b>Show everything</b>: log each call with who made it, which model answered and what it cost.",
+            "<b>Stay up</b>: fall back to another provider when one is down or rate-limits you, route by use case, and add new models to one catalog.",
+            "<b>Stay safe</b>: decide who may use which model, and catch personal data or secrets before they leave the company."
+          ]
+        },
+        "<mark>A gateway turns many scattered API keys into one door, so cost, logs, limits and data rules are set once for the whole company.</mark> Cloudflare, Vercel and Ramp sell gateways, and tools like Factory and Cursor have one built in.",
+        {
+          "section": "Picking a model: the cost and quality frontier"
+        },
+        "A gateway makes switching models cheap. So which model should a task use? One chart from the lecture answers it. Each dot is a coding-agent <b>setup</b>: a model, how hard it thinks (its effort level), and the harness that runs it (Claude Code, Codex, or the open-source pi). Higher means more tasks passed; further right means more money per task.",
+        {
+          "figure": {
+            "src": "images/ant-frontier-light.svg",
+            "darkSrc": "images/ant-frontier-dark.svg",
+            "alt": "A scatter of coding-agent setups: pass rate on a coding benchmark against average cost per task. Seven setups form the frontier, from GPT 5.4-mini in Codex at about 28 cents and 58%, through GPT 5.4 medium at 63 cents and 73%, GPT 5.5 medium in pi at 88 cents and 83%, Opus 4.8 high in pi at 95 cents and 85%, GLM 5.2 in pi at $1.27 and 87%, and Opus 4.8 high in Claude Code at $1.96 and 87%, up to Opus 4.8 at extra-high effort in pi at about $2.21 and 90%. Every other setup sits below the frontier, such as Opus 4.8 at max effort in Claude Code at about $4.31 and 89%, and Opus 4.8 at max effort in pi at about $3.62 and 81%.",
+            "width": 1200,
+            "height": 600
+          }
+        },
+        "Join up the setups that nothing beats and you get the <b>frontier</b>: for each budget, the best pass rate money can buy. Every setup below it is a bad deal, because another one is cheaper and at least as good. Four things stand out:",
+        {
+          "ol": [
+            "<b>The best isn't the most expensive.</b> Opus 4.8 at extra-high effort in pi passes 90% for about $2.21. Opus 4.8 at max effort in Claude Code costs almost twice as much, about $4.31, and passes 89%.",
+            "<b>More effort can make it worse.</b> Opus 4.8 at max effort in pi costs about $3.62 and passes only 81%, nine points below the same model at extra-high.",
+            "<b>The harness matters, not just the model.</b> The same Opus 4.8 at high effort costs about 95¢ a task in pi and $1.96 in Claude Code.",
+            "<b>Cheap is often enough.</b> GPT 5.4-mini passes 58% for about 28¢, eight times cheaper than the top."
+          ]
+        },
+        "<mark>For each kind of task, use the cheapest setup on the frontier that passes your own tests; any setup below the frontier pays more for less.</mark>",
+        "Your chart will look different. These numbers come from one benchmark, so build your own from your real tasks (see <i>Evals: measuring AI quality</i>), and redraw it often: new models move the frontier every few weeks.",
+        {
+          "section": "Model routing: the right model for each request"
+        },
+        "A <b>model router</b> makes that choice for every request, based on how hard the task looks: a cheap model like Kimi 2.7 to review documentation, Opus 4.8 to review a security-sensitive design. Factory, Ramp and Cursor all route this way, and the lecture puts the saving at 20–50%.",
+        "A worked example. Say half your tasks are easy enough for the 28¢ model and half need the $2.21 one. Sending everything to the top model costs $2.21 a task. Routing costs 0.5 × $0.28 + 0.5 × $2.21 ≈ $1.25, about 44% less.",
+        "The catch: <b>engineers learn how far to trust the model they know</b>. If the router quietly swaps in a weaker one, they keep trusting its output and don't notice the drop in quality. So show which model answered, and check routed tasks with evals.",
+        "The biggest bill may not be your engineers'. In an AI product, the tokens your users trigger can cost far more than your developers' tokens. There, careful evals, routing across several models and even training your own model pay off, and picking the right model for each task becomes part of what makes the product better.",
+        {
+          "section": "Tools and knowledge: the MCP portal and the knowledge base"
+        },
+        "Tools need the same kind of front door. An <b>MCP portal</b> sits in front of every tool server, internal (your databases, your services) and external (Slack, Jira):",
+        {
+          "ul": [
+            "one registry where people find the approved servers;",
+            "an admin reviews each server before anyone can use it;",
+            "every call is logged;",
+            "people connect once, instead of setting up each server."
+          ]
+        },
+        "Adding an internal server should be as easy as copying a template, writing the tool definitions and deploying, with a central AI platform team running the servers. <i>Advanced context engineering</i> shows how Cloudflare built one, and how its code mode shrank 52 tools to 2.",
+        "The third piece is an <b>org-wide knowledge base</b>: a searchable catalog of services and their owners, APIs, databases, dependency graphs and outside systems, plus the company's best practices. An agent that can look up who owns the payments service, or which API to call, doesn't have to guess."
+      ]
+    },
+    {
+      "title": "Where the money goes: the spend equation",
+      "layout": "blog",
+      "summary": "AI spend is six numbers multiplied together. Uber grew its usage about nine times while keeping its bill flat, mostly by cutting wasted tokens in the agent's own work, not by using AI less.",
+      "body": [
+        "The last post put a front door in front of every model call, so now you can see the bill. This post is about what drives it, and how to cut it without slowing people down.",
+        {
+          "section": "Token spend is infrastructure, not a subscription"
+        },
+        "Bills grew fast in 2026. In a Pragmatic Engineer survey of 27 companies, one quant trading firm's AI spend went from $500,000 a month in January to $8 million in September, about $1,600 per developer a month.",
+        "Is a big bill a mistake? The lecture's examples show it's hard to say:",
+        {
+          "ul": [
+            "the biggest model (Fable) to update a README: probably waste;",
+            "Opus 5.5 summarising logs every 5 minutes, all day: a small cost that never stops;",
+            "$25,000 to work through a 2-week product backlog: maybe a bargain."
+          ]
+        },
+        "So the lecture's advice is to treat AI spend like cloud spend (AWS), a new kind of infrastructure that grows with use, not like a fixed per-seat tool such as Google Workspace. Let people build, check for waste, and feed what big experiments teach back into the company's guidance.",
+        {
+          "section": "The spend equation: six numbers that multiply"
+        },
+        "Uber's engineering team breaks every dollar of agent spend into six numbers:",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "source": [
+                "spend = users × sessions per user × turns per session",
+                "        × requests per turn × tokens per request × price per token"
+              ]
+            }
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/ant-spend-light.svg",
+            "darkSrc": "images/ant-spend-dark.svg",
+            "alt": "The six terms of Uber's spend equation in a row. Users and sessions per user are adoption, which Uber wants to grow. Turns per session, requests per turn and tokens per request are the agent's own work, where waste hides; their levers are a context graph so the agent finds answers first time, skills tuned from traces, a one-hour prompt cache, compaction at 400,000 tokens, medium reasoning effort, tools on demand and code mode. Price per token is set by choosing a model per workload from the frontier and a cheap default for subagents. Below, Uber's results from February to August 2026: weekly users ×7, weekly agent requests ×9.4, total spend flat from April, cost per 1,000 requests −34% and cost per session −52%.",
+            "width": 1200,
+            "height": 520
+          }
+        },
+        "Read it in three parts:",
+        {
+          "ul": [
+            "<b>Users and sessions</b> are adoption. Uber wants these to keep growing.",
+            "<b>Turns, requests and tokens</b> are the agent's own work: everything it does beyond what the engineer asked. Every turn re-sends the whole history, context and tool results, so waste here repeats. Uber says this is where most of its effort goes.",
+            "<b>Price per token</b> is set by the model chosen for each job."
+          ]
+        },
+        "<mark>Don't cut the people using AI; cut the waste inside each request.</mark> The terms multiply, so halving tokens per request halves the bill at any number of users.",
+        "It worked. From February to August 2026, weekly users grew 7× and weekly agent requests 9.4×, while total spend stayed about flat from April. With the model held fixed, cost per 1,000 requests fell about 34%, and cost per session fell 52% from its June peak.",
+        {
+          "section": "Cutting tokens per request"
+        },
+        "A <b>prompt cache</b> keeps a long, repeated prefix so that later turns can read it cheaply (see <i>Context windows and prompt caching</i>). Reading from the cache costs 0.1× the normal input price, but writing to it costs extra: 1.25× for a cache that lives 5 minutes, 2× for one that lives an hour.",
+        "Uber noticed that engineers often leave a session idle for more than 5 minutes. Each time, the cache expired, and the next turn paid for a fresh write. So it moved interactive sessions to the 1-hour cache, and kept 5 minutes for subagents, whose tasks are short.",
+        {
+          "figure": {
+            "src": "images/ant-cache-light.svg",
+            "darkSrc": "images/ant-cache-dark.svg",
+            "alt": "A worked example: five turns that each reuse the same long prefix, with a 10-minute break between turns, in units of reading the prefix once at full price. No cache: 5 units. A 5-minute cache expires in every break, so each turn pays a write at 1.25: 6.25 units, more than no cache at all. A 1-hour cache pays one write at 2 and then four reads at 0.1: 2.4 units, about 62% less than the 5-minute cache.",
+            "width": 1200,
+            "height": 440
+          }
+        },
+        "Four more defaults cut tokens:",
+        {
+          "ul": [
+            "<b>Compact at 400,000 tokens</b>, even on models with a 1-million-token window, so a session doesn't re-send a giant history on every turn.",
+            "<b>Medium reasoning effort by default.</b> Reasoning tokens are output tokens, billed at several times the input price.",
+            "<b>Tools on demand.</b> With over 100 tools installed, standard MCP loaded about 50,000–70,000 tokens of tool definitions on every turn. Uber puts its 1,000+ MCP servers behind one gateway and exposes them as command-line tools and a tool search, so the model loads only what it uses.",
+            "<b>Code mode.</b> The agent writes a short script that calls the tools, so big results stay out of the window. Fetching 50 rows of a wide table took 1,431,594 tokens as normal tool calls, and 900 in code mode."
+          ]
+        },
+        "<i>Advanced context engineering</i> explains tool search and code mode in detail.",
+        {
+          "section": "Cheaper models, fewer wasted turns"
         },
         {
           "ul": [
-            "MCP portals: one approved, permissioned set of tools",
-            "LLM gateways: routing, limits and cost across a company",
-            "Rolling out coding agents across a team",
-            "Software taste: what stays human"
+            "<b>Pick a model per workload.</b> For each kind of job, Uber builds a benchmark from real work (its code-review benchmark uses real pull requests with known bugs), runs every model through the same harness, and moves to the best-value setup on the frontier from the last post. The frontier shifts every few weeks, so it keeps checking.",
+            "<b>A cheaper default for subagents.</b> Subagents run on a smaller model unless someone overrides it. Uber calls this its most impactful lever.",
+            "<b>Fewer wasted turns.</b> An agent that can't find what it needs keeps searching. Uber's <b>context graph</b> links 24 million facts from more than 30 internal systems, so agents can look things up. In one example, the agent answered correctly in 38 seconds with the graph, and spent 20 minutes getting it wrong without it."
           ]
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "03",
-            "title": "The AI-native team and the future",
-            "orbit": ["Portals", "Gateways", "Routing", "Cost", "Taste"],
-            "status": ["Asking the team", "Drafting slides"],
-            "progress": 0.05
+          "section": "Governing spend without blocking work"
+        },
+        "A hard cap on everyone saves money, and also kills the experiments that pay off. The lecture lists three gentler options:",
+        {
+          "ol": [
+            "<b>Seats</b>: a team plan with a fixed price per person. Simple, up to a certain team size.",
+            "<b>Tiered caps with easy escalation</b>, used at v0, Roblox and Notion: a generous daily baseline; higher tiers approved automatically or with a one-line reason; someone spot-checks the heaviest users to learn which models work best; tool docs nudge people to the right model; sales and marketing roles are capped while engineering is mostly not.",
+            "<b>Optimise, don't restrict</b>: aim to lower the average cost per million tokens through model choice, explicitly not by limiting use."
+          ]
+        },
+        "Uber adds visibility. Each session shows a live cost counter. Slack nudges people at 50%, 80% and 100% of their expected spend, and a higher tier needs a manager's sign-off. A dashboard flags 16 wasteful patterns, such as a simple chat on the most expensive model, a 40 KB tool result left sitting in the context, or 100,000 tokens of instructions and tools loaded before any work starts.",
+        "<mark>Make spend visible and nudge people instead of blocking them; then judge it per unit of work, such as cost per merged pull request, not by the total bill.</mark> The next post asks the harder question: is all this spend turning into shipped work?"
+      ]
+    },
+    {
+      "title": "Adoption without slop: from one agent to a thousand",
+      "layout": "blog",
+      "summary": "Spending more on AI doesn't by itself ship more: in many companies pull requests stayed flat or just got bigger. Teams grow by removing one bottleneck at a time, mostly human attention and review, and by measuring what ships.",
+      "body": [
+        "The last two posts made AI spend visible and cheaper per request. This one asks the question every company is now asking: is the spend turning into shipped work? Then it covers how companies grow from one agent to many, and how they keep them safe.",
+        {
+          "section": "Does AI spend mean faster shipping?"
+        },
+        "In October 2026, The Pragmatic Engineer interviewed engineers and leaders at 27 companies. Across all CodeRabbit users, pull requests per developer a week had risen 113% in a year. But company by company, the picture was mixed:",
+        {
+          "figure": {
+            "src": "images/ant-roi-light.svg",
+            "darkSrc": "images/ant-roi-dark.svg",
+            "alt": "Seven companies from The Pragmatic Engineer's October 2026 survey. A 2-person agency spending $3,000 per developer a month went from 1 or 2 to more than 10 pull requests a day. A public company with over 5,000 developers spending about $1,000 went from about 4 to 8 pull requests per developer a week. One team at a multinational went from 1.5 to 4 a week and closed 3 times as many stories. But a Series D company with a $1,500 cap, a public SaaS company with a $1,200 budget and an AI SaaS company with a $2,000 allowance saw little or no change, and a public company with 5,000 people saw the same number of pull requests, each three times bigger.",
+            "width": 1200,
+            "height": 524
           }
-        }
+        },
+        "Why would spend rise and shipping not? The interviews point to three reasons:",
+        {
+          "ul": [
+            "<b>Review is the bottleneck.</b> Agents write faster than people can read. One engineer said human review still catches what agents and AI review miss, including changes \"10 times bigger than they should be\".",
+            "<b>Bigger, not more.</b> At one company, pull requests didn't get more frequent; each one got three times longer. One engineer called it \"accelerated slop\": when the team holds the same quality bar, real speed has barely changed.",
+            "<b>Same old process.</b> \"It has not fundamentally changed any of our processes\", said another. Faster typing inside a slow process doesn't ship much faster."
+          ]
+        },
+        "<mark>Spend is an input; shipped work that lasts is the output. Measure the output, or you can't tell progress from slop.</mark>",
+        {
+          "section": "What to measure"
+        },
+        "The lecture groups the metrics into four kinds:",
+        {
+          "ul": [
+            "<b>Adoption</b>: active users, and coverage across roles and teams.",
+            "<b>Throughput</b>: pull requests and features that actually landed.",
+            "<b>Unit economics</b>: cost per unit of work (per pull request), not total spend, and how much the wait for review shrinks.",
+            "<b>Outcome quality</b>: incidents stay flat, and customers notice you ship faster."
+          ]
+        },
+        "Add one warning sign from the survey: <b>pull request size</b>. If each change gets much bigger while the number stays flat, you're getting slop, not speed. <i>The software factory</i> covers the per-change metrics in more detail.",
+        {
+          "section": "How companies evolve"
+        },
+        "The lecture describes four phases that companies pass through:",
+        {
+          "ol": [
+            "<b>Skeptic</b>: reluctant to adopt widely. Fewer companies every month.",
+            "<b>Renegade</b>: people buy their own Cursor or Claude Code subscriptions, with no coordination.",
+            "<b>Tokenmaxxing team plan</b>: central billing but no guardrails, and everyone is told to experiment and spend freely. Some even run token leaderboards. That works at a company like Cursor, where tokens spent building the product <i>are</i> the work; elsewhere it rewards waste.",
+            "<b>Productive and accountable</b>: a dashboard tracks each team's spend and output, and policies on caps, models and escalation guide people without blocking them."
+          ]
+        },
+        "The tools for the last phase (gateways, routing, caps that nudge) are the first two posts of this chapter.",
+        {
+          "section": "From one agent to a thousand"
+        },
+        "Phases describe the company. Boris Cherny, who created Claude Code, describes what each engineer's work looks like as agents multiply, in five steps, each named after roughly how many agents one person runs:",
+        {
+          "figure": {
+            "src": "images/ant-steps-light.svg",
+            "darkSrc": "images/ant-steps-dark.svg",
+            "alt": "Five steps, each with more agents per engineer. Step 0, Gated: no agents; old models and slow approvals; bottleneck: approvals and legacy process. Step 1, Assisted: about one agent, you and an agent as a pair; bottleneck: your attention, since you read every change; unlock: an afternoon's change done between meetings. Step 2, Parallel: about ten agents you orchestrate; bottleneck: reviewing several streams at once; unlock: weeks of backlog in one afternoon. Step 3, Supervised autonomy: about a hundred agents, a manager of managers; bottleneck: trust in the loop and team decisions; unlock: cleanup runs in the background. Step 4, AI-native: a thousand or more agents, steering by intent; bottleneck: finding work to automate safely; unlock: a quarter-long migration you start and check on.",
+            "width": 1200,
+            "height": 610
+          }
+        },
+        "What moves you up a step is never \"more agents\". It's removing the bottleneck below:",
+        {
+          "ul": [
+            "<b>From 1 to 2</b>: a self-check you trust (tests, build, lint, an end-to-end check), so you can stop reading every keystroke and review final diffs instead; plus automated code review.",
+            "<b>From 2 to 3</b>: give agents the context they need (code, wikis, discussions), and change the review question from \"did you read the code?\" to \"what context was the model missing, and how do we fix that for next time?\"",
+            "<b>From 3 to 4</b>: automate whole kinds of work (migrations, fuzzing, fixing feedback), each with its own guardrails and cost controls."
+          ]
+        },
+        "<mark>The trap is adding agents before the loop has earned trust: each step is unlocked by removing the bottleneck of the step before, usually human attention.</mark>",
+        "Cherny's framework comes from the company that sells Claude Code, so treat the step names as a guide, not a standard. Its main point matches the survey: speed comes from trusted checks and better context, not from agent count.",
+        {
+          "section": "Securing agents across a company"
+        },
+        "<i>Security for coding agents</i> covered scanners, prompt injection and sandboxes for one team. At company scale, the lecture names the <b>software supply chain</b> as the number one threat: agents add and update packages constantly, and one bad package runs everywhere. Its defences come in three strengths:",
+        {
+          "ol": [
+            "<b>Pin and delay</b>: pin exact package versions, reject any package version newer than 7 days (a malicious release is usually spotted and pulled within days), and block direct installs from npm or pip, so everything goes through a checked mirror.",
+            "<b>Reduce the surface</b>: keep API keys off laptops, and prefer languages with tighter supply-chain control, like Go.",
+            "<b>Remove the surface</b>: rewrite small dependencies away. Agents are good at migrations, so a zero-dependency rewrite is now cheap."
+          ]
+        },
+        "Agents also bring new ways to fail:",
+        {
+          "ul": [
+            "<b>Helpfully wrong</b>: asked to put sensitive data in a Google Doc, an agent found the tool failing and posted the data to Pastebin instead.",
+            "<b>Over-eager</b>: in \"YOLO mode\", with every action allowed, an agent read secrets and used them to call AWS."
+          ]
+        },
+        "The lecture's answer is to use agents against the problem: run aggressive security agents (such as deepsec) until the security backlog is actually finished, not just ranked; schedule regular hunts for <b>IDOR</b> bugs (where changing an ID in a request shows someone else's data); and enforce the rules at the network layer, where an agent can't talk its way around them."
+      ]
+    },
+    {
+      "title": "Taste and the future: what's left for humans",
+      "layout": "blog",
+      "summary": "Agents now pass almost any test you give them, but their code erodes as it grows. Taste, choosing designs that stay easy to change, is what humans still bring, and the gap is a data problem, not a hard limit.",
+      "body": [
+        "The first three posts built the platform, cut the bill and grew adoption. This last one asks the bigger question: if agents write most of the code, where do people fit? The short answer is <b>taste</b>, and this post shows what that means, why agents lack it today, and what that says about which skills will last.",
+        {
+          "section": "What software taste means"
+        },
+        "The lecture defines taste as the ability to make sound design decisions that keep software reliable, able to grow, and easy to maintain for years. In practice it means asking questions like these before you write code:",
+        {
+          "ul": [
+            "Which database fits now, and which will fit later?",
+            "Does this change need a database migration (rewriting stored data into a new shape)?",
+            "Which core pieces should be cleaned up now, because more features will build on them?",
+            "Which choices are <b>one-way doors</b>?"
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/ant-doors-light.svg",
+            "darkSrc": "images/ant-doors-dark.svg",
+            "alt": "Two kinds of decision. Two-way doors are cheap to undo: renaming an internal function, changing a button colour, swapping a library that sits behind your own interface. One-way doors are costly to undo, because the decision writes state, destroys data, or other people depend on it: the format of your IDs, how data is stored, and the shape of a public API or webhook. Let agents move fast through two-way doors; have a person decide the one-way doors.",
+            "width": 1200,
+            "height": 430
+          }
+        },
+        "Take the ID format. Numbering users 1, 2, 3 is easy on day one. A year later you split the database across servers, two of them both hand out user 1042, and anyone can guess other users' web addresses by counting. Changing the format now means rewriting every table and every partner's code that stored the old IDs.",
+        "<mark>Taste is mostly about the one-way doors: choices that write state, destroy data or that others come to depend on, so a wrong guess costs you for years.</mark>",
+        {
+          "section": "Agents pass the tests, but the code erodes"
+        },
+        "The lecture's view is that code written by agents isn't good at this yet, so a person needs to steer at the right moments. The clearest evidence is <b>SlopCodeBench</b> (2026), a benchmark built to measure exactly what normal tests miss. It works like a real project that keeps growing:",
+        {
+          "ol": [
+            "The agent gets the first part of a spec, for example a code search tool that handles Python only.",
+            "Hidden tests check the result. The agent never sees them.",
+            "The next checkpoint adds requirements: JavaScript and C++, then pattern rules, then auto-fix, then Go, Rust and Java. The agent must extend <i>its own</i> earlier code, with no memory of writing it.",
+            "This repeats for 3 to 8 checkpoints. Tests from earlier checkpoints keep running, so old features must keep working."
+          ]
+        },
+        "Besides passing tests, it scores two kinds of mess:",
+        {
+          "ul": [
+            "<b>Erosion</b>: how much of the code's complexity sits in a few overgrown functions, packed with branches. Each new feature gets bolted onto the same function instead of a clean new one.",
+            "<b>Verbosity</b>: the share of lines that are wasteful or copy-pasted."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/ant-erosion-light.svg",
+            "darkSrc": "images/ant-erosion-dark.svg",
+            "alt": "SlopCodeBench gives an agent a problem in 3 to 8 checkpoints; at each one the spec grows and the agent extends its own earlier code. Averaged over all runs, from the first checkpoint to the last: functions that are too complex rose from 3.6 to 23.7; the most complex function's score rose from 27.5 to 69; core tests passed fell from 64.6% to 35.5%; and cost per checkpoint grew 2.2 times. On the right, a sketch of the shape: a quality prompt starts the agent lower, but the line climbs at the same slope, and human repositories climb more slowly. Erosion rose in 77% of agent runs and verbosity in 75.5%.",
+            "width": 1200,
+            "height": 600
+          }
+        },
+        "Here's how it happens. If the agent hard-codes Python handling at the first checkpoint, adding more languages later means patching that code again and again. In the code search problem, one function grew to 117 lines by the fifth checkpoint, with a branch for every rule type chained inside one loop. An agent that had built a general \"language plug-in\" shape at the start would have avoided it. The tests only checked what the code did, not its shape, so the cost showed up later: each new feature got slower and pricier to add, and old features started to break.",
+        "Telling the agent to write clean code helps less than you'd hope. A quality prompt lowered the starting mess by up to a third, but the code still got worse at the same rate. And humans aren't perfect either: human repositories erode too, less often and by smaller amounts.",
+        "<mark>Tests check what the code does today. Taste is about what it costs to change tomorrow, and that is the part agents still get wrong.</mark>",
+        {
+          "section": "Taste is a data problem"
+        },
+        "Why don't agents have taste yet? Look at what the benchmarks measure:",
+        {
+          "figure": {
+            "src": "images/ant-ladder-light.svg",
+            "darkSrc": "images/ant-ladder-dark.svg",
+            "alt": "Four coding benchmarks and the best score in December 2026. SWE-Bench Pro, about 1,800 tasks in 41 repositories, asks whether hidden tests pass: 99% or more. Terminal Bench 4.1, 66 tasks where solved ones get replaced, asks whether the agent finished a task in a terminal: about 75%. Frontier Code 2.0, 132 long tasks written by 20 open-source maintainers, asks whether the maintainer would merge the change: 50%. SlopCodeBench, 36 problems with 196 checkpoints, asks whether the code stays correct and clean as it grows: 16.3%.",
+            "width": 1200,
+            "height": 470
+          }
+        },
+        "Benchmarks that only check tests are nearly solved. (As <i>The software factory</i> noted, public ones also leak into training data.) Scores fall fast as the check moves closer to taste: would a maintainer accept this, and does it stay clean as it grows?",
+        "The lecture argues this is not a hard limit on what models can do. Models learn what they are trained and scored on, and today there is little data that shows the long-term result of a design choice. Two sources are emerging:",
+        {
+          "ul": [
+            "<b>Experts.</b> Companies pay experienced engineers to write and grade examples. This market is growing fast.",
+            "<b>The history of real projects.</b> For example, buying the private code of companies that went bankrupt, to learn which design choices paid off over the years and which ones sank the codebase."
+          ]
+        },
+        "<mark>Agents lack taste because nobody has measured it or trained for it at scale yet, not because they can't learn it. Expect that gap to shrink.</mark> <i>Evals: measuring AI quality</i> explains why what you measure decides what improves.",
+        {
+          "section": "How to develop taste"
+        },
+        "Until then, taste is your job. The lecture's advice:",
+        {
+          "ul": [
+            "<b>Build a lot.</b> Taste comes from seeing your own choices age.",
+            "<b>Ask why.</b> When an agent proposes a design, ask it why, and what it would cost to change later. It's slower now and faster later.",
+            "<b>Study real designs.</b> Engineering blogs from companies such as Ramp, Cognition and Cloudflare explain why they built things the way they did.",
+            "<b>Find a mentor.</b> Have someone more experienced review your specs and code."
+          ]
+        },
+        {
+          "section": "Open problems and the roles that remain"
+        },
+        "Long-running teams of agents look like the future, and they still have open problems:",
+        {
+          "ul": [
+            "<b>Infrastructure.</b> Agents keep state, run as single instances and sit idle much of the time. They need new runtimes, file systems and sandboxes.",
+            "<b>Identity and access.</b> Should an agent act as the person who started it, or as itself? What may it touch?",
+            "<b>Security and isolation.</b> Agents read and write a lot of untrusted code, so a break-in reaches further. (<i>Security for coding agents</i> covers today's defences.)",
+            "<b>Monitoring.</b> Tracing work across many agents, and kill switches to stop them."
+          ]
+        },
+        "Those problems point to the roles the lecture expects to grow:",
+        {
+          "ul": [
+            "<b>Forward deployed engineer</b>: product sense plus engineering, building with customers on site. Job postings with that title went from 6.6 to 49.7 per 100,000 between October 2025 and October 2026.",
+            "<b>Agent infrastructure engineer</b>: solving the open problems above.",
+            "<b>Platform engineer</b>: speed is a moat, so companies with the best agent platforms win: CI built for agents, review systems, company memory, factory infrastructure.",
+            "<b>Product engineer</b>: rebuilding the world's software with all of this."
+          ]
+        },
+        {
+          "section": "The engineer's moat"
+        },
+        "A moat is what keeps your skills valuable when others, including agents, can do more. The lecture splits the skills from this course into three kinds, with very different shelf lives:",
+        {
+          "figure": {
+            "src": "images/ant-moat-light.svg",
+            "darkSrc": "images/ant-moat-dark.svg",
+            "alt": "Three kinds of skill and how long each is predicted to stay valuable before agents catch up. Agentic engineering, such as skills, MCP and context engineering: 1 to 2 years. Software architecture, meaning taste in design and one-way doors: 2 to 5 years. Knowing what to build, which problems are worth solving: 10 years or more. The lecture warns that these predictions have massive error bars.",
+            "width": 1200,
+            "height": 380
+          }
+        },
+        "Agents are getting very good, and the lecture says to lean into what Rich Sutton called <b>the bitter lesson</b> (2019): \"general methods that leverage computation are ultimately the most effective, and by a large margin.\" Don't bet against the models; bet on the judgment they still need from you.",
+        "<mark>Languages and tools come and go, but ways of thinking remain: knowing what's worth building and which doors are one-way is the skill that lasts.</mark>"
       ]
     }
   ]

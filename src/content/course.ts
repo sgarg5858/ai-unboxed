@@ -265,7 +265,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'ai-native-team',
           name: 'The AI-native team and the future',
           load: () => json(import('./chapters/35-ai-native-team.json')),
-          soon: true,
         },
       ],
     },

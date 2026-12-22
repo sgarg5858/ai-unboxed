@@ -185,10 +185,18 @@
               }
             },
             {
-              "name": "Cost per request"
+              "name": "Cost per request",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 2
+              }
             },
             {
-              "name": "Cost optimization"
+              "name": "Cost optimization",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 2
+              }
             },
             {
               "name": "Prompt caching",
@@ -2115,13 +2123,74 @@
               }
             },
             {
-              "name": "LLM gateways"
+              "name": "LLM gateways",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 1
+              }
             },
             {
-              "name": "Rolling out agents across a team"
+              "name": "Rolling out agents across a team",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 3
+              }
             },
             {
-              "name": "Software taste"
+              "name": "Software taste",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Choosing models on the cost-quality frontier",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Governing AI spend: tiered caps and nudges",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Measuring whether AI spend ships more",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Steps of AI adoption: one agent to a thousand",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Supply-chain defences for agents at scale",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Code erosion as agents extend their own code (SlopCodeBench)",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Future engineering roles and the engineer's moat",
+              "goto": {
+                "chapter": "ai-native-team",
+                "slide": 4
+              }
             },
             {
               "name": "Generative UI: interfaces the model designs (Intelligent UI)",

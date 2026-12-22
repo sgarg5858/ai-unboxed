@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Six numbers that multiply into AI spend</title>
+  <desc id="d">Uber's equation: total spend equals users times sessions per user times turns per session times requests per turn times tokens per request times price per token. Users and sessions are adoption, which Uber wants to grow. Turns, requests and tokens are the agent's own work, where most waste hides: the levers are a context graph so the agent finds answers first time, skills tuned from traces, a one-hour prompt cache, compaction at 400,000 tokens, medium reasoning effort, loading tools on demand and code mode. Price per token is set by choosing a model per workload from the cost and quality frontier and a cheaper default model for subagents. From February to August 2026, weekly users grew 7 times and weekly agent requests 9.4 times, while total spend stayed about flat from April; cost per 1,000 requests fell about 34% and cost per session 52%.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Six numbers that multiply</text>
+  <text x="40" y="78" class="muted" font-size="15">Uber's equation for AI spend, and the levers it pulls on each term (August 2026).</text>
+  <rect class="possoft" x="40" y="150" width="162" height="74" rx="12"/>
+  <text x="121" y="182" text-anchor="middle" class="posink" font-size="22" font-weight="800">users</text>
+  <text x="121" y="206" text-anchor="middle" class="muted" font-size="14" font-weight="600">adoption</text>
+  <text x="217" y="194" text-anchor="middle" class="muted" font-size="24" font-weight="700">×</text>
+  <rect class="possoft" x="232" y="150" width="162" height="74" rx="12"/>
+  <text x="313" y="182" text-anchor="middle" class="posink" font-size="22" font-weight="800">sessions</text>
+  <text x="313" y="206" text-anchor="middle" class="muted" font-size="14" font-weight="600">per user</text>
+  <text x="408" y="194" text-anchor="middle" class="muted" font-size="24" font-weight="700">×</text>
+  <rect class="heat" x="423" y="150" width="162" height="74" rx="12"/>
+  <text x="504" y="182" text-anchor="middle" class="heatink" font-size="22" font-weight="800">turns</text>
+  <text x="504" y="206" text-anchor="middle" class="muted" font-size="14" font-weight="600">per session</text>
+  <text x="600" y="194" text-anchor="middle" class="muted" font-size="24" font-weight="700">×</text>
+  <rect class="heat" x="615" y="150" width="162" height="74" rx="12"/>
+  <text x="696" y="182" text-anchor="middle" class="heatink" font-size="22" font-weight="800">requests</text>
+  <text x="696" y="206" text-anchor="middle" class="muted" font-size="14" font-weight="600">per turn</text>
+  <text x="792" y="194" text-anchor="middle" class="muted" font-size="24" font-weight="700">×</text>
+  <rect class="heat" x="806" y="150" width="162" height="74" rx="12"/>
+  <text x="887" y="182" text-anchor="middle" class="heatink" font-size="22" font-weight="800">tokens</text>
+  <text x="887" y="206" text-anchor="middle" class="muted" font-size="14" font-weight="600">per request</text>
+  <text x="983" y="194" text-anchor="middle" class="muted" font-size="24" font-weight="700">×</text>
+  <rect class="accsoft" x="998" y="150" width="162" height="74" rx="12"/><rect class="thin" x="998" y="150" width="162" height="74" rx="12"/>
+  <text x="1079" y="182" text-anchor="middle" class="accink" font-size="22" font-weight="800">price</text>
+  <text x="1079" y="206" text-anchor="middle" class="muted" font-size="14" font-weight="600">per token</text>
+  <path class="line" d="M40 136 V126 H394 V136"/><text x="217" y="116" text-anchor="middle" class="posink" font-size="14" font-weight="700">adoption: let it grow</text>
+  <path class="line" d="M423 136 V126 H968 V136"/><text x="696" y="116" text-anchor="middle" class="heatink" font-size="14" font-weight="700">the agent's own work: where waste hides</text>
+  <path class="line" d="M998 136 V126 H1160 V136"/><text x="1079" y="116" text-anchor="middle" class="accink" font-size="14" font-weight="700">set by the model</text>
+  <rect class="sunk" x="40" y="244" width="354" height="140" rx="10"/>
+  <text x="217" y="272" text-anchor="middle" class="muted" font-size="14" font-weight="600">more people using it</text>
+  <text x="217" y="296" text-anchor="middle" class="muted" font-size="14" font-weight="600">is the goal, not a cost</text>
+  <rect class="sunk" x="423" y="244" width="354" height="140" rx="10"/>
+  <text x="600" y="272" text-anchor="middle" class="ink" font-size="14" font-weight="700">context graph: right answer</text>
+  <text x="600" y="296" text-anchor="middle" class="ink" font-size="14" font-weight="700">first time (38 s vs 20 min)</text>
+  <text x="600" y="320" text-anchor="middle" class="ink" font-size="14" font-weight="700">skills tuned from traces</text>
+  <rect class="sunk" x="806" y="244" width="162" height="140" rx="10"/>
+  <text x="887" y="272" text-anchor="middle" class="ink" font-size="14" font-weight="700">1-hour prompt cache</text>
+  <text x="887" y="296" text-anchor="middle" class="ink" font-size="14" font-weight="700">compact at 400K</text>
+  <text x="887" y="320" text-anchor="middle" class="ink" font-size="14" font-weight="700">medium effort</text>
+  <text x="887" y="344" text-anchor="middle" class="ink" font-size="14" font-weight="700">tools on demand</text>
+  <text x="887" y="368" text-anchor="middle" class="ink" font-size="14" font-weight="700">code mode</text>
+  <rect class="sunk" x="998" y="244" width="162" height="140" rx="10"/>
+  <text x="1079" y="272" text-anchor="middle" class="ink" font-size="14" font-weight="700">model per workload</text>
+  <text x="1079" y="296" text-anchor="middle" class="ink" font-size="14" font-weight="700">from the frontier</text>
+  <text x="1079" y="320" text-anchor="middle" class="ink" font-size="14" font-weight="700">cheap subagent</text>
+  <text x="1079" y="344" text-anchor="middle" class="ink" font-size="14" font-weight="700">default</text>
+  <text x="40" y="414" class="muted head">UBER, FEBRUARY TO AUGUST 2026</text>
+  <rect class="card" x="40" y="426" width="211" height="74" rx="12"/>
+  <text x="146" y="461" text-anchor="middle" class="ink" font-size="28" font-weight="800">×7</text>
+  <text x="146" y="486" text-anchor="middle" class="muted" font-size="14" font-weight="600">weekly users</text>
+  <rect class="card" x="267" y="426" width="211" height="74" rx="12"/>
+  <text x="373" y="461" text-anchor="middle" class="ink" font-size="28" font-weight="800">×9.4</text>
+  <text x="373" y="486" text-anchor="middle" class="muted" font-size="14" font-weight="600">weekly agent requests</text>
+  <rect class="card" x="494" y="426" width="211" height="74" rx="12"/>
+  <text x="600" y="461" text-anchor="middle" class="posink" font-size="28" font-weight="800">flat</text>
+  <text x="600" y="486" text-anchor="middle" class="muted" font-size="14" font-weight="600">total spend, from April</text>
+  <rect class="card" x="722" y="426" width="211" height="74" rx="12"/>
+  <text x="827" y="461" text-anchor="middle" class="posink" font-size="28" font-weight="800">−34%</text>
+  <text x="827" y="486" text-anchor="middle" class="muted" font-size="14" font-weight="600">cost per 1,000 requests</text>
+  <rect class="card" x="949" y="426" width="211" height="74" rx="12"/>
+  <text x="1054" y="461" text-anchor="middle" class="posink" font-size="28" font-weight="800">−52%</text>
+  <text x="1054" y="486" text-anchor="middle" class="muted" font-size="14" font-weight="600">cost per session</text>
+</svg>

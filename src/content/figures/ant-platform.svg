@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">The AI platform: three shared front doors</title>
+  <desc id="d">On the left, everything that uses AI: coding agents like Claude Code and Cursor, CI and background agents, and AI features in the product. In the middle, three shared services run by one platform team. The LLM gateway gives one key and one address for every model, and handles routing, caching, logs, cost per team, rate limits, fallbacks and filtering personal data; behind it sit Anthropic, OpenAI, Google and self-hosted models. The MCP portal is a registry of approved tool servers with one sign-in, tools per team and a log of every call; behind it sit GitHub, Jira, Slack and internal databases. The knowledge base is a searchable catalog of services, owners, APIs, databases, dependencies and best practices.</desc>
+  <!--theme-->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">One front door for models, tools and knowledge</text>
+  <text x="40" y="78" class="muted" font-size="15">The three shared services in Stanford CS146S's AI-native infrastructure, run by one platform team.</text>
+
+  <text x="40" y="120" class="muted head">WHAT USES AI</text>
+  <g font-size="14" font-weight="700">
+    <rect class="card" x="40" y="136" width="200" height="46" rx="10"/><text x="140" y="164" text-anchor="middle" class="ink">Claude Code, Cursor…</text>
+    <rect class="card" x="40" y="196" width="200" height="46" rx="10"/><text x="140" y="224" text-anchor="middle" class="ink">CI and background agents</text>
+    <rect class="card" x="40" y="256" width="200" height="46" rx="10"/><text x="140" y="284" text-anchor="middle" class="ink">AI features in the product</text>
+    <rect class="card" x="40" y="316" width="200" height="46" rx="10"/><text x="140" y="344" text-anchor="middle" class="ink">people in every role</text>
+  </g>
+  <path class="line" d="M240 159 H272 M240 219 H272 M240 279 H272 M240 339 H272 M272 159 V339"/>
+  <path class="line" marker-end="url(#a)" d="M272 249 C310 249 300 184 344 184"/>
+  <path class="line" marker-end="url(#a)" d="M272 249 C310 249 300 302 344 302"/>
+  <path class="line" marker-end="url(#a)" d="M272 249 C310 249 300 420 344 420"/>
+
+  <text x="350" y="120" class="muted head">SHARED, RUN BY A PLATFORM TEAM</text>
+  <rect class="heat" x="350" y="132" width="460" height="104" rx="14"/>
+  <text x="372" y="162" class="heatink" font-size="19" font-weight="800">LLM gateway</text>
+  <text x="510" y="162" class="muted" font-size="13" font-weight="700">every model call</text>
+  <text x="372" y="188" class="ink" font-size="14">one key and one address · routes each request to a model</text>
+  <text x="372" y="210" class="ink" font-size="14">caching · logs and cost per team · rate limits · fallbacks</text>
+  <text x="372" y="226" class="muted" font-size="13">blocks personal data and secrets on the way out</text>
+
+  <rect class="possoft" x="350" y="250" width="460" height="104" rx="14"/>
+  <text x="372" y="280" class="posink" font-size="19" font-weight="800">MCP portal</text>
+  <text x="490" y="280" class="muted" font-size="13" font-weight="700">every tool call</text>
+  <text x="372" y="306" class="ink" font-size="14">a registry of approved tool servers · one sign-in</text>
+  <text x="372" y="328" class="ink" font-size="14">tools chosen per team · every call logged</text>
+  <text x="372" y="344" class="muted" font-size="13">new server: copy a template, write the tools, deploy</text>
+
+  <rect class="accsoft" x="350" y="368" width="460" height="104" rx="14"/>
+  <rect class="thin" x="350" y="368" width="460" height="104" rx="14" style="stroke-width:2"/>
+  <text x="372" y="398" class="accink" font-size="19" font-weight="800">Knowledge base</text>
+  <text x="550" y="398" class="muted" font-size="13" font-weight="700">what the company knows</text>
+  <text x="372" y="424" class="ink" font-size="14">a searchable catalog of services, owners and APIs</text>
+  <text x="372" y="446" class="ink" font-size="14">databases · dependency graph · best practices</text>
+  <text x="372" y="462" class="muted" font-size="13">so agents look things up instead of guessing</text>
+
+  <path class="line" marker-end="url(#a)" d="M816 184 H884"/>
+  <path class="line" marker-end="url(#a)" d="M816 302 H884"/>
+  <path class="line" marker-end="url(#a)" d="M816 420 H884"/>
+
+  <text x="890" y="120" class="muted head">BEHIND THE DOOR</text>
+  <g class="mono" font-size="13" font-weight="700">
+    <rect class="sunk" x="890" y="140" width="130" height="30" rx="7"/><text x="955" y="160" text-anchor="middle" class="ink">Anthropic</text>
+    <rect class="sunk" x="1030" y="140" width="130" height="30" rx="7"/><text x="1095" y="160" text-anchor="middle" class="ink">OpenAI</text>
+    <rect class="sunk" x="890" y="180" width="130" height="30" rx="7"/><text x="955" y="200" text-anchor="middle" class="ink">Google</text>
+    <rect class="sunk" x="1030" y="180" width="130" height="30" rx="7"/><text x="1095" y="200" text-anchor="middle" class="ink">self-hosted</text>
+    <rect class="sunk" x="890" y="268" width="130" height="30" rx="7"/><text x="955" y="288" text-anchor="middle" class="ink">GitHub</text>
+    <rect class="sunk" x="1030" y="268" width="130" height="30" rx="7"/><text x="1095" y="288" text-anchor="middle" class="ink">Jira</text>
+    <rect class="sunk" x="890" y="308" width="130" height="30" rx="7"/><text x="955" y="328" text-anchor="middle" class="ink">Slack</text>
+    <rect class="sunk" x="1030" y="308" width="130" height="30" rx="7"/><text x="1095" y="328" text-anchor="middle" class="ink">internal DBs</text>
+    <rect class="sunk" x="890" y="386" width="130" height="30" rx="7"/><text x="955" y="406" text-anchor="middle" class="ink">services</text>
+    <rect class="sunk" x="1030" y="386" width="130" height="30" rx="7"/><text x="1095" y="406" text-anchor="middle" class="ink">owners</text>
+    <rect class="sunk" x="890" y="426" width="130" height="30" rx="7"/><text x="955" y="446" text-anchor="middle" class="ink">APIs</text>
+    <rect class="sunk" x="1030" y="426" width="130" height="30" rx="7"/><text x="1095" y="446" text-anchor="middle" class="ink">dependencies</text>
+  </g>
+</svg>

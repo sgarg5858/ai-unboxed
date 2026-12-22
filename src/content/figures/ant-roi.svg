@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 524" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">AI spend and shipping, company by company</title>
+  <desc id="d">Seven companies from The Pragmatic Engineer's October 2026 survey. A 2-person agency spending $3,000 per developer a month went from 1 or 2 to more than 10 pull requests a day. A public company with over 5,000 developers spending about $1,000 went from about 4 to 8 pull requests per developer a week. One team at a multinational went from 1.5 to 4 a week and closed 3 times as many stories. But a Series D company with a $1,500 cap, a public SaaS company with a $1,200 budget and an AI SaaS company with a $2,000 allowance saw little or no change, and a public company with 5,000 people saw the same number of pull requests, each three times bigger.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="524" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">More spend, more shipping? Sometimes.</text>
+  <text x="40" y="78" class="muted" font-size="15">AI spend per developer a month, and what changed. From interviews in The Pragmatic Engineer, October 2026.</text>
+  <text x="40" y="112" class="muted head">COMPANY</text><text x="390" y="112" class="muted head">SPEND PER DEV</text><text x="560" y="112" class="muted head">WHAT CHANGED</text>
+  <rect class="card" x="30" y="124" width="1140" height="44" rx="10"/>
+  <text x="44" y="152" class="ink" font-size="15" font-weight="700">2-person agency</text>
+  <text x="390" y="152" class="ink mono" font-size="15" font-weight="700">$3,000</text>
+  <rect class="possoft" x="556" y="131" width="600" height="30" rx="8"/>
+  <text x="572" y="151" class="posink" font-size="15" font-weight="700">1–2 → 10+ pull requests a day</text>
+  <rect class="card" x="30" y="176" width="1140" height="44" rx="10"/>
+  <text x="44" y="204" class="ink" font-size="15" font-weight="700">public company, 5,000+ devs</text>
+  <text x="390" y="204" class="ink mono" font-size="15" font-weight="700">~$1,000</text>
+  <rect class="possoft" x="556" y="183" width="600" height="30" rx="8"/>
+  <text x="572" y="203" class="posink" font-size="15" font-weight="700">pull requests per dev a week: 4 → 8</text>
+  <rect class="card" x="30" y="228" width="1140" height="44" rx="10"/>
+  <text x="44" y="256" class="ink" font-size="15" font-weight="700">multinational, one team</text>
+  <text x="390" y="256" class="ink mono" font-size="15" font-weight="700">~$1,000</text>
+  <rect class="possoft" x="556" y="235" width="600" height="30" rx="8"/>
+  <text x="572" y="255" class="posink" font-size="15" font-weight="700">pull requests a week 1.5 → 4 · stories closed 3×</text>
+  <rect class="card" x="30" y="280" width="1140" height="44" rx="10"/>
+  <text x="44" y="308" class="ink" font-size="15" font-weight="700">Series D, ~200 engineers</text>
+  <text x="390" y="308" class="ink mono" font-size="15" font-weight="700">cap $1,500</text>
+  <rect class="sunk" x="556" y="287" width="600" height="30" rx="8"/>
+  <text x="572" y="307" class="muted" font-size="15" font-weight="700">pull requests: “not much changed”</text>
+  <rect class="card" x="30" y="332" width="1140" height="44" rx="10"/>
+  <text x="44" y="360" class="ink" font-size="15" font-weight="700">public SaaS, ~600 engineers</text>
+  <text x="390" y="360" class="ink mono" font-size="15" font-weight="700">budget $1,200</text>
+  <rect class="sunk" x="556" y="339" width="600" height="30" rx="8"/>
+  <text x="572" y="359" class="muted" font-size="15" font-weight="700">velocity: “does not seem to change much”</text>
+  <rect class="card" x="30" y="384" width="1140" height="44" rx="10"/>
+  <text x="44" y="412" class="ink" font-size="15" font-weight="700">AI SaaS, ~100 people</text>
+  <text x="390" y="412" class="ink mono" font-size="15" font-weight="700">$2,000</text>
+  <rect class="sunk" x="556" y="391" width="600" height="30" rx="8"/>
+  <text x="572" y="411" class="muted" font-size="15" font-weight="700">velocity: “unchanged”</text>
+  <rect class="card" x="30" y="436" width="1140" height="44" rx="10"/>
+  <text x="44" y="464" class="ink" font-size="15" font-weight="700">public company, 5,000 people</text>
+  <text x="390" y="464" class="ink mono" font-size="15" font-weight="700">not given</text>
+  <rect class="negsoft" x="556" y="443" width="600" height="30" rx="8"/>
+  <text x="572" y="463" class="negink" font-size="15" font-weight="700">pull requests flat, but each one 3× bigger</text>
+  <text x="40" y="506" class="ink" font-size="15" font-weight="700">Across all CodeRabbit users, pull requests per developer a week rose 113% in a year. Inside companies, the picture is much more mixed.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Two-way and one-way doors</title>
+  <desc id="d">Two kinds of decision. Two-way doors are cheap to undo: renaming an internal function, changing a button colour, swapping a library that sits behind your own interface. One-way doors are costly to undo, because the decision writes state, destroys data, or other people depend on it: the format of your IDs, how data is stored, and the shape of a public API or webhook. Let agents move fast through two-way doors; have a person decide the one-way doors.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="430" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Taste is knowing which doors close behind you</text>
+  <text x="40" y="78" class="muted" font-size="15">Most choices are easy to undo. A few are not, and those are where judgment matters most.</text>
+  <rect class="possoft" x="30" y="104" width="555" height="250" rx="14"/><rect class="thin" x="30" y="104" width="555" height="250" rx="14"/>
+  <text x="54" y="136" class="posink" font-size="14" font-weight="800" letter-spacing="1">TWO-WAY DOOR</text>
+  <text x="54" y="166" class="ink" font-size="20" font-weight="800">Cheap to undo: change it tomorrow</text>
+  <rect class="card" x="54" y="182" width="507" height="34" rx="8"/>
+  <text x="70" y="205" class="ink" font-size="16">rename an internal function</text>
+  <rect class="card" x="54" y="226" width="507" height="34" rx="8"/>
+  <text x="70" y="249" class="ink" font-size="16">change a button colour</text>
+  <rect class="card" x="54" y="270" width="507" height="34" rx="8"/>
+  <text x="70" y="293" class="ink" font-size="16">swap a library behind your own interface</text>
+  <text x="54" y="336" class="posink" font-size="15" font-weight="700">Why: no one outside your code notices</text>
+  <rect class="negsoft" x="615" y="104" width="555" height="250" rx="14"/><rect class="thin" x="615" y="104" width="555" height="250" rx="14"/>
+  <text x="639" y="136" class="negink" font-size="14" font-weight="800" letter-spacing="1">ONE-WAY DOOR</text>
+  <text x="639" y="166" class="ink" font-size="20" font-weight="800">Costly to undo: lives for years</text>
+  <rect class="card" x="639" y="182" width="507" height="34" rx="8"/>
+  <text x="655" y="205" class="ink" font-size="16">the format of your IDs</text>
+  <rect class="card" x="639" y="226" width="507" height="34" rx="8"/>
+  <text x="655" y="249" class="ink" font-size="16">how your data is stored</text>
+  <rect class="card" x="639" y="270" width="507" height="34" rx="8"/>
+  <text x="655" y="293" class="ink" font-size="16">the shape of a public API or webhook</text>
+  <text x="639" y="336" class="negink" font-size="15" font-weight="700">Why: it writes state, destroys data, or others depend on it</text>
+  <text x="40" y="396" class="ink" font-size="17" font-weight="700">Let agents move fast through two-way doors. Have a person decide the one-way doors.</text>
+</svg>

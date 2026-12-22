@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Steps of AI adoption</title>
+  <desc id="d">Five steps, each with more agents per engineer. Step 0, Gated: no agents; old models and slow approvals; bottleneck: approvals and legacy process. Step 1, Assisted: about one agent, you and an agent as a pair; bottleneck: your attention, since you read every change; unlock: an afternoon's change done between meetings. Step 2, Parallel: about ten agents that you orchestrate; bottleneck: reviewing several streams at once; unlock: weeks of backlog in one afternoon. Step 3, Supervised autonomy: about a hundred agents, you manage managers; bottleneck: trust in the loop and team decisions; unlock: cleanup runs in the background. Step 4, AI-native: a thousand or more agents, you steer by intent; bottleneck: finding work to automate safely; unlock: a quarter-long migration you start and check on.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" width="1200" height="610" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">From one agent to a thousand</text>
+  <text x="40" y="78" class="muted" font-size="15">Boris Cherny's Steps of AI Adoption (July 2026). Each step is unlocked by removing the bottleneck of the one before.</text>
+  <rect class="accsoft" x="30" y="446" width="224" height="100" rx="12"/><rect class="thin" x="30" y="446" width="224" height="100" rx="12"/>
+  <text x="44" y="476" class="accink" font-size="13" font-weight="800" letter-spacing="1">STEP 0 · 0 AGENTS</text>
+  <text x="44" y="502" class="ink" font-size="19" font-weight="800">Gated</text>
+  <text x="44" y="524" class="muted" font-size="13">old models, slow approvals</text>
+  <text x="34" y="368" class="negink" font-size="12" font-weight="800" letter-spacing="1">BOTTLENECK</text>
+  <text x="34" y="388" class="ink" font-size="13" font-weight="700">approvals and legacy process</text>
+  <rect class="accsoft" x="260" y="384" width="224" height="162" rx="12"/><rect class="thin" x="260" y="384" width="224" height="162" rx="12"/>
+  <text x="274" y="414" class="accink" font-size="13" font-weight="800" letter-spacing="1">STEP 1 · ~1 AGENT</text>
+  <text x="274" y="440" class="ink" font-size="19" font-weight="800">Assisted</text>
+  <text x="274" y="462" class="muted" font-size="13">you + an agent, a pair</text>
+  <text x="264" y="306" class="negink" font-size="12" font-weight="800" letter-spacing="1">BOTTLENECK</text>
+  <text x="264" y="326" class="ink" font-size="13" font-weight="700">your attention:</text>
+  <text x="264" y="344" class="ink" font-size="13" font-weight="700">you read every change</text>
+  <text x="274" y="490" class="posink" font-size="12.5" font-weight="700">↑ an afternoon's change, done</text><text x="284" y="508" class="posink" font-size="12.5" font-weight="700">between meetings</text>
+  <rect class="accsoft" x="490" y="322" width="224" height="224" rx="12"/><rect class="thin" x="490" y="322" width="224" height="224" rx="12"/>
+  <text x="504" y="352" class="accink" font-size="13" font-weight="800" letter-spacing="1">STEP 2 · ~10 AGENTS</text>
+  <text x="504" y="378" class="ink" font-size="19" font-weight="800">Parallel</text>
+  <text x="504" y="400" class="muted" font-size="13">you orchestrate</text>
+  <text x="494" y="244" class="negink" font-size="12" font-weight="800" letter-spacing="1">BOTTLENECK</text>
+  <text x="494" y="264" class="ink" font-size="13" font-weight="700">reviewing several streams at once</text>
+  <text x="504" y="428" class="posink" font-size="12.5" font-weight="700">↑ weeks of backlog in one</text><text x="514" y="446" class="posink" font-size="12.5" font-weight="700">afternoon</text>
+  <rect class="accsoft" x="720" y="260" width="224" height="286" rx="12"/><rect class="thin" x="720" y="260" width="224" height="286" rx="12"/>
+  <text x="734" y="290" class="accink" font-size="13" font-weight="800" letter-spacing="1">STEP 3 · ~100 AGENTS</text>
+  <text x="734" y="316" class="ink" font-size="19" font-weight="800">Supervised autonomy</text>
+  <text x="734" y="338" class="muted" font-size="13">a manager of managers</text>
+  <text x="724" y="182" class="negink" font-size="12" font-weight="800" letter-spacing="1">BOTTLENECK</text>
+  <text x="724" y="202" class="ink" font-size="13" font-weight="700">trust in the loop</text>
+  <text x="724" y="220" class="ink" font-size="13" font-weight="700">team decisions</text>
+  <text x="734" y="366" class="posink" font-size="12.5" font-weight="700">↑ cleanup runs in the</text><text x="744" y="384" class="posink" font-size="12.5" font-weight="700">background</text>
+  <rect class="possoft" x="950" y="198" width="224" height="348" rx="12"/>
+  <text x="964" y="228" class="posink" font-size="13" font-weight="800" letter-spacing="1">STEP 4 · ~1,000+ AGENTS</text>
+  <text x="964" y="254" class="ink" font-size="19" font-weight="800">AI-native</text>
+  <text x="964" y="276" class="muted" font-size="13">you steer by intent</text>
+  <text x="954" y="120" class="negink" font-size="12" font-weight="800" letter-spacing="1">BOTTLENECK</text>
+  <text x="954" y="140" class="ink" font-size="13" font-weight="700">finding work to automate, safely</text>
+  <text x="964" y="304" class="posink" font-size="12.5" font-weight="700">↑ a quarter-long migration you</text><text x="974" y="322" class="posink" font-size="12.5" font-weight="700">start and check</text>
+  <text x="40" y="584" class="ink" font-size="15" font-weight="700">The trap: adding agents before the loop has earned trust. Written by Claude Code's creator, so treat the names as a guide, not a standard.</text>
+</svg>

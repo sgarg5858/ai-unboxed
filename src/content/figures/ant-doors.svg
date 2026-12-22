@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Two-way and one-way doors</title>
+  <desc id="d">Two kinds of decision. Two-way doors are cheap to undo: renaming an internal function, changing a button colour, swapping a library that sits behind your own interface. One-way doors are costly to undo, because the decision writes state, destroys data, or other people depend on it: the format of your IDs, how data is stored, and the shape of a public API or webhook. Let agents move fast through two-way doors; have a person decide the one-way doors.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="430" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Taste is knowing which doors close behind you</text>
+  <text x="40" y="78" class="muted" font-size="15">Most choices are easy to undo. A few are not, and those are where judgment matters most.</text>
+  <rect class="possoft" x="30" y="104" width="555" height="250" rx="14"/><rect class="thin" x="30" y="104" width="555" height="250" rx="14"/>
+  <text x="54" y="136" class="posink" font-size="14" font-weight="800" letter-spacing="1">TWO-WAY DOOR</text>
+  <text x="54" y="166" class="ink" font-size="20" font-weight="800">Cheap to undo: change it tomorrow</text>
+  <rect class="card" x="54" y="182" width="507" height="34" rx="8"/>
+  <text x="70" y="205" class="ink" font-size="16">rename an internal function</text>
+  <rect class="card" x="54" y="226" width="507" height="34" rx="8"/>
+  <text x="70" y="249" class="ink" font-size="16">change a button colour</text>
+  <rect class="card" x="54" y="270" width="507" height="34" rx="8"/>
+  <text x="70" y="293" class="ink" font-size="16">swap a library behind your own interface</text>
+  <text x="54" y="336" class="posink" font-size="15" font-weight="700">Why: no one outside your code notices</text>
+  <rect class="negsoft" x="615" y="104" width="555" height="250" rx="14"/><rect class="thin" x="615" y="104" width="555" height="250" rx="14"/>
+  <text x="639" y="136" class="negink" font-size="14" font-weight="800" letter-spacing="1">ONE-WAY DOOR</text>
+  <text x="639" y="166" class="ink" font-size="20" font-weight="800">Costly to undo: lives for years</text>
+  <rect class="card" x="639" y="182" width="507" height="34" rx="8"/>
+  <text x="655" y="205" class="ink" font-size="16">the format of your IDs</text>
+  <rect class="card" x="639" y="226" width="507" height="34" rx="8"/>
+  <text x="655" y="249" class="ink" font-size="16">how your data is stored</text>
+  <rect class="card" x="639" y="270" width="507" height="34" rx="8"/>
+  <text x="655" y="293" class="ink" font-size="16">the shape of a public API or webhook</text>
+  <text x="639" y="336" class="negink" font-size="15" font-weight="700">Why: it writes state, destroys data, or others depend on it</text>
+  <text x="40" y="396" class="ink" font-size="17" font-weight="700">Let agents move fast through two-way doors. Have a person decide the one-way doors.</text>
+</svg>
