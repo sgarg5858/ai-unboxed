@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Boris Cherny's twelve habits, in four groups</title>
+  <desc id="d">Twelve habits from Boris Cherny, who created Claude Code, in four groups around you. Run many agents off your laptop: work in Projects with a thread per task, run sessions in the cloud, and use auto mode, where a second model checks each action. Let it check itself: verify end to end like a user, automate code review, and set a target it can measure. Give goals and context: the goal, not the steps; connect the tools it needs; write your principles down. Use the time you get back: schedule weekly chores, ask for explainers, and ask for something too hard. In the middle, your job: set goals, give context and checks, verify.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Twelve habits, one idea: stop watching the agent</text>
+  <text x="40" y="78" class="muted" font-size="15">Boris Cherny, who created Claude Code, December 2026. Each habit removes one reason you would have to sit and watch.</text>
+  <rect class="accsoft" x="30" y="104" width="540" height="200" rx="14"/><rect class="thin" x="30" y="104" width="540" height="200" rx="14"/>
+  <text x="52" y="138" class="accink" font-size="14" font-weight="800" letter-spacing="1">RUN MANY, OFF YOUR LAPTOP</text>
+  <rect class="card" x="52" y="154" width="496" height="36" rx="8"/>
+  <text x="68" y="178" class="ink" font-size="16">1 · work in Projects: a thread per task</text>
+  <rect class="card" x="52" y="200" width="496" height="36" rx="8"/>
+  <text x="68" y="224" class="ink" font-size="16">2 · run sessions in the cloud</text>
+  <rect class="card" x="52" y="246" width="496" height="36" rx="8"/>
+  <text x="68" y="270" class="ink" font-size="16">3 · auto mode: a second model checks actions</text>
+  <rect class="possoft" x="630" y="104" width="540" height="200" rx="14"/><rect class="thin" x="630" y="104" width="540" height="200" rx="14"/>
+  <text x="652" y="138" class="posink" font-size="14" font-weight="800" letter-spacing="1">LET IT CHECK ITSELF</text>
+  <rect class="card" x="652" y="154" width="496" height="36" rx="8"/>
+  <text x="668" y="178" class="ink" font-size="16">4 · verify end to end, like a user</text>
+  <rect class="card" x="652" y="200" width="496" height="36" rx="8"/>
+  <text x="668" y="224" class="ink" font-size="16">9 · automate code review</text>
+  <rect class="card" x="652" y="246" width="496" height="36" rx="8"/>
+  <text x="668" y="270" class="ink" font-size="16">10 · set a target it can measure</text>
+  <rect class="heat" x="30" y="340" width="540" height="200" rx="14"/><rect class="thin" x="30" y="340" width="540" height="200" rx="14"/>
+  <text x="52" y="374" class="heatink" font-size="14" font-weight="800" letter-spacing="1">GIVE GOALS AND CONTEXT</text>
+  <rect class="card" x="52" y="390" width="496" height="36" rx="8"/>
+  <text x="68" y="414" class="ink" font-size="16">6 · the goal, not the steps</text>
+  <rect class="card" x="52" y="436" width="496" height="36" rx="8"/>
+  <text x="68" y="460" class="ink" font-size="16">7 · connect the tools it needs</text>
+  <rect class="card" x="52" y="482" width="496" height="36" rx="8"/>
+  <text x="68" y="506" class="ink" font-size="16">8 · write your principles down</text>
+  <rect class="negsoft" x="630" y="340" width="540" height="200" rx="14"/><rect class="thin" x="630" y="340" width="540" height="200" rx="14"/>
+  <text x="652" y="374" class="negink" font-size="14" font-weight="800" letter-spacing="1">USE THE TIME YOU GET BACK</text>
+  <rect class="card" x="652" y="390" width="496" height="36" rx="8"/>
+  <text x="668" y="414" class="ink" font-size="16">5 · schedule the weekly chores</text>
+  <rect class="card" x="652" y="436" width="496" height="36" rx="8"/>
+  <text x="668" y="460" class="ink" font-size="16">11 · ask for explainers</text>
+  <rect class="card" x="652" y="482" width="496" height="36" rx="8"/>
+  <text x="668" y="506" class="ink" font-size="16">12 · ask for something too hard</text>
+  <rect class="card" x="430" y="292" width="340" height="40" rx="20"/><rect class="sacc" fill="none" stroke-width="2" x="430" y="292" width="340" height="40" rx="20"/>
+  <text x="600" y="318" class="accink" font-size="16" font-weight="800" text-anchor="middle">you: goals · context · checks · verify</text>
+</svg>

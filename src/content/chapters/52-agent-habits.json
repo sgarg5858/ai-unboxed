@@ -1,0 +1,130 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "agent-habits",
+  "name": "Twelve habits from Claude Code's creator",
+  "videos": [
+    {
+      "src": "videos/agent-habits/twelve_habits.mp4",
+      "title": "Twelve habits from Claude Code's creator",
+      "description": "Boris Cherny's twelve habits, read as one idea: stop watching the agent. Projects and the cloud, letting it check itself, the goal-not-steps prompts for flaky tests, context, and using the time you get back.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Twelve habits"
+        },
+        {
+          "at": 20,
+          "label": "One idea behind them"
+        },
+        {
+          "at": 61,
+          "label": "Run many agents, off your laptop"
+        },
+        {
+          "at": 102,
+          "label": "Let it check its own work"
+        },
+        {
+          "at": 141,
+          "label": "Give the goal, not the steps"
+        },
+        {
+          "at": 206,
+          "label": "Context: tools and written principles"
+        },
+        {
+          "at": 238,
+          "label": "Use the time you get back"
+        },
+        {
+          "at": 268,
+          "label": "The habits only work together"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "Twelve habits: how Claude Code's creator works now",
+      "layout": "blog",
+      "summary": "In December 2026, Boris Cherny, who created Claude Code, listed twelve habits. Each one removes a reason to sit and watch an agent, so your job becomes setting goals, giving context and checks, and verifying.",
+      "body": [
+        "In December 2026, Boris Cherny, who created Claude Code, posted the twelve habits behind his own work. Almost every one has changed since January. The thread is a snapshot of what working with agents looks like when the agents are good. The steps of AI adoption in <i>The AI-native team and the future</i> describe the climb; this is what a day looks like near the top.",
+        {
+          "section": "One idea behind twelve habits"
+        },
+        "Read together, the habits share one aim: to remove each reason you'd have to sit and watch an agent. Approving every command, cleaning up checkouts on your laptop, checking whether the change works, explaining the next step: each habit hands one of those to the agent or the harness.",
+        {
+          "figure": {
+            "src": "images/hab-map-light.svg",
+            "darkSrc": "images/hab-map-dark.svg",
+            "alt": "Twelve habits from Boris Cherny, who created Claude Code, in four groups around you. Run many agents off your laptop: work in Projects with a thread per task, run sessions in the cloud, and use auto mode, where a second model checks each action. Let it check itself: verify end to end like a user, automate code review, and set a target it can measure. Give goals and context: the goal, not the steps; connect the tools it needs; write your principles down. Use the time you get back: schedule weekly chores, ask for explainers, and ask for something too hard. In the middle, your job: set goals, give context and checks, verify.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        "<mark>Your job moves from steering each step to setting the goal, giving the context and the checks, and verifying the result.</mark>",
+        "His January setup shows how fast this moved. Then: five numbered terminal tabs, most work planned before starting, and a list of approved commands. Now: Projects, the cloud, and auto mode. Only one January habit survived: let Claude check its own work.",
+        {
+          "section": "Run many agents, off your laptop"
+        },
+        {
+          "ul": [
+            "<b>Work in Projects.</b> A Project is one long conversation about a repository, where each task gets its own thread and the threads run at the same time. An overview shows which ones are done or waiting for you. In his words: \"I do 95% of my work in Projects, and 5% in Tag\" (Claude in Slack).",
+            "<b>Run sessions in the cloud.</b> About six months earlier he moved his sessions to cloud machines, so nothing depends on his laptop staying open or on cleaning up old copies of the repo. Local sessions are now for jobs that need his machine. <i>Background agents</i> covers how these work.",
+            "<b>Use auto mode.</b> A second model checks each action before it runs, so most permission prompts disappear and threads don't stall waiting for a click. It's now the default for new sessions. <i>Security for coding agents</i> explains permission modes."
+          ]
+        },
+        {
+          "section": "Let it check its own work"
+        },
+        "This is the habit he says is \"still as relevant today as it was a year ago\".",
+        {
+          "ul": [
+            "<b>Verify end to end.</b> Claude must be able to run the thing like a user: start the app, click through it, try to break it. For an iOS app, that means the simulator. A verification skill makes this repeatable (see <i>Agent skills and the CLI</i>).",
+            "<b>Automate review.</b> At Anthropic, Claude now does most code review, the follow-up fixes and many approvals. <i>Agentic code review</i> covers how.",
+            "<b>Set a target it can measure.</b> His example: \"make it so when I click the blue button the page loads in &lt;500ms. keep iterating and testing till you hit that.\" A number turns \"make it faster\" into a loop the agent can finish by itself."
+          ]
+        },
+        {
+          "section": "Give the goal, not the steps"
+        },
+        "This is the habit that changes results most. Cherny posted two prompts for the same job, fixing flaky tests (tests that pass and fail at random):",
+        {
+          "figure": {
+            "src": "images/hab-goal-light.svg",
+            "darkSrc": "images/hab-goal-dark.svg",
+            "alt": "Cherny's two prompts for flaky tests. The step-by-step prompt says: audit the test suite, run the tests 5 times, record the results, then ask me. The goal prompt says: fix the root causes for all our flakies, use the data from CI to find flakes, be exhaustive, do it weekly. When one writer tried both on a test app with 4 hidden flaky-test bugs, the steps prompt found 2 and stopped, and the goal prompt traced all 4, after which the tests passed 288 times in a row. A goal says what done looks like and where the evidence is; steps cap the agent at what you thought of.",
+            "width": 1200,
+            "height": 470
+          }
+        },
+        "The step-by-step prompt caps the agent at what you already thought of, and makes it stop to ask you. The goal prompt says what done means (no flaky tests), where the evidence is (the CI history) and how far to go (all of them, every week). A useful shape: <i>the result you want, for all of the scope, using this evidence, done when a check passes.</i>",
+        "<mark>Steps cap an agent at what you already know; a goal with evidence and a finish line lets it find what you didn't.</mark>",
+        "Two habits give the agent what a goal needs:",
+        {
+          "ul": [
+            "<b>Connect your tools.</b> When Claude gets something wrong, he asks: \"what is the context Claude would have needed to do this better?\" Then he connects it. His sessions can reach GitHub, Datadog, Slack, BigQuery and Google Docs, through MCP (see <i>Tools &amp; MCP</i>).",
+            "<b>Write your principles down.</b> Each repo keeps three short files: <code>PRODUCT.md</code>, <code>DESIGN.md</code> and <code>SECURITY.md</code>. He finds the security one most useful: without a written threat model, Claude assumes the worst and gets too cautious, adding protections the app doesn't need."
+          ]
+        },
+        {
+          "section": "Use the time you get back"
+        },
+        {
+          "ul": [
+            "<b>Schedule the chores.</b> Routines (scheduled cloud tasks) run every week: delete dead code, fix flaky tests, speed up builds, keep docs current. His CI example: \"optimize 90th percentile ci time to be &lt;5 mins, and keep tuning it weekly.\"",
+            "<b>Ask for explainers.</b> For code you don't know, ask for a short video or an interactive page that walks through it, and attach it to the code review.",
+            "<b>Ask for something too hard.</b> Ask for a bigger version of what you want. If it fails, keep the prompt and try again on the next model, a month or two later."
+          ]
+        },
+        "<mark>The habits only work together: run many agents without trusted checks and you get slop faster, the trap described in <i>The AI-native team and the future</i>.</mark>",
+        "One caution: Cherny builds Claude Code, so these are the habits of someone with the newest features and unusual trust in them. Projects and routines were still in preview in December 2026. Take the idea, not the exact tools."
+      ]
+    }
+  ]
+}

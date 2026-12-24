@@ -244,6 +244,41 @@
           "label": "Limits, and the lesson"
         }
       ]
+    },
+    {
+      "src": "videos/fine-tuning/mistral_nemotron.mp4",
+      "title": "Fine-tuning and open models 7 · Mistral 5 and Nemotron 3.5",
+      "description": "Why Mistral and NVIDIA give their weights away, what each puts in the box, what you can tune, and a worked example: a small tuned model that decides when an agent hands over to a cheaper model.",
+      "slides": [7, 7],
+      "at": {
+        "7": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Two releases, one question"
+        },
+        {
+          "at": 24,
+          "label": "What's in each box"
+        },
+        {
+          "at": 73,
+          "label": "Why give the weights away?"
+        },
+        {
+          "at": 142,
+          "label": "What you can tune"
+        },
+        {
+          "at": 170,
+          "label": "Worked example: timing a handoff"
+        },
+        {
+          "at": 254,
+          "label": "Mix closed and open"
+        }
+      ]
     }
   ],
   "slides": [
@@ -348,7 +383,7 @@
             "caption": "Open models follow the frontier a few months behind."
           }
         },
-        "Most of today’s leading open models come from Chinese labs (Qwen, DeepSeek, Kimi, GLM), alongside Llama, Gemma, Mistral and gpt-oss.",
+        "Most of today’s leading open models come from Chinese labs (Qwen, DeepSeek, Kimi, GLM), alongside Llama, Gemma, Mistral and gpt-oss. That is starting to change: the last post of this chapter covers Mistral 5 and NVIDIA’s Nemotron 3.5, from December 2026, and why they give their weights away.",
         "<mark>So the choice is rarely about raw quality alone. It’s about cost, privacy, control and who runs the servers.</mark>",
         {
           "blocks": [
@@ -839,6 +874,105 @@
         },
         "<mark class=\"info\">All of this was tested in simulation, with small 4-billion-parameter open models, and it's an early research preview, not for medical use.</mark>",
         "Next, in <i>Preference tuning, RL and distillation</i>: preference tuning and DPO."
+      ]
+    },
+    {
+      "title": "Mistral 5 and Nemotron 3.5: why give the weights away?",
+      "layout": "blog",
+      "summary": "In December 2026 Mistral and NVIDIA released new open-weight models. Both give the weights away because their customers want a model on their own servers, shaped to their own data.",
+      "body": [
+        {
+          "section": "Two December releases"
+        },
+        "In the first post of this chapter, most leading open models came from Chinese labs. In December 2026, a French lab and an American chip maker answered, working together.",
+        {
+          "figure": {
+            "src": "images/ftmn-two-light.svg",
+            "darkSrc": "images/ftmn-two-dark.svg",
+            "alt": "Two open-weight releases from December 2026. Mistral 5 comes in two sizes. Nano has 95 billion weights, of which 6.7 billion work on each word, and runs on one H100 GPU. Flash has 422 billion weights, 24 billion working per word, and needs eight H100s. Both read a million tokens, take text and images, and are a preview. In the box: finished models, under a licence with conditions, and no base model. NVIDIA's Nemotron 3.5 includes Decision 8B, a small model that scores options instead of chatting and can be fine-tuned on one GPU, and Lightning, 30 billion weights with 3 billion working per word, a mix of Mamba layers and experts. In the box: weights, training data and fine-tuning recipes. The two are linked: Mistral 5 was pretrained on NVIDIA's systems, and Decision 8B is built on Mistral's Ministral 3.",
+            "width": 1200,
+            "height": 520,
+            "caption": "Mistral ships big finished models. NVIDIA ships small models built to be tuned."
+          }
+        },
+        {
+          "ul": [
+            "<b>Mistral 5</b>: two large models. Each is a <b>mixture of experts</b>: many small sub-networks, of which only a few work on each word (see <i>Parameters, depth and experts</i>). So Nano has 95 billion weights but runs like a 6.7-billion model.",
+            "<b>Nemotron 3.5</b> (NVIDIA): smaller models, released with their training data and ready-made fine-tuning recipes. <b>Decision 8B</b> doesn’t chat: it reads a situation and scores the options you give it.",
+            "<b>On quality</b>, Mistral 5 Flash about ties DeepSeek’s similar model on a broad intelligence index (40.4 vs 40.6), but trails it on coding agents (43.1 vs 49.0)."
+          ]
+        },
+        {
+          "section": "Why give the weights away?"
+        },
+        "Training these models costs a fortune. So why hand out the result for free? Follow the customer.",
+        {
+          "figure": {
+            "src": "images/ftmn-why-light.svg",
+            "darkSrc": "images/ftmn-why-dark.svg",
+            "alt": "In the middle, the customer: a bank, a hospital, a government, a factory. Its data and know-how must stay in-house, so it wants a model on its own servers, shaped to its own data. Mistral earns from that customer through custom training with its Forge service, support, and paid licences for big companies and for anyone selling the model as a service. NVIDIA earns because every copy runs, and is fine-tuned, on its GPUs. A closed API can't serve this customer at all.",
+            "width": 1200,
+            "height": 500,
+            "caption": "The weights are free. The money is in what the customer needs around them."
+          }
+        },
+        {
+          "ul": [
+            "<b>The customer</b> is a bank, a hospital, a government or a factory. Its data and know-how can’t leave the building. Mistral’s Pierre Stock: “Most of our customers care about having the model on-prem, so their data and IP stays within their ecosystem.” (<i>On-prem</i> means on your own servers.)",
+            "<b>Mistral</b> earns from custom training (its Forge service), support, and paid licences. The licence is free for most, but companies with over $1 billion in revenue, and anyone selling the model as a service, need a separate deal.",
+            "<b>NVIDIA</b> sells the chips. Every copy of an open model, and every fine-tune of it, runs on GPUs. Free models, data and recipes mean more people tuning, and more GPUs sold."
+          ]
+        },
+        "<mark>Both give the weights away for the same reason: the customers who need open weights want a model on their own servers, shaped to their own data, and both companies earn from what goes around the model.</mark>",
+        {
+          "section": "Open, with strings: what you can tune"
+        },
+        "The two boxes suit fine-tuning differently.",
+        {
+          "ul": [
+            "<b>Mistral 5</b>: no <b>base model</b> (the raw model before chat training, the best start for deep re-training). You can still add LoRA on top of the finished model, but there’s no official recipe yet. For deep custom training, Mistral wants you to use Forge.",
+            "<b>Nemotron 3.5</b>: open licence, the training data, and a LoRA recipe that tunes Decision 8B on one GPU. In NVIDIA’s own made-up security example, tuning lifted it from 71% to 100% right."
+          ]
+        },
+        {
+          "section": "Worked example: a small model decides when to hand over"
+        },
+        "Here’s what tuning a small open model buys you. A coding agent uses a big, costly model. NVIDIA added a cheaper model and put Decision 8B in charge of the switch.",
+        {
+          "ol": [
+            "The big model starts every task: it reads the code and works out the hard part.",
+            "After every turn, Decision 8B scores two options: <b>ready</b> (the hard part is solved, a smaller model can follow the plan) or <b>not ready</b>.",
+            "Once it says ready, the cheaper model does all the rest. There’s no going back."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/ftmn-handoff-light.svg",
+            "darkSrc": "images/ftmn-handoff-dark.svg",
+            "alt": "A coding task, turn by turn, on Terminal-Bench 2.1. Top row: the big, capable model does every turn, solving 77.5 percent of tasks for 51.58 dollars per pass. Middle row: a small Decision 8B model, only prompted, hands over to a cheaper model at about turn 6. It costs 23.28 dollars but solves only 74.2 percent. Bottom row: Decision 8B after a LoRA fine-tune on 52,260 examples waits until turn 10 or 11, once the hard part is worked out. It solves 78.7 percent for 28.79 dollars: the big model's quality at 44 percent less spend.",
+            "width": 1200,
+            "height": 500,
+            "caption": "Terminal-Bench 2.1, a set of 89 coding tasks. Fine-tuning taught it to wait."
+          }
+        },
+        "Only prompted, Decision 8B handed over too early, around turn 6, and the cheap model got stuck. So NVIDIA had a bigger “teacher” model read 1,727 finished coding runs and mark the earliest turn where a smaller model could have taken over. That gave 52,260 examples for a LoRA fine-tune (see the LoRA post above).",
+        "<mark>After tuning, it waited until turn 10 or 11, and solved as many tasks as the big model alone (78.7% vs 77.5%) for 44% less money.</mark>",
+        {
+          "ul": [
+            "<b>Caveats</b>: NVIDIA tuned an internal version, not the public one; the teacher’s labels can be wrong; and the right “ready” cut-off differs per job, so test a few on your own work.",
+            "<b>Not free</b>: Decision 8B runs after every turn. That’s cheap for an 8-billion model, but it adds up on long tasks."
+          ]
+        },
+        {
+          "section": "What it means for you"
+        },
+        {
+          "ul": [
+            "<b>Remember the advice from the first post</b>: mix closed and open models. This example is that advice made concrete, with a small, tuned open model deciding when the expensive one is no longer needed.",
+            "<b>Need it on your own servers?</b> Mistral 5 is a strong, non-Chinese choice, but read the licence if you’re a big company or resell it.",
+            "<b>Want to tune a small model on your own data?</b> NVIDIA’s Nemotron gives you the data and a recipe to start from."
+          ]
+        }
       ]
     }
   ]

@@ -1411,6 +1411,32 @@
               "name": "Fine-tuning on a Mac with MLX"
             }
           ]
+        },
+        {
+          "title": "Open-weight models in practice",
+          "topics": [
+            {
+              "name": "Why labs give weights away (Mistral 5, Nemotron 3.5)",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Open-weight licences and missing base models",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            },
+            {
+              "name": "Tuning a small model to decide agent handoffs",
+              "goto": {
+                "chapter": "fine-tuning",
+                "slide": 7
+              }
+            }
+          ]
         }
       ]
     },
@@ -1914,6 +1940,20 @@
                 "chapter": "advanced-context",
                 "slide": 2
               }
+            },
+            {
+              "name": "Giving agents the goal, not the steps",
+              "goto": {
+                "chapter": "agent-habits",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Measurable targets so agents stop by themselves",
+              "goto": {
+                "chapter": "agent-habits",
+                "slide": 1
+              }
             }
           ]
         },
@@ -2196,6 +2236,13 @@
               "name": "Generative UI: interfaces the model designs (Intelligent UI)",
               "goto": {
                 "chapter": "intelligent-ui",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Working habits from Claude Code's creator",
+              "goto": {
+                "chapter": "agent-habits",
                 "slide": 1
               }
             }

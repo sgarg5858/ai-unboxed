@@ -266,6 +266,11 @@ export const SECTIONS: readonly SectionContent[] = [
           name: 'The AI-native team and the future',
           load: () => json(import('./chapters/35-ai-native-team.json')),
         },
+        {
+          id: 'agent-habits',
+          name: "Twelve habits from Claude Code's creator",
+          load: () => json(import('./chapters/52-agent-habits.json')),
+        },
       ],
     },
     {

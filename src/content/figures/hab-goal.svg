@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Steps versus a goal</title>
+  <desc id="d">Cherny's two prompts for flaky tests. The step-by-step prompt says: audit the test suite, run the tests 5 times, record the results, then ask me. The goal prompt says: fix the root causes for all our flakies, use the data from CI to find flakes, be exhaustive, do it weekly. When one writer tried both on a test app with 4 hidden flaky-test bugs, the steps prompt found 2 and stopped, and the goal prompt traced all 4, after which the tests passed 288 times in a row. A goal says what done looks like and where the evidence is; steps cap the agent at what you thought of.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="470" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Give the goal, not the steps</text>
+  <text x="40" y="78" class="muted" font-size="15">Cherny's two prompts for flaky tests. Results from one writer who tried both on an app with 4 hidden bugs.</text>
+  <rect class="negsoft" x="30" y="104" width="555" height="300" rx="14"/><rect class="thin" x="30" y="104" width="555" height="300" rx="14"/>
+  <text x="54" y="136" class="negink" font-size="14" font-weight="800" letter-spacing="1">STEPS</text>
+  <rect class="sunk" x="54" y="150" width="507" height="160" rx="10"/>
+  <text x="72" y="182" class="ink mono" font-size="16">audit the test suite</text>
+  <text x="72" y="216" class="ink mono" font-size="16">run the tests 5 times</text>
+  <text x="72" y="250" class="ink mono" font-size="16">record the results</text>
+  <text x="72" y="284" class="ink mono" font-size="16">then ask me</text>
+  <text x="54" y="344" class="negink" font-size="18" font-weight="800">found 2 of 4, then stopped</text>
+  <text x="54" y="374" class="muted" font-size="15">capped at what you thought of</text>
+  <rect class="possoft" x="615" y="104" width="555" height="300" rx="14"/><rect class="thin" x="615" y="104" width="555" height="300" rx="14"/>
+  <text x="639" y="136" class="posink" font-size="14" font-weight="800" letter-spacing="1">GOAL</text>
+  <rect class="sunk" x="639" y="150" width="507" height="160" rx="10"/>
+  <text x="657" y="182" class="ink mono" font-size="16">fix the root causes for all our flakies</text>
+  <text x="657" y="216" class="ink mono" font-size="16">use the data from ci to find flakes</text>
+  <text x="657" y="250" class="ink mono" font-size="16">be exhaustive</text>
+  <text x="657" y="284" class="ink mono" font-size="16">do it weekly</text>
+  <text x="639" y="344" class="posink" font-size="18" font-weight="800">traced all 4 · then 288 passes in a row</text>
+  <text x="639" y="374" class="muted" font-size="15">says what done means and where the evidence is</text>
+  <text x="40" y="444" class="ink" font-size="15" font-weight="700">The same model, the same repo. The goal prompt let it look for causes you didn't know about.</text>
+</svg>
