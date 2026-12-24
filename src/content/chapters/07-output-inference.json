@@ -254,8 +254,8 @@
             "src": "images/streaming-light.svg",
             "darkSrc": "images/streaming-dark.svg",
             "alt": "Without streaming, the whole reply arrives at 6 seconds. With it, the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Tokens are sent as server-sent events, and the user can stop early. Values are illustrative.",
-            "width": 620,
-            "height": 480,
+            "width": 1200,
+            "height": 330,
             "caption": "Send each token as soon as it exists."
           }
         },

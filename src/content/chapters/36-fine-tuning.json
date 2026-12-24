@@ -109,6 +109,30 @@
         {
           "at": 0,
           "label": "Before you fine-tune for a format"
+        },
+        {
+          "at": 13,
+          "label": "Why asking nicely breaks"
+        },
+        {
+          "at": 35,
+          "label": "Prompt, JSON mode, schema"
+        },
+        {
+          "at": 57,
+          "label": "Masking before the pick"
+        },
+        {
+          "at": 108,
+          "label": "Fast enough"
+        },
+        {
+          "at": 124,
+          "label": "Format, not facts"
+        },
+        {
+          "at": 153,
+          "label": "Schema or fine-tune?"
         }
       ]
     },
