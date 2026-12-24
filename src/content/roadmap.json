@@ -78,8 +78,8 @@
             {
               "name": "Structured outputs",
               "goto": {
-                "chapter": "output",
-                "slide": 2
+                "chapter": "fine-tuning",
+                "slide": 3
               }
             },
             {
@@ -1211,42 +1211,42 @@
               "name": "SFT data: chat format and answer-only loss",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 3
+                "slide": 4
               }
             },
             {
               "name": "How many examples: LIMA and quality over quantity",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 3
+                "slide": 4
               }
             },
             {
               "name": "Rejection sampling for synthetic SFT data",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 3
+                "slide": 4
               }
             },
             {
               "name": "Spotting overfitting with a validation set",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 3
+                "slide": 4
               }
             },
             {
               "name": "Leak-free splits and fair metrics (macro-F1)",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 6
+                "slide": 7
               }
             },
             {
               "name": "Agents that fine-tune for you: Model Specializer",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 6
+                "slide": 7
               }
             }
           ]
@@ -1258,42 +1258,42 @@
               "name": "Fine-tuning with LoRA",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 4
+                "slide": 5
               }
             },
             {
               "name": "LoRA without regret: matching full fine-tuning",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 6
               }
             },
             {
               "name": "LoRA on every layer, especially the MLP",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 6
               }
             },
             {
               "name": "LoRA learning rate, rank and batch size",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 6
               }
             },
             {
               "name": "LoRA for RL: why rank 1 is enough",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 5
+                "slide": 6
               }
             },
             {
               "name": "QLoRA",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 4
+                "slide": 5
               }
             },
             {
@@ -1419,21 +1419,21 @@
               "name": "Why labs give weights away (Mistral 5, Nemotron 3.5)",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 8
               }
             },
             {
               "name": "Open-weight licences and missing base models",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 8
               }
             },
             {
               "name": "Tuning a small model to decide agent handoffs",
               "goto": {
                 "chapter": "fine-tuning",
-                "slide": 7
+                "slide": 8
               }
             }
           ]

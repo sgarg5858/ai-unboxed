@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 480" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+<title id="t">Streaming</title>
+<desc id="d">Without streaming, the whole reply arrives at 6 seconds. With it, the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Tokens are sent as server-sent events, and the user can stop early. Values are illustrative.</desc>
+<!--theme-->
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>
+<rect class="bg" width="620" height="480" rx="18"/>
+<text x="40" y="52" class="ink" font-size="24" font-weight="700" text-anchor="start">Streaming</text>
+<text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">Send each token the moment it is decoded.</text>
+<g transform="translate(-580 0)">
+<rect class="sunk" x="620" y="100" width="540" height="330" rx="14"/>
+<text x="638" y="128" class="heatink head" font-size="12" font-weight="600" text-anchor="start">STREAMING · SEND EACH TOKEN AS IT IS DECODED</text>
+<text x="638" y="168" class="ink" font-size="14" font-weight="700" text-anchor="start">without streaming</text>
+<rect class="row" x="800" y="152" width="300" height="24" rx="5"/>
+<rect class="heatfill" x="1100" y="152" width="40" height="24" rx="5"/>
+<text x="1100" y="196" class="muted" font-size="12" font-weight="600" text-anchor="middle">all text at 6 s</text>
+<text x="638" y="238" class="ink" font-size="14" font-weight="700" text-anchor="start">with streaming</text>
+<rect class="pos" x="812" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="836" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="860" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="884" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="908" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="932" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="956" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="980" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1004" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1028" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1052" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1076" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1100" y="222" width="18" height="24" rx="4"/>
+<rect class="pos" x="1124" y="222" width="18" height="24" rx="4"/>
+<rect class="heat" x="800" y="222" width="10" height="24" rx="3"/>
+<text x="805" y="268" class="posink" font-size="12" font-weight="700" text-anchor="start">first token at 0.4 s</text>
+<path class="line" d="M800 300 L1140 300"/>
+<text x="800" y="320" class="muted" font-size="12" font-weight="600" text-anchor="start">0 s</text>
+<text x="1140" y="320" class="muted" font-size="12" font-weight="600" text-anchor="end">6 s</text>
+<text x="638" y="360" class="ink" font-size="13" font-weight="700" text-anchor="start">Same total time, but it feels far faster: users notice the first token.</text>
+<text x="638" y="384" class="muted" font-size="12" font-weight="600" text-anchor="start">Sent as server-sent events; the user can stop early and save the remaining tokens.</text>
+</g>
+<text x="40" y="462" class="muted" font-size="12" font-weight="600" text-anchor="start">Values are illustrative.</text>
+</svg>

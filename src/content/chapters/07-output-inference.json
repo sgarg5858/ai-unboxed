@@ -65,37 +65,6 @@
           "label": "Recap"
         }
       ]
-    },
-    {
-      "src": "videos/output/structured_outputs.mp4",
-      "title": "Structured outputs",
-      "description": "Why asking for JSON isn’t enough, JSON mode vs structured outputs with a schema, how constrained decoding masks tokens that would break the format, why it’s fast, and why it guarantees the shape but not the values.",
-      "slides": [2, 2],
-      "at": {
-        "2": 0
-      },
-      "marks": [
-        {
-          "at": 0,
-          "label": "Why asking nicely breaks"
-        },
-        {
-          "at": 22,
-          "label": "Prompt, JSON mode, schema"
-        },
-        {
-          "at": 44,
-          "label": "Masking before the pick"
-        },
-        {
-          "at": 93,
-          "label": "Fast enough"
-        },
-        {
-          "at": 109,
-          "label": "Format, not facts"
-        }
-      ]
     }
   ],
   "slides": [
@@ -272,33 +241,25 @@
       ]
     },
     {
-      "title": "Structured outputs and streaming",
+      "title": "Streaming",
       "layout": "blog",
-      "summary": "Two things that happen in the token-picking loop: forcing the reply into a format, and sending it while it's written.",
+      "summary": "Sending each token the moment it’s decoded, so the first words appear long before the reply is done.",
       "body": [
-        "Two things happen in the loop that picks each token: forcing the reply into a format, and sending it while it’s written.",
-        {
-          "section": "Structured outputs"
-        },
-        "Apps often need JSON that code can parse. Asking nicely works most of the time; <b>constrained decoding</b> makes it certain. The JSON schema is turned into a grammar, and at every step any token that would break it gets probability 0 before sampling.",
-        {
-          "figure": {
-            "src": "images/structured-streaming-light.svg",
-            "darkSrc": "images/structured-streaming-dark.svg",
-            "alt": "Left, structured output: after {\"city\": \"Paris\", \"temp\": the candidate next tokens are 21, a minus sign, \"warm\", a closing brace and cold. Only 21 and the minus sign can start a number, so the rest are masked to probability 0 before sampling. Right, streaming: without it the whole reply arrives at 6 seconds; with it the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Values are illustrative.",
-            "width": 1200,
-            "height": 480,
-            "caption": "Mask what breaks the format; send each token as soon as it exists."
-          }
-        },
-        "After <code>{\"city\": \"Paris\", \"temp\":</code> only a number can come next, so “warm” is masked even if the model liked it.",
-        "This masking is fast: libraries compile the schema into a lookup table ahead of time, so each step costs only microseconds.",
-        "<mark>Structured output guarantees the format, not that the values are right.</mark>",
-        "A very tight format can squeeze out the model's reasoning (a 2024 study found strict formats can hurt it), so give the schema a <code>reasoning</code> field before the answer, and still check the values in your code.",
         {
           "section": "Streaming"
         },
-        "Without streaming, the app waits for the whole reply. With <b>streaming</b>, each token is sent the moment it's decoded, usually as server-sent events. The total time is the same, but the first words appear after the time to first token, so it feels far faster, and users can stop a reply early."
+        "Without streaming, the app waits for the whole reply. With <b>streaming</b>, each token is sent the moment it's decoded, usually as server-sent events. The total time is the same, but the first words appear after the time to first token, so it feels far faster, and users can stop a reply early.",
+        {
+          "figure": {
+            "src": "images/streaming-light.svg",
+            "darkSrc": "images/streaming-dark.svg",
+            "alt": "Without streaming, the whole reply arrives at 6 seconds. With it, the first token arrives at 0.4 seconds and the rest flow in as they are decoded. Same total time, but it feels far faster. Tokens are sent as server-sent events, and the user can stop early. Values are illustrative.",
+            "width": 620,
+            "height": 480,
+            "caption": "Send each token as soon as it exists."
+          }
+        },
+        "The same token-picking loop can also force the reply into a format, such as JSON that matches a schema. That’s covered in <i>Fine-tuning and open models</i>, as the thing to try before fine-tuning a model for a format."
       ]
     }
   ]

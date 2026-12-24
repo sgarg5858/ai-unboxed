@@ -98,12 +98,27 @@
       ]
     },
     {
-      "src": "videos/fine-tuning/sft_in_practice.mp4",
-      "title": "Fine-tuning and open models 3 · Supervised fine-tuning in practice",
-      "description": "Data in the model’s own chat format with answer-only loss, how many examples (LIMA), making examples with rejection sampling, the training run and overfitting, checking outputs, and shipping an adapter.",
+      "src": "videos/fine-tuning/structured_outputs.mp4",
+      "title": "Fine-tuning and open models 3 · Structured outputs",
+      "description": "Before you fine-tune for a format: JSON mode vs a schema, how constrained decoding masks tokens that would break it, why it’s fast, why it guarantees the shape but not the values, and where fine-tuning fits.",
       "slides": [3, 3],
       "at": {
         "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Before you fine-tune for a format"
+        }
+      ]
+    },
+    {
+      "src": "videos/fine-tuning/sft_in_practice.mp4",
+      "title": "Fine-tuning and open models 4 · Supervised fine-tuning in practice",
+      "description": "Data in the model’s own chat format with answer-only loss, how many examples (LIMA), making examples with rejection sampling, the training run and overfitting, checking outputs, and shipping an adapter.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
       },
       "marks": [
         {
@@ -138,11 +153,11 @@
     },
     {
       "src": "videos/fine-tuning/lora_and_qlora.mp4",
-      "title": "Fine-tuning and open models 4 · LoRA and QLoRA",
+      "title": "Fine-tuning and open models 5 · LoRA and QLoRA",
       "description": "Why full fine-tuning needs 16 bytes per weight, how LoRA trains two thin tables (0.8%), adapters you can swap or merge, and QLoRA’s 4-bit frozen model: a 65B fine-tune on one 48 GB GPU.",
-      "slides": [4, 4],
+      "slides": [5, 5],
       "at": {
-        "4": 0
+        "5": 0
       },
       "marks": [
         {
@@ -173,11 +188,11 @@
     },
     {
       "src": "videos/fine-tuning/lora_without_regret.mp4",
-      "title": "Fine-tuning and open models 5 · LoRA without regret",
+      "title": "Fine-tuning and open models 6 · LoRA without regret",
       "description": "When LoRA matches full fine-tuning (Thinking Machines, 2025): enough capacity, adapters on every layer especially the MLP, why rank 1 is enough for RL, and the recipe: about 10× the learning rate, small batches, two-thirds of the compute.",
-      "slides": [5, 5],
+      "slides": [6, 6],
       "at": {
-        "5": 0
+        "6": 0
       },
       "marks": [
         {
@@ -204,11 +219,11 @@
     },
     {
       "src": "videos/fine-tuning/model_specializer.mp4",
-      "title": "Fine-tuning and open models 6 · Model Specializer",
+      "title": "Fine-tuning and open models 7 · Model Specializer",
       "description": "Google Research's agent that fine-tunes for domain experts: the misleading-score and leaky-test traps, its steps, the Auditor's veto, results and limits.",
-      "slides": [6, 6],
+      "slides": [7, 7],
       "at": {
-        "6": 0
+        "7": 0
       },
       "marks": [
         {
@@ -247,11 +262,11 @@
     },
     {
       "src": "videos/fine-tuning/mistral_nemotron.mp4",
-      "title": "Fine-tuning and open models 7 · Mistral 5 and Nemotron 3.5",
+      "title": "Fine-tuning and open models 8 · Mistral 5 and Nemotron 3.5",
       "description": "Why Mistral and NVIDIA give their weights away, what each puts in the box, what you can tune, and a worked example: a small tuned model that decides when an agent hands over to a cheaper model.",
-      "slides": [7, 7],
+      "slides": [8, 8],
       "at": {
-        "7": 0
+        "8": 0
       },
       "marks": [
         {
@@ -599,7 +614,7 @@
         },
         {
           "ul": [
-            "<b>Good for:</b> a fixed format (always-valid JSON), a tone or style, a narrow task done the same way thousands of times, or a small model doing one job a big one does well.",
+            "<b>Good for:</b> a fixed format (for plain JSON, try structured outputs first: next post), a tone or style, a narrow task done the same way thousands of times, or a small model doing one job a big one does well.",
             "<b>Poor for facts:</b> a Microsoft study (2023) found retrieval beat fine-tuning for adding knowledge, and a Google study (2024) found new facts are learned slowly and, once learned, make the model hallucinate more. For knowledge, use retrieval (see <i>RAG</i>)."
           ]
         },
@@ -608,7 +623,7 @@
         },
         {
           "ul": [
-            "<b>Supervised (SFT):</b> pairs of a prompt and its ideal answer; the model learns to copy them (next post).",
+            "<b>Supervised (SFT):</b> pairs of a prompt and its ideal answer; the model learns to copy them (see <i>Supervised fine-tuning in practice</i>, below).",
             "<b>Preference (DPO):</b> two answers and which is better (see <i>Preference tuning, RL and distillation</i>).",
             "<b>Reinforcement (GRPO):</b> the model tries, a checker scores, the good answers are reinforced."
           ]
@@ -636,6 +651,53 @@
           "section": "Where you can fine-tune"
         },
         "Closed providers are stepping back: OpenAI's fine-tuning platform is closed to new users, and Claude fine-tuning ended when its model was retired. Today fine-tuning mostly means open-weight models, on your own GPU with Unsloth or TRL, or on a managed service such as Thinking Machines' Tinker."
+      ]
+    },
+    {
+      "title": "Structured outputs: the format, without training",
+      "layout": "blog",
+      "summary": "Need replies in an exact format, such as JSON? A schema guarantees the shape at answer time, with no training. Fine-tuning teaches what goes inside.",
+      "body": [
+        {
+          "section": "Before you fine-tune for a format"
+        },
+        "The last post listed a fixed format, such as always-valid JSON, as a good reason to fine-tune. For JSON, check this first: you may not need to train at all.",
+        {
+          "ul": [
+            "<b>Ask in the prompt</b>: works most of the time. But one reply starts with “Sure, here’s your JSON”, another drops a closing brace, and the code that reads it breaks.",
+            "<b>JSON mode</b>: the reply is always valid JSON, but of any shape.",
+            "<b>Structured outputs</b>: you give a <b>schema</b> (the exact fields and their types, such as <code>city</code> as text and <code>temp</code> as a number), and the reply is guaranteed to match it."
+          ]
+        },
+        {
+          "section": "How the guarantee works"
+        },
+        "Remember from <i>Choosing the next token</i>: the model picks each token from a list of probabilities. <b>Constrained decoding</b> steps in just before the pick. The schema is turned into a grammar, and at every step any token that would break it gets probability 0.",
+        {
+          "figure": {
+            "src": "images/structured-output-light.svg",
+            "darkSrc": "images/structured-output-dark.svg",
+            "alt": "The model has written {\"city\": \"Paris\", \"temp\": and must continue. Candidate next tokens are 21 (42%), a minus sign (6%), \"warm\" in quotes (31%), a closing brace (12%) and cold (9%). Only 21 and the minus sign can start a number, so the others are masked to probability 0 and the model samples from what is left. The schema becomes a grammar, and any token that would break it is masked before sampling. Values are illustrative; structured output guarantees the format, not that the values are correct.",
+            "width": 640,
+            "height": 480,
+            "caption": "Mask what breaks the format, then sample from what’s left."
+          }
+        },
+        "After <code>{\"city\": \"Paris\", \"temp\":</code> only a number can come next, so “warm” is masked even if the model liked it.",
+        "This masking is fast: libraries compile the schema into a lookup table ahead of time, so each step costs only microseconds.",
+        {
+          "section": "Schema or fine-tune?"
+        },
+        "<mark>A schema guarantees the shape; fine-tuning teaches what goes inside it.</mark>",
+        {
+          "ul": [
+            "<b>The format alone</b>: use a schema. It needs no training, and it’s certain. A fine-tuned model gets the format right more often, but never for certain, because it still samples every token.",
+            "<b>What’s inside is wrong</b> (the values, the tone, the judgment for your task): that’s a job for fine-tuning, as in the rest of this chapter.",
+            "<b>Both</b>: they combine. A small, fine-tuned open model can be served with a schema, so you get the right shape and the right content."
+          ]
+        },
+        "<mark>Structured output guarantees the format, not that the values are right.</mark> A reply can be perfectly valid and still say Paris is 85 degrees in December, so check the values in your code.",
+        "A very tight format can squeeze out the model's reasoning (a 2024 study found strict formats can hurt it), so give the schema a <code>reasoning</code> field before the answer, and still check the values in your code."
       ]
     },
     {
