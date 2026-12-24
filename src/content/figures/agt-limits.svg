@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Six limits of the model, and what covers each</title>
+  <desc id="d">The model is a next-token predictor. Six limits and what covers them: no live data, covered by tools that look things up; no exact maths, covered by a calculator or code tool; no memory, covered by the loop and memory around it; can't act, covered by tools that take actions; makes things up, covered by grounding facts in tool results; a limited context window, covered by managing the context. Every part of an agent exists to cover a limit of the brain.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">The brain predicts tokens. Everything else covers its limits</text>
+  <text x="40" y="78" class="muted" font-size="15">Each limit of the model, and the part of the agent that makes up for it</text>
+  <text x="40" y="118" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">THE MODEL ALONE</text>
+  <text x="680" y="118" class="posink" font-size="12" font-weight="700" letter-spacing=".08em">WHAT COVERS IT</text>
+  <rect class="negsoft" x="40" y="134" width="520" height="56" rx="12"/>
+  <text x="60" y="158" class="negink" font-size="17" font-weight="800">✕ No live data</text><text x="60" y="178" class="ink" font-size="14" font-weight="600">knowledge stops at training</text>
+  <path d="M572 162 L664 162" class="sacc" style="stroke-width:2.5"/><path d="M656 155 L668 162 L656 169" class="acc"/>
+  <rect class="possoft" x="680" y="134" width="480" height="56" rx="12"/>
+  <text x="700" y="168" class="posink" font-size="17" font-weight="800">✓ Tools: live lookups</text>
+  <rect class="negsoft" x="40" y="202" width="520" height="56" rx="12"/>
+  <text x="60" y="226" class="negink" font-size="17" font-weight="800">✕ No exact maths</text><text x="60" y="246" class="ink" font-size="14" font-weight="600">predicts digits, doesn't compute</text>
+  <path d="M572 230 L664 230" class="sacc" style="stroke-width:2.5"/><path d="M656 223 L668 230 L656 237" class="acc"/>
+  <rect class="possoft" x="680" y="202" width="480" height="56" rx="12"/>
+  <text x="700" y="236" class="posink" font-size="17" font-weight="800">✓ A calculator or code tool</text>
+  <rect class="negsoft" x="40" y="270" width="520" height="56" rx="12"/>
+  <text x="60" y="294" class="negink" font-size="17" font-weight="800">✕ No memory</text><text x="60" y="314" class="ink" font-size="14" font-weight="600">each call starts fresh</text>
+  <path d="M572 298 L664 298" class="sacc" style="stroke-width:2.5"/><path d="M656 291 L668 298 L656 305" class="acc"/>
+  <rect class="possoft" x="680" y="270" width="480" height="56" rx="12"/>
+  <text x="700" y="304" class="posink" font-size="17" font-weight="800">✓ The loop + memory</text>
+  <rect class="negsoft" x="40" y="338" width="520" height="56" rx="12"/>
+  <text x="60" y="362" class="negink" font-size="17" font-weight="800">✕ Can't act</text><text x="60" y="382" class="ink" font-size="14" font-weight="600">only writes about doing</text>
+  <path d="M572 366 L664 366" class="sacc" style="stroke-width:2.5"/><path d="M656 359 L668 366 L656 373" class="acc"/>
+  <rect class="possoft" x="680" y="338" width="480" height="56" rx="12"/>
+  <text x="700" y="372" class="posink" font-size="17" font-weight="800">✓ Tools: actions</text>
+  <rect class="negsoft" x="40" y="406" width="520" height="56" rx="12"/>
+  <text x="60" y="430" class="negink" font-size="17" font-weight="800">✕ Makes things up</text><text x="60" y="450" class="ink" font-size="14" font-weight="600">confident but wrong</text>
+  <path d="M572 434 L664 434" class="sacc" style="stroke-width:2.5"/><path d="M656 427 L668 434 L656 441" class="acc"/>
+  <rect class="possoft" x="680" y="406" width="480" height="56" rx="12"/>
+  <text x="700" y="440" class="posink" font-size="17" font-weight="800">✓ Ground facts in tool results</text>
+  <rect class="negsoft" x="40" y="474" width="520" height="56" rx="12"/>
+  <text x="60" y="498" class="negink" font-size="17" font-weight="800">✕ Limited window</text><text x="60" y="518" class="ink" font-size="14" font-weight="600">reads only so much</text>
+  <path d="M572 502 L664 502" class="sacc" style="stroke-width:2.5"/><path d="M656 495 L668 502 L656 509" class="acc"/>
+  <rect class="possoft" x="680" y="474" width="480" height="56" rx="12"/>
+  <text x="700" y="508" class="posink" font-size="17" font-weight="800">✓ Manage the context</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Five levels of agent systems</title>
+  <desc id="d">A staircase of five levels. Level 0, basic reasoning: a plain model with no tools or memory, for example explaining the CAP theorem. Level 1, connected problem solver: adds tools and lookups, where a chatbot becomes an agent, for example a support bot that looks up your order. Level 2, strategic agent: plans several steps, re-plans, keeps notes and checks if it's good enough, for example comparing three cloud providers' serverless prices. Level 3, many agents: specialists hand work to each other, for example coder, tester and reviewer with a coordinator. Level 4, self-evolving: learns from past runs and may rewrite its own prompts. Most agents in production are level 1 or 2; levels 3 and 4 are still research.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Five levels: each adds freedom, and complexity</text>
+  <text x="40" y="78" class="muted" font-size="15">Start at the lowest level that does the job</text>
+  <g font-size="13" font-weight="600">
+    <rect class="card" x="40" y="350" width="214" height="100" rx="12"/>
+    <text x="56" y="376" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 0</text><text x="56" y="400" class="ink" font-size="17" font-weight="800">Basic reasoning</text><text x="56" y="422" class="muted">plain model, no tools</text><text x="56" y="440" class="muted">"Explain the CAP theorem"</text>
+    <rect class="possoft" x="266" y="290" width="214" height="160" rx="12"/>
+    <text x="282" y="316" class="posink" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 1</text><text x="282" y="340" class="posink" font-size="17" font-weight="800">Connected</text><text x="282" y="362" class="ink">+ tools and lookups</text><text x="282" y="380" class="ink">a chatbot becomes an agent</text><text x="282" y="404" class="muted">support bot: look up</text><text x="282" y="422" class="muted">your order</text>
+    <rect class="possoft" x="492" y="230" width="214" height="220" rx="12"/>
+    <text x="508" y="256" class="posink" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 2</text><text x="508" y="280" class="posink" font-size="17" font-weight="800">Strategic</text><text x="508" y="302" class="ink">+ plans, re-plans,</text><text x="508" y="320" class="ink">keeps notes, self-checks</text><text x="508" y="344" class="muted">compare 3 clouds'</text><text x="508" y="362" class="muted">serverless prices</text>
+    <rect class="card" x="718" y="170" width="214" height="280" rx="12"/>
+    <text x="734" y="196" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 3</text><text x="734" y="220" class="ink" font-size="17" font-weight="800">Many agents</text><text x="734" y="242" class="ink">+ specialists hand</text><text x="734" y="260" class="ink">work to each other</text><text x="734" y="284" class="muted">coder, tester, reviewer,</text><text x="734" y="302" class="muted">and a coordinator</text>
+    <rect class="card" x="944" y="110" width="214" height="340" rx="12"/>
+    <text x="960" y="136" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">LEVEL 4</text><text x="960" y="160" class="ink" font-size="17" font-weight="800">Self-evolving</text><text x="960" y="182" class="ink">+ learns from past runs,</text><text x="960" y="200" class="ink">may rewrite its prompts</text><text x="960" y="224" class="muted">a deploy agent that learns</text><text x="960" y="242" class="muted">which rollbacks work</text>
+  </g>
+  <rect class="possoft" x="266" y="462" width="440" height="26" rx="13"/><text x="486" y="480" class="posink" font-size="13" font-weight="700" text-anchor="middle">most agents in production today</text>
+  <rect class="sunk" x="718" y="462" width="440" height="26" rx="13"/><text x="938" y="480" class="muted" font-size="13" font-weight="700" text-anchor="middle">still being researched</text>
+</svg>

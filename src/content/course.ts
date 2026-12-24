@@ -294,7 +294,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'agents',
           name: 'AI agents: models that act',
           load: () => json(import('./chapters/16-agents.json')),
-          soon: true,
         },
         {
           id: 'context',

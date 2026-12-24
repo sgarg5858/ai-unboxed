@@ -1066,6 +1066,13 @@
           "title": "What makes a system agentic: architecture patterns",
           "topics": [
             {
+              "name": "What an AI agent is: autonomy, tools and a loop",
+              "goto": {
+                "chapter": "agents",
+                "slide": 1
+              }
+            },
+            {
               "name": "The agent loop",
               "goto": {
                 "chapter": "coding-agents",
@@ -1109,6 +1116,48 @@
             },
             {
               "name": "Human in the loop"
+            },
+            {
+              "name": "Levels of agent systems (0 to 4)",
+              "goto": {
+                "chapter": "agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "When to use an agent vs a single prompt",
+              "goto": {
+                "chapter": "agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Why errors and tokens compound over agent steps",
+              "goto": {
+                "chapter": "agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "The model as an agent's brain: what it can and can't do alone",
+              "goto": {
+                "chapter": "agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Writing agent system instructions: six parts, and their order",
+              "goto": {
+                "chapter": "agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Choosing a model and temperature for each agent step",
+              "goto": {
+                "chapter": "agents",
+                "slide": 2
+              }
             }
           ]
         },

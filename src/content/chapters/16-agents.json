@@ -2,43 +2,360 @@
   "$schema": "../schema/chapter.schema.json",
   "id": "agents",
   "name": "AI agents: models that act",
+  "videos": [
+    {
+      "src": "videos/agents/what_are_agents.mp4",
+      "title": "What are AI agents?",
+      "description": "What turns a model into an agent: autonomy, three parts (model, tools, loop), a 2 a.m. incident traced step by step, five levels of agent systems, why errors and tokens compound, and when an agent is worth it.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A model vs a model with a tool"
+        },
+        {
+          "at": 45,
+          "label": "What an agent is"
+        },
+        {
+          "at": 105,
+          "label": "Model vs agent, side by side"
+        },
+        {
+          "at": 156,
+          "label": "Three parts: model, tools, loop"
+        },
+        {
+          "at": 242,
+          "label": "Watch one work: the 2 a.m. alert"
+        },
+        {
+          "at": 305,
+          "label": "Five levels of agent systems"
+        },
+        {
+          "at": 405,
+          "label": "Why not always an agent? Errors compound"
+        },
+        {
+          "at": 466,
+          "label": "Time and tokens"
+        },
+        {
+          "at": 531,
+          "label": "When is an agent worth it?"
+        },
+        {
+          "at": 611,
+          "label": "In real products"
+        },
+        {
+          "at": 656,
+          "label": "Same brain, better setup"
+        },
+        {
+          "at": 720,
+          "label": "Next: how agents think"
+        }
+      ]
+    },
+    {
+      "src": "videos/agents/how_agents_think.mp4",
+      "title": "How agents think",
+      "description": "The model as an agent's brain: what it does well, six limits and what covers each, tokens, the context window, attention, chain of thought and trees, model routing, system instructions, temperature and top-P, and a bug triage agent that puts it together.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Opening up the brain"
+        },
+        {
+          "at": 26,
+          "label": "A next-token predictor"
+        },
+        {
+          "at": 80,
+          "label": "Six things it can't do alone"
+        },
+        {
+          "at": 133,
+          "label": "Tokens"
+        },
+        {
+          "at": 179,
+          "label": "The context window"
+        },
+        {
+          "at": 239,
+          "label": "Attention: a highlighter"
+        },
+        {
+          "at": 279,
+          "label": "Chain of thought"
+        },
+        {
+          "at": 332,
+          "label": "Tree of thoughts and decomposition"
+        },
+        {
+          "at": 408,
+          "label": "Which model? Routing"
+        },
+        {
+          "at": 471,
+          "label": "System instructions"
+        },
+        {
+          "at": 541,
+          "label": "Order matters"
+        },
+        {
+          "at": 563,
+          "label": "Temperature"
+        },
+        {
+          "at": 614,
+          "label": "Top-K and top-P"
+        },
+        {
+          "at": 671,
+          "label": "All together: a bug triage agent"
+        },
+        {
+          "at": 735,
+          "label": "Five common mistakes"
+        },
+        {
+          "at": 783,
+          "label": "One picture: the head chef"
+        },
+        {
+          "at": 810,
+          "label": "Next: design patterns"
+        }
+      ]
+    }
+  ],
   "slides": [
     {
-      "title": "Coming soon: AI agents",
-      "summary": "An agent is a model that works in a loop, using tools until the job is done. This chapter is on its way.",
+      "title": "What are AI agents?",
+      "layout": "blog",
+      "summary": "An agent is a model that decides its own steps toward a goal, in a loop with tools. That freedom handles messy tasks, but every step adds time, cost and a chance to go wrong, so use the simplest level that works.",
       "body": [
-        "An <b>agent</b> is a model that works in a loop: it decides what to do, uses a tool, looks at the result, and repeats until the task is done.",
+        "Ask a plain model for Nvidia's share price right now, and it can only guess from training data that's months old. Give the same model one tool that fetches live prices, and it asks for the price, reads it and answers. If that source fails, it tries another. Same model; what changed is what it can do. This chapter follows lessons 1, 2, 4 and 6 of Addy Osmani's free course <i>Agent Engineer</i>.",
         {
-          "h": "What this chapter will cover"
+          "section": "What an agent is"
+        },
+        "An <b>AI agent</b> is a program that uses a language model as its brain, plus the ability to take actions: search the web, query a database, call an API, read and write files, send an email, run code.",
+        "<mark>The difference is autonomy: a plain model answers one prompt, while an agent gets a goal, decides the steps, carries them out, looks at the results and keeps going until the goal is met or it decides the goal can't be reached.</mark>",
+        "Think of a new engineer. If all they can do is talk, they're stuck. Give them the codebase, a terminal, the docs and people to ask, and they can do real work. We expect a good new hire, and a good agent, to do six things: read the docs, use the tools, ask when unsure, break big tasks into steps, check their own work, and learn from mistakes.",
+        {
+          "section": "Model vs agent, side by side"
         },
         {
           "ul": [
-            "The agent loop: think, act, observe",
-            "Workflows vs agents, and when you need which",
-            "Tools and planning",
-            "Memory across steps and sessions",
-            "Multi-agent systems: an orchestrator and helpers",
-            "Computer use: agents that click and type"
+            "<b>What it does.</b> A model writes text. An agent pursues a goal over many steps.",
+            "<b>How it works.</b> A model works in single turns or a chat. An agent runs a loop on its own: think, act, look, repeat.",
+            "<b>Tools.</b> A model has none. An agent calls functions, APIs and search.",
+            "<b>Memory.</b> A model knows only its context window. An agent keeps track of progress across steps.",
+            "<b>Decisions.</b> A model answers what you asked. An agent decides what to do next.",
+            "<b>Errors.</b> A wrong model gives a wrong answer. An agent can notice an error and try another way."
           ]
-        }
-      ],
-      "viz": [
+        },
+        "The picture to keep: a model is a brain; an agent is a brain, plus hands, plus memory.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "06",
-            "title": "AI agents",
-            "orbit": ["Loop", "Tools", "Planning", "Memory", "Sub-agents", "Computer use"],
-            "status": [
-              "Teaching the agent when to stop",
-              "Drafting slides",
-              "Drawing the agent loop",
-              "Testing tool calls"
-            ],
-            "progress": 0.2
+          "section": "Three parts: model, tools, loop"
+        },
+        {
+          "ul": [
+            "<b>The model (brain).</b> Understands the goal, reasons, picks a tool and its inputs, reads results, writes the answer. Hard tasks need a frontier model; simple ones, like sorting emails or pulling fields from a form, can use a smaller, cheaper, faster model.",
+            "<b>Tools (hands).</b> Each is a function with a name, a short description and its inputs. Tools get information, take actions, or compute what the model can't do reliably in its head. <i>Tool calling</i> covers them in depth.",
+            "<b>The orchestration layer (control loop).</b> Runs the loop, tracks state, handles errors, decides when to stop, and applies guardrails: safety checks, output checks and limits on what the agent may touch."
+          ]
+        },
+        "The simplest loop: send the model the goal and the tool list. If it replies with a tool call, run it, add the result and ask again. If it replies with an answer, you're done. This loop is called <b>ReAct</b> (reasoning and acting). The model never runs anything itself; it only writes a request, and your code decides whether to run it. <i>The internals of coding agents</i> shows this loop up close.",
+        {
+          "section": "Watch one work: the 2 a.m. alert"
+        },
+        "An alert fires at 2 a.m.: the login service is slow.",
+        {
+          "ol": [
+            "The agent reads the alert.",
+            "It checks the latency dashboard and the recent deploys: latency jumped at 2:05, and deploy #456 went out at 2:02.",
+            "It reads the logs from that minute: login tokens are fetched again on almost every request, so the cache isn't keeping them.",
+            "It opens the deploy: it cut how long tokens stay cached from an hour to a few seconds.",
+            "It answers: roll back the deploy, with a draft incident report."
+          ]
+        },
+        "Nobody wrote those steps down. Each was chosen from what the last one returned; if the logs had shown a full disk, the next step would have been different. That's the line between a program and an agent: the model decides the path.",
+        {
+          "section": "Five levels of agent systems"
+        },
+        {
+          "figure": {
+            "src": "images/agt-levels-light.svg",
+            "darkSrc": "images/agt-levels-dark.svg",
+            "alt": "A staircase of five levels. Level 0, basic reasoning: a plain model, for example explaining the CAP theorem. Level 1, connected: adds tools, where a chatbot becomes an agent, such as a support bot that looks up your order. Level 2, strategic: plans, re-plans, keeps notes and checks itself, such as comparing three clouds' serverless prices. Level 3, many agents: specialists hand work to each other. Level 4, self-evolving: learns from past runs and may rewrite its own prompts. Most agents in production are level 1 or 2; levels 3 and 4 are still research.",
+            "width": 1200,
+            "height": 500
           }
-        }
+        },
+        "Levels 0 to 2 are good for knowledge and writing (0), live data and short workflows (1), and multi-step research (2). Each level up adds a lot of complexity, so start at the lowest level that does the job, and move up only for a clear reason.",
+        {
+          "section": "Why not always an agent? Errors compound"
+        },
+        "Freedom has a price. For a task to work, every step has to work, so the chances multiply.",
+        {
+          "figure": {
+            "src": "images/agt-compound-light.svg",
+            "darkSrc": "images/agt-compound-dark.svg",
+            "alt": "A chart of how often a whole task succeeds as steps grow. At 95 percent per step: 1 step 95 percent, 2 steps 90, 5 steps 77, 10 steps 60, 20 steps 36. At 99 percent per step, 10 steps still succeed 90 percent of the time.",
+            "width": 1200,
+            "height": 500
+          }
+        },
+        "<mark>A ten-step task that's 95% right at each step fails about two times in five; at 99% a step it works nine times in ten, which is why agent building is mostly about making each step reliable and catching mistakes early.</mark> A wrong step early, like reading the wrong log, sends every later step the wrong way.",
+        {
+          "section": "Time and tokens"
+        },
+        "Each model call takes one to ten seconds, so a five-step agent can take 15 to 30 seconds where one prompt takes a few.",
+        "Tokens grow faster than you'd think. The model remembers nothing between calls, so every step re-sends the instructions, the tool list and every result so far. If each step adds 2,000 tokens, step ten reads 20,000, and the ten steps together read 110,000, more than five times the last step alone. The course estimates agents use 10 to 50 times the tokens of one prompt. Prompt caching cuts the cost of the repeated part (see <i>Context windows and prompt caching</i>), but a fuller window is still slower and easier for the model to get lost in.",
+        {
+          "section": "When is an agent worth it?"
+        },
+        {
+          "ul": [
+            "<b>Single prompt:</b> one step, no outside data or actions, the answer is in training, or speed matters most. Summarise a paragraph; turn JSON into a Python data class; write an email regex; explain TCP vs UDP.",
+            "<b>Agent:</b> the steps depend on each other, it needs outside or live data, the plan may change with what it finds, or it must take actions. Sort this week's bugs into a stand-up summary; look up an order, check shipping and email the customer; fill a spreadsheet with competitor prices; review a pull request, run the tests and suggest fixes."
+          ]
+        },
+        "The flow: no outside data or actions needed? If the model knows the answer, use a prompt; if not, try retrieval first (<i>Retrieval-augmented generation</i>). Need data or actions? If one tool call does it, make that call; if it takes several steps, use an agent. The rule: use the simplest approach that gets the job done.",
+        {
+          "section": "In real products"
+        },
+        {
+          "ul": [
+            "<b>Support agent (level 1–2):</b> looks up your order, replies with a tracking link, and updates your address if you ask.",
+            "<b>Code assistant (level 2):</b> reads your files, searches the tests, spots a missing null check on line 42, suggests a fix and runs the tests.",
+            "<b>Research agent (level 2):</b> searches, reads sources, checks claims against each other, and writes a summary with citations.",
+            "<b>Incident agent (level 2–3):</b> dashboards, deploys, logs and a rollback plan, at 2 a.m."
+          ]
+        },
+        {
+          "section": "Same brain, better setup"
+        },
+        "An agent is like a smart intern. In an empty room they can talk but can't look anything up, run code or send an email; with a desk, a laptop and logins, they get real work done. Same brain, more abilities, better process.",
+        "The course builds on Google Cloud: Gemini models as the brain, the open-source Agent Development Kit (ADK) for writing agents in code, and a managed runtime for production. <i>Building agents in practice</i> covers that stack."
+      ]
+    },
+    {
+      "title": "How agents think",
+      "layout": "blog",
+      "summary": "The brain is a next-token predictor with a limited window and no memory, live data or hands. Tools, the loop, good instructions, the right model per step and low temperature each make up for one of those limits.",
+      "body": [
+        "An agent has three parts: the model, the tools and the loop (see <i>What are AI agents?</i> above). This slide opens up the first, the brain. Knowing how it works explains why a prompt works or fails, why an agent goes off the rails, which model to pick for each step, and how to set it up.",
+        {
+          "section": "A next-token predictor"
+        },
+        "A language model is a neural network trained on a huge amount of text, with one job: predict the next token given everything before it. To do that well it has to pick up understanding, reasoning, planning, coding, choosing tools, summarising and translating.",
+        {
+          "ul": [
+            "<b>Understands requests:</b> \"cancel my most recent order\".",
+            "<b>Plans:</b> find the order, check it can still be cancelled, cancel it.",
+            "<b>Picks tools and fills in inputs:</b> a lookup tool, sorted by most recent.",
+            "<b>Formats output:</b> JSON for code, a friendly message for a person.",
+            "<b>Reads errors:</b> an API error, then a retry done differently.",
+            "<b>Combines results:</b> several tool results into one answer."
+          ]
+        },
+        {
+          "section": "Six things it can't do alone"
+        },
+        {
+          "figure": {
+            "src": "images/agt-limits-light.svg",
+            "darkSrc": "images/agt-limits-dark.svg",
+            "alt": "Six limits of the model and what covers each: no live data, covered by tools that look things up; no exact maths, covered by a calculator or code tool; no memory, covered by the loop and memory; can't act, covered by tools that take actions; makes things up, covered by grounding facts in tool results; a limited window, covered by managing the context.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        "<mark>The model has no live data, no exact maths, no memory and no hands, it can make things up, and it reads only so much at once; every other part of an agent exists to cover one of those limits.</mark> Tools give it live data, exact calculations and the power to act. The loop and the memory around it keep track of progress and pull it back on course.",
+        {
+          "section": "Tokens"
+        },
+        "The model reads <b>tokens</b>, chunks of text learned in training: a word, part of a word, or punctuation. \"Hello\" is one token; \"Hello, world\" is three (Hello, the comma, world). A 20-line function is about 100 to 300 tokens; a page of English about 500 to 700.",
+        {
+          "ul": [
+            "<b>Cost:</b> you pay for every token in and out, and an agent re-sends its whole context on every loop.",
+            "<b>Speed:</b> more tokens, slower answers.",
+            "<b>Limit:</b> every model has a hard maximum per call. <i>Tokens</i> shows how text is cut up."
+          ]
+        },
+        {
+          "section": "The context window: the model's desk"
+        },
+        "The <b>context window</b> is everything the model can look at in one call; today's frontier models hold about a million tokens. On every agent call it fills with the system instructions (a few hundred tokens), the tool definitions (500 to 2,000), the conversation so far, every earlier tool call and result, and the new message. Tool results grow fastest: a long task can fill the desk before it's done.",
+        "Four ways to keep it clear: summarise results once used, cut long tool outputs to what matters, use a bigger-window model for big tasks, or keep a sliding window that drops the oldest turns. Memory gets its own slide in <i>Context engineering</i>.",
+        {
+          "section": "Attention: a highlighter"
+        },
+        "Attention decides which tokens matter for the next one. In practice, models attend most to the start and end of a long context and less to the middle. So put critical instructions in the system prompt or right by the question, be specific (\"retry a timeout once\", not \"handle errors well\"), and use structure like headings and numbered lists. <i>Attention</i> shows how it works inside.",
+        {
+          "section": "Better reasoning: chain of thought, trees, decomposition"
+        },
+        {
+          "ul": [
+            "<b>Chain of thought:</b> reason step by step first. Three servers each handle 100 requests a second, traffic is 300 a second, and 40% goes to server 1. The quick answer says \"capacity 300, traffic 300, fine\". Step by step: 40% of 300 is 120, so server 1 is overloaded by 20. Agents use this to choose tools, plan, and find why something failed.",
+            "<b>Tree of thoughts:</b> try several lines of reasoning, judge each, follow the best. A slow query: add an index (low risk), a materialized view (faster, needs upkeep) or denormalise (fastest, risky); plan: index first, view only if needed. Worth it when options are many, the cause is unclear or a wrong choice is costly, since it uses more tokens.",
+            "<b>Decomposition:</b> plan first, then do it with checkpoints. Monitoring a new endpoint: check existing tools, choose metrics (latency, error rate, throughput), build the dashboard, set alerts, test them, write it down. <i>Reasoning models</i> do much of this on their own."
+          ]
+        },
+        {
+          "section": "Which model? Routing"
+        },
+        "Small models are fast and cheap; large ones reason better but cost more and respond slower. Classifying and extracting: small. Summarising: small to medium. Multi-step reasoning and agent tool use: medium to large. Complex code: large.",
+        "<b>Model routing</b> uses a different model for each step. A support request: a small model labels the intent (order status), a small model pulls out the order number (12345), a tool looks it up, and a small model writes the reply. A pull-request review gets the large model. Google's Gemini tiers fit this: Flash-Lite for cheap simple jobs, Flash as the workhorse, Pro for the hardest reasoning.",
+        {
+          "section": "System instructions: a job description"
+        },
+        "The system instructions are the biggest lever you control. A good one has six parts: the role, what the agent can do and when to use each tool, what it must not do, the output format, what to do when things go wrong, and the tone.",
+        "Example, for a made-up shop called Acme with four tools (look up order, start a return, search products, hand off to a human): confirm who the customer is first; never make up order details; no refunds beyond policy; replies under three paragraphs; retry a timeout or server error once; explain \"not found\" or \"not allowed\" to the customer; hand off after three failed attempts or when unsure. Keep it short: a long essay uses up the desk.",
+        "<mark>Order matters: critical rules first, then tool guidance, output format, examples and edge cases, and repeat the most critical rules at the end, where attention is high again.</mark>",
+        {
+          "section": "Temperature, top-K and top-P"
+        },
+        "The model has a probability for every possible next token and samples from them. <b>Temperature</b> sets how bold that is: near 0 it almost always takes the top token (\"Paris\" every time); around 0.7 it varies a little; at 1.5 it drifts off topic.",
+        {
+          "ul": [
+            "<b>Suggested settings:</b> picking tools 0 to 0.2; pulling out data 0; code up to 0.3; planning 0.2 to 0.5; creative writing and brainstorming 0.7 to 1.0. Keep most agent work between 0 and 0.3.",
+            "<b>Top-K</b> keeps only the K most likely tokens. <b>Top-P</b> keeps the smallest group whose chances add up to P: with chances of 40, 25, 15, 8 and 5%, the first four make only 88%, so at top-P 0.9 the fifth joins too (93%).",
+            "<b>Why it matters:</b> \"weather in Tokyo?\" at temperature 0 calls the weather tool every time; at 1.2 it sometimes searches the web or answers from memory, which is very hard to debug. Defaults (top-P about 0.9) are usually fine; temperature is the one you change. <i>Choosing the next token</i> goes deeper."
+          ]
+        },
+        {
+          "section": "All together: a bug triage agent"
+        },
+        "It reads new bug reports, sets a severity, sends each to a team and drafts an investigation plan. Severity: P0 service down or data lost; P1 major feature broken, no workaround; P2 impaired with a workaround; P3 minor, cosmetic or a request. Routing: login problems to identity, API errors to platform, screen problems to frontend, database and speed to infrastructure. Severity and routing use a small model at temperature 0, so the same bug always gets the same answer; the plan uses a large model at 0.3 and lists the most likely cause first, three to five checks in order, log searches and dashboard links, and recent deploys.",
+        {
+          "section": "Five common mistakes"
+        },
+        {
+          "ol": [
+            "Trusting it with maths: 47 items at $23.99 is $1,127.53, and models often get sums like that wrong. Give it a calculator tool.",
+            "Assuming perfect memory: if something was cut by step ten, it's gone.",
+            "One model for everything: route each step.",
+            "Ignoring the system prompt: the course says a good one can lift an agent from working half the time to 95%.",
+            "Forgetting hallucination: ground facts in tool results."
+          ]
+        },
+        "One picture to keep: the model is a head chef trained on cookbooks; tokens are the ingredients, the window is the counter space, temperature is the chef's mood, the system instructions are the restaurant's concept, tools are the kitchen gear, and the loop is plan, cook, taste, adjust, serve."
       ]
     }
   ]
