@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Four shapes for a team of agents</title>
+  <desc id="d">Four ways to arrange several agents. Sequential, an assembly line: research, then draft, then review; best for ordered stages; coordination low. Hierarchical, a manager and workers: a manager splits the task among search, calculate and draft workers, checks results and can send work back; best for work split as it goes; coordination medium. Collaborative, a network of peers: four agents all linked, sharing findings and settling on one answer; best for problems that need many views; coordination high. Competitive, the best answer wins: three agents solve the same problem and a judge picks the best; best for high-stakes decisions; costs N times the compute; coordination medium.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" x="0" y="0" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700" text-anchor="start">Four shapes for a team of agents</text>
+  <text x="40" y="78" class="muted" font-size="15" font-weight="600" text-anchor="start">Pick the shape that matches the task. Real systems often combine them.</text>
+  <rect class="card" x="40" y="100" width="270" height="420" rx="16"/>
+  <text x="60" y="134" class="ink" font-size="19" font-weight="800" text-anchor="start">1 · Sequential</text>
+  <text x="60" y="156" class="muted" font-size="14" font-weight="600" text-anchor="start">an assembly line</text>
+  <rect class="hit" x="100" y="180" width="150" height="36" rx="9"/><text x="175" y="204" class="accink" font-size="15" font-weight="700" text-anchor="middle">Research</text>
+  <path d="M175 216 L175 234" class="line"/><path d="M169 230 L175 240 L181 230" class="arrowhead"/>
+  <rect class="hit" x="100" y="240" width="150" height="36" rx="9"/><text x="175" y="264" class="accink" font-size="15" font-weight="700" text-anchor="middle">Draft</text>
+  <path d="M175 276 L175 294" class="line"/><path d="M169 290 L175 300 L181 290" class="arrowhead"/>
+  <rect class="hit" x="100" y="300" width="150" height="36" rx="9"/><text x="175" y="324" class="accink" font-size="15" font-weight="700" text-anchor="middle">Review</text>
+  <path d="M175 336 L175 350" class="line"/><path d="M169 346 L175 356 L181 346" class="arrowhead"/><text x="175" y="374" class="muted" font-size="13" font-weight="600" text-anchor="middle">final output</text>
+  <path d="M60 386 L290 386" class="thin"/>
+  <text x="60" y="412" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">BEST FOR</text>
+  <text x="60" y="434" class="ink" font-size="15" font-weight="700" text-anchor="start">ordered stages</text>
+  <text x="60" y="466" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">COORDINATION</text>
+  <rect class="possoft" x="60" y="478" width="90" height="28" rx="14"/><text x="105" y="497" class="posink" font-size="14" font-weight="800" text-anchor="middle">low</text>
+  <rect class="card" x="330" y="100" width="270" height="420" rx="16"/>
+  <text x="350" y="134" class="ink" font-size="19" font-weight="800" text-anchor="start">2 · Hierarchical</text>
+  <text x="350" y="156" class="muted" font-size="14" font-weight="600" text-anchor="start">a manager and workers</text>
+  <path d="M465 222 L382 296" class="line"/>
+  <rect class="card" x="344" y="296" width="76" height="36" rx="9"/><text x="382" y="319" class="ink" font-size="13" font-weight="700" text-anchor="middle">Search</text>
+  <path d="M465 222 L465 296" class="line"/>
+  <rect class="card" x="427" y="296" width="76" height="36" rx="9"/><text x="465" y="319" class="ink" font-size="13" font-weight="700" text-anchor="middle">Calculate</text>
+  <path d="M465 222 L548 296" class="line"/>
+  <rect class="card" x="510" y="296" width="76" height="36" rx="9"/><text x="548" y="319" class="ink" font-size="13" font-weight="700" text-anchor="middle">Draft</text>
+  <rect class="hit" x="405" y="184" width="120" height="38" rx="9"/><text x="465" y="209" class="accink" font-size="15" font-weight="800" text-anchor="middle">Manager</text>
+  <text x="465" y="362" class="muted" font-size="13" font-weight="600" text-anchor="middle">splits, checks, sends back</text>
+  <path d="M350 386 L580 386" class="thin"/>
+  <text x="350" y="412" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">BEST FOR</text>
+  <text x="350" y="434" class="ink" font-size="15" font-weight="700" text-anchor="start">work split as it goes</text>
+  <text x="350" y="466" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">COORDINATION</text>
+  <rect class="heat" x="350" y="478" width="90" height="28" rx="14"/><text x="395" y="497" class="heatink" font-size="14" font-weight="800" text-anchor="middle">medium</text>
+  <rect class="card" x="620" y="100" width="270" height="420" rx="16"/>
+  <text x="640" y="134" class="ink" font-size="19" font-weight="800" text-anchor="start">3 · Collaborative</text>
+  <text x="640" y="156" class="muted" font-size="14" font-weight="600" text-anchor="start">a network of peers</text>
+  <path d="M700 205 L810 205" class="line"/>
+  <path d="M700 205 L700 310" class="line"/>
+  <path d="M700 205 L810 310" class="line"/>
+  <path d="M810 205 L700 310" class="line"/>
+  <path d="M810 205 L810 310" class="line"/>
+  <path d="M700 310 L810 310" class="line"/>
+  <circle class="hit" cx="700" cy="205" r="24"/><text x="700" y="210" class="accink" font-size="15" font-weight="800" text-anchor="middle">A</text>
+  <circle class="hit" cx="810" cy="205" r="24"/><text x="810" y="210" class="accink" font-size="15" font-weight="800" text-anchor="middle">B</text>
+  <circle class="hit" cx="700" cy="310" r="24"/><text x="700" y="315" class="accink" font-size="15" font-weight="800" text-anchor="middle">C</text>
+  <circle class="hit" cx="810" cy="310" r="24"/><text x="810" y="315" class="accink" font-size="15" font-weight="800" text-anchor="middle">D</text>
+  <text x="755" y="362" class="muted" font-size="13" font-weight="600" text-anchor="middle">share findings, settle on one</text>
+  <path d="M640 386 L870 386" class="thin"/>
+  <text x="640" y="412" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">BEST FOR</text>
+  <text x="640" y="434" class="ink" font-size="15" font-weight="700" text-anchor="start">problems needing many views</text>
+  <text x="640" y="466" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">COORDINATION</text>
+  <rect class="negsoft" x="640" y="478" width="90" height="28" rx="14"/><text x="685" y="497" class="negink" font-size="14" font-weight="800" text-anchor="middle">high</text>
+  <rect class="card" x="910" y="100" width="270" height="420" rx="16"/>
+  <text x="930" y="134" class="ink" font-size="19" font-weight="800" text-anchor="start">4 · Competitive</text>
+  <text x="930" y="156" class="muted" font-size="14" font-weight="600" text-anchor="start">the best answer wins</text>
+  <rect class="hit" x="926" y="186" width="80" height="34" rx="9"/><text x="966" y="208" class="accink" font-size="13" font-weight="700" text-anchor="middle">Agent 1</text>
+  <path d="M1006 203 L1028 260" class="line"/>
+  <rect class="hit" x="926" y="238" width="80" height="34" rx="9"/><text x="966" y="260" class="accink" font-size="13" font-weight="700" text-anchor="middle">Agent 2</text>
+  <path d="M1006 255 L1028 260" class="line"/>
+  <rect class="hit" x="926" y="290" width="80" height="34" rx="9"/><text x="966" y="312" class="accink" font-size="13" font-weight="700" text-anchor="middle">Agent 3</text>
+  <path d="M1006 307 L1028 260" class="line"/>
+  <rect class="heat" x="1028" y="240" width="64" height="40" rx="9"/><text x="1060" y="265" class="heatink" font-size="14" font-weight="800" text-anchor="middle">Judge</text>
+  <path d="M1092 260 L1100 260" class="line"/><path d="M1096 254 L1106 260 L1096 266" class="arrowhead"/><rect class="possoft" x="1106" y="240" width="58" height="40" rx="9"/><text x="1135" y="265" class="posink" font-size="14" font-weight="800" text-anchor="middle">Best</text>
+  <text x="1045" y="362" class="muted" font-size="13" font-weight="600" text-anchor="middle">N agents = N× the compute</text>
+  <path d="M930 386 L1160 386" class="thin"/>
+  <text x="930" y="412" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">BEST FOR</text>
+  <text x="930" y="434" class="ink" font-size="15" font-weight="700" text-anchor="start">high-stakes decisions</text>
+  <text x="930" y="466" class="muted" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.2">COORDINATION</text>
+  <rect class="heat" x="930" y="478" width="90" height="28" rx="14"/><text x="975" y="497" class="heatink" font-size="14" font-weight="800" text-anchor="middle">medium</text>
+</svg>

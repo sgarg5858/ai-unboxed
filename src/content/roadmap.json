@@ -905,6 +905,27 @@
               }
             },
             {
+              "name": "Context rot: causes and signs",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Five strategies to manage the window: slide, summarise, budget, select, store",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Where agent memory lives: vector stores, knowledge graphs, key-value",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
+            },
+            {
               "name": "Context compaction",
               "goto": {
                 "chapter": "context-window",
@@ -1136,10 +1157,39 @@
               }
             },
             {
-              "name": "Short-term memory"
+              "name": "Short-term memory",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
             },
             {
-              "name": "Long-term memory"
+              "name": "Long-term memory",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Procedural and declarative memory",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Sessions and state",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Memory vs RAG",
+              "goto": {
+                "chapter": "context",
+                "slide": 1
+              }
             },
             {
               "name": "Stop conditions",
@@ -1147,12 +1197,6 @@
                 "chapter": "coding-agents",
                 "slide": 1
               }
-            },
-            {
-              "name": "Orchestrator-worker pattern"
-            },
-            {
-              "name": "Multi-agent handoffs"
             },
             {
               "name": "State and checkpoints"
@@ -1200,6 +1244,60 @@
               "goto": {
                 "chapter": "agents",
                 "slide": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "Multi-agent systems: when one agent isn't enough",
+          "topics": [
+            {
+              "name": "When to split one agent into several",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Four multi-agent shapes: sequential, hierarchical, collaborative, competitive",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Orchestrator-worker pattern",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Multi-agent handoffs",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
+              }
+            },
+            {
+              "name": "How agents communicate: direct messages, blackboard, events",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Agent roles: planner, retriever, executor, evaluator",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Coordination failures: deadlock, circular delegation, conflicts, contention, stale state",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 1
               }
             }
           ]

@@ -1,0 +1,204 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "multi-agent",
+  "name": "Multi-agent systems and orchestration",
+  "videos": [
+    {
+      "src": "videos/multi-agent/when_one_agent_isnt_enough.mp4",
+      "title": "When one agent isn't enough",
+      "description": "Why and when to split one agent into a team, the four shapes (sequential, hierarchical, collaborative, competitive), three ways agents talk, four roles, a refund team step by step, five coordination failures and how to prevent them, and six design principles.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "One agent, five jobs"
+        },
+        {
+          "at": 54,
+          "label": "Why split: a hospital"
+        },
+        {
+          "at": 99,
+          "label": "One agent, or several?"
+        },
+        {
+          "at": 150,
+          "label": "Shape 1: sequential"
+        },
+        {
+          "at": 188,
+          "label": "Shape 2: hierarchical"
+        },
+        {
+          "at": 231,
+          "label": "Shape 3: collaborative"
+        },
+        {
+          "at": 268,
+          "label": "Shape 4: competitive, side by side"
+        },
+        {
+          "at": 324,
+          "label": "How agents talk"
+        },
+        {
+          "at": 390,
+          "label": "Four roles"
+        },
+        {
+          "at": 431,
+          "label": "Worked example: a refund team"
+        },
+        {
+          "at": 522,
+          "label": "Why the refund team works"
+        },
+        {
+          "at": 568,
+          "label": "Failures: deadlock, loops, conflicts"
+        },
+        {
+          "at": 632,
+          "label": "Failures: contention, stale state"
+        },
+        {
+          "at": 669,
+          "label": "Six design principles"
+        },
+        {
+          "at": 705,
+          "label": "Takeaways and an exercise"
+        }
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "title": "When one agent isn't enough",
+      "layout": "blog",
+      "summary": "One agent with too many jobs buckles, so split the work across specialist agents, each with only its own tools and permissions. When to split, four shapes, how agents talk, four roles, a refund team worked through, five coordination failures and six principles.",
+      "body": [
+        "Give one new hire five job descriptions: answer customers, process payments, check compliance, write the reports and fix the website. They'd be slow, confused and expert at nothing. One AI agent with too many jobs buckles the same way: its prompt gets enormous, it picks the wrong tool, and one failure stops everything. A <b>multi-agent system</b> splits the work across specialist agents that work toward one goal. This is level 3 (\"many agents\") from <i>AI agents: models that act</i>, in detail. It follows lesson 7 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        {
+          "section": "Why split the work?"
+        },
+        "Think of a hospital. A triage nurse sorts patients, a doctor diagnoses, a radiologist reads the scans, a surgeon operates and an administrator handles billing. Nobody does every job, and they coordinate through shared records and clear handoffs. Splitting an agent fixes six problems:",
+        {
+          "ul": [
+            "<b>Prompt:</b> one enormous prompt becomes several focused ones.",
+            "<b>Tools:</b> instead of one agent choosing from too many, each agent sees only its own.",
+            "<b>Failures:</b> one failure no longer crashes the whole workflow.",
+            "<b>Scale:</b> a slow step can be scaled on its own.",
+            "<b>Testing:</b> each agent can be tested alone.",
+            "<b>Permissions:</b> each agent gets only what it needs, so one mistake can't reach everything."
+          ]
+        },
+        {
+          "section": "One agent, or several?"
+        },
+        {
+          "ul": [
+            "<b>Stay with one agent</b> when the task is narrow, needs fewer than about 5 to 7 tools, runs in a straight line, or must answer fast.",
+            "<b>Go multi-agent</b> when the task spans several areas (customer service, payments and compliance), steps need different permissions, parts must be built, tested and shipped separately or grow at different rates, or one failure mustn't take down the rest."
+          ]
+        },
+        "One agent is a corner shop: simple, quick to open, cheap for simple jobs. Many agents are a department store: an expert in each department, and one closed counter doesn't close the store. But someone has to coordinate, and every simple task costs more, because there are more model calls.",
+        "<mark>Start with one agent, and split only when it clearly struggles: every extra agent adds model calls and coordination.</mark>",
+        {
+          "section": "Four shapes"
+        },
+        {
+          "figure": {
+            "src": "images/ma-shapes-light.svg",
+            "darkSrc": "images/ma-shapes-dark.svg",
+            "alt": "Four shapes for a team of agents. Sequential, an assembly line: research, then draft, then review; best for ordered stages; low coordination. Hierarchical, a manager and workers: a manager splits the task among search, calculate and draft workers and checks their results; best for work split as it goes; medium coordination. Collaborative, a network of peers: four agents all linked, sharing findings; best for problems needing many views; high coordination. Competitive: three agents solve the same problem and a judge picks the best; best for high-stakes decisions; costs N times the compute; medium coordination.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        {
+          "ul": [
+            "<b>Sequential (an assembly line).</b> A research agent gathers sources, a writing agent drafts, an editing agent reviews. Easy to debug and to add or remove stages. But it's as slow as its slowest agent, nothing runs in parallel, and an early mistake flows all the way down.",
+            "<b>Hierarchical (a manager and workers).</b> The manager breaks the task down, hands out pieces, checks the results and can send work back. \"Plan the Q3 product launch\" becomes research, a timeline and a risk assessment. Flexible, with quality checked in one place, but the manager is a bottleneck and a single point of failure, and everything depends on how well it splits the work. Google's Agent Development Kit (ADK) supports this with parent agents and sub-agents.",
+            "<b>Collaborative (a network of peers).</b> No boss: agents share findings and settle on one answer. A security agent, a performance agent and a readability agent review the same code and write one review. No clean split is needed, but it's hard to predict, can talk in circles, and is hard to debug.",
+            "<b>Competitive (the best answer wins).</b> Three coding agents each write a solution; a judge agent runs the tests and picks one. Better answers, and if one agent fails the others still deliver, but three agents cost three times the compute, you need a good judge, and it's wasted when the answers come out alike."
+          ]
+        },
+        {
+          "section": "How agents talk"
+        },
+        {
+          "ul": [
+            "<b>Direct messages:</b> agent A asks agent B. Simple, fast, easy to trace, but tightly tied: adding an agent means changing the old ones. Good for a prototype or two agents.",
+            "<b>A shared blackboard:</b> agents read and write a common workspace. Easy to add agents and suits collaborative teams, but agents can overwrite each other, and it's harder to see who changed what. Good when many agents build on shared context.",
+            "<b>Events:</b> agents publish events to a bus and subscribers react; an <code>order_refund_requested</code> event goes to both the payment and the compliance agent. Loosely tied and scales, but needs more infrastructure, is harder to debug, and agents can briefly disagree about what's true. Good for production at scale."
+          ]
+        },
+        {
+          "section": "Four roles"
+        },
+        {
+          "ul": [
+            "<b>Planner:</b> turns a goal into steps and works out what depends on what. \"Book a team offsite\": check calendars, find venues, compare prices, book, send invites.",
+            "<b>Retriever:</b> finds information in databases, APIs, documents or the web, then filters and ranks it.",
+            "<b>Executor:</b> takes real actions (calls APIs, writes files, sends emails) and handles errors and retries.",
+            "<b>Evaluator:</b> checks the output against the requirements, for errors, made-up facts and policy breaks, and sends it back if needed."
+          ]
+        },
+        {
+          "section": "Worked example: a refund team"
+        },
+        "A hierarchy built from those roles. The <b>resolution agent</b> is the manager: it plans and delegates, with no tools of its own. The <b>customer agent</b> (retriever) and the <b>compliance agent</b> (evaluator) can only read. The <b>payment agent</b> (executor) is the only one that can move money, and only up to $500.",
+        {
+          "figure": {
+            "src": "images/ma-refund-light.svg",
+            "darkSrc": "images/ma-refund-dark.svg",
+            "alt": "A refund team. A customer writes that order 12345 never arrived. The resolution agent, a manager with no tools, plans (step 1), asks the read-only customer agent, which finds the order shipped but never delivered (step 2), asks the read-only compliance agent, which approves $89.99 with two refunds this year (step 3), and tells the payment agent, allowed refunds up to $500, to refund $89.99, which returns txn_8f21 (step 4). Step 5 is the reply to the customer. A $600 refund is over the payment agent's limit, so a human approves it.",
+            "width": 1200,
+            "height": 580
+          }
+        },
+        {
+          "ol": [
+            "A customer writes: \"I never received my order #12345 and I want a refund.\" The resolution agent plans: check the order, check the policy, refund if approved.",
+            "The customer agent finds the order marked shipped, but tracking says it was never delivered.",
+            "The compliance agent gets the facts ($89.99, never delivered, two refund requests in the past year), checks the policy and fraud patterns, and approves.",
+            "The payment agent refunds $89.99 to the original card and returns a transaction ID.",
+            "The resolution agent writes the customer a confirmation."
+          ]
+        },
+        "<mark>Each agent does one job with only the permissions it needs, so a mistake or an outage in one agent stays in that agent.</mark> A $600 refund is over the payment agent's limit, so it waits for a human. If the payment API is down, only that step waits: the refund is queued and retried. Each agent can be tested alone, and every handoff is logged, so you can see who decided what. A framework such as ADK does the plumbing: it passes the messages, traces every step, and has ready-made workflow agents that run sub-agents in order, in parallel or in a loop.",
+        {
+          "section": "Coordination failures"
+        },
+        "<mark>The hard part of a multi-agent system is the coordination between agents, not the agents themselves.</mark> Five failures to design against:",
+        {
+          "ul": [
+            "<b>Deadlock:</b> A waits for B and B waits for A. Prevent it with one-way flows, timeouts, an orchestrator that can break the cycle, and circuit breakers that stop calling a stuck agent.",
+            "<b>Circular delegation:</b> the planner asks research to find something, research asks the planner what it meant, forever. Allow at most about three handoffs, track the history so cycles are refused, and make clear when to escalate.",
+            "<b>Conflicting actions:</b> a pricing agent sets $49.99, a promotions agent sets $29.99 for a flash sale, and the last write wins. Use locks, one owner per resource, a rule or agent that settles conflicts, or event sourcing (a log of every change).",
+            "<b>Resource contention:</b> ten agents call the same API at once and all hit its rate limit. Limit and queue calls system-wide, share a pool fairly, give critical agents priority, and give each agent a budget.",
+            "<b>Inconsistent state:</b> the customer agent says an item is in stock just as the fulfilment agent sells the last one. Keep one source of truth, use version numbers so writes based on old data fail, check before acting, and keep the gap between reading and acting short."
+          ]
+        },
+        {
+          "section": "Six design principles"
+        },
+        {
+          "ol": [
+            "<b>Start simple:</b> one agent; add more only when it clearly struggles.",
+            "<b>Clear boundaries:</b> each agent has one job and knows what isn't its job.",
+            "<b>Design for failure:</b> timeouts, retries, circuit breakers and fallbacks.",
+            "<b>Make it visible:</b> log every message between agents.",
+            "<b>Limit each agent's power:</b> the payment agent can't read customer emails.",
+            "<b>Humans as circuit breakers:</b> a person approves high-stakes steps, like the $600 refund."
+          ]
+        },
+        "Try it: design a team for automated code review, a travel booking assistant or a content moderation pipeline. Name the agents and their roles, the shape, how they talk, and two failures you'd guard against. Coming next in this chapter: orchestrators, the control layer that decides which agent runs next."
+      ]
+    }
+  ]
+}

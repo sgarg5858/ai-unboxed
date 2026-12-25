@@ -4,6 +4,65 @@
   "name": "Context engineering",
   "videos": [
     {
+      "src": "videos/context/memory_and_context.mp4",
+      "title": "Memory and context: how agents remember",
+      "description": "The context window as working memory, prompt vs context engineering, four kinds of memory, sessions and state, memory vs RAG, context rot, five strategies to manage the window, where long-term memory lives, and memory on both sides of every model call.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The model remembers nothing"
+        },
+        {
+          "at": 35,
+          "label": "The context window: the model's desk"
+        },
+        {
+          "at": 92,
+          "label": "From prompt to context engineering"
+        },
+        {
+          "at": 140,
+          "label": "Four kinds of memory"
+        },
+        {
+          "at": 218,
+          "label": "Sessions and state"
+        },
+        {
+          "at": 260,
+          "label": "Memory vs RAG"
+        },
+        {
+          "at": 308,
+          "label": "Context rot: causes and signs"
+        },
+        {
+          "at": 361,
+          "label": "Strategies 1–3: slide, summarise, budget"
+        },
+        {
+          "at": 419,
+          "label": "Strategies 4–5, side by side"
+        },
+        {
+          "at": 474,
+          "label": "Where long-term memory lives"
+        },
+        {
+          "at": 536,
+          "label": "Memory on both sides of every call"
+        },
+        {
+          "at": 596,
+          "label": "Takeaways"
+        }
+      ]
+    },
+    {
       "src": "videos/context/few_shot_prompting.mp4",
       "title": "Few-shot prompting",
       "description": "What zero-shot and few-shot prompts look like, why examples work without any training (next-token prediction, in-context learning), where they go wrong, and how to pick good ones.",
@@ -45,36 +104,85 @@
   ],
   "slides": [
     {
-      "title": "Coming soon: Context engineering",
-      "summary": "Choosing what goes into the model's context window at every step. This chapter is on its way.",
+      "title": "Memory and context: how agents remember",
+      "layout": "blog",
+      "summary": "The model remembers nothing between calls, so an agent keeps memories outside the window, builds each call's context from them, and saves what matters afterwards. Four kinds of memory, sessions, memory vs RAG, context rot and five ways to manage the window.",
       "body": [
-        "An agent's context window is its whole working memory. <b>Context engineering</b> is choosing what goes in it, and what stays out, at every step.",
+        "Tell an agent \"I'm Alex, I like dark mode\". Fifty messages later it may not remember; next week it certainly won't. The model itself remembers nothing: everything it should know has to be put back in front of it on every call. This slide is about which things an agent keeps in front of the model, which it stores elsewhere, and how it brings the right ones back. It follows lesson 5 of Addy Osmani's free course <i>Agent Engineer</i>.",
         {
-          "h": "What this chapter will cover"
+          "section": "The context window: the model's desk"
+        },
+        "The context window is the model's working memory: everything it sees in one request. The system instructions, tool definitions, conversation so far, retrieved documents, the current message and the agent's own working notes all have to fit. Windows grew from 2,000 tokens (2020) to 128,000 (2023) to a million (2024); a token is about three quarters of a word, so a million is roughly 750,000 words, about ten novels. Bigger isn't always better: a full window costs more, answers slower, and buries things in the middle. <i>Context windows and prompt caching</i> explains why.",
+        {
+          "section": "From prompt engineering to context engineering"
+        },
+        "A prompt is written once, but an agent's conversation grows, tool results arrive while it runs, the documents it needs change, and so does what the user wants. <b>Context engineering</b> assembles the right information at the right time, on every call: what goes in, what stays out (summarised, stored elsewhere or dropped), in what order, and when to refresh it. Prompt engineering is writing a good email; context engineering is building the mail system. A hotel-booking agent needs different context from a coding agent, and one agent needs different context at different stages.",
+        {
+          "section": "Four kinds of memory"
         },
         {
           "ul": [
-            "Why more context isn't always better (context rot)",
-            "Fetching what's needed, just in time",
-            "Compaction: summarising long histories",
-            "Sub-agents that start with a clean context",
-            "Notes and memory files that outlive the window",
-            "Keeping tool results short"
+            "<b>Short-term:</b> the current conversation, in the window. It grows every turn, is limited by the window, and is gone when the session ends unless saved. That's why Alex's dark mode can slip away fifty messages later.",
+            "<b>Long-term:</b> outside the window (a database, files, a vector store), lasting across sessions. It can grow without limit but must be loaded on purpose: \"likes dark mode and uses TypeScript\", \"asked about Cloud Run last week\", \"the production database is in us-central1\".",
+            "<b>Procedural:</b> how to do things, usually in the system prompt or config and changed by developers. A bug report: ask for steps to reproduce, check the error logs, search for similar issues, propose a fix or workaround.",
+            "<b>Declarative:</b> facts and knowledge (documents, specs, databases) retrieved when needed, like knowing Paris is the capital of France. It can go stale, so pipelines keep it fresh."
           ]
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "06",
-            "title": "Context engineering",
-            "orbit": ["Window", "Compaction", "Retrieval", "Memory", "Sub-agents"],
-            "status": ["Compacting the drafts", "Drafting slides", "Measuring context rot"],
-            "progress": 0.1
+          "section": "Sessions and state"
+        },
+        "A <b>session</b> is the container for one conversation: a session ID, a user ID, when it started, and a list of events (every user message, agent reply, tool call and tool result). It also holds <b>state</b>, the agent's notepad: for a trip planner, destination Tokyo, five days, budget not set. The session is the full history; state is a short summary the agent can check without rereading everything. On Google's stack, the Agent Development Kit tracks sessions and state, and Vertex AI Agent Engine stores and scales them.",
+        {
+          "section": "Memory vs RAG"
+        },
+        "Memory is a personal assistant who knows you; RAG is a library, full of facts but it doesn't know who you are. Memory holds things about this user, written during conversations (\"prefers short answers\"); RAG holds general knowledge, loaded ahead of time (\"the rate limit is 100 requests a minute\"). Most agents need both. \"What was that deployment issue last month?\": memory says this user is on the payments team and had a Cloud Run deployment fail on January 3; RAG then searches the incident reports for that failure. Memory says what to look for, RAG has the details. <i>Retrieval-augmented generation</i> covers retrieval.",
+        {
+          "section": "Context rot"
+        },
+        "As the window fills, important things get diluted or buried: still there, but no longer where the model pays attention, like a sticky note with the database password under a pile of meeting notes.",
+        {
+          "ul": [
+            "<b>Causes:</b> long conversations (after 50 turns the first messages are far away), wordy tool results (big blobs of mostly irrelevant data), instructions piling up (guardrails and examples crowding out the user's words), and the same content repeated.",
+            "<b>Signs:</b> the agent forgets what you said, contradicts its own earlier decisions, ignores early tool results, or asks again for something you gave it."
+          ]
+        },
+        {
+          "section": "Five ways to keep the window healthy"
+        },
+        {
+          "ol": [
+            "<b>Sliding window:</b> keep only the last N messages (say 10). Simple and predictable, but loses early details. Fine for casual chat.",
+            "<b>Summarise:</b> 20 trip-planning messages (about 4,000 tokens) become a 200-token summary: budget $3,000, boutique hotels, temples and food, flights March 15 to 20. Keeps key facts, can lose nuance.",
+            "<b>A token budget per part:</b> of 32,000 tokens, 4,000 for system instructions and 2,000 for tool definitions (both fixed), 20,000 for the conversation (sliding) and 6,000 saved for the current turn. Precise, but needs tuning, and a hard cut can split a message.",
+            "<b>Keep what matters most:</b> score each piece for relevance. Booking a Tokyo hotel keeps the destination, the dates, the $3,000 budget and the boutique preference, and drops the restaurant chat and already-booked flight options. Better signal; scoring is never perfect.",
+            "<b>Store outside and retrieve:</b> preferences in a profile database, old conversations in an archive, reference documents in a vector database; load only what this step needs. Nearly unlimited, but retrieval adds time and is only as good as the search."
+          ]
+        },
+        "The sliding window is simplest but risks losing the most; storing outside saves the most and loses the least but is the most work and the slowest. Most real agents mix several.",
+        {
+          "section": "Where long-term memory lives"
+        },
+        {
+          "ul": [
+            "<b>Vector database:</b> stores text as embeddings and finds memories by meaning, so \"what did we discuss about deployment?\" finds past deploy talk in other words. Examples: Vertex AI Vector Search, Pinecone, Weaviate, Chroma. Strong on meaning, weaker on exact or structured questions.",
+            "<b>Knowledge graph:</b> stores facts as connections (Alex works on the Payments API, which runs on Cloud Run) and follows links to answer \"who works on the Payments API?\". Examples: Neo4j, Amazon Neptune. Strong on relationships, needs a schema and upkeep.",
+            "<b>A mix, with routing:</b> \"what does Alex prefer?\" goes to a key-value store (dark theme, TypeScript); \"what did we discuss about deployments?\" to vector search; \"what services does Alex's team own?\" to the graph. Choose storage by how you'll look things up."
+          ]
+        },
+        {
+          "section": "Memory on both sides of every call"
+        },
+        {
+          "figure": {
+            "src": "images/ctx-memory-light.svg",
+            "darkSrc": "images/ctx-memory-dark.svg",
+            "alt": "Before each model call, a context engineering layer builds the window: load the system prompt, retrieve relevant memories, load session history pruned or summarised, add the tool definitions, include the current message. After the call, a memory update layer saves the turn to the session, pulls out key facts for long-term memory and updates the user's profile; these are stored outside the window and loaded again on the next call. Example: a week later Alex says deploy my app; the agent loads the profile (TypeScript), last week's Cloud Run question and the last few turns, answers with Cloud Run steps for TypeScript, and saves that Alex deployed to Cloud Run today.",
+            "width": 1200,
+            "height": 560
           }
-        }
+        },
+        "<mark>Before each call, a context engineering layer builds the window from stored memory; after it, a memory update layer saves what matters, so the next call can load it again.</mark> A week later Alex says \"deploy my app\": the agent loads the profile (TypeScript), last week's Cloud Run question and only the last few turns, answers with Cloud Run steps for a TypeScript app without asking a thing, then saves one new fact: Alex deployed to Cloud Run today.",
+        "In <i>AI agents: models that act</i>, this memory is what keeps long plans on track. Next in this chapter: few-shot prompting, putting worked examples in the window."
       ]
     },
     {

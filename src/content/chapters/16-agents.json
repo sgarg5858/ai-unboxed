@@ -312,7 +312,7 @@
             "height": 500
           }
         },
-        "Levels 0 to 2 are good for knowledge and writing (0), live data and short workflows (1), and multi-step research (2). Each level up adds a lot of complexity, so start at the lowest level that does the job, and move up only for a clear reason.",
+        "Levels 0 to 2 are good for knowledge and writing (0), live data and short workflows (1), and multi-step research (2). Each level up adds a lot of complexity, so start at the lowest level that does the job, and move up only for a clear reason. <i>Multi-agent systems and orchestration</i> covers level 3, a team of agents, in depth.",
         {
           "section": "Why not always an agent? Errors compound"
         },

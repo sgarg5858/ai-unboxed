@@ -299,7 +299,11 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'context',
           name: 'Context engineering',
           load: () => json(import('./chapters/17-context-engineering.json')),
-          soon: true,
+        },
+        {
+          id: 'multi-agent',
+          name: 'Multi-agent systems and orchestration',
+          load: () => json(import('./chapters/53-multi-agent.json')),
         },
       ],
     },
