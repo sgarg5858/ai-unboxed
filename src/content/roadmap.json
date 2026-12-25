@@ -1090,7 +1090,18 @@
               "name": "Planning"
             },
             {
-              "name": "Reflection"
+              "name": "Reflection",
+              "goto": {
+                "chapter": "agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Choosing and combining agent design patterns",
+              "goto": {
+                "chapter": "agents",
+                "slide": 3
+              }
             },
             {
               "name": "Short-term memory"

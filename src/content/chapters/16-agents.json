@@ -140,6 +140,53 @@
           "label": "Next: design patterns"
         }
       ]
+    },
+    {
+      "src": "videos/agents/design_patterns.mp4",
+      "title": "Agentic design patterns",
+      "description": "ReAct, reflection, tool use and planning: how each works, when it fits, what it costs, its failure modes, and how they combine, ending with a REST API built on the full stack.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Same model, different reliability"
+        },
+        {
+          "at": 31,
+          "label": "Why patterns, and when they matter"
+        },
+        {
+          "at": 79,
+          "label": "ReAct: think, act, observe"
+        },
+        {
+          "at": 178,
+          "label": "Reflection: draft, critique, revise"
+        },
+        {
+          "at": 271,
+          "label": "Tool use: which tool, in what order"
+        },
+        {
+          "at": 355,
+          "label": "Planning: plan first"
+        },
+        {
+          "at": 446,
+          "label": "Side by side, and how to choose"
+        },
+        {
+          "at": 497,
+          "label": "Combining patterns: a REST API"
+        },
+        {
+          "at": 559,
+          "label": "Next: planning and reasoning"
+        }
+      ]
     }
   ],
   "slides": [
@@ -356,6 +403,85 @@
           ]
         },
         "One picture to keep: the model is a head chef trained on cookbooks; tokens are the ingredients, the window is the counter space, temperature is the chef's mood, the system instructions are the restaurant's concept, tools are the kitchen gear, and the loop is plan, cook, taste, adjust, serve."
+      ]
+    },
+    {
+      "title": "Agentic design patterns",
+      "layout": "blog",
+      "summary": "Patterns are proven ways to spend extra model calls on reliability. ReAct with tools is the backbone; add reflection where quality matters and planning where the task has a clear structure, and only what the task needs.",
+      "body": [
+        "Give two engineers the same model and the same tools, and one agent will be reliable while the other wanders. The difference is often the <b>pattern</b>: how the agent is set up to reason, act and check its work. Like software design patterns (observer, strategy, factory), they give a team shared words and tested blueprints, and keep agent code from turning into spaghetti.",
+        {
+          "section": "When patterns matter"
+        },
+        "Not every AI feature needs one. A single prompt is one question, one answer. Structured output is the same in a set format. A chain is fixed calls in a row, like summarise, then translate. Then comes an agent, where the model decides the next step, and many agents working together. <mark>Patterns start to matter exactly where the model starts deciding what to do next.</mark>",
+        {
+          "figure": {
+            "src": "images/agt-patterns-light.svg",
+            "darkSrc": "images/agt-patterns-dark.svg",
+            "alt": "Four patterns. ReAct: think, act, observe; adapts step by step; medium cost; for unclear paths that need outside information. Reflection: draft, critique, revise; buys quality; high cost; when quality matters and criteria are clear. Tool use: pick, call, inspect; buys reach; cost depends on the tools; when the agent needs data or actions. Planning: plan, run steps, re-plan; buys structure; medium to high cost; for complex but well structured tasks. They stack: ReAct plus tools is the backbone, then planning, then reflection. Each layer adds time, tokens and complexity.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        {
+          "section": "ReAct: think, act, observe"
+        },
+        "The foundation, short for <b>reason and act</b>: think, act, observe, repeat until done. A waiter never plans the whole shift: asks the kitchen about table five's pasta (five more minutes), uses the wait to refill table three's drinks, checks again, then delivers.",
+        {
+          "ol": [
+            "<b>Thought:</b> \"What's the weather in Tokyo, should I pack an umbrella?\" I need the forecast.",
+            "<b>Action:</b> call the weather tool for Tokyo.",
+            "<b>Observation:</b> 18 degrees, rain through tomorrow.",
+            "<b>Answer:</b> it's 18 degrees and raining; pack an umbrella."
+          ]
+        },
+        {
+          "ul": [
+            "<b>Why it works:</b> every thought rests on a real result, it adapts as it goes, and it leaves a trail you can read.",
+            "<b>Use it</b> when the agent needs outside information, the path isn't clear in advance, or you need an audit trail. <b>Skip it</b> for pure writing, simple questions, speed-critical work or a fixed sequence you already know.",
+            "<b>Failures:</b> loops (cap the steps), made-up actions (check every tool name before running it) and observation blindness (put tool results back in clearly)."
+          ]
+        },
+        {
+          "section": "Reflection: draft, critique, revise"
+        },
+        "No experienced writer ships a first draft. The agent does the same: generate a first version, critique it (\"crashes on an empty list\"), revise using the critique, then evaluate: good enough, or go again?",
+        {
+          "ul": [
+            "<b>Four ways to critique:</b> self-reflection (the same model), a critic agent (a separate model or prompt), a rubric (score accuracy, completeness, tone), or test-driven (run the tests or check the format, feed back the failures).",
+            "<b>Pays off</b> for code, writing and hard reasoning, where quality beats speed. <b>Wasted</b> on live chat, simple lookups and answers you can check exactly another way.",
+            "<b>Tips:</b> stop after two or three rounds, since gains shrink fast; give specific criteria (\"check for SQL injection and missing error handling\", not \"make it better\"); use a different model or prompt for the critic; log what changed each round."
+          ]
+        },
+        {
+          "section": "Tool use: which tool, in what order"
+        },
+        "Defining and designing tools is covered in <i>Tool calling</i>. The pattern is about deciding, like a carpenter: look at the job, pick the tool, use it, inspect, decide what's next. For \"the top three trending GitHub repositories about AI agents\" the agent searches, fetches details for each result, and puts them together.",
+        {
+          "ul": [
+            "<b>Picking a tool:</b> direct matching on names (fast, breaks when names are vague), reasoning about what each tool does (flexible, more tokens), examples in the prompt (reliable, takes context), or the system suggests a few relevant tools first.",
+            "<b>Order:</b> if one result feeds the next (find a user's ID, then fetch their orders), run them one after another; if independent (weather in three cities), run them in parallel.",
+            "<b>Keep the set small:</b> three to five well designed tools beat fifty poorly designed ones."
+          ]
+        },
+        {
+          "section": "Planning: plan first"
+        },
+        "Like a project manager breaking a project into schema, API, screens and tests, the agent writes a plan before acting. For a blog post on Kubernetes security: research current threats, pick five to seven practices, gather examples, outline, draft each section, review, add code and formatting.",
+        {
+          "ul": [
+            "<b>Four shapes:</b> sequential (a list), hierarchical (goals broken into tasks), conditional (if this, then that) and iterative (plan a few steps, do them, plan again).",
+            "<b>Versus ReAct:</b> a planner decides mostly up front, can run steps in parallel and shows the whole plan, but wastes more work if the plan was wrong. ReAct adapts naturally but can't see the big picture. Planning suits well structured tasks; ReAct suits exploring.",
+            "<b>In practice</b> most agents blend them: a rough plan, then ReAct inside each step. <i>Planning and reasoning</i>, coming next in this chapter, goes deeper."
+          ]
+        },
+        {
+          "section": "Choosing and combining"
+        },
+        "Four questions: does it need outside information or actions? Use tools. Is the path uncertain? Use ReAct. Is quality critical, with clear criteria? Add reflection. Complex but well structured? Add planning.",
+        "They stack. ReAct plus tools is the backbone. Planning goes on top (a plan, then a small ReAct loop per step). For high-stakes work, the full stack: to build a small REST API, plan the data model, endpoints, input checks and tests; run each step as a ReAct loop with a file reader, code search and a linter; then reflect on error handling, input checks and security. The critic finds a missing check on one endpoint; revise, re-run the tests, deliver.",
+        "<mark>Every pattern you add costs time, tokens and complexity, so there's no single best pattern: for a simple question-answering agent, ReAct with tools is probably all you need.</mark>"
       ]
     }
   ]
