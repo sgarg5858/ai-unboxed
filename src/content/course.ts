@@ -310,7 +310,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'tool-calling',
           name: 'Tool calling: how models use tools',
           load: () => json(import('./chapters/21-tool-calling.json')),
-          soon: true,
         },
         {
           id: 'mcp',

@@ -1116,7 +1116,7 @@
             "caption": "One tool call from start to finish. The model only asks; your code checks and acts."
           }
         },
-        "Tools can be your own code, built-in tools the AI company runs (like web search), or <b>MCP</b> servers, a standard plug that works in any app that supports it. Step through one full example:",
+        "Tools can be your own code, built-in tools the AI company runs (like web search), or <b>MCP</b> servers, a standard plug that works in any app that supports it. <i>Tool calling: how models use tools</i> goes deeper, into how to design tools a model can use well. Step through one full example:",
         {
           "blocks": [
             {

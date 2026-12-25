@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">When the plan breaks: notice the trigger, then make the smallest change that fixes it</title>
+  <desc id="d">Five triggers for re-planning: a task fails, new information turns up, requirements change, a limit is hit such as time, money or rate limits, or a step is blocked. Four responses, from small to large: adjust one step by retrying it or tweaking its inputs; insert a new step; revise the rest of the plan; change the goal, usually by asking the user. Try the smallest first. Example: the agent finds an existing Jira ticket for the same bug, so it adjusts one step and updates that ticket instead of filing a duplicate.</desc>
+  <!--theme-->
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">When the plan breaks, make the smallest change that fixes it</text>
+  <text x="40" y="78" class="muted" font-size="15">Notice the trigger, then go up the ladder only as far as you must</text>
+  <text x="40" y="122" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">1 · NOTICE THE TRIGGER</text>
+  <text x="470" y="122" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">2 · RESPOND, SMALLEST FIRST</text>
+  <rect class="card" x="40" y="138" width="370" height="60" rx="12"/>
+  <text x="60" y="164" class="ink" font-size="17" font-weight="800">A task fails</text>
+  <text x="60" y="185" class="muted" font-size="14">an error, a bad result</text>
+  <rect class="card" x="40" y="210" width="370" height="60" rx="12"/>
+  <text x="60" y="236" class="ink" font-size="17" font-weight="800">New information</text>
+  <text x="60" y="257" class="muted" font-size="14">something you didn't know</text>
+  <rect class="card" x="40" y="282" width="370" height="60" rx="12"/>
+  <text x="60" y="308" class="ink" font-size="17" font-weight="800">Requirements change</text>
+  <text x="60" y="329" class="muted" font-size="14">the user asks for more</text>
+  <rect class="card" x="40" y="354" width="370" height="60" rx="12"/>
+  <text x="60" y="380" class="ink" font-size="17" font-weight="800">A limit is hit</text>
+  <text x="60" y="401" class="muted" font-size="14">time, money, rate limits</text>
+  <rect class="card" x="40" y="426" width="370" height="60" rx="12"/>
+  <text x="60" y="452" class="ink" font-size="17" font-weight="800">A step is blocked</text>
+  <text x="60" y="473" class="muted" font-size="14">waiting on something</text>
+  <path d="M418 318 L456 318" class="sacc"/><path d="M448 311 L460 318 L448 325" class="arrowacc"/>
+  <rect class="possoft" x="470" y="138" width="380" height="70" rx="12"/>
+  <text x="490" y="168" class="posink" font-size="18" font-weight="800">1 · Adjust one step</text>
+  <text x="490" y="191" class="ink" font-size="14">retry it, or tweak its inputs</text>
+  <text x="832" y="168" class="posink" font-size="13" font-weight="700" text-anchor="end">try this first</text>
+  <rect class="accsoft" x="470" y="222" width="490" height="70" rx="12"/>
+  <text x="490" y="252" class="accink" font-size="18" font-weight="800">2 · Insert a new step</text>
+  <text x="490" y="275" class="ink" font-size="14">add what was missing</text>
+  <rect class="heat" x="470" y="306" width="600" height="70" rx="12"/>
+  <text x="490" y="336" class="heatink" font-size="18" font-weight="800">3 · Revise the rest of the plan</text>
+  <text x="490" y="359" class="ink" font-size="14">keep what's done, redo what's left</text>
+  <rect class="negsoft" x="470" y="390" width="690" height="70" rx="12"/>
+  <text x="490" y="420" class="negink" font-size="18" font-weight="800">4 · Change the goal</text>
+  <text x="490" y="443" class="ink" font-size="14">usually: ask the user</text>
+  <text x="1142" y="420" class="negink" font-size="13" font-weight="700" text-anchor="end">last resort</text>
+  <text x="470" y="494" class="muted" font-size="12" font-weight="700" letter-spacing=".08em">EXAMPLE · ERROR LOGS TO TICKETS</text>
+  <text x="470" y="520" class="ink" font-size="15">An open Jira ticket already covers the top error → <tspan class="posink" font-weight="800">adjust one step</tspan>: update it, don't file a duplicate</text>
+</svg>

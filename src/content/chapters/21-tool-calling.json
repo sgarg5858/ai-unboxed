@@ -4,35 +4,170 @@
   "name": "Tool calling: how models use tools",
   "slides": [
     {
-      "title": "Coming soon: Tool calling",
-      "summary": "How a model that can only write text gets things done: it asks your code to run a tool. This chapter is on its way.",
+      "title": "Tools: giving agents hands",
+      "layout": "blog",
+      "summary": "The model never runs a tool: it writes a request with a name and inputs, your code runs it, and the result comes back as text. So the name, description, inputs and errors are all it has to go on, and tool design is user experience for the model.",
       "body": [
-        "A model can only write text. <b>Tool calling</b> lets it ask your code to run something, like a search, a calculator or an API, and read the result before it answers.",
+        "Ask a model \"how many open bugs are assigned to me?\" and on its own it can only say it can't know, or make up a number. Give it one tool, <code>get_bugs</code> (an assignee and a status), and it asks for your open bugs; your code runs the query and gets two back (a login timeout and a CSS overflow on mobile); the model answers with both. Tools turn a model that talks into an agent that does things. This slide follows lesson 3 of Addy Osmani's free course <i>Agent Engineer</i>.",
         {
-          "h": "What this chapter will cover"
+          "section": "What tools change"
+        },
+        "Without tools a model answers from old training data, describes what should be done, reasons about code, guesses at a system's state and drafts messages. With them it answers from live data, does the work, runs the code, checks the real state, and sends the message.",
+        {
+          "section": "Three kinds of tools"
         },
         {
           "ul": [
-            "What a tool definition looks like: a name, a description and its inputs",
-            "How the model decides to call a tool",
-            "The round trip: request, run, result, answer",
-            "Several calls at once, and calls in a chain",
-            "Writing tool descriptions the model understands",
-            "Errors, retries and safety"
+            "<b>Function tools</b>, the most common: functions you write, so you decide the inputs, the output and how it fails. Search the database, create a ticket, send a notification, run the tests.",
+            "<b>Built-in tools</b> from the model platform. On Google's: search grounding (answers based on live web results, to cut made-up facts), code execution (Python in a sandbox, for maths, data and charts) and URL context (fetches a page you point to). Use one when it already does the job and you'd rather the platform handled the sandbox and scaling; write your own for your systems, your business rules, or what built-ins don't cover.",
+            "<b>Agents as tools:</b> a trip-planning agent hands work to helper agents for flights, hotels and activities, each with its own tools and instructions; to the main agent each is just another tool. Worth it when a sub-task is complex, should be kept apart, or needs a different model or setup."
           ]
-        }
-      ],
-      "viz": [
+        },
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "05",
-            "title": "Tool calling",
-            "orbit": ["Schema", "Call", "Run", "Result", "Answer"],
-            "status": ["Calling the draft tool", "Parsing the JSON", "Drafting slides"],
-            "progress": 0.1
+          "section": "How a tool call works: six steps"
+        },
+        {
+          "figure": {
+            "src": "images/tl-flow-light.svg",
+            "darkSrc": "images/tl-flow-dark.svg",
+            "alt": "A tool call in six steps, between the model and your code. 1: your code sends the message and the list of tools. 2: the model decides a tool is needed, which one and with which inputs. 3: it returns a tool call instead of text: get_weather with city Tokyo and units celsius. 4: your code runs the real function. 5: your code sends the result back as text: temperature 18, partly cloudy, humidity 65. 6: the model answers, or asks for another tool. The name, description, inputs and errors are all the model sees.",
+            "width": 1200,
+            "height": 560
           }
+        },
+        "<mark>The model never runs a tool: it writes a structured request (a name and inputs), your code runs it, and the result comes back as text, so you stay in control.</mark> In the example the user never asked for Celsius; the model chose it because Tokyo uses it.",
+        {
+          "ul": [
+            "<b>Several tools:</b> for Tokyo and London, either one after another (Tokyo, then London, then the answer) or in parallel: the model asks for both in one reply and you save a whole round trip. Many models support that.",
+            "<b>In a loop, it's an agent:</b> send the message and tools; if the reply is text, you're done; if it's a tool call, run it, add the result, and go again. <i>The internals of coding agents</i> shows this loop in a real product."
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "The agent loop",
+              "source": [
+                "send(message, tools)",
+                "loop:",
+                "  reply = model(conversation)",
+                "  if reply is text: done",
+                "  if reply is a tool call:",
+                "    result = run(reply.name, reply.inputs)  # your code",
+                "    conversation += result"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Tool design is user experience for the model"
+        },
+        "The name, description and inputs are all the model sees, so designing a tool is designing an interface for the model. Six rules:",
+        {
+          "ol": [
+            "<b>Clear names, a verb plus a noun:</b> <code>do_thing</code> → <code>search_knowledge_base</code>, <code>api_call</code> → <code>create_support_ticket</code>, <code>process</code> → <code>validate_email_address</code>, <code>get_data</code> → <code>get_order_by_id</code>, <code>run</code> → <code>execute_sql_query</code>.",
+            "<b>One tool, one job:</b> <code>manage_orders</code> with an action of create, read, update or delete makes the model pick the action and the inputs at once. Split it into <code>get_order</code>, <code>create_order</code> and <code>cancel_order</code>, each with only the inputs it needs; <code>cancel_order</code> can say it only works before shipping.",
+            "<b>Describe the inputs:</b> inputs called <code>q</code> and <code>n</code> say nothing. <code>search_products</code> with a query, and max results (a whole number from 1 to 50, 10 by default), says everything.",
+            "<b>Return only what's needed:</b> every result lands in the context window. Not the raw response with headers, internal IDs, status history and billing; just the order number, status, items, tracking number and delivery date.",
+            "<b>Errors the model can act on:</b> \"Error: failed\" leaves it stuck. \"Order not found; order numbers look like ORD- and five digits\" lets it fix the input and retry.",
+            "<b>Put the behaviour in the description:</b> what it does, when to use it, what it returns, and its limits. \"<code>search_knowledge_base</code>: for questions about company policy, products and processes. Returns the top five articles with title, summary and link. Does not search the web; use web search for that.\""
+          ]
+        },
+        {
+          "section": "The N×M problem and MCP"
+        },
+        "Three AI apps (a coding assistant, a research agent and a support bot) each want four services (Slack, Jira, GitHub and Salesforce): without a standard that's 3 × 4 = 12 custom integrations, multiplying with every app or service added. With the <b>Model Context Protocol</b>, each app speaks MCP once and each service offers it once: 3 + 4 = 7, like USB replacing a cable per device. The course's advice: build your tools as MCP servers and support MCP in your apps. <i>MCP: connecting AI to tools and data</i> covers it in depth.",
+        {
+          "section": "Six pitfalls"
+        },
+        {
+          "ol": [
+            "<b>Too many tools:</b> each definition uses context and makes choosing harder. 1 to 5 is fine; 5 to 15 if the names are clearly different; 15 to 30, group them or add a step that picks a group; over 30, pick a category (like order management) first, then a tool.",
+            "<b>Vague descriptions:</b> \"lookup: looks up information\" could mean anything. \"<code>lookup_employee</code>: takes a name or an ID, returns department, role, email and manager; use it for questions about one person.\"",
+            "<b>Thin API wrappers:</b> a generic request tool (method, URL, headers, body) makes the model guess addresses, sign-in details and formats, often wrongly. <code>get_customer_orders</code> with an email and a status filter hides all that: sign-in and parsing belong in your code.",
+            "<b>Errors with no information:</b> \"not found\" should say what, and suggest a fix (\"did you mean this customer?\"); bad input should name the expected format; rate limits should say how long to wait; a sign-in failure should explain itself. Useless errors make agents loop or give up.",
+            "<b>Returning too much:</b> filter at the source, pick only the fields that matter, page results, summarise long text, and cut long strings to about 200 characters.",
+            "<b>No timeouts:</b> a call to an outside service can hang forever. Give every call a limit and return a clear error when it's hit."
+          ]
+        },
+        "The course's checklist of twelve: a verb-plus-noun name; a description of what, when and what it returns; one job; clear input names; input descriptions with format examples; required and optional marked; small output; actionable errors; timeouts; sign-in handled in your code; a cap on output size; and every tool tested on its own before the agent sees it.",
+        {
+          "section": "Example: an on-call agent"
+        },
+        "A model without tools is a phone with no apps; designing tools is building the agent's app store. (On Google's stack, Vertex AI function calling lets Gemini write tool calls, and the Agent Development Kit takes Python functions, built-in tools, other agents, and third-party tools from LangChain, CrewAI or any MCP server.) An on-call agent has six tools: get alert details, query metrics, search logs, list recent deploys, get runbook and create incident.",
+        {
+          "ol": [
+            "\"Alert ALT-9876 just fired.\" Alert details: auth service, high latency, priority one, 99th-percentile latency over two seconds for five minutes.",
+            "Metrics and recent deploys: latency spiked at 14:05; deploy #456 went out at 14:02.",
+            "Logs from 14:05: database connection pool exhausted. The runbook for high latency: check recent changes, then the pool size.",
+            "Answer: deploy #456 is the likely cause; review its database settings, check the pool size, consider rolling back. Open an incident?"
+          ]
+        },
+        "<mark>Six well-designed tools, each with one job, and the agent found the cause in five calls.</mark>"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "src": "videos/tool-calling/tools_giving_agents_hands.mp4",
+      "title": "Tools: giving agents hands",
+      "description": "What tools change, the three kinds, how a tool call works in six steps, parallel calls and the agent loop, six design rules, the N×M problem and MCP, six pitfalls with a checklist, and an on-call agent that finds a bad deploy in five calls.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A model that talks, an agent that does"
+        },
+        {
+          "at": 46,
+          "label": "What tools change"
+        },
+        {
+          "at": 72,
+          "label": "Three kinds of tools"
+        },
+        {
+          "at": 153,
+          "label": "How a tool call works: six steps"
+        },
+        {
+          "at": 196,
+          "label": "Example: the weather, in parallel, in a loop"
+        },
+        {
+          "at": 278,
+          "label": "Design rules 1–3: names, one job, inputs"
+        },
+        {
+          "at": 346,
+          "label": "Design rules 4–6: outputs, errors, descriptions"
+        },
+        {
+          "at": 402,
+          "label": "The N×M problem and MCP"
+        },
+        {
+          "at": 457,
+          "label": "Pitfalls 1–3"
+        },
+        {
+          "at": 519,
+          "label": "Pitfalls 4–6, and a checklist of twelve"
+        },
+        {
+          "at": 593,
+          "label": "A phone with no apps"
+        },
+        {
+          "at": 635,
+          "label": "Example: an on-call agent"
+        },
+        {
+          "at": 702,
+          "label": "Next: MCP"
         }
       ]
     }

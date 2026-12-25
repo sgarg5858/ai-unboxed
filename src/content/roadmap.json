@@ -71,8 +71,15 @@
             {
               "name": "Tool calling (function calling)",
               "goto": {
-                "chapter": "assistant",
-                "slide": 5
+                "chapter": "tool-calling",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Kinds of tools: functions, built-in tools, agents as tools",
+              "goto": {
+                "chapter": "tool-calling",
+                "slide": 1
               }
             },
             {
@@ -1087,7 +1094,32 @@
               }
             },
             {
-              "name": "Planning"
+              "name": "Planning",
+              "goto": {
+                "chapter": "agents",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Re-planning: triggers and the smallest fix",
+              "goto": {
+                "chapter": "agents",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Tree of thoughts and self-consistency for agent decisions",
+              "goto": {
+                "chapter": "agents",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Classic agent failures: loops, drift, cascades",
+              "goto": {
+                "chapter": "agents",
+                "slide": 4
+              }
             },
             {
               "name": "Reflection",
@@ -1175,6 +1207,13 @@
         {
           "title": "Model Context Protocol (MCP) and Agent-to-Agent (A2A)",
           "topics": [
+            {
+              "name": "The N×M integration problem MCP solves",
+              "goto": {
+                "chapter": "tool-calling",
+                "slide": 1
+              }
+            },
             {
               "name": "MCP servers",
               "goto": {
@@ -1931,6 +1970,13 @@
               "goto": {
                 "chapter": "advanced-context",
                 "slide": 4
+              }
+            },
+            {
+              "name": "Tool design pitfalls: too many tools, vague descriptions, thin API wrappers",
+              "goto": {
+                "chapter": "tool-calling",
+                "slide": 1
               }
             },
             {

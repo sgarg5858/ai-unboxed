@@ -187,6 +187,65 @@
           "label": "Next: planning and reasoning"
         }
       ]
+    },
+    {
+      "src": "videos/agents/planning_reasoning.mp4",
+      "title": "Planning and reasoning",
+      "description": "Why agents plan, plan-first versus reactive, levels of a plan, re-planning with the smallest fix (an error-logs-to-tickets example), chain of thought, tree of thoughts and self-consistency for decisions, the orchestration layer, and five classic failures.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Packing for a trip"
+        },
+        {
+          "at": 36,
+          "label": "Why plan at all"
+        },
+        {
+          "at": 82,
+          "label": "Plan first, or react?"
+        },
+        {
+          "at": 169,
+          "label": "Levels of a plan"
+        },
+        {
+          "at": 200,
+          "label": "Re-planning: the smallest fix"
+        },
+        {
+          "at": 254,
+          "label": "Example: error logs to tickets"
+        },
+        {
+          "at": 330,
+          "label": "Chain of thought: how many servers?"
+        },
+        {
+          "at": 367,
+          "label": "Tree of thoughts: fixing timeouts"
+        },
+        {
+          "at": 394,
+          "label": "Self-consistency, and what it costs"
+        },
+        {
+          "at": 439,
+          "label": "The orchestration layer"
+        },
+        {
+          "at": 485,
+          "label": "Five classic failures"
+        },
+        {
+          "at": 549,
+          "label": "What comes next"
+        }
+      ]
     }
   ],
   "slides": [
@@ -473,7 +532,7 @@
           "ul": [
             "<b>Four shapes:</b> sequential (a list), hierarchical (goals broken into tasks), conditional (if this, then that) and iterative (plan a few steps, do them, plan again).",
             "<b>Versus ReAct:</b> a planner decides mostly up front, can run steps in parallel and shows the whole plan, but wastes more work if the plan was wrong. ReAct adapts naturally but can't see the big picture. Planning suits well structured tasks; ReAct suits exploring.",
-            "<b>In practice</b> most agents blend them: a rough plan, then ReAct inside each step. <i>Planning and reasoning</i>, coming next in this chapter, goes deeper."
+            "<b>In practice</b> most agents blend them: a rough plan, then ReAct inside each step. <i>Planning and reasoning</i>, the next slide, goes deeper."
           ]
         },
         {
@@ -482,6 +541,89 @@
         "Four questions: does it need outside information or actions? Use tools. Is the path uncertain? Use ReAct. Is quality critical, with clear criteria? Add reflection. Complex but well structured? Add planning.",
         "They stack. ReAct plus tools is the backbone. Planning goes on top (a plan, then a small ReAct loop per step). For high-stakes work, the full stack: to build a small REST API, plan the data model, endpoints, input checks and tests; run each step as a ReAct loop with a file reader, code search and a linter; then reflect on error handling, input checks and security. The critic finds a missing check on one endpoint; revise, re-run the tests, deliver.",
         "<mark>Every pattern you add costs time, tokens and complexity, so there's no single best pattern: for a simple question-answering agent, ReAct with tools is probably all you need.</mark>"
+      ]
+    },
+    {
+      "title": "Planning and reasoning",
+      "layout": "blog",
+      "summary": "Plan enough to see the whole task, run each step as a ReAct loop, and when something breaks, make the smallest change that fixes it. Save the expensive reasoning for decisions that matter.",
+      "body": [
+        "Packing for a trip, you could grab things as you think of them and arrive with three chargers and no passport. Or you make a list: check the weather, plan each day, pack for that. If the forecast changes the night before, you swap the sandals for boots; you don't start the list again. That's planning, and re-planning. <i>Agentic design patterns</i> above introduced planning as one pattern; this slide goes deeper.",
+        {
+          "section": "Why plan at all?"
+        },
+        "A two-step task can just react. A big task without a plan goes wrong in set ways: the agent forgets what it did, repeats work, misses steps that depend on each other, or wanders off the goal.",
+        "The loop the course uses: get the mission, scan the scene (what tools and information do I have?), think, act, observe, and check whether the goal is met; if not, think again. Mission: summarise this week's GitHub activity. Scan: a GitHub tool with pull requests, issues and commits. Then fetch each, observe, and repeat until the summary is written.",
+        {
+          "section": "Plan first, or react?"
+        },
+        {
+          "ul": [
+            "<b>Plan, then execute:</b> write the whole plan up front. Moving a codebase from Python 2 to 3: list every file, check which libraries support Python 3, run the automatic converter, fix what it can't (like text versus bytes), update the tests, run them, fix failures, update the build pipeline. It shows what depends on what and what can run in parallel, but the plan might be wrong, it's rigid when surprises come, it costs tokens and time, and it's overkill for small tasks.",
+            "<b>Reactive (ReAct):</b> decide one step at a time from the last result. It adapts and explores well, but has no big picture, struggles to run steps in parallel, and can wander.",
+            "<b>Plan more</b> when the task is well understood, has parallel parts, or failure is expensive. <b>React more</b> when it's exploratory, the path is uncertain, speed matters most, or it's under three steps."
+          ]
+        },
+        "<mark>Use both: a light plan of three to seven steps, each step run as a ReAct loop, and re-plan every so often or whenever something breaks.</mark>",
+        "Plans have levels: the goal (ship the new feature), sub-goals (build the API, build the screen), tasks (write the endpoint, add the tests) and single steps (run one command). Agents usually plan at the sub-goal and task levels: the goal comes from you, and single steps are decided inside each ReAct loop.",
+        {
+          "section": "When the plan breaks: re-planning"
+        },
+        "The plan is written, the agent is halfway through, and something goes wrong. First it has to notice the trigger; then it responds with the smallest change that fixes it.",
+        {
+          "figure": {
+            "src": "images/agt-replan-light.svg",
+            "darkSrc": "images/agt-replan-dark.svg",
+            "alt": "Five triggers for re-planning: a task fails, new information turns up, requirements change, a limit is hit (time, money, rate limits), or a step is blocked. Four responses from small to large: adjust one step (retry or tweak inputs), insert a new step, revise the rest of the plan, or change the goal, usually by asking the user. Try the smallest first. Example: an open Jira ticket already covers the top error, so the agent adjusts one step and updates it instead of filing a duplicate.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        "<mark>Try a local fix first: throwing the whole plan away wastes the work already done and makes the agent harder to predict.</mark>",
+        {
+          "section": "Example: error logs to tickets"
+        },
+        "The task: go through the last day of error logs and file a Jira ticket for each real problem.",
+        {
+          "ol": [
+            "Fetch the last 24 hours of error logs.",
+            "Group them by error type.",
+            "Rank the groups by how often they happen: a database timeout (412 times), a payment webhook failure (90) and a missing image (31).",
+            "File a ticket for each of the top three. Before the first, the agent searches Jira and finds an open ticket for that exact timeout, filed last week. That's new information, a trigger. The smallest fix: change this one step and add today's count, with a link to the logs, to the existing ticket.",
+            "Post a summary to the team: one ticket updated, two created."
+          ]
+        },
+        "Without that check the team would have a duplicate ticket, and two people chasing the same bug.",
+        {
+          "section": "Reasoning inside each step"
+        },
+        "Plans need good reasoning in each step. <i>How agents think</i> above introduced these techniques; here's how they help an agent decide.",
+        {
+          "ul": [
+            "<b>Chain of thought:</b> peak load would fill 100 servers, so the quick answer is 100. Step by step: a server shouldn't run above 80%, so that load needs 125, plus one spare in case a server fails: 126. The quick answer ran every server flat out with no backup.",
+            "<b>Tree of thoughts:</b> an API keeps timing out. The agent scores a cache 7 out of 10, speeding up the slow query 6, and more servers 8. Decision: add servers first to stop the timeouts today, then the cache to cut the load for good.",
+            "<b>Self-consistency:</b> reason about the same question several times, separately, and take the majority. Deploy on Friday afternoon? Few people around at the weekend: no. Small change, tests pass: yes. The on-call engineer is new: no. Two out of three say no, so it recommends Monday."
+          ]
+        },
+        "Chain of thought costs about one normal pass; tree of thoughts and self-consistency cost about three to five times as much, so save them for decisions where a mistake is expensive.",
+        {
+          "section": "The orchestration layer"
+        },
+        "Like a conductor who keeps everyone in time without playing, the orchestration layer runs the plan. It has a <b>plan manager</b> (keeps the plan, tracks what's done), an <b>execution engine</b> (runs each step), a <b>monitor</b> (checks each result against what was expected) and <b>re-planning logic</b> (decides when, and how much, to change the plan).",
+        "Building one means five decisions: how deep to plan; when to re-plan (every step, every few, or only on failure); what to do on failure (retry, skip or ask a human); which steps run in parallel; and how much reasoning to show the user.",
+        {
+          "section": "Five classic failures"
+        },
+        {
+          "ol": [
+            "<b>Infinite loops:</b> the same failing step forever. Cap the steps and notice repeated actions.",
+            "<b>Plan drift:</b> the work slides away from the goal. Check each step against it.",
+            "<b>Over-planning:</b> a six-step plan for \"what's 2 + 2?\". Skip planning under three steps.",
+            "<b>Cascading failures:</b> a login token expires but the tool reports a formatting error, so the agent fixes the formatting again and again and every later step builds on the mistake. Check results between steps and pass on the real error message.",
+            "<b>Running out of context:</b> early decisions fall out of the window. Summarise finished steps and keep the plan and its progress stored outside the window."
+          ]
+        },
+        "Memory, which keeps long plans on track, is covered in <i>Context engineering</i>. Several agents working together get their own chapter, <i>Multi-agent systems and orchestration</i>, coming soon."
       ]
     }
   ]
