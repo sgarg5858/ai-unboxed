@@ -1054,13 +1054,6 @@
               }
             },
             {
-              "name": "Agentic RAG",
-              "goto": {
-                "chapter": "rag",
-                "slide": 9
-              }
-            },
-            {
               "name": "Citations",
               "goto": {
                 "chapter": "rag",
@@ -1079,6 +1072,53 @@
               "goto": {
                 "chapter": "rag",
                 "slide": 10
+              }
+            }
+          ]
+        },
+        {
+          "title": "Agentic RAG: search in a loop",
+          "topics": [
+            {
+              "name": "Agentic RAG",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "The agentic RAG loop: plan, retrieve, evaluate, refine, generate, verify",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Query decomposition and multi-hop retrieval",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Adaptive source selection",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Self-correction: re-querying, result checks, human fallback",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
+              }
+            },
+            {
+              "name": "Basic vs agentic RAG: when the extra cost is worth it",
+              "goto": {
+                "chapter": "rag",
+                "slide": 9
               }
             }
           ]

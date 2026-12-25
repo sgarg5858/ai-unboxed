@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Basic RAG searches once; agentic RAG searches in a loop</title>
+  <desc id="d">Basic RAG is a straight line: the question, one search, then an answer from whatever came back, with no checks. Agentic RAG is a loop of six steps. 1, plan: what do I need to find? 2, retrieve: search the knowledge bases. 3, evaluate: are the results good enough? If not, 4, refine: change the query, and go back to retrieve. If they are, 5, generate the answer, with citations. 6, verify: does every claim check out? If not, go back to step 1 and gather more. If it does, return the answer. Cap the loop at 3 to 5 rounds, then give the best answer and say how sure it is.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" x="0" y="0" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Agentic RAG: search in a loop, not once</text>
+  <text x="40" y="78" class="muted" font-size="15" font-weight="600">The agent checks its results and its answer, and searches again when they fall short</text>
+
+  <text x="40" y="124" class="muted head mono">BASIC RAG</text>
+  <rect class="sunk" x="180" y="102" width="200" height="44" rx="10"/><text x="280" y="130" class="ink" font-size="15" font-weight="600" text-anchor="middle">question</text>
+  <path d="M380 124 L414 124" class="line"/><path d="M410 118 L420 124 L410 130" class="arrowhead"/>
+  <rect class="sunk" x="420" y="102" width="200" height="44" rx="10"/><text x="520" y="130" class="ink" font-size="15" font-weight="600" text-anchor="middle">search once</text>
+  <path d="M620 124 L654 124" class="line"/><path d="M650 118 L660 124 L650 130" class="arrowhead"/>
+  <rect class="sunk" x="660" y="102" width="300" height="44" rx="10"/><text x="810" y="130" class="ink" font-size="15" font-weight="600" text-anchor="middle">answer from whatever came back</text>
+  <text x="980" y="130" class="negink" font-size="15" font-weight="700">✕ no checks</text>
+
+  <path d="M40 172 L1160 172" class="thin"/>
+  <text x="40" y="204" class="accink head mono">AGENTIC RAG</text>
+
+  <rect class="card" x="40" y="226" width="180" height="64" rx="12"/><text x="130" y="252" class="ink" font-size="17" font-weight="800" text-anchor="middle">1 · Plan</text><text x="130" y="274" class="muted" font-size="13" font-weight="600" text-anchor="middle">what do I need to find?</text>
+  <path d="M220 258 L274 258" class="line"/><path d="M270 252 L280 258 L270 264" class="arrowhead"/>
+  <rect class="card" x="280" y="226" width="180" height="64" rx="12"/><text x="370" y="252" class="ink" font-size="17" font-weight="800" text-anchor="middle">2 · Retrieve</text><text x="370" y="274" class="muted" font-size="13" font-weight="600" text-anchor="middle">search your sources</text>
+  <path d="M460 258 L514 258" class="line"/><path d="M510 252 L520 258 L510 264" class="arrowhead"/>
+  <rect class="heat" x="520" y="226" width="180" height="64" rx="12"/><text x="610" y="252" class="heatink" font-size="17" font-weight="800" text-anchor="middle">3 · Evaluate</text><text x="610" y="274" class="muted" font-size="13" font-weight="600" text-anchor="middle">are results good enough?</text>
+  <path d="M700 258 L754 258" class="spos"/><path d="M750 252 L760 258 L750 264" class="arrowhead"/><text x="727" y="248" class="posink" font-size="13" font-weight="700" text-anchor="middle">yes</text>
+  <rect class="card" x="760" y="226" width="180" height="64" rx="12"/><text x="850" y="252" class="ink" font-size="17" font-weight="800" text-anchor="middle">5 · Generate</text><text x="850" y="274" class="muted" font-size="13" font-weight="600" text-anchor="middle">the answer, with citations</text>
+
+  <path d="M590 290 L522 380" class="sheat"/><path d="M520 370 L518 386 L531 377" class="arrowhead"/><text x="574" y="340" class="heatink" font-size="13" font-weight="700">no</text>
+  <rect class="card" x="400" y="386" width="180" height="64" rx="12"/><text x="490" y="412" class="ink" font-size="17" font-weight="800" text-anchor="middle">4 · Refine</text><text x="490" y="434" class="muted" font-size="13" font-weight="600" text-anchor="middle">change the query or source</text>
+  <path d="M450 386 L398 296" class="sheat"/><path d="M393 306 L396 290 L405 302" class="arrowhead"/>
+
+  <path d="M850 290 L850 380" class="line"/><path d="M844 376 L850 386 L856 376" class="arrowhead"/>
+  <rect class="heat" x="760" y="386" width="180" height="64" rx="12"/><text x="850" y="412" class="heatink" font-size="17" font-weight="800" text-anchor="middle">6 · Verify</text><text x="850" y="434" class="muted" font-size="13" font-weight="600" text-anchor="middle">is every claim backed?</text>
+  <path d="M940 418 L974 418" class="spos"/><path d="M970 412 L980 418 L970 424" class="arrowhead"/><text x="957" y="408" class="posink" font-size="13" font-weight="700" text-anchor="middle">yes</text>
+  <rect class="possoft" x="980" y="386" width="180" height="64" rx="12"/><text x="1070" y="424" class="posink" font-size="17" font-weight="800" text-anchor="middle">✓ Return the answer</text>
+
+  <path d="M850 450 L850 500 L130 500 L130 296" class="sheat"/><path d="M124 300 L130 290 L136 300" class="arrowhead"/>
+  <text x="490" y="524" class="heatink" font-size="14" font-weight="700" text-anchor="middle">no → back to step 1, gather more</text>
+
+  <rect class="sunk" x="980" y="226" width="180" height="64" rx="12"/><text x="1070" y="252" class="ink" font-size="14" font-weight="800" text-anchor="middle">Cap it: 3–5 rounds</text><text x="1070" y="274" class="muted" font-size="12" font-weight="600" text-anchor="middle">then the best answer + how sure</text>
+</svg>

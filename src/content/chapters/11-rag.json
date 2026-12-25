@@ -102,6 +102,7 @@
           ]
         },
         "<mark>Indexing happens once per document, so it can be slow. Answering runs on every question, so it must be fast.</mark>",
+        "For now, picture one search per question. <i>When one search isn't enough</i>, later in this chapter, turns that search into a loop that checks its results and searches again.",
         {
           "note": "A first version takes about 20 lines with any framework. Making it reliable is the real work: chunking, search quality and testing. The rest of this chapter covers each one.",
           "kind": "dev"
@@ -619,156 +620,140 @@
     },
     {
       "title": "When one search isn't enough",
-      "summary": "Real questions are follow-ups, vague or multi-step. Rewrite them, search several ways, or let the model search as often as it needs.",
+      "layout": "blog",
+      "summary": "Basic RAG searches once and trusts what comes back. Agentic RAG makes search a tool in a loop: plan, retrieve, evaluate, refine, answer, verify. Where one search breaks, the loop worked through, four capabilities, self-correction, four patterns, the cost, and the pitfalls.",
       "body": [
-        "Basic RAG searches once with the user's exact words. That breaks in three common cases:",
+        "Basic RAG searches once, with the user's words, and answers from whatever comes back. Ask it to compare Q3 revenue in North America and Europe, and it may find the North America report and an old Q2 report for Europe, and answer anyway, with the wrong quarter's numbers. <b>Agentic RAG</b> puts an agent in charge of retrieval: it decides when to search, what to search for, whether the results are good enough, and when to try again. So far this chapter has used one search per question; here search becomes a loop. This follows lesson 8 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        {
+          "section": "Where one search breaks"
+        },
         {
           "ul": [
-            "<b>Follow-ups.</b> “What about tablets?” means nothing alone. <b>Query rewriting</b> uses an LLM and the chat history to turn it into a standalone question: “Can I return an opened tablet?”",
-            "<b>Vague or short questions.</b> Search with several rewordings and merge the results (<b>multi-query</b>). Or have the LLM draft a possible answer and search with that, because answers look more like documents than questions do (<b>HyDE</b>).",
-            "<b>Multi-step questions.</b> “Which of our German suppliers delivered late last quarter?” needs one search to find the suppliers, then one for each."
+            "<b>The words don't match.</b> \"How to fix a slow database\" can miss a document called \"Query optimization techniques\".",
+            "<b>The answer spans several documents.</b> A remote work policy for international employees needs the remote work policy, the international employment guidelines and the tax rules. One search grabs a handful and hopes.",
+            "<b>Weak first results.</b> Basic RAG is stuck with them; it can't decide to try a different search.",
+            "<b>The question needs breaking down.</b> The revenue question needs one search per region and one for the reasons.",
+            "<b>Nothing checks the answer.</b> If the documents are outdated, off-topic or contradict each other, it answers anyway."
           ]
         },
-        "<mark>In agentic RAG, search is a tool the model calls. It decides what to search for, reads the results, and searches again until it has enough.</mark>",
-        "This costs more model calls and time, but it handles questions one search can't. Many assistants now work this way.",
         {
-          "more": "How does the model “call” search?",
-          "text": "It doesn't run the search itself. It writes a request for a search, the software runs it, and the results are added to the conversation.",
-          "goto": {
-            "chapter": "assistant",
-            "slide": 5
-          },
-          "link": "Tools in Assistant architecture"
+          "section": "Smaller fixes: improve the one search"
+        },
+        "Some fixes keep the pipeline and just search better:",
+        {
+          "ul": [
+            "<b>Query rewriting:</b> an LLM uses the chat history to turn a follow-up into a question that stands alone. \"What about tablets?\" becomes \"Can I return an opened tablet?\"",
+            "<b>Multi-query:</b> search with several rewordings and merge the result lists, for example with RRF.",
+            "<b>HyDE:</b> have the LLM draft a possible answer and search with that, because answers look more like documents than questions do.",
+            "<b>GraphRAG:</b> extract people, products and their links into a graph, for questions like \"how is A connected to B?\". It helps with those, but it's costly to build."
+          ]
+        },
+        "All of these still search a set number of times. When a question needs more, hand the searching to an agent.",
+        {
+          "section": "What makes it agentic"
+        },
+        "<mark>In agentic RAG, search is a tool the agent calls: it decides what to search for, checks what comes back, and searches again until it has enough.</mark> (How a model calls a tool is in <i>Tool calling</i>.) That gives it four powers:",
+        {
+          "ul": [
+            "<b>It decides when to search.</b> If the answer is already in the conversation, it skips the search.",
+            "<b>It rewrites its own queries.</b> \"fix slow database\" returns generic articles, so it tries \"PostgreSQL query optimization for slow JOIN operations\" and gets specific techniques.",
+            "<b>It cross-references sources:</b> the internal knowledge base, then the public docs, then recent support tickets.",
+            "<b>It corrects itself.</b> After answering, it checks the answer against the documents, and searches again if something is contradicted or missing."
+          ]
         },
         {
-          "more": "What about knowledge graphs (GraphRAG)?",
-          "text": "Some systems also extract people, products and their relationships into a graph, so questions like “how is A connected to B?” or “what are the main themes across all these reports?” can follow links instead of matching text. It helps with those questions but is costly to build. Start with hybrid search and reranking."
-        }
-      ],
-      "viz": [
+          "section": "The loop: plan, retrieve, evaluate, refine, answer, verify"
+        },
         {
-          "type": "tabs",
-          "tabs": [
-            {
-              "label": "Rewrite",
-              "blocks": [
-                {
-                  "type": "stages",
-                  "items": [
-                    {
-                      "label": "Chat so far",
-                      "sub": "User: Can I return an opened laptop?<br>Assistant: No, only exchange it. [1]",
-                      "tone": "muted"
-                    },
-                    {
-                      "label": "New message",
-                      "sub": "“What about tablets?”",
-                      "value": "too vague to search",
-                      "tone": "heat"
-                    },
-                    {
-                      "label": "Rewritten for search",
-                      "sub": "“Can I return an opened tablet?”",
-                      "value": "search this",
-                      "tone": "pos"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "label": "Multi-query",
-              "blocks": [
-                {
-                  "type": "stages",
-                  "items": [
-                    {
-                      "label": "“laptop won't turn on”",
-                      "value": "original",
-                      "tone": "muted"
-                    },
-                    {
-                      "label": "“laptop not powering up”",
-                      "value": "rewording",
-                      "tone": "accent"
-                    },
-                    {
-                      "label": "“nothing happens when I press the power button”",
-                      "value": "rewording",
-                      "tone": "accent"
-                    },
-                    {
-                      "label": "“battery dead, laptop won't start”",
-                      "value": "rewording",
-                      "tone": "accent"
-                    }
-                  ]
-                },
-                {
-                  "type": "caption",
-                  "html": "Search with each, then merge the result lists, for example with RRF."
-                }
-              ]
-            },
-            {
-              "label": "Agentic",
-              "blocks": [
-                {
-                  "type": "stepper",
-                  "accumulate": true,
-                  "nextLabel": "Next step",
-                  "steps": [
-                    {
-                      "item": {
-                        "label": "Which German suppliers delivered late last quarter?",
-                        "value": "user",
-                        "tone": "muted"
-                      },
-                      "caption": "No single document answers this."
-                    },
-                    {
-                      "item": {
-                        "label": "search(\"suppliers based in Germany\")",
-                        "sub": "→ Müller GmbH, Fischer AG",
-                        "value": "model",
-                        "mono": true,
-                        "tone": "accent"
-                      },
-                      "caption": "The model decides the first thing it needs to know."
-                    },
-                    {
-                      "item": {
-                        "label": "search(\"Müller GmbH deliveries Q3\")",
-                        "sub": "→ 4 of 20 deliveries late",
-                        "value": "model",
-                        "mono": true,
-                        "tone": "accent"
-                      },
-                      "caption": "Then it searches for each supplier."
-                    },
-                    {
-                      "item": {
-                        "label": "search(\"Fischer AG deliveries Q3\")",
-                        "sub": "→ none late",
-                        "value": "model",
-                        "mono": true,
-                        "tone": "accent"
-                      }
-                    },
-                    {
-                      "item": {
-                        "label": "“Müller GmbH: 4 late deliveries [2]. Fischer AG had none [3].”",
-                        "value": "answer",
-                        "tone": "pos"
-                      },
-                      "caption": "It answers once it has enough. The suppliers are made up."
-                    }
-                  ]
-                }
-              ]
-            }
+          "figure": {
+            "src": "images/rag-loop-light.svg",
+            "darkSrc": "images/rag-loop-dark.svg",
+            "alt": "Basic RAG is a straight line: question, one search, an answer from whatever came back, with no checks. Agentic RAG is a loop. 1 plan: what do I need to find? 2 retrieve: search your sources. 3 evaluate: are the results good enough? If not, 4 refine: change the query or source, and retrieve again. If yes, 5 generate the answer with citations. 6 verify: is every claim backed? If not, go back to step 1 and gather more; if yes, return the answer. Cap the loop at 3 to 5 rounds, then give the best answer and say how sure it is.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        {
+          "ol": [
+            "<b>Plan:</b> what do I need to find? A simple question gets one search; a complex one is split. \"How did customer satisfaction change after we launched the support chatbot?\" becomes four searches: scores before, the launch date, scores after, and any analysis linking them.",
+            "<b>Retrieve:</b> run the searches, in a vector database, a search API, a structured database, or a mix.",
+            "<b>Evaluate:</b> check the results for <b>relevance</b> (do they address the question?), <b>completeness</b> (is everything there?), <b>freshness</b> (are they up to date?) and <b>consistency</b> (do the sources agree?).",
+            "<b>Refine,</b> if they fall short: reword the query, try a more specialised source, split the question further, or widen the search to related ideas. Then retrieve again.",
+            "<b>Generate</b> the answer from the documents, citing them so readers can check.",
+            "<b>Verify:</b> does it contradict any document? Is every claim backed? Are there gaps or hedging that call for more searching? If it fails, go back to step 1."
           ]
-        }
+        },
+        "<mark>Basic RAG trusts its first results; agentic RAG checks both its results and its own answer before it replies.</mark>",
+        {
+          "section": "Worked example: a revenue question"
+        },
+        "\"Compare our Q3 revenue in North America and Europe, and explain the difference.\"",
+        {
+          "ol": [
+            "<b>Plan</b> three searches: North America revenue in Q3, Europe revenue in Q3, and what drove each region.",
+            "<b>Retrieve:</b> the North America Q3 report (up 15.2%), only a Q2 report for Europe, and nothing useful on drivers.",
+            "<b>Evaluate:</b> North America passes; Europe fails on freshness. Basic RAG would have answered here, with the wrong numbers.",
+            "<b>Refine:</b> search \"Europe regional revenue report, Q3 2025\" and find it (up 3.1%).",
+            "<b>Generate:</b> \"North America grew 15%, Europe 3%. The gap was driven mainly by strong sales in Asia Pacific.\"",
+            "<b>Verify</b> claim by claim: 15% against 15.2% is supported (rounded); 3% against 3.1% is supported; no source mentions Asia Pacific, so that claim fails. Back to step 1: a search for Q3 revenue drivers finds that enterprise renewals lifted North America and a July price change slowed Europe. The new answer cites four sources, and every claim checks out."
+          ]
+        },
+        "That took five searches and several model calls instead of one of each, but the answer is right.",
+        {
+          "section": "Four capabilities"
+        },
+        {
+          "ul": [
+            "<b>Autonomous query planning:</b> it splits a question into searches by itself, without templates or rules.",
+            "<b>Adaptive source selection:</b> it picks the source that fits. Company policy → the policy database; customer information → the CRM; technical docs → the engineering wiki; recent events → web search; product specs → the product catalogue; historical data → the data warehouse.",
+            "<b>Context-aware expansion:</b> it reuses what it found. If the first search mentions Project Alpha, later searches add \"Project Alpha\".",
+            "<b>Multi-hop reasoning:</b> one answer decides the next search. \"Who manages the team that built our recommendation engine?\" Hop 1 finds the ML Platform team; hop 2 searches \"ML Platform team manager\" and finds Sarah Chen."
+          ]
+        },
+        {
+          "section": "Self-correction"
+        },
+        {
+          "ul": [
+            "<b>Re-querying, with a reason:</b> \"deployment process\" returns too many general documents, so the agent names the service: \"deployment process for the payment microservice\" finds the right runbook.",
+            "<b>Diagnostic checks:</b> score each document's relevance, check every part of the question is covered, flag sources that disagree, and estimate how confident the answer can be.",
+            "<b>Human fallback:</b> after a few failed tries, hand over instead of guessing: \"I found the 2024 data migration project in three documents, but none has the timeline you asked for. Try the Data Engineering team.\""
+          ]
+        },
+        {
+          "section": "Four patterns"
+        },
+        {
+          "ul": [
+            "<b>Query decomposition:</b> \"compare our engineering velocity this quarter with last, and find the bottlenecks\" becomes four searches (velocity in Q3, velocity in Q2, bottlenecks in Q3, sprint retrospectives in Q3), combined at the end.",
+            "<b>Retrieval with verification:</b> check each claim against its source, as in the worked example.",
+            "<b>Iterative deepening:</b> start broad and narrow each round. Q3 complaints → shipping delays → understaffed warehouses in September → fulfilment time up 40%. A symptom traced to its cause in three rounds.",
+            "<b>Source triangulation:</b> ask several sources and look for agreement. Project tracker \"March 15\", standup notes \"mid-March\", executive update \"March 15–20\": the release is mid-March."
+          ]
+        },
+        {
+          "section": "Basic or agentic?"
+        },
+        {
+          "ul": [
+            "<b>Basic RAG</b> for simple questions (\"What's our return policy?\") answered by one document, when speed or cost matters, the knowledge base is small and tidy, and an occasional miss is OK. One model call and one search, about 1 to 3 seconds.",
+            "<b>Agentic RAG</b> for complex questions (\"Analyse our customer churn trends\") that combine several documents, a large or messy knowledge base, or answers where a mistake is expensive. 3 to 10 or more model calls, 2 to 5 or more searches, 5 to 30 seconds, and 3 to 10 times the tokens. On simple questions it gives about the same answer, so it's overkill there."
+          ]
+        },
+        "<mark>Agentic RAG costs 3 to 10 times more, so save it for questions one search can't answer.</mark> A librarian hands you one book; a research assistant reads several, drops the outdated one, compares the theories and hands you an answer.",
+        {
+          "section": "Pitfalls, and the tools"
+        },
+        {
+          "ul": [
+            "<b>Endless loops:</b> it never decides the results are good enough. Cap the rounds, usually at 3 to 5, then give the best answer and say how sure it is.",
+            "<b>Over-retrieval:</b> too many documents flood the context window. Limit documents per step and in total, and prefer relevance over quantity.",
+            "<b>Ignoring the documents:</b> it answers from training instead. Tell it to answer from the retrieved documents, with citations.",
+            "<b>No fallback:</b> it answers even when the knowledge base doesn't have the answer. Teach it to say \"I couldn't find this in the available sources.\""
+          ]
+        },
+        "Managed tools do the plumbing. On Google Cloud, Vertex AI RAG Engine handles loading, chunking, embedding and retrieval, and Vertex AI Agent Engine runs an agent that calls it as a tool, as often as needed, and returns an answer with citations.",
+        "Try it: build a basic RAG pipeline over some technical docs and test it on five questions, easy to hard. Add at least two agentic features (decomposition, checking and re-searching, several sources, or verification), rerun the five questions, and note where the agent helps and where it's just slower."
       ]
     },
     {
@@ -1069,6 +1054,83 @@
         {
           "type": "caption",
           "html": "They combine well: most real systems use more than one."
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "src": "videos/rag/when_one_search_isnt_enough.mp4",
+      "title": "When one search isn't enough: agentic RAG",
+      "description": "Basic RAG searches once; agentic RAG searches in a loop and checks its own work. Every section of lesson 8 of Addy Osmani's Agent Engineer, around one worked revenue question.",
+      "slides": [9, 9],
+      "at": {
+        "9": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "One search, a wrong answer"
+        },
+        {
+          "at": 54,
+          "label": "Recap: what RAG is"
+        },
+        {
+          "at": 104,
+          "label": "Five ways one search breaks"
+        },
+        {
+          "at": 163,
+          "label": "Smaller fixes: rewrite, multi-query, HyDE"
+        },
+        {
+          "at": 212,
+          "label": "What makes RAG agentic"
+        },
+        {
+          "at": 271,
+          "label": "The loop: six steps"
+        },
+        {
+          "at": 316,
+          "label": "Steps 1–2: plan, retrieve"
+        },
+        {
+          "at": 348,
+          "label": "Steps 3–6: evaluate, refine, answer, verify"
+        },
+        {
+          "at": 404,
+          "label": "Worked example: a stale report"
+        },
+        {
+          "at": 457,
+          "label": "Worked example: an unsupported claim"
+        },
+        {
+          "at": 520,
+          "label": "Four capabilities"
+        },
+        {
+          "at": 578,
+          "label": "Self-correction"
+        },
+        {
+          "at": 639,
+          "label": "Four patterns"
+        },
+        {
+          "at": 709,
+          "label": "Basic or agentic? The cost"
+        },
+        {
+          "at": 798,
+          "label": "Pitfalls and tools"
+        },
+        {
+          "at": 869,
+          "label": "Takeaways and an exercise"
         }
       ]
     }
