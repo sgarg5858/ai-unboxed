@@ -8,7 +8,7 @@
       "layout": "blog",
       "summary": "Every idea from the course maps to one Google Cloud piece: ADK builds the agent, Gemini reasons, Agent Engine runs it, RAG Engine and Vertex AI Search supply knowledge, and Model Armor guards it. Use only the pieces you need.",
       "body": [
-        "Everything so far in this course works on any platform: how agents think, tools, memory, planning, multi-agent systems, RAG, evals, safety and running in production. This page maps those ideas onto one real stack, Google Cloud, and shows which piece does which job. It follows lesson 12 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Everything so far in this course works on any platform: how agents think, tools, memory, planning, multi-agent systems, RAG, evals, safety and running in production. This page maps those ideas onto one real stack, Google Cloud, and shows which piece does which job.",
         "Think of a woodworking workshop: Gemini is the raw material, ADK the power tools, Vertex AI the workbench, Agent Engine the showroom that runs the finished piece, Model Armor the safety gear, and Vertex AI Search and RAG Engine the reference library. You don't need every tool for every job.",
         "<mark class=\"info\">Names change: at Google Cloud Next 2026, Vertex AI became the Gemini Enterprise Agent Platform and Agent Engine became Agent Runtime; this page uses the older names, as the lesson does.</mark>",
         {
@@ -191,13 +191,178 @@
         "And the whole course on one map: reasoning → Gemini models; tool calling → ADK function, MCP and OpenAPI tools; design patterns → sequential, parallel and loop agents; memory and sessions (<i>Context engineering</i>) → ADK sessions and Agent Engine; planning → Gemini Pro; multi-agent coordination → ADK's multi-agent support; RAG → Vertex AI Search and RAG Engine; evals → Vertex AI evaluation; safety → Model Armor; production and CI/CD → Agent Engine, Cloud Run and the Agent Starter Pack, Google's production templates.",
         "Try it: install ADK, create the <code>greeting_agent</code> and run <code>adk web</code>. Then add a <code>get_weather</code> function tool with a clear docstring, ask about the weather, and look at the tool call in the web page. Next in this chapter: building your first real agent, step by step."
       ]
+    },
+    {
+      "title": "Building your first agent with ADK",
+      "layout": "blog",
+      "summary": "An agent is a name, a model, an instruction and tools. Build it one piece at a time (one agent, one tool, one eval case), test it locally, and treat the instruction as the main lever: one sentence can change which tool it picks.",
+      "body": [
+        "<i>The Google Cloud agent stack</i> sketched an ADK agent with one tool. This page builds one properly: set up the project, define the agent, give it tools, test it on your laptop, evaluate it, then put a small team together. It stays at the level of ideas, so check the official ADK quickstart for exact syntax when you type it in.",
+        "An agent is a model, plus an instruction, plus tools. Like Lego: the baseplate is the project structure, the minifigure's brain is the model (it decides), the accessories are the tools (they act), and the instruction manual is the system instruction (it keeps the agent focused). Any piece can be swapped.",
+        {
+          "section": "Steps 1 and 2: the project and the agent"
+        },
+        "The goal is the \"hello world\" of agents: one that answers with Google Search, calls a custom tool, and runs locally. You need Python 3.9+, <code>pip install google-adk</code>, a Google Cloud project with the Gemini API turned on, and an API key or application default credentials.",
+        {
+          "ul": [
+            "<b>Project structure:</b> one folder, say <code>my_first_agent/</code>, holding <code>agent.py</code> (defines the agent) and <code>__init__.py</code> (marks it as a Python package and exports the agent). The folder name becomes the module name, and <code>adk web</code> and <code>adk eval</code> find agents by this pattern, so keep it the same. <code>adk create my_first_agent</code> builds it for you.",
+            "<b>The agent</b> needs three things: a <b>name</b> (a unique id), a <b>model</b> (which Gemini does the reasoning) and an <b>instruction</b> (who it is and how it behaves; the system prompt). Use <code>gemini-3.5-flash</code> for learning and prototypes, <code>gemini-3.1-pro</code> when the reasoning is hard, or the rolling alias <code>gemini-flash-latest</code>."
+          ]
+        },
+        {
+          "section": "Steps 3 and 4: a custom tool and Google Search"
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "agent.py",
+              "source": [
+                "from google.adk.agents import Agent",
+                "from google.adk.tools import google_search",
+                "",
+                "def get_weather(city: str) -> dict:",
+                "    \"\"\"Get the current weather for a given city.",
+                "",
+                "    Args:",
+                "        city: the city to check",
+                "    Returns:",
+                "        the city, temperature and conditions",
+                "    \"\"\"",
+                "    return {\"city\": city, \"temperature\": \"72F\", \"conditions\": \"Sunny\"}  # mock: call a weather API",
+                "",
+                "root_agent = Agent(",
+                "    name=\"my_first_agent\",",
+                "    model=\"gemini-3.5-flash\",",
+                "    instruction=\"You are a helpful assistant. Answer clearly and concisely. \"",
+                "                \"Use google_search for current events and get_weather for weather questions.\",",
+                "    tools=[get_weather, google_search],",
+                ")"
+              ]
+            }
+          ]
+        },
+        "A tool is a plain function. The <b>type hints</b> tell the model what to pass and what comes back; the <b>docstring</b> tells it what the tool does and when to use it (write it as you'd explain it to a colleague); the <b>name</b> is how it chooses. <code>google_search</code> is built in and grounds answers in current web results. With both, the model picks from the question: \"What's in the news today?\" calls search, \"Weather in London?\" calls <code>get_weather</code>.",
+        {
+          "section": "Steps 5 and 6: run it, then evaluate it"
+        },
+        {
+          "ul": [
+            "<b><code>adk web</code></b> starts a local chat page (usually <code>localhost:8000</code>) showing which tools were called and why, and the conversation history. <code>adk run my_first_agent</code> chats in the terminal. Your loop: change, refresh, test, repeat.",
+            "<b><code>adk eval my_first_agent eval_data.json</code></b> runs eval cases: an input plus the behaviour you expect, checked automatically. It's unit testing for agents, using the ideas from the Evals chapter. Write cases early, so a change that breaks something gets caught, not shipped."
+          ]
+        },
+        {
+          "section": "Four agent types: when to use each"
+        },
+        "<i>The Google Cloud agent stack</i> introduced these. Picking one is like picking a data structure:",
+        {
+          "ul": [
+            "<b>LlmAgent</b> (the default): the model decides the next step: call a tool, ask a clarifying question, or answer (the ReAct loop). Use it for judgement, choosing tools from context and open-ended chat. Example: a researcher with <code>google_search</code>.",
+            "<b>SequentialAgent:</b> a fixed list of sub-agents in order, like an assembly line, when each stage needs the last one's output. Example: researcher → writer → editor.",
+            "<b>ParallelAgent:</b> sub-agents at the same time, results collected, when subtasks don't depend on each other. Example: security, performance and style reviewers on one code change.",
+            "<b>LoopAgent:</b> sub-agents in a cycle until a condition is met, for refining to a quality bar. Example: drafter → evaluator → reviser, with <code>max_iterations=5</code> so it always stops."
+          ]
+        },
+        "They nest: a SequentialAgent can hold an LlmAgent, a LoopAgent can hold a ParallelAgent.",
+        {
+          "section": "A multi-tool agent, and the instruction that controls it"
+        },
+        "A shopping assistant on <code>gemini-3.5-flash</code> gets three tools: <code>google_search</code> for reviews and comparisons, <code>look_up_product(product_id)</code>, which returns details from the store's database (Widget Pro, $29.99), and <code>calculate_discount(price, discount_percent)</code>, which returns <code>price * (1 - discount_percent / 100)</code>.",
+        "Five rules for tools: <b>one tool, one job</b> (no mega-tools); <b>descriptive names</b> (<code>get_order_status</code> beats <code>fetch_data</code>); <b>clear parameter types</b>; <b>handle errors gracefully</b> (return a helpful message, don't crash); <b>deterministic when you can</b> (same inputs, same result).",
+        "Now watch what the instruction does. Version 1 only lists the tools. A customer asks: \"How much is the Widget Pro, WP-100, with my 20% coupon?\"",
+        {
+          "figure": {
+            "src": "images/fa-fix-light.svg",
+            "darkSrc": "images/fa-fix-dark.svg",
+            "alt": "A customer asks how much the Widget Pro, product WP-100, costs with a 20% coupon. Version 1 of the instruction only lists the tools. The agent calls google_search, finds the Widget Pro at another store for $34.99, calls calculate_discount(34.99, 20) and answers $27.99: every tool worked, but the answer is wrong. An eval case expects look_up_product before calculate_discount and the answer $23.99; version 1 fails it. Version 2 adds one sentence: always look up the product before calculating a discount, and use search only for reviews and comparisons. Now the agent calls look_up_product(\"WP-100\"), gets $29.99, calls calculate_discount(29.99, 20), gets 23.992 and answers $23.99. The eval passes and stays in the set.",
+            "width": 1200,
+            "height": 540
+          }
+        },
+        {
+          "ol": [
+            "<b>Version 1:</b> the model sees a product name and reaches for search. It finds the Widget Pro at another store for $34.99, calls <code>calculate_discount(34.99, 20)</code> and answers $27.99. Every tool worked; nothing crashed; the answer is wrong, because the store sells it for $29.99.",
+            "<b>The eval case:</b> input \"How much is WP-100 with 20% off?\", expected: <code>look_up_product</code> before <code>calculate_discount</code>, and $23.99 in the answer. <code>adk eval</code>: version 1 fails.",
+            "<b>Version 2</b> changes the instruction, not the code: \"Always look up the product before calculating a discount. Use search only for reviews and comparisons, not our prices.\" Now <code>look_up_product(\"WP-100\")</code> returns $29.99, <code>calculate_discount(29.99, 20)</code> returns 23.992, and the answer is $23.99. The eval passes."
+          ]
+        },
+        "<mark>The instruction is the main lever that controls an agent: one sentence changed which tool it picked, and the eval case is what found the bug and keeps it from coming back.</mark>",
+        {
+          "section": "An agent team"
+        },
+        "Some jobs need specialists. A <b>root agent</b> delegates to sub-agents. The lesson's <code>content_team</code> runs on <code>gemini-3.1-pro</code> (deciding who does what needs more reasoning) and has three sub-agents on <code>gemini-3.5-flash</code>: a <b>researcher</b> (searches and returns facts), a <b>writer</b> (no tools; drafts from the research) and a <b>fact_checker</b> (searches for evidence behind each claim). Its instruction: ask the researcher first, then the writer, then the fact checker, and put the result together.",
+        {
+          "ul": [
+            "<b>One agent, many tools:</b> one chain of reasoning, simpler, but it can get confused with too many tools.",
+            "<b>Several sub-agents:</b> each one specialises, but coordination adds work.",
+            "<b>Rule of thumb:</b> more than 10 to 15 tools and it starts picking the wrong ones? Split it into sub-agents with focused tools."
+          ]
+        },
+        "Sub-agents share the session state, like a shared project document: the coordinator writes the brief, the researcher adds findings, the writer drafts from them (the blackboard from <i>Multi-agent systems and orchestration</i>).",
+        {
+          "section": "Writing a good instruction"
+        },
+        {
+          "ol": [
+            "<b>A specific role.</b> Not \"You are a helpful assistant\", but \"You're a support agent for an online store. You handle order tracking, returns and product questions, and can look up orders by ID or email.\"",
+            "<b>Boundaries.</b> Only orders, returns and products; send billing questions to the billing team; never promise a delivery date unless tracking confirms it; never share internal pricing.",
+            "<b>An example.</b> No order ID? Ask for it, look it up with <code>get_order</code>, explain the status in plain words, and if it's delayed, apologise and offer to escalate. (\"Could you share your order ID? It starts with ORD- and is in your confirmation email.\")",
+            "<b>The output format.</b> A one-sentence summary, then details as bullets, then a suggested next step."
+          ]
+        },
+        "Five instruction mistakes: <b>too vague</b> (\"be helpful\"; define role, scope, behaviour), <b>too long</b> (2,000+ words bury the key rules), <b>no tool guidance</b> (the model guesses, like the shopping bug), <b>no error handling</b> (add fallbacks) and <b>no boundaries</b> (say what's out of scope).",
+        {
+          "section": "Seven beginner mistakes"
+        },
+        {
+          "ol": [
+            "Starting too complex: begin with one agent and one tool.",
+            "A one-line instruction: invest in it.",
+            "Not testing tools alone: if <code>get_weather(\"London\")</code> throws by itself, the agent will too.",
+            "Forgetting errors: tools fail, APIs time out, data goes missing; handle it in the tool code and in the instruction.",
+            "The wrong model: Flash for routing and tool calls, bigger models only for hard reasoning.",
+            "Skipping evaluation: write 5 to 10 test cases before tuning prompts.",
+            "Secrets in code: use environment variables or a secrets manager; never hardcode a key."
+          ]
+        },
+        {
+          "section": "Putting it together"
+        },
+        {
+          "figure": {
+            "src": "images/fa-steps-light.svg",
+            "darkSrc": "images/fa-steps-dark.svg",
+            "alt": "Nine steps to build an agent. 1 define the goal, 2 choose the agent type, 3 write the instruction, 4 define the tools, 5 wire it together. Then a loop of 6 test locally with adk web or adk run, 7 write eval cases, 8 iterate on the instruction and tools, repeated many times. Then 9 deploy, to Agent Engine or your own infrastructure.",
+            "width": 1200,
+            "height": 400
+          }
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "The six commands",
+              "source": [
+                "pip install google-adk          # install",
+                "adk create <name>               # start a project",
+                "adk web                         # local chat page",
+                "adk run <agent>                 # chat in the terminal",
+                "adk eval <agent> <data>         # run eval cases",
+                "adk deploy agent_engine         # ship it to Agent Engine"
+              ]
+            }
+          ]
+        },
+        "Try it: build the shopping assistant with a vague instruction, ask for a discount and see which tool it reaches for. Write that as an eval case, add the look-up-first rule, and watch the eval pass. Next in the course: agent protocols, MCP and A2A, in the MCP chapter."
+      ]
     }
   ],
   "videos": [
     {
       "src": "videos/building-agents/google_cloud_agent_stack.mp4",
       "title": "The Google Cloud agent stack",
-      "description": "Gemini model tiers, the Vertex AI platform, ADK and its LLM, workflow and custom agents, four kinds of tools, skills, Agent Engine and other ways to deploy, RAG Engine and Model Armor, getting started, one question traced through the whole stack, and which service to use: every section of lesson 12 of Addy Osmani's Agent Engineer.",
+      "description": "Gemini model tiers, the Vertex AI platform, ADK and its LLM, workflow and custom agents, four kinds of tools, skills, Agent Engine and other ways to deploy, RAG Engine and Model Armor, getting started, one question traced through the whole stack, and which service to use.",
       "slides": [1, 1],
       "at": {
         "1": 0
@@ -265,6 +430,81 @@
         },
         {
           "at": 890,
+          "label": "Takeaways and an exercise"
+        }
+      ]
+    },
+    {
+      "src": "videos/building-agents/building_your_first_agent.mp4",
+      "title": "Building your first agent with ADK",
+      "description": "Project structure, defining an agent, a custom tool and Google Search, adk web and adk eval, the four agent types, a multi-tool shopping assistant whose wrong price is caught by an eval and fixed by one sentence, an agent team, writing instructions, common mistakes and the nine-step build.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "An agent: model, instruction, tools"
+        },
+        {
+          "at": 55,
+          "label": "What we build, what you need"
+        },
+        {
+          "at": 90,
+          "label": "Step 1: the project structure"
+        },
+        {
+          "at": 125,
+          "label": "Step 2: define the agent"
+        },
+        {
+          "at": 172,
+          "label": "Step 3: a custom function tool"
+        },
+        {
+          "at": 221,
+          "label": "Step 4: Google Search, a built-in tool"
+        },
+        {
+          "at": 255,
+          "label": "Steps 5 and 6: run it, evaluate it"
+        },
+        {
+          "at": 299,
+          "label": "Four agent types: when to use each"
+        },
+        {
+          "at": 387,
+          "label": "A multi-tool agent and five tool rules"
+        },
+        {
+          "at": 440,
+          "label": "Worked example: the wrong price"
+        },
+        {
+          "at": 497,
+          "label": "One eval case, one sentence"
+        },
+        {
+          "at": 568,
+          "label": "An agent team"
+        },
+        {
+          "at": 654,
+          "label": "Writing a good instruction"
+        },
+        {
+          "at": 724,
+          "label": "Common mistakes"
+        },
+        {
+          "at": 798,
+          "label": "Nine steps and six commands"
+        },
+        {
+          "at": 858,
           "label": "Takeaways and an exercise"
         }
       ]

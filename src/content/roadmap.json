@@ -1464,6 +1464,27 @@
                 "chapter": "building-agents",
                 "slide": 1
               }
+            },
+            {
+              "name": "Your first ADK agent: project, tools, adk web, adk eval",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Instructions as the main lever: one rule, one eval case",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Root agent and specialist sub-agents in ADK",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 2
+              }
             }
           ]
         }

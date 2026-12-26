@@ -8,7 +8,7 @@
       "layout": "blog",
       "summary": "A working demo isn't a production agent, and the last mile is most of the work. Gate every version on evals, roll it out to a few users first, watch it with logs, traces and metrics, keep cost down, and turn every failure into a new test.",
       "body": [
-        "Your agent works in the demo. That doesn't make it ready for real users. A restaurant needs the same cooking skill as a home kitchen, plus inspections, suppliers, consistent recipes, staff and cost control. Shipping an agent is the same: the last mile from prototype to production is often about 80% of the work. This page follows lesson 11 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Your agent works in the demo. That doesn't make it ready for real users. A restaurant needs the same cooking skill as a home kitchen, plus inspections, suppliers, consistent recipes, staff and cost control. Shipping an agent is the same: the last mile from prototype to production is often about 80% of the work.",
         {
           "section": "The production gap"
         },
@@ -141,7 +141,7 @@
     {
       "src": "videos/observability/from_prototype_to_production.mp4",
       "title": "From prototype to production",
-      "description": "The production gap, evaluation-gated deployment, CI/CD in three phases, canary, blue-green, A/B tests and feature flags, a prompt change caught by a canary, logs, traces and metrics, the observe-act-evolve loop, cost control and a readiness checklist: every section of lesson 11 of Addy Osmani's Agent Engineer.",
+      "description": "The production gap, evaluation-gated deployment, CI/CD in three phases, canary, blue-green, A/B tests and feature flags, a prompt change caught by a canary, logs, traces and metrics, the observe-act-evolve loop, cost control and a readiness checklist.",
       "slides": [1, 1],
       "at": {
         "1": 0

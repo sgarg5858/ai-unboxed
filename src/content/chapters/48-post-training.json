@@ -104,46 +104,14 @@
         },
         "<mark>Pretraining provides the knowledge; post-training shapes how it is used.</mark>",
         {
-          "blocks": [
-            {
-              "type": "panel",
-              "blocks": [
-                {
-                  "type": "stages",
-                  "items": [
-                    {
-                      "label": "<b>Pretraining</b>",
-                      "sub": "trillions of tokens of text",
-                      "value": "→ base model",
-                      "highlight": true
-                    },
-                    {
-                      "label": "<b>SFT</b>",
-                      "sub": "example chats",
-                      "value": "→ follows instructions",
-                      "highlight": false
-                    },
-                    {
-                      "label": "<b>Preference tuning</b>",
-                      "sub": "ranked pairs of answers",
-                      "value": "→ helpful, safer style",
-                      "highlight": false
-                    },
-                    {
-                      "label": "<b>RL on tasks</b>",
-                      "sub": "checkable rewards",
-                      "value": "→ better reasoning",
-                      "highlight": false
-                    }
-                  ]
-                },
-                {
-                  "type": "caption",
-                  "html": "Pretraining uses by far the most computing. The later stages are small in comparison, but change behaviour hugely."
-                }
-              ]
-            }
-          ]
+          "figure": {
+            "src": "images/base-to-assistant-light.svg",
+            "darkSrc": "images/base-to-assistant-dark.svg",
+            "alt": "Four stages. 1, learns language: huge amounts of raw text go into pretraining, which gives a base model with broad language ability. 2, learns to answer: supervised fine-tuning gives an instruction-following model. 3, learns what people prefer: people rank answers, a reward model learns from the rankings, and preference tuning gives an assistant-like model; reinforcement learning on checkable tasks is added for reasoning. 4, gets its toolkit, built around the model rather than trained into it: system instructions, safety checkers, guardrails, tools, web search, memory, RAG and product logic.",
+            "width": 1200,
+            "height": 900,
+            "caption": "Pretraining uses by far the most computing. The later stages are small in comparison, but change behaviour hugely. The toolkit isn't training at all: it's built around the model (see <i>Assistant architecture</i>)."
+          }
         }
       ]
     },

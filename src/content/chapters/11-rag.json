@@ -623,7 +623,7 @@
       "layout": "blog",
       "summary": "Basic RAG searches once and trusts what comes back. Agentic RAG makes search a tool in a loop: plan, retrieve, evaluate, refine, answer, verify. Where one search breaks, the loop worked through, four capabilities, self-correction, four patterns, the cost, and the pitfalls.",
       "body": [
-        "Basic RAG searches once, with the user's words, and answers from whatever comes back. Ask it to compare Q3 revenue in North America and Europe, and it may find the North America report and an old Q2 report for Europe, and answer anyway, with the wrong quarter's numbers. <b>Agentic RAG</b> puts an agent in charge of retrieval: it decides when to search, what to search for, whether the results are good enough, and when to try again. So far this chapter has used one search per question; here search becomes a loop. This follows lesson 8 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Basic RAG searches once, with the user's words, and answers from whatever comes back. Ask it to compare Q3 revenue in North America and Europe, and it may find the North America report and an old Q2 report for Europe, and answer anyway, with the wrong quarter's numbers. <b>Agentic RAG</b> puts an agent in charge of retrieval: it decides when to search, what to search for, whether the results are good enough, and when to try again. So far this chapter has used one search per question; here search becomes a loop.",
         {
           "section": "Where one search breaks"
         },
@@ -1062,7 +1062,7 @@
     {
       "src": "videos/rag/when_one_search_isnt_enough.mp4",
       "title": "When one search isn't enough: agentic RAG",
-      "description": "Basic RAG searches once; agentic RAG searches in a loop and checks its own work. Every section of lesson 8 of Addy Osmani's Agent Engineer, around one worked revenue question.",
+      "description": "Basic RAG searches once; agentic RAG searches in a loop and checks its own work. One worked revenue question shows each step.",
       "slides": [9, 9],
       "at": {
         "9": 0

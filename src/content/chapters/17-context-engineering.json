@@ -108,7 +108,7 @@
       "layout": "blog",
       "summary": "The model remembers nothing between calls, so an agent keeps memories outside the window, builds each call's context from them, and saves what matters afterwards. Four kinds of memory, sessions, memory vs RAG, context rot and five ways to manage the window.",
       "body": [
-        "Tell an agent \"I'm Alex, I like dark mode\". Fifty messages later it may not remember; next week it certainly won't. The model itself remembers nothing: everything it should know has to be put back in front of it on every call. This slide is about which things an agent keeps in front of the model, which it stores elsewhere, and how it brings the right ones back. It follows lesson 5 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Tell an agent \"I'm Alex, I like dark mode\". Fifty messages later it may not remember; next week it certainly won't. The model itself remembers nothing: everything it should know has to be put back in front of it on every call. This slide is about which things an agent keeps in front of the model, which it stores elsewhere, and how it brings the right ones back.",
         {
           "section": "The context window: the model's desk"
         },

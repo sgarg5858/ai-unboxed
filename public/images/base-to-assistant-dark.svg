@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">From a base model to an AI assistant</title>
+  <desc id="d">Four stages. 1, learns language: huge amounts of raw text go into pretraining, which gives a base model with broad language ability. 2, learns to answer: supervised fine-tuning gives an instruction-following model. 3, learns what people prefer: people rank answers, a reward model learns from the rankings, and preference tuning gives an assistant-like model; reinforcement learning on checkable tasks such as maths and code is added for reasoning. 4, gets its toolkit, built around the model rather than trained into it: system instructions, safety checkers, guardrails, tools, web search, memory, RAG and product logic.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="900" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">From a base model to an AI assistant</text>
+  <text x="40" y="78" class="muted" font-size="15">Three rounds of training shape the model; the toolkit around it makes the product.</text>
+  <rect class="heatfill" x="40" y="94" width="1120" height="3" rx="1.5"/>
+
+  <!-- face 1: neutral -->
+  <g transform="translate(90 186)">
+    <line x1="0" y1="-38" x2="0" y2="-28" class="line"/>
+    <rect x="-34" y="-28" width="68" height="56" rx="14" class="line"/>
+    <circle cx="-13" cy="-6" r="4" class="muted"/><circle cx="13" cy="-6" r="4" class="muted"/>
+    <line x1="-12" y1="12" x2="12" y2="12" class="line"/>
+  </g>
+  <rect class="card" x="160" y="120" width="1000" height="132" rx="14"/>
+  <text x="186" y="152" class="accink head" font-size="12">1 · LEARNS LANGUAGE</text>
+  <text x="186" y="186" class="ink" font-size="19" font-weight="600">Huge amounts of raw text → pretraining → <tspan class="muted">base model</tspan></text>
+  <text x="186" y="220" class="muted" font-size="16">Broad language ability: it continues any text, but doesn't answer like an assistant.</text>
+  <path d="M90 262V292" class="line" marker-end="url(#a)"/>
+
+  <!-- face 2: slight smile -->
+  <g transform="translate(90 358)">
+    <line x1="0" y1="-38" x2="0" y2="-28" class="sheat"/>
+    <rect x="-34" y="-28" width="68" height="56" rx="14" class="sheat"/>
+    <circle cx="-13" cy="-6" r="4" class="heatfill"/><circle cx="13" cy="-6" r="4" class="heatfill"/>
+    <path d="M-12 9Q0 18 12 9" class="sheat"/>
+  </g>
+  <rect class="card" x="160" y="304" width="1000" height="108" rx="14"/>
+  <text x="186" y="336" class="accink head" font-size="12">2 · LEARNS TO ANSWER</text>
+  <text x="186" y="372" class="ink" font-size="19" font-weight="600">Supervised fine-tuning (SFT) on example chats → <tspan class="heatink" font-weight="700">instruction-following model</tspan></text>
+  <path d="M90 422V452" class="line" marker-end="url(#a)"/>
+
+  <!-- face 3: happy, filled -->
+  <g transform="translate(90 532)">
+    <line x1="0" y1="-38" x2="0" y2="-28" class="spos"/>
+    <circle cx="0" cy="-40" r="4" class="heatfill"/>
+    <rect x="-34" y="-28" width="68" height="56" rx="14" class="possoft"/>
+    <path d="M-19 -4Q-13 -12 -7 -4" class="spos"/><path d="M7 -4Q13 -12 19 -4" class="spos"/>
+    <path d="M-15 7Q0 22 15 7" class="spos"/>
+  </g>
+  <rect class="card" x="160" y="464" width="1000" height="148" rx="14"/>
+  <text x="186" y="496" class="accink head" font-size="12">3 · LEARNS WHAT PEOPLE PREFER</text>
+  <text x="186" y="532" class="ink" font-size="19" font-weight="600">People rank answers → reward model → preference tuning (RLHF, DPO)</text>
+  <text x="186" y="566" class="posink" font-size="19" font-weight="700">→ assistant-like model</text>
+  <text x="186" y="594" class="muted" font-size="15">Plus reinforcement learning on checkable tasks (maths, code) for reasoning.</text>
+  <path d="M90 622V652" class="line" marker-end="url(#a)"/>
+
+  <!-- 4: toolkit -->
+  <rect x="40" y="664" width="1120" height="212" rx="16" class="sneg"/>
+  <text x="66" y="696" class="accink head" font-size="12">4 · GETS ITS TOOLKIT: BUILT AROUND THE MODEL, NOT TRAINED IN</text>
+  <g font-size="17" font-weight="600" text-anchor="middle">
+    <rect class="negsoft" x="66" y="712" width="537" height="34" rx="8"/><text x="334" y="735" class="ink">System instructions</text>
+    <rect class="negsoft" x="617" y="712" width="517" height="34" rx="8"/><text x="875" y="735" class="ink">Safety checkers</text>
+    <rect class="negsoft" x="66" y="752" width="537" height="34" rx="8"/><text x="334" y="775" class="ink">Guardrails</text>
+    <rect class="negsoft" x="617" y="752" width="517" height="34" rx="8"/><text x="875" y="775" class="ink">Tools</text>
+    <rect class="negsoft" x="66" y="792" width="537" height="34" rx="8"/><text x="334" y="815" class="ink">Web search</text>
+    <rect class="negsoft" x="617" y="792" width="517" height="34" rx="8"/><text x="875" y="815" class="ink">Memory</text>
+    <rect class="negsoft" x="66" y="832" width="537" height="34" rx="8"/><text x="334" y="855" class="ink">RAG</text>
+    <rect class="negsoft" x="617" y="832" width="517" height="34" rx="8"/><text x="875" y="855" class="ink">Product logic</text>
+  </g>
+</svg>

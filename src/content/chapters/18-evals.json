@@ -154,7 +154,7 @@
     {
       "src": "videos/evals/is_your_agent_working.mp4",
       "title": "Is your agent working?",
-      "description": "Two agents book the same flight, one cleanly and one by luck. Four pillars of agent quality, outside-in testing, trajectories, judges, people, the quality flywheel and an eval suite: every section of lesson 9 of Addy Osmani's Agent Engineer.",
+      "description": "Two agents book the same flight, one cleanly and one by luck. Four pillars of agent quality, outside-in testing, trajectories, judges, people, the quality flywheel and an eval suite.",
       "slides": [5, 5],
       "at": {
         "5": 0
@@ -527,7 +527,7 @@
       "layout": "blog",
       "summary": "A right answer doesn't prove an agent works. Measure four pillars (effectiveness, efficiency, robustness, safety), test end to end first and then read the trajectory, use judges and people, and keep a quality flywheel turning.",
       "body": [
-        "Two agents are asked to book a flight to Tokyo next Tuesday, and both reply \"Booked JL001, departing 10:30.\" Are they equally good? The answer alone can't tell you. This page brings the earlier parts of this chapter together for agents: four things to measure, and an outside-in way to test them. It follows lesson 9 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Two agents are asked to book a flight to Tokyo next Tuesday, and both reply \"Booked JL001, departing 10:30.\" Are they equally good? The answer alone can't tell you. This page brings the earlier parts of this chapter together for agents: four things to measure, and an outside-in way to test them.",
         {
           "section": "Why testing an agent is hard"
         },

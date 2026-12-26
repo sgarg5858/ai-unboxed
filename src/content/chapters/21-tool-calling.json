@@ -8,7 +8,7 @@
       "layout": "blog",
       "summary": "The model never runs a tool: it writes a request with a name and inputs, your code runs it, and the result comes back as text. So the name, description, inputs and errors are all it has to go on, and tool design is user experience for the model.",
       "body": [
-        "Ask a model \"how many open bugs are assigned to me?\" and on its own it can only say it can't know, or make up a number. Give it one tool, <code>get_bugs</code> (an assignee and a status), and it asks for your open bugs; your code runs the query and gets two back (a login timeout and a CSS overflow on mobile); the model answers with both. Tools turn a model that talks into an agent that does things. This slide follows lesson 3 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Ask a model \"how many open bugs are assigned to me?\" and on its own it can only say it can't know, or make up a number. Give it one tool, <code>get_bugs</code> (an assignee and a status), and it asks for your open bugs; your code runs the query and gets two back (a login timeout and a CSS overflow on mobile); the model answers with both. Tools turn a model that talks into an agent that does things.",
         {
           "section": "What tools change"
         },

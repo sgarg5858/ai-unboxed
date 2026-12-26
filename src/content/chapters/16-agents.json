@@ -254,7 +254,7 @@
       "layout": "blog",
       "summary": "An agent is a model that decides its own steps toward a goal, in a loop with tools. That freedom handles messy tasks, but every step adds time, cost and a chance to go wrong, so use the simplest level that works.",
       "body": [
-        "Ask a plain model for Nvidia's share price right now, and it can only guess from training data that's months old. Give the same model one tool that fetches live prices, and it asks for the price, reads it and answers. If that source fails, it tries another. Same model; what changed is what it can do. This chapter follows lessons 1, 2, 4 and 6 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Ask a plain model for Nvidia's share price right now, and it can only guess from training data that's months old. Give the same model one tool that fetches live prices, and it asks for the price, reads it and answers. If that source fails, it tries another. Same model; what changed is what it can do.",
         {
           "section": "What an agent is"
         },

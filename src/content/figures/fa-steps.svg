@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Nine steps to build an agent, with a test loop before deploying</title>
+  <desc id="d">1 define the goal, 2 choose the agent type, 3 write the instruction, 4 define the tools, 5 wire it together. Then loop many times through 6 test locally, 7 write eval cases, 8 iterate. Then 9 deploy to Agent Engine or your own infrastructure.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="400" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Build it, then go round the test loop many times</text>
+  <g font-size="15" font-weight="600">
+  <rect class="hit" x="40" y="80" width="204" height="100" rx="12"/><text x="58" y="108" class="accink head mono">1</text><text x="58" y="136" class="ink" font-size="17" font-weight="700">Define the goal</text><text x="58" y="160" class="muted" font-size="13">what should it do?</text>
+  <rect class="hit" x="268" y="80" width="204" height="100" rx="12"/><text x="286" y="108" class="accink head mono">2</text><text x="286" y="136" class="ink" font-size="17" font-weight="700">Choose the type</text><text x="286" y="160" class="muted" font-size="13">one of four ADK types</text>
+  <rect class="hit" x="496" y="80" width="204" height="100" rx="12"/><text x="514" y="108" class="accink head mono">3</text><text x="514" y="136" class="ink" font-size="17" font-weight="700">Write the instruction</text><text x="514" y="160" class="muted" font-size="13">role · limits · examples</text>
+  <rect class="hit" x="724" y="80" width="204" height="100" rx="12"/><text x="742" y="108" class="accink head mono">4</text><text x="742" y="136" class="ink" font-size="17" font-weight="700">Define the tools</text><text x="742" y="160" class="muted" font-size="13">the actions it needs</text>
+  <rect class="hit" x="952" y="80" width="208" height="100" rx="12"/><text x="970" y="108" class="accink head mono">5</text><text x="970" y="136" class="ink" font-size="17" font-weight="700">Wire it together</text><text x="970" y="160" class="muted" font-size="13">model + instruction + tools</text>
+
+  <rect class="heat" x="268" y="236" width="204" height="100" rx="12"/><text x="286" y="264" class="heatink head mono">6</text><text x="286" y="292" class="ink" font-size="17" font-weight="700">Test locally</text><text x="286" y="316" class="muted" font-size="13">adk web · adk run</text>
+  <rect class="heat" x="496" y="236" width="204" height="100" rx="12"/><text x="514" y="264" class="heatink head mono">7</text><text x="514" y="292" class="ink" font-size="17" font-weight="700">Write eval cases</text><text x="514" y="316" class="muted" font-size="13">input → expected behaviour</text>
+  <rect class="heat" x="724" y="236" width="204" height="100" rx="12"/><text x="742" y="264" class="heatink head mono">8</text><text x="742" y="292" class="ink" font-size="17" font-weight="700">Iterate</text><text x="742" y="316" class="muted" font-size="13">instruction · tools · refine</text>
+  <rect class="possoft" x="972" y="236" width="188" height="100" rx="12"/><text x="990" y="264" class="posink head mono">9</text><text x="990" y="292" class="ink" font-size="17" font-weight="700">Deploy</text><text x="990" y="316" class="muted" font-size="13">Agent Engine, or your own</text>
+  </g>
+  <path class="line" d="M1056 180 V200 H370 V232" marker-end="url(#ah)"/>
+  <path class="line" d="M472 286 H492" marker-end="url(#ah)"/>
+  <path class="line" d="M700 286 H720" marker-end="url(#ah)"/>
+  <path class="line" d="M826 336 V366 H370 V340" marker-end="url(#ah)"/>
+  <text x="400" y="386" class="heatink" font-size="14" font-weight="700">↻ round many times</text>
+  <path class="line" d="M928 286 H968" marker-end="url(#ah)"/>
+</svg>

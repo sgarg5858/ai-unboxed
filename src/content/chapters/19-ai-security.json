@@ -85,7 +85,7 @@
     {
       "src": "videos/security/guardrails_defence_in_depth.mp4",
       "title": "Guardrails for agents: defence in depth",
-      "description": "Three layers of agent safety, the four pillars from a personal agent to a company fleet, least privilege, input, tool and output guardrails, prompt injection and its defences, a poisoned help article caught by a tool guard, four kinds of attack, human handoff, red teaming and a safety checklist: every section of lesson 10 of Addy Osmani's Agent Engineer.",
+      "description": "Three layers of agent safety, the four pillars from a personal agent to a company fleet, least privilege, input, tool and output guardrails, prompt injection and its defences, a poisoned help article caught by a tool guard, four kinds of attack, human handoff, red teaming and a safety checklist.",
       "slides": [2, 2],
       "at": {
         "2": 0
@@ -255,7 +255,7 @@
       "layout": "blog",
       "summary": "An agent acts, so one check is never enough. Stack three layers (specific rules, guardrails in code on input, tools and output, and continuous testing), give each agent its own identity and the least access it needs, and hand high-stakes moves to a person.",
       "body": [
-        "A chatbot that goes wrong <i>says</i> something wrong. An agent that goes wrong <i>does</i> something wrong: it sends the email, runs the query, calls the payment API or deletes the file. The first part of this chapter sorted agent security by who sells it. This part is what you build into your own agent: the rules it follows, the code that checks it, and the testing that keeps it honest. It follows lesson 10 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "A chatbot that goes wrong <i>says</i> something wrong. An agent that goes wrong <i>does</i> something wrong: it sends the email, runs the query, calls the payment API or deletes the file. The first part of this chapter sorted agent security by who sells it. This part is what you build into your own agent: the rules it follows, the code that checks it, and the testing that keeps it honest.",
         {
           "section": "Why safety is harder with agents"
         },

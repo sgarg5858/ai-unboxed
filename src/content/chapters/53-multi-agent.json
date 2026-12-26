@@ -81,7 +81,7 @@
       "layout": "blog",
       "summary": "One agent with too many jobs buckles, so split the work across specialist agents, each with only its own tools and permissions. When to split, four shapes, how agents talk, four roles, a refund team worked through, five coordination failures and six principles.",
       "body": [
-        "Give one new hire five job descriptions: answer customers, process payments, check compliance, write the reports and fix the website. They'd be slow, confused and expert at nothing. One AI agent with too many jobs buckles the same way: its prompt gets enormous, it picks the wrong tool, and one failure stops everything. A <b>multi-agent system</b> splits the work across specialist agents that work toward one goal. This is level 3 (\"many agents\") from <i>AI agents: models that act</i>, in detail. It follows lesson 7 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Give one new hire five job descriptions: answer customers, process payments, check compliance, write the reports and fix the website. They'd be slow, confused and expert at nothing. One AI agent with too many jobs buckles the same way: its prompt gets enormous, it picks the wrong tool, and one failure stops everything. A <b>multi-agent system</b> splits the work across specialist agents that work toward one goal. This is level 3 (\"many agents\") from <i>AI agents: models that act</i>, in detail.",
         {
           "section": "Why split the work?"
         },

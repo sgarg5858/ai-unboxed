@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">One sentence in the instruction changes which tool the agent picks</title>
+  <desc id="d">A customer asks how much the Widget Pro, WP-100, costs with a 20% coupon. Version 1 of the instruction only lists the tools: the agent searches the web, finds $34.99 at another store, calculates 20% off and answers $27.99, which is wrong. An eval case expecting look_up_product before calculate_discount and $23.99 fails. Version 2 adds: always look up the product before calculating a discount, and use search only for reviews and comparisons. The agent looks up WP-100 at $29.99, calculates 23.992 and answers $23.99. The eval passes.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="540" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Every tool worked. The instruction picked the wrong one.</text>
+  <rect class="card" x="40" y="74" width="1120" height="48" rx="10"/>
+  <text x="64" y="104" class="muted mono" font-size="14">CUSTOMER</text>
+  <text x="170" y="104" class="ink" font-size="17" font-weight="600">"How much is the Widget Pro, WP-100, with my 20% coupon?"</text>
+
+  <g font-size="15" font-weight="600">
+  <text x="40" y="160" class="negink head mono">VERSION 1 · "You can search, look up products, and work out discounts."</text>
+  <rect class="hit" x="40" y="176" width="330" height="92" rx="12"/>
+  <text x="62" y="206" class="accink mono" font-size="15">google_search("Widget Pro price")</text>
+  <text x="62" y="234" class="ink">another store: $34.99</text>
+  <rect class="hit" x="420" y="176" width="330" height="92" rx="12"/>
+  <text x="442" y="206" class="accink mono" font-size="15">calculate_discount(34.99, 20)</text>
+  <text x="442" y="234" class="ink">→ 27.992</text>
+  <rect class="negsoft" x="800" y="176" width="360" height="92" rx="12"/>
+  <text x="822" y="210" class="negink" font-size="20" font-weight="700">"That's $27.99" ✗</text>
+  <text x="822" y="240" class="muted">our store sells it for $29.99</text>
+
+  <rect class="heat" x="40" y="290" width="1120" height="62" rx="12"/>
+  <text x="62" y="318" class="heatink head mono">EVAL CASE</text>
+  <text x="200" y="318" class="ink">expect look_up_product → calculate_discount, answer "$23.99"</text>
+  <text x="62" y="342" class="muted">v1 fails: wrong tool order, wrong price. Fix the instruction, not the code.</text>
+
+  <text x="40" y="390" class="posink head mono">VERSION 2 · + "Always look up the product before calculating a discount."</text>
+  <rect class="possoft" x="40" y="406" width="330" height="92" rx="12"/>
+  <text x="62" y="436" class="posink mono" font-size="15">look_up_product("WP-100")</text>
+  <text x="62" y="464" class="ink">our store: $29.99</text>
+  <rect class="possoft" x="420" y="406" width="330" height="92" rx="12"/>
+  <text x="442" y="436" class="posink mono" font-size="15">calculate_discount(29.99, 20)</text>
+  <text x="442" y="464" class="ink">→ 23.992</text>
+  <rect class="possoft" x="800" y="406" width="360" height="92" rx="12"/>
+  <text x="822" y="440" class="posink" font-size="20" font-weight="700">"That's $23.99" ✓</text>
+  <text x="822" y="470" class="muted">eval passes, and stays in the set</text>
+  </g>
+  <path class="line" d="M370 222 H416" marker-end="url(#ah)"/>
+  <path class="line" d="M750 222 H796" marker-end="url(#ah)"/>
+  <path class="line" d="M370 452 H416" marker-end="url(#ah)"/>
+  <path class="line" d="M750 452 H796" marker-end="url(#ah)"/>
+  <text x="40" y="526" class="muted" font-size="14" font-weight="600">Search is still allowed, but only for reviews and comparisons, not our prices</text>
+</svg>
