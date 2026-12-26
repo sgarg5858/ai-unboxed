@@ -1,0 +1,273 @@
+{
+  "$schema": "../schema/chapter.schema.json",
+  "id": "building-agents",
+  "name": "Building agents in practice",
+  "slides": [
+    {
+      "title": "The Google Cloud agent stack",
+      "layout": "blog",
+      "summary": "Every idea from the course maps to one Google Cloud piece: ADK builds the agent, Gemini reasons, Agent Engine runs it, RAG Engine and Vertex AI Search supply knowledge, and Model Armor guards it. Use only the pieces you need.",
+      "body": [
+        "Everything so far in this course works on any platform: how agents think, tools, memory, planning, multi-agent systems, RAG, evals, safety and running in production. This page maps those ideas onto one real stack, Google Cloud, and shows which piece does which job. It follows lesson 12 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        "Think of a woodworking workshop: Gemini is the raw material, ADK the power tools, Vertex AI the workbench, Agent Engine the showroom that runs the finished piece, Model Armor the safety gear, and Vertex AI Search and RAG Engine the reference library. You don't need every tool for every job.",
+        "<mark class=\"info\">Names change: at Google Cloud Next 2026, Vertex AI became the Gemini Enterprise Agent Platform and Agent Engine became Agent Runtime; this page uses the older names, as the lesson does.</mark>",
+        {
+          "section": "The stack: one piece for each idea"
+        },
+        "<mark>Every idea from the course maps to one piece: ADK builds the agent, Gemini reasons, Agent Engine runs it, RAG Engine and Vertex AI Search supply knowledge, and Model Armor guards it.</mark> And the pieces are composable: you can use ADK without Agent Engine, or Vertex AI without ADK.",
+        {
+          "figure": {
+            "src": "images/bp-stack-light.svg",
+            "darkSrc": "images/bp-stack-dark.svg",
+            "alt": "The Google Cloud agent stack from the top down. Your application. ADK, the Agent Development Kit, builds the agent: LLM agents, workflow agents, tools and skills. Agent Engine runs it: hosting, sessions, scaling, monitoring and access control. Below them: the Vertex AI platform hosts models, runs evaluation, caches context and grounds answers with Google Search; Vertex AI Search and RAG Engine supply knowledge without a vector database to run; Model Armor screens prompts and replies and detects prompt injection. At the base, the Gemini models: Pro for hard reasoning, Flash for most agent work, Flash-Lite for simple, high-volume steps. Composable: use only the pieces you need.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        {
+          "section": "Gemini: picking the model tier"
+        },
+        {
+          "ul": [
+            "<b>Pro:</b> complex reasoning, many-step planning, careful judgement. The most capable, but slower and pricier. Like a truck, for heavy loads such as long documents and hard plans.",
+            "<b>Flash:</b> balanced work like tool use, summaries and conversation. Fast and moderately priced. Like a car, for most journeys.",
+            "<b>Flash-Lite:</b> simple, high-volume jobs like sorting questions, routing and pulling out fields. The fastest and cheapest. Like a bicycle, for short trips."
+          ]
+        },
+        "Most production agents mix them with the model routing from <i>Agents in production</i>: Flash-Lite for simple steps, Flash for the core, Pro only when needed. Model names change fast: as of mid-2026 the lesson lists <code>gemini-3.1-pro</code>, <code>gemini-3.5-flash</code> and <code>gemini-3.1-flash-lite</code>, so check the docs or use a rolling alias like <code>gemini-flash-latest</code>. Gemini is also multimodal: an agent can read a screenshot, a product photo, a voice note, a video or a PDF directly.",
+        {
+          "section": "The Vertex AI platform"
+        },
+        {
+          "ul": [
+            "<b>Hosting and access:</b> managed endpoints with no servers to run; context caching, so a long system prompt or document is paid for once and reused; grounding with Google Search, to check and add to the model's knowledge with web results; and batch prediction for large volumes at once.",
+            "<b>Evaluation</b> (see the Evals chapter): Auto side-by-side (AutoSxS) compares two model versions automatically, pointwise evaluation scores single replies on chosen qualities, plus custom metrics and bulk evaluation over large datasets. Wire them into the pipeline for the evaluation-gated deployment from <i>Agents in production</i>.",
+            "<b>Model Garden:</b> many models beyond Gemini, open-source and from partners, for special tasks or comparison."
+          ]
+        },
+        {
+          "section": "ADK: the Agent Development Kit"
+        },
+        "ADK is Google's open-source framework for building agents in code: free on GitHub under the Apache 2.0 licence, in Python, TypeScript, Go and Java. It is <b>model-agnostic</b> (it runs other companies' models too) and <b>deployment-agnostic</b> (your laptop, Agent Engine, Cloud Run or any container): opinionated, but without lock-in.",
+        "Why a framework? Without one, you write the tool-calling loop, conversation state and orchestration yourself. ADK gives you tool registration and execution, conversation state, the multi-turn loop, multi-agent coordination, sessions and memory, and callback hooks for guardrails and logging. It's the difference between hand-writing raw web request handlers and using a web framework.",
+        {
+          "section": "Three kinds of agent"
+        },
+        "<b>1. LLM agent</b>, the most common: a model that reasons, plans and picks tools, the loop from <i>AI agents: models that act</i>.",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "agent.py: an LLM agent with one tool",
+              "source": [
+                "from google.adk.agents import Agent",
+                "",
+                "def get_weather(city: str) -> str:",
+                "    \"\"\"Get the current weather for a city.\"\"\"",
+                "    return f\"The weather in {city} is sunny, 72°F.\"  # a real tool calls a weather service",
+                "",
+                "weather_agent = Agent(",
+                "    name=\"weather_agent\",",
+                "    model=\"gemini-3.5-flash\",",
+                "    instruction=\"You help users check the weather. Use the get_weather tool when asked.\",",
+                "    tools=[get_weather],",
+                ")"
+              ]
+            }
+          ]
+        },
+        "You write a plain function with a docstring; ADK reads its name, arguments and docstring and builds the tool schema the model sees. You never write the JSON yourself.",
+        "<b>2. Workflow agents</b>: the order is fixed in code, not decided by the model. These are the design patterns from the AI agents chapter, built in:",
+        {
+          "ul": [
+            "<b>Sequential:</b> sub-agents run one after another, like validate, process, respond (a pipeline).",
+            "<b>Parallel:</b> sub-agents run at the same time when steps don't depend on each other, like searching several sources (fan-out and fan-in).",
+            "<b>Loop:</b> one sub-agent runs again and again until a condition is met, like generate, evaluate, improve (reflection)."
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "A workflow agent: three steps in a fixed order",
+              "source": [
+                "from google.adk.agents import SequentialAgent",
+                "",
+                "order_pipeline = SequentialAgent(",
+                "    name=\"order_pipeline\",",
+                "    sub_agents=[input_validator, order_processor, response_formatter],",
+                ")"
+              ]
+            }
+          ]
+        },
+        "<b>3. Custom agent:</b> if none of these fit, subclass the base agent class and write your own control flow.",
+        {
+          "section": "Tools and skills"
+        },
+        {
+          "ul": [
+            "<b>Function tools:</b> plain Python or JavaScript functions, like one that queries your database.",
+            "<b>MCP tools:</b> from any server that speaks the Model Context Protocol (see the MCP chapter).",
+            "<b>OpenAPI tools:</b> generated automatically from an OpenAPI spec, so any REST API becomes agent tools.",
+            "<b>Built-in tools:</b> ready made, like Google Search, code execution and RAG. The lesson counts more than 60 integrations: web search and browsing, sandboxed code, files, databases, API calls and Google Workspace (Gmail, Calendar, Drive)."
+          ]
+        },
+        "The docstring is how the model learns to call your tool. The lesson's <code>search_products(query, max_results=5)</code> explains each argument and says it returns a list of products, each with a name, price and description; ADK turns that into the schema, so a clear docstring means better calls.",
+        "<b>Skills</b> are newer: reusable, self-contained bundles of ability, like plugins for agents, in three levels. <b>Metadata</b> (name, description, tags, such as \"handles flight booking\") lets the agent decide when to use it; <b>instructions</b> give the step-by-step guide; <b>resources</b> are the tools, data and sub-agents it needs, like a flight search tool and an airline database. The agent loads only what it needs, when it needs it, the idea <i>Agent skills and the CLI</i> explains.",
+        {
+          "section": "Running it: Agent Engine and other options"
+        },
+        "Agent Engine takes your agent's code and handles the rest: managed hosting with no servers or containers, sessions so conversations persist, automatic scaling, monitoring through Cloud Monitoring and Cloud Logging, and access control through IAM with support for VPC Service Controls. It's one of four ways to deploy:",
+        {
+          "ul": [
+            "<b>Agent Engine:</b> production agents, when you don't want to manage scaling, sessions or deployment.",
+            "<b>Cloud Run:</b> when you need a custom runtime, special dependencies or more control over the container.",
+            "<b>GKE</b> (Google's Kubernetes): when the agent is one part of a bigger system already running there.",
+            "<b>Local or self-hosted:</b> development, testing, or when you can't use the cloud."
+          ]
+        },
+        {
+          "section": "Knowledge and safety"
+        },
+        {
+          "ul": [
+            "<b>Vertex AI Search:</b> indexes websites, documents (PDF, Word, HTML) and structured data (databases, spreadsheets), and does the chunking, embedding, indexing and retrieval for you.",
+            "<b>RAG Engine:</b> managed retrieval for grounding answers. It takes in documents, splits them with chunking you can configure, runs the vector search and plugs straight into Gemini. The trade-off from the RAG chapter: no vector database or embedding pipeline to run, but less control.",
+            "<b>Model Armor:</b> screens prompts before they reach the model, filters harmful replies, detects prompt injection, and lets you set thresholds per kind of content. It works with Vertex AI endpoints or any generative AI app: a ready made layer 2 of the defence in depth in <i>AI security: attacks and defences</i>."
+          ]
+        },
+        {
+          "section": "Getting started in five steps"
+        },
+        "You need a Google Cloud account (it has a free tier), Python 3.9 or newer and a project with billing turned on. For production and the Vertex AI features, authenticate with the gcloud command line tool instead of an API key and set your project.",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "Five steps to a running agent",
+              "source": [
+                "pip install google-adk                    # 1. install (Python 3.9+)",
+                "export GOOGLE_API_KEY=...                 # 2. a key from Google AI Studio",
+                "                                          #    (or: gcloud auth application-default login)",
+                "# 3. agent.py",
+                "root_agent = Agent(name=\"greeting_agent\", model=\"gemini-3.5-flash\",",
+                "    instruction=\"You are a friendly greeter. Answer basic questions.\")",
+                "adk web                                   # 4. chat with it, inspect tool calls and state",
+                "# 5. add tools, sub-agents and RAG, then deploy to Agent Engine or Cloud Run"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Worked example: one question through the whole stack"
+        },
+        "A customer asks about returning a pair of headphones delivered 12 days ago. Follow the question through eight steps:",
+        {
+          "figure": {
+            "src": "images/bp-flow-light.svg",
+            "darkSrc": "images/bp-flow-dark.svg",
+            "alt": "A customer asks: what is the return policy for my recent order? 1, the ADK agent receives the request. 2, Model Armor screens the input: clean. 3, Gemini Flash reasons that it needs the order and the policy. 4, an ADK function tool looks up the order: headphones, delivered 12 days ago. 5, RAG Engine searches the policy documents: electronics, 30 days. 6, Gemini Flash answers: yes, you can return them, 18 days left, since 30 minus 12 is 18. 7, Model Armor screens the reply: safe. 8, Agent Engine saves the session and returns the answer. ADK orchestrates, Gemini reasons, RAG Engine knows, Model Armor guards, Agent Engine runs.",
+            "width": 1200,
+            "height": 540
+          }
+        },
+        "<mark>Each step is one concept from the course done by one piece, so you can swap any piece, or leave one out, and the ideas stay the same.</mark> Agent Engine saving the session in step 8 is what lets a follow-up question, like \"how do I send them back?\", keep its context.",
+        {
+          "section": "Which service do I use?"
+        },
+        {
+          "ul": [
+            "<b>A simple chatbot, no tools:</b> the Gemini API directly, no framework.",
+            "<b>An agent with tools and reasoning:</b> ADK with Gemini Flash; in production, Agent Engine or Cloud Run.",
+            "<b>An agent that searches your documents:</b> ADK with Vertex AI Search or RAG Engine.",
+            "<b>A multi-agent system:</b> ADK, which has orchestration built in.",
+            "<b>Strict safety needs:</b> ADK with Model Armor, plus your own guardrails.",
+            "<b>High volume, cost matters:</b> model routing (Flash-Lite for simple steps, Flash for harder ones) plus context caching.",
+            "<b>Calling outside APIs:</b> ADK with OpenAPI or MCP tools.",
+            "<b>Talking to other agents:</b> the A2A protocol, covered in the MCP chapter."
+          ]
+        },
+        "And the whole course on one map: reasoning → Gemini models; tool calling → ADK function, MCP and OpenAPI tools; design patterns → sequential, parallel and loop agents; memory and sessions (<i>Context engineering</i>) → ADK sessions and Agent Engine; planning → Gemini Pro; multi-agent coordination → ADK's multi-agent support; RAG → Vertex AI Search and RAG Engine; evals → Vertex AI evaluation; safety → Model Armor; production and CI/CD → Agent Engine, Cloud Run and the Agent Starter Pack, Google's production templates.",
+        "Try it: install ADK, create the <code>greeting_agent</code> and run <code>adk web</code>. Then add a <code>get_weather</code> function tool with a clear docstring, ask about the weather, and look at the tool call in the web page. Next in this chapter: building your first real agent, step by step."
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "src": "videos/building-agents/google_cloud_agent_stack.mp4",
+      "title": "The Google Cloud agent stack",
+      "description": "Gemini model tiers, the Vertex AI platform, ADK and its LLM, workflow and custom agents, four kinds of tools, skills, Agent Engine and other ways to deploy, RAG Engine and Model Armor, getting started, one question traced through the whole stack, and which service to use: every section of lesson 12 of Addy Osmani's Agent Engineer.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "From ideas to one real stack"
+        },
+        {
+          "at": 66,
+          "label": "The stack, bottom up"
+        },
+        {
+          "at": 107,
+          "label": "Gemini: Pro, Flash, Flash-Lite"
+        },
+        {
+          "at": 184,
+          "label": "The Vertex AI platform"
+        },
+        {
+          "at": 245,
+          "label": "ADK: why a framework"
+        },
+        {
+          "at": 299,
+          "label": "LLM agents and a first tool"
+        },
+        {
+          "at": 354,
+          "label": "Workflow and custom agents"
+        },
+        {
+          "at": 412,
+          "label": "Four kinds of tools"
+        },
+        {
+          "at": 477,
+          "label": "Skills"
+        },
+        {
+          "at": 523,
+          "label": "Agent Engine and other ways to deploy"
+        },
+        {
+          "at": 575,
+          "label": "Knowledge and safety: RAG Engine, Model Armor"
+        },
+        {
+          "at": 638,
+          "label": "Getting started in five steps"
+        },
+        {
+          "at": 700,
+          "label": "Worked example: one question, eight steps"
+        },
+        {
+          "at": 778,
+          "label": "Which service do I use?"
+        },
+        {
+          "at": 841,
+          "label": "The whole course on one map"
+        },
+        {
+          "at": 890,
+          "label": "Takeaways and an exercise"
+        }
+      ]
+    }
+  ]
+}

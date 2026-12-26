@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Agentic RL: one episode</title>
+  <desc id="d">The model and an environment take turns. The model sends an action, such as a tool call; the environment runs it and sends back what happened. This repeats for many turns. At the end, a program checks the result, for example by running the tests, and gives one reward for the whole run. Below, the run is shown as one long strip of text: the model's own tokens are trained on, while the tool results are only read, not trained on.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="420" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Agentic RL: the model learns inside a task</text>
+  <text x="40" y="78" class="muted" font-size="15">Many turns of act and observe, then one score for the whole run.</text>
+  <rect class="hit" x="40" y="104" width="230" height="150" rx="12"/>
+  <text x="155" y="168" text-anchor="middle" class="accink head" font-size="12">THE MODEL</text>
+  <text x="155" y="196" text-anchor="middle" class="ink" font-size="15" font-weight="600">the policy being trained</text>
+  <rect class="card" x="560" y="104" width="300" height="150" rx="12"/>
+  <text x="710" y="140" text-anchor="middle" class="muted head" font-size="12">THE ENVIRONMENT</text>
+  <text x="710" y="172" text-anchor="middle" class="ink mono" font-size="14">a sandbox: repo, shell,</text>
+  <text x="710" y="194" text-anchor="middle" class="ink mono" font-size="14">browser, search, files</text>
+  <text x="710" y="226" text-anchor="middle" class="muted" font-size="13">runs each action for real</text>
+  <path d="M280 148H548" class="line" marker-end="url(#a)"/>
+  <text x="414" y="138" text-anchor="middle" class="accink" font-size="14" font-weight="700">action: a tool call</text>
+  <path d="M548 212H280" class="line" marker-end="url(#a)"/>
+  <text x="414" y="236" text-anchor="middle" class="ink" font-size="14" font-weight="600">observation: the result</text>
+  <text x="414" y="182" text-anchor="middle" class="muted" font-size="13">× 10 to 100 turns</text>
+  <path d="M870 179H930" class="line" marker-end="url(#a)"/>
+  <rect class="possoft" x="940" y="104" width="220" height="150" rx="12"/>
+  <text x="1050" y="140" text-anchor="middle" class="posink head" font-size="12">AT THE END</text>
+  <text x="1050" y="172" text-anchor="middle" class="ink" font-size="15" font-weight="600">a program checks:</text>
+  <text x="1050" y="196" text-anchor="middle" class="ink mono" font-size="14">tests pass?</text>
+  <text x="1050" y="230" text-anchor="middle" class="posink" font-size="16" font-weight="700">reward: 1 or 0</text>
+  <text x="40" y="300" class="muted head" font-size="12">THE RUN, AS ONE STRIP OF TEXT</text>
+  <rect class="acc" x="40" y="314" width="150" height="40" rx="6"/>
+  <text x="115" y="339" text-anchor="middle" class="onacc mono" font-size="13">think + call</text>
+  <rect class="sunk" x="196" y="314" width="230" height="40" rx="6"/>
+  <text x="311" y="339" text-anchor="middle" class="muted mono" font-size="13">tool result</text>
+  <rect class="acc" x="432" y="314" width="150" height="40" rx="6"/>
+  <text x="507" y="339" text-anchor="middle" class="onacc mono" font-size="13">think + call</text>
+  <rect class="sunk" x="588" y="314" width="230" height="40" rx="6"/>
+  <text x="703" y="339" text-anchor="middle" class="muted mono" font-size="13">tool result</text>
+  <rect class="acc" x="824" y="314" width="150" height="40" rx="6"/>
+  <text x="899" y="339" text-anchor="middle" class="onacc mono" font-size="13">final edit</text>
+  <text x="990" y="339" class="muted" font-size="16">…</text>
+  <rect class="acc" x="40" y="374" width="18" height="18" rx="4"/>
+  <text x="66" y="388" class="ink" font-size="14">the model's own tokens: trained on</text>
+  <rect class="sunk" x="360" y="374" width="18" height="18" rx="4"/>
+  <text x="386" y="388" class="ink" font-size="14">tool results: read, but not trained on (the model didn't write them)</text>
+</svg>

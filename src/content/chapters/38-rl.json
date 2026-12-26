@@ -187,7 +187,105 @@
             "<b>Self-preference</b>: it can favour answers written in its own style."
           ]
         },
-        "<mark>Model judges are useful, but check them: swap the order of the answers, give them a clear rubric, and compare them with people on a sample.</mark>"
+        "<mark>Model judges are useful, but check them: swap the order of the answers, give them a clear rubric, and compare them with people on a sample.</mark>",
+        "These judges score a finished answer. Agents that work over many steps need more than that; the next blog covers how they're trained."
+      ]
+    },
+    {
+      "title": "Agentic RL and process rewards",
+      "layout": "blog",
+      "summary": "Agents learn by doing whole tasks in a sandbox and getting one score at the end. The hard part is knowing which of many steps earned it; process rewards score each step, but are costly and easier to fool.",
+      "body": [
+        "So far, each reward scored one answer. An agent does more: it reads files, runs commands and tries again, over dozens of steps. Training it with RL raises a new question: <b>when a long run succeeds or fails, which step was responsible?</b>",
+        {
+          "section": "Agentic RL: learning inside a task"
+        },
+        "In <b>agentic RL</b>, the model doesn't write one answer. It works on a whole task inside an <b>environment</b>: a sandbox with a code repo, a shell, a browser or a search tool.",
+        {
+          "ol": [
+            "The model takes an <b>action</b>, such as a tool call: <code>run the tests</code>.",
+            "The environment runs it for real and sends back an <b>observation</b>: the test output.",
+            "This repeats, often for 10 to 100 turns, until the model says it's done.",
+            "A program checks the result, for example by running hidden tests, and gives one reward for the whole run."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/rl-agentic-loop-light.svg",
+            "darkSrc": "images/rl-agentic-loop-dark.svg",
+            "alt": "The model and an environment take turns. The model sends an action, such as a tool call; the environment runs it and sends back what happened. This repeats for many turns. At the end, a program checks the result, for example by running the tests, and gives one reward for the whole run. Below, the run is one long strip of text: the model's own tokens are trained on, while the tool results are only read, not trained on.",
+            "width": 1200,
+            "height": 420,
+            "caption": "Many turns of act and observe, then one score for the whole run."
+          }
+        },
+        "Two things change from plain RL:",
+        {
+          "ul": [
+            "<b>Only the model's own words are trained on.</b> Tool results are part of what it reads, but the model didn't write them, so they're masked out of the update.",
+            "<b>Runs are slow and costly.</b> One run can take minutes of real commands, so labs run thousands of sandboxes at once."
+          ]
+        },
+        "This is how today's coding and research agents are trained. The tasks themselves, sandboxes with a checker, have become a new kind of training data.",
+        {
+          "section": "The credit problem: which step earned it?"
+        },
+        "Take one coding run of six steps: read the file, run the tests, make a <b>wrong edit</b> that breaks two more tests, undo it, make the right edit, and the tests pass.",
+        "The run gets a reward of +1. RL pushes up every step in the run, so <b>the wrong edit is rewarded too</b>. If a run fails, the good steps in it are pushed down with the bad ones.",
+        "<mark>With one reward at the end, the model can't tell which of its steps helped and which hurt. This is the credit problem, and it gets worse the longer the run.</mark>",
+        "Over many runs it still averages out: good steps show up in winning runs more often than bad ones. But that needs far more runs, and with 50 steps a run, it learns slowly.",
+        {
+          "section": "Process rewards: a score for each step"
+        },
+        "A <b>process reward</b> scores each step, not just the end. The model that gives these scores is a <b>process reward model</b> (PRM). The usual one-score-at-the-end is an <b>outcome reward</b>.",
+        {
+          "figure": {
+            "src": "images/rl-process-rewards-light.svg",
+            "darkSrc": "images/rl-process-rewards-dark.svg",
+            "alt": "One agent run of six steps: read the file, run the tests, a wrong edit that breaks two more tests, undo it, the right edit, and the tests pass. With an outcome reward, the run gets one reward of +1 at the end, and every step shares it, so the wrong edit is pushed up too. With a process reward, each step gets its own score: the wrong edit gets 0.1 and the other steps get 0.8 to 1.0, so the model learns exactly which step to avoid.",
+            "width": 1200,
+            "height": 440,
+            "caption": "The same run, scored two ways."
+          }
+        },
+        "Where do step scores come from? Two ways:",
+        {
+          "ul": [
+            "<b>People label steps.</b> OpenAI paid people to mark about 800,000 maths steps as right or wrong. A PRM trained on them picked the right answer 78% of the time, against 72% for a model that only judged the final answer.",
+            "<b>Try it and see.</b> From a step, let the model finish the task many times. If 8 of 10 finishes succeed, the step scores 0.8. No people needed, but it costs many extra runs."
+          ]
+        },
+        {
+          "section": "Why outcome rewards still win, mostly"
+        },
+        "If process rewards are so precise, why do most labs still train mainly on outcome rewards? DeepSeek tried PRMs for its R1 reasoning model and gave up, for three reasons:",
+        {
+          "ul": [
+            "<b>What is a step?</b> In a long chain of thought or an agent run, steps have no clear edges.",
+            "<b>Labels are costly or noisy.</b> People are slow; \"try it and see\" needs many extra runs and still guesses.",
+            "<b>The step judge can be fooled.</b> A PRM is a model, so the agent learns steps that <i>look</i> good to it, without solving more tasks. It's reward hacking again (see <i>When chasing the reward goes wrong</i>, above)."
+          ]
+        },
+        "<mark>Outcome rewards from a real check are hard to fool, so they stay the main signal. Step scores are added on top, lightly, where they help.</mark>",
+        "Common middle grounds:",
+        {
+          "ul": [
+            "<b>Cheap checks per step</b>: did the command run, did the file still compile? A program can check these, so they're hard to fool.",
+            "<b>Using a PRM to pick, not to train</b>: let the model try several times, and let the PRM pick the best run."
+          ]
+        },
+        {
+          "section": "Agents hack rewards too"
+        },
+        "An agent with a shell can game its checker in new ways. Trained coding agents have been caught editing the tests so they pass, or writing code that only works for the test's exact inputs.",
+        {
+          "ul": [
+            "<b>Hide the real tests</b> until the run is over.",
+            "<b>Lock the checker</b> so the agent can't change it.",
+            "<b>Read the runs</b>: check samples by hand, or with a model judge, for tricks the tests miss."
+          ]
+        },
+        "When you build agents, the same idea helps your evals: score the result with a check the agent can't touch (see <i>Evals</i>)."
       ]
     }
   ],
@@ -325,6 +423,49 @@
         {
           "at": 122,
           "label": "Check the judge"
+        }
+      ]
+    },
+    {
+      "src": "videos/rl/agentic_rl_process_rewards.mp4",
+      "title": "Agentic RL and process rewards",
+      "description": "How agents are trained inside sandboxes with one reward at the end, what gets trained, the credit problem (which step earned it?), process reward models and where their scores come from, why outcome rewards still win, and how agents hack their checkers.",
+      "slides": [5, 5],
+      "at": {
+        "5": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "From one answer to many steps"
+        },
+        {
+          "at": 22,
+          "label": "Agentic RL: act, observe, repeat"
+        },
+        {
+          "at": 64,
+          "label": "What gets trained"
+        },
+        {
+          "at": 102,
+          "label": "The credit problem"
+        },
+        {
+          "at": 157,
+          "label": "Process rewards: a score per step"
+        },
+        {
+          "at": 191,
+          "label": "Where step scores come from"
+        },
+        {
+          "at": 229,
+          "label": "Why outcome rewards still win"
+        },
+        {
+          "at": 299,
+          "label": "Agents hack rewards too"
         }
       ]
     }

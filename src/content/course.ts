@@ -354,6 +354,16 @@ export const SECTIONS: readonly SectionContent[] = [
         },
       ],
     },
+    {
+      name: 'Building agents in practice',
+      chapters: [
+        {
+          id: 'building-agents',
+          name: 'Building agents in practice',
+          load: () => json(import('./chapters/54-building-agents.json')),
+        },
+      ],
+    },
   ]),
   {
     id: 'rag',

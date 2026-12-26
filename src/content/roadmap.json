@@ -446,6 +446,20 @@
                 "chapter": "rl",
                 "slide": 4
               }
+            },
+            {
+              "name": "Agentic RL: training agents in environments",
+              "goto": {
+                "chapter": "rl",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Process rewards vs outcome rewards (PRMs)",
+              "goto": {
+                "chapter": "rl",
+                "slide": 5
+              }
             }
           ]
         },
@@ -1396,6 +1410,60 @@
             },
             {
               "name": "OpenAI Agents SDK"
+            }
+          ]
+        },
+        {
+          "title": "Building agents on Google Cloud",
+          "topics": [
+            {
+              "name": "Mapping agent concepts to a real stack",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Gemini model tiers: Pro, Flash, Flash-Lite",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Agent Development Kit (ADK)",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "LLM, workflow and custom agents in ADK",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "ADK tools and skills",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Deploying agents: Agent Engine, Cloud Run, GKE",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Managed retrieval and safety: RAG Engine, Model Armor",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 1
+              }
             }
           ]
         }
