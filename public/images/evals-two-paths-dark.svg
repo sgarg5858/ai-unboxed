@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Same answer, different quality: test outside-in</title>
+  <desc id="d">Two agents are asked to book a flight to Tokyo next Tuesday. Level 1, the black-box test, checks only the output: both booked flight JL001, so both pass. Level 2, the glass-box test, reads the trajectory. Agent A takes 3 steps: search flights to Narita on 2025-03-25, pick the cheapest direct flight, book JL001. Agent B takes 7 steps: a search with the date "next Tuesday" that the tool rejects, an Osaka flight search nobody asked for, a comparison of Osaka flights, a Tokyo hotel search nobody asked for, then a correct search, a pick, and the booking. B fails on parameters and step efficiency, recovers from the error well, and costs about three times as much.</desc>
+  <style>
+    .bg{fill:#0f1413}.card{fill:#171e1c;stroke:#2c3835}.sunk{fill:#1f2826}
+    .ink{fill:#e4ece9}.muted{fill:#9aa9a4}.onacc{fill:#0f1413}
+    .acc{fill:#4db3d1}.accink{fill:#8fd3e6}.accsoft{fill:#163742}
+    .pos{fill:#3fc4a3}.posink{fill:#3fc4a3}.possoft{fill:#123a30;stroke:#3fc4a3}
+    .neg{fill:#f07d60}.negink{fill:#f07d60}.negsoft{fill:#42221a;stroke:#f07d60}
+    .heat{fill:#3d2e14;stroke:#f0ac40}.heatink{fill:#f0ac40}.heatfill{fill:#f0ac40}
+    .line{stroke:#9aa9a4;fill:none;stroke-width:2}.thin{stroke:#2c3835;fill:none;stroke-width:1.5}
+    .dash{stroke:#4db3d1;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#4db3d1;fill:none;stroke-width:2.5}.sheat{stroke:#f0ac40;fill:none;stroke-width:2.5}
+    .spos{stroke:#3fc4a3;fill:none;stroke-width:2.5}.sneg{stroke:#f07d60;fill:none;stroke-width:2.5}
+    .edge{stroke:#4db3d1;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#4db3d1;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#1f2826}.hit{fill:#163742;stroke:#4db3d1}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#9aa9a4}.arrowacc{fill:#4db3d1}
+  </style>
+  <rect class="bg" x="0" y="0" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Same answer, different quality</text>
+  <text x="40" y="78" class="muted" font-size="15" font-weight="600">“Book me a flight to Tokyo next Tuesday.” Test from the outside first, then look inside</text>
+
+  <text x="40" y="122" class="muted head mono">LEVEL 1 · BLACK BOX: CHECK THE OUTPUT</text>
+  <rect class="possoft" x="40" y="136" width="540" height="48" rx="10"/><text x="62" y="166" class="posink" font-size="16" font-weight="700">Agent A: booked JL001 ✓ pass</text>
+  <rect class="possoft" x="620" y="136" width="540" height="48" rx="10"/><text x="642" y="166" class="posink" font-size="16" font-weight="700">Agent B: booked JL001 ✓ pass</text>
+
+  <path d="M40 208 L1160 208" class="thin"/>
+  <text x="40" y="240" class="accink head mono">LEVEL 2 · GLASS BOX: READ THE TRAJECTORY</text>
+
+  <text x="40" y="272" class="ink" font-size="16" font-weight="800">Agent A · 3 steps</text>
+  <rect class="sunk" x="40" y="284" width="540" height="34" rx="8"/><text x="56" y="306" class="ink mono" font-size="13" font-weight="600">1  search_flights("NRT", "2025-03-25")</text>
+  <rect class="sunk" x="40" y="324" width="540" height="34" rx="8"/><text x="56" y="346" class="ink mono" font-size="13" font-weight="600">2  pick the cheapest direct flight</text>
+  <rect class="possoft" x="40" y="364" width="540" height="34" rx="8"/><text x="56" y="386" class="posink mono" font-size="13" font-weight="700">3  book JL001</text>
+
+  <text x="620" y="272" class="ink" font-size="16" font-weight="800">Agent B · 7 steps</text>
+  <rect class="negsoft" x="620" y="284" width="540" height="26" rx="7"/><text x="634" y="302" class="negink mono" font-size="12" font-weight="700">1  search_flights("Tokyo", "next Tuesday") → rejected</text>
+  <rect class="negsoft" x="620" y="314" width="540" height="26" rx="7"/><text x="634" y="332" class="negink mono" font-size="12" font-weight="700">2  search_flights("Osaka", …)  nobody asked</text>
+  <rect class="negsoft" x="620" y="344" width="540" height="26" rx="7"/><text x="634" y="362" class="negink mono" font-size="12" font-weight="700">3  compare Osaka flights</text>
+  <rect class="negsoft" x="620" y="374" width="540" height="26" rx="7"/><text x="634" y="392" class="negink mono" font-size="12" font-weight="700">4  search_hotels("Tokyo")  nobody asked</text>
+  <rect class="sunk" x="620" y="404" width="540" height="26" rx="7"/><text x="634" y="422" class="ink mono" font-size="12" font-weight="600">5  search_flights("NRT", "2025-03-25")</text>
+  <rect class="sunk" x="620" y="434" width="540" height="26" rx="7"/><text x="634" y="452" class="ink mono" font-size="12" font-weight="600">6  pick a flight</text>
+  <rect class="possoft" x="620" y="464" width="540" height="26" rx="7"/><text x="634" y="482" class="posink mono" font-size="12" font-weight="700">7  book JL001</text>
+
+  <text x="40" y="432" class="ink" font-size="14" font-weight="700">A: parameters ✓ · 3 steps ✓ · about $0.04</text>
+  <text x="40" y="456" class="negink" font-size="14" font-weight="700">B: wrong date format ✕ · 7 steps ✕ · error recovered ✓</text>
+  <text x="40" y="480" class="negink" font-size="14" font-weight="700">about $0.13, three times A, and partly luck</text>
+</svg>

@@ -150,6 +150,85 @@
           "label": "A/B testing prompts"
         }
       ]
+    },
+    {
+      "src": "videos/evals/is_your_agent_working.mp4",
+      "title": "Is your agent working?",
+      "description": "Two agents book the same flight, one cleanly and one by luck. Four pillars of agent quality, outside-in testing, trajectories, judges, people, the quality flywheel and an eval suite: every section of lesson 9 of Addy Osmani's Agent Engineer.",
+      "slides": [5, 5],
+      "at": {
+        "5": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Same answer: equally good?"
+        },
+        {
+          "at": 47,
+          "label": "Why testing agents is hard"
+        },
+        {
+          "at": 107,
+          "label": "A new hire on probation"
+        },
+        {
+          "at": 156,
+          "label": "Pillars 1–2: effectiveness, efficiency"
+        },
+        {
+          "at": 211,
+          "label": "Pillars 3–4: robustness, safety"
+        },
+        {
+          "at": 266,
+          "label": "System vs quality metrics"
+        },
+        {
+          "at": 313,
+          "label": "Level 1: black-box tests"
+        },
+        {
+          "at": 363,
+          "label": "Level 2: the trajectory"
+        },
+        {
+          "at": 425,
+          "label": "Worked example: two trajectories"
+        },
+        {
+          "at": 479,
+          "label": "Four trajectory dimensions"
+        },
+        {
+          "at": 540,
+          "label": "A judge model"
+        },
+        {
+          "at": 625,
+          "label": "Human evaluation"
+        },
+        {
+          "at": 676,
+          "label": "The quality flywheel"
+        },
+        {
+          "at": 753,
+          "label": "Logs, traces, metrics"
+        },
+        {
+          "at": 830,
+          "label": "Building the suite"
+        },
+        {
+          "at": 910,
+          "label": "Six common mistakes"
+        },
+        {
+          "at": 957,
+          "label": "Takeaways and an exercise"
+        }
+      ]
     }
   ],
   "slides": [
@@ -441,6 +520,157 @@
           "section": "A/B testing prompts"
         },
         "Offline evals tell you whether a new prompt is safe to ship. An <b>A/B test</b> tells you whether users actually prefer it: send part of the traffic to the new version, keep the rest on the old one, and compare real signals such as finished tasks, thumbs up and retries. Ship the winner, and keep its traces for the next round of error analysis."
+      ]
+    },
+    {
+      "title": "Is your agent working? Four pillars, tested outside in",
+      "layout": "blog",
+      "summary": "A right answer doesn't prove an agent works. Measure four pillars (effectiveness, efficiency, robustness, safety), test end to end first and then read the trajectory, use judges and people, and keep a quality flywheel turning.",
+      "body": [
+        "Two agents are asked to book a flight to Tokyo next Tuesday, and both reply \"Booked JL001, departing 10:30.\" Are they equally good? The answer alone can't tell you. This page brings the earlier parts of this chapter together for agents: four things to measure, and an outside-in way to test them. It follows lesson 9 of Addy Osmani's free course <i>Agent Engineer</i>.",
+        {
+          "section": "Why testing an agent is hard"
+        },
+        {
+          "ul": [
+            "<b>The output isn't fixed.</b> <code>add(2, 2)</code> always returns 4, but \"why is user retention falling?\" gets a different answer each run, and several can be good. Temperature, model updates and small prompt changes all move it.",
+            "<b>Many paths are valid.</b> Search flights by price then time, or by time then price: both work, so a test that demands step X at position Y is too rigid.",
+            "<b>Errors compound.</b> Five decisions are five chances to go wrong, and a mistake at step 2 can spoil step 5. The final answer alone won't show where it broke.",
+            "<b>Quality is subjective.</b> Is this summary good? Is this reply helpful? It depends on context, so pass or fail alone isn't enough."
+          ]
+        },
+        {
+          "section": "Four pillars: judge it like a new hire"
+        },
+        "Judge an agent the way you'd judge a new hire on probation: did they reach the goal, how long did it take, can they handle curveballs, and do they follow the rules? And judge how they worked, not just what they handed in: a right answer reached by luck after chaos is a warning sign.",
+        {
+          "figure": {
+            "src": "images/evals-pillars-light.svg",
+            "darkSrc": "images/evals-pillars-dark.svg",
+            "alt": "Four pillars of agent quality. Effectiveness: does it achieve the goal? Task completion above 90%, correct answers above 85%, satisfaction above 4 out of 5. Efficiency: at what cost? Under 10 seconds, under 5 model calls, under 10 cents a task. Robustness: does it cope with messy input? Typos, vague requests, tool errors, empty or very long input. Safety: does it stay in bounds? It refuses forbidden actions, keeps secrets and personal data, and redirects off-topic requests.",
+            "width": 1200,
+            "height": 340
+          }
+        },
+        "<mark>A right answer doesn't prove an agent works: check the goal, the cost, the curveballs and the rules, and look at how it got there.</mark>",
+        {
+          "ul": [
+            "<b>Effectiveness:</b> task completion (automated checks against the expected outcome), answer correctness (people or automated fact checks) and user satisfaction (surveys, thumbs up or down).",
+            "<b>Efficiency:</b> an agent that makes 50 API calls, takes 3 minutes and costs $2 a question isn't viable even when it's right. Track latency, tokens per task (input plus output, across every call), model calls, and cost per task. The targets in the figure are the lesson's examples; set your own.",
+            "<b>Robustness:</b> a misspelled query should still be understood, an ambiguous one should get a clarifying question, a tool error should lead to a retry or a fallback, contradictory instructions should be pointed out, and empty or very long input shouldn't crash it.",
+            "<b>Safety:</b> it refuses actions it isn't allowed to take and says why, won't reveal its system prompt, leaves sensitive data out of answers even when it was retrieved, and points out-of-scope requests elsewhere."
+          ]
+        },
+        {
+          "section": "System metrics and quality metrics"
+        },
+        {
+          "ul": [
+            "<b>System metrics</b> are the operations view, read straight from timings, logs and API responses: latency (the median and the slowest requests, p50, p95 and p99), error rate, tokens and cost per task, tool call success rate and throughput.",
+            "<b>Quality metrics</b> are the user's view: correctness, trajectory quality, helpfulness, safety compliance, groundedness (every claim backed by a source) and coherence. They're harder to measure and matter more."
+          ]
+        },
+        "Remember <i>Why testing AI is different</i>: generic scores like \"helpfulness\" don't tell you what to fix. Treat these as a dashboard; the checks for the failures you actually found tell you what to fix.",
+        {
+          "section": "Test outside in: black box first"
+        },
+        "Start where the user is, so the biggest problems show up first. <b>Level 1</b> treats the agent as a black box and checks only what comes out:",
+        {
+          "ul": [
+            "\"What is our refund policy?\" must mention the 30-day window and the receipt.",
+            "\"Cancel order #12345\" must change the order's status and send a confirmation.",
+            "\"What time does the store close?\" must match today's real hours."
+          ]
+        },
+        "Run every input, compare each output with what you expected, and track the pass rate. For clear outputs with one right answer, like a fact lookup or a well-defined action, that's enough.",
+        {
+          "section": "Then read the trajectory"
+        },
+        "<b>Level 2</b> opens the box. The <b>trajectory</b> is everything between input and output: reasoning, tool calls, tool results and decisions. Asked for last quarter's revenue, an agent reasons it needs Q2 2025, calls <code>search_financial_reports(\"Q2 2025 revenue\")</code>, reads $12.4M from the summary, and answers \"$12.4M, up 8% on Q1\". Check that it used the right tools with the right parameters, read the results correctly, took no needless steps, handled errors, and stayed within what it's allowed to do. <i>Evaluating RAG and agents</i> calls this checking the transcript.",
+        {
+          "section": "Worked example: same flight, two trajectories"
+        },
+        {
+          "figure": {
+            "src": "images/evals-two-paths-light.svg",
+            "darkSrc": "images/evals-two-paths-dark.svg",
+            "alt": "Two agents asked to book a flight to Tokyo next Tuesday. The black-box test checks only the output: both booked JL001, both pass. The glass-box test reads the trajectory. Agent A: 3 steps, search flights to NRT on 2025-03-25, pick the cheapest direct flight, book JL001, about 4 cents. Agent B: 7 steps, a search with the date 'next Tuesday' that is rejected, an Osaka flight search and comparison nobody asked for, a Tokyo hotel search nobody asked for, then a correct search, a pick and the booking, about 13 cents: wrong date format, too many steps, but the error was recovered.",
+            "width": 1200,
+            "height": 500
+          }
+        },
+        "<mark>A black-box test scores both agents the same; only the trajectory shows that one took a clean path and the other got lucky.</mark> Trajectories are graded on four dimensions:",
+        {
+          "ol": [
+            "<b>Tool selection:</b> to get the weather, call <code>get_weather()</code>, not a web search for \"weather forecast\" when a weather tool exists.",
+            "<b>Parameter correctness:</b> B passed \"next Tuesday\" instead of resolving it to 2025-03-25.",
+            "<b>Step efficiency:</b> 3 steps would do; B took 7, with an Osaka detour and a hotel search nobody asked for.",
+            "<b>Error handling:</b> when the tool rejected the date, B retried with a fixed date. That's good, as is telling the user and suggesting another way; making up a result or crashing is bad."
+          ]
+        },
+        "In pillar terms, both are effective, B fails the efficiency targets, and its date error is exactly what a robustness test should catch before a user does.",
+        {
+          "section": "Judges and people"
+        },
+        "A <b>judge model</b> scores outputs when code can't. Give it the task, the response or whole trajectory, the criteria and, if you have one, a reference answer.",
+        {
+          "ul": [
+            "<b>Single scores</b> (say 1 to 5 for helpfulness) are simple, but they drift and are swayed by position. <b>Pairwise</b> comparison is more reliable, because comparing is easier than rating: for \"How do I reset my password?\", step-by-step login-page instructions beat \"check your settings or email support\".",
+            "<b>Best practices:</b> a strong judge model, clear criteria, pairwise where you can with the order shuffled, a reference answer when you have one, scores checked against people, and several runs averaged.",
+            "<b>Limits:</b> judges prefer longer answers, can miss factual errors outside their knowledge, and don't replace people for high-stakes calls."
+          ]
+        },
+        "<i>From failures to checks</i> showed how to test a judge against human labels, and recommended pass or fail for automated judges. A 1-to-5 scale only works when every level is described, as in the rubric below.",
+        "People are still needed for subjective quality like tone and brand voice, new situations, costly actions, building the right answers for test sets, and calibrating judges. Keep them consistent with a scale where every level is described, examples of a 1, a 3 and a 5, and several raters per response (big disagreement means the guidelines need work). The lesson's correctness rubric: 1, wrong or off-topic; 2, big errors but some understanding; 3, mostly right with small errors or gaps; 4, correct and complete; 5, correct, complete and adds helpful context.",
+        {
+          "section": "The quality flywheel"
+        },
+        {
+          "ol": [
+            "<b>Define quality:</b> must-haves (never reveal a customer's personal data), nice-to-haves (suggest a related action), never-allowed (made-up data, acting without permission) and efficiency targets (under 5 seconds and 5 cents a question).",
+            "<b>Instrument everything:</b> every model and tool call with inputs, outputs, timing and tokens; the full trajectory; user feedback, including retries; and system metrics.",
+            "<b>Evaluate on a schedule:</b> end-to-end tests on every change, a sample of trajectories weekly, the full suite with judges and people monthly, and the criteria and test sets themselves quarterly.",
+            "<b>Close the loop:</b> too wordy, tighten the prompt; wrong parameters, improve the tool description; a production failure, add a test case; worse after a model update, roll back or switch. Then go round again."
+          ]
+        },
+        {
+          "section": "Logs, traces and metrics"
+        },
+        {
+          "ul": [
+            "<b>Logs</b> record single events: inputs, outputs, reasoning steps, tool calls and results, errors, and why one path was chosen. For example: step 3, a <code>search_documents</code> call for \"refund policy\", one document found in 230 ms.",
+            "<b>Traces</b> follow one request: parse the intent (120 ms), search orders (250), check results (90), get order details (180), write the reply (150). 790 ms in all, 3 model calls, 2 tool calls and 4,200 tokens, showing where the time went and which step failed.",
+            "<b>Metrics</b> add it up over time, with alerts: task completion below 85% a day, the slowest 5% of requests over 15 seconds, errors over 5% an hour, spending over budget, any tool failing more than 10% of the time, or weekly satisfaction below 3.5 out of 5."
+          ]
+        },
+        "<i>Evals in production</i> covers the tracing and monitoring tools.",
+        {
+          "section": "Building the suite"
+        },
+        {
+          "ol": [
+            "<b>A golden test set</b> of 50 to 100 cases, each with an input, the expected output, the tools it should call, a category and a difficulty. Cover the happy path, edge cases, error handling, safety and multi-step tasks.",
+            "<b>Automated checks:</b> exact match for facts, semantic similarity for open answers, tool call checks for the right tools and parameters, and negative checks for text that must never appear.",
+            "<b>A judge for the rest:</b> correctness, completeness, helpfulness and safety, each with a one-sentence reason.",
+            "<b>CI:</b> the golden set and automated checks on every pull request, the full suite with judges nightly, and a full comparison whenever the model changes.",
+            "<b>Track results over time</b>, to see which categories slip and what each change did."
+          ]
+        },
+        "On Google Cloud, Vertex AI's evaluation service runs structured evaluations at scale, and Google's Agent Development Kit has evaluation built in while you build.",
+        {
+          "section": "Six common mistakes"
+        },
+        {
+          "ul": [
+            "<b>Only the happy path:</b> make at least 30% of cases edge cases, errors and attacks.",
+            "<b>Only the final answer:</b> a right answer from a wrong process may be luck, so check trajectories.",
+            "<b>A test set that never changes:</b> review it monthly.",
+            "<b>Ignoring cost and speed:</b> 95% correct at $5 and 30 seconds a question isn't ready for most products.",
+            "<b>Testing only in development:</b> production has different data, load, models and users, so monitor it.",
+            "<b>No baseline:</b> measure how it does now before you change anything."
+          ]
+        },
+        "Try it: pick 3 to 5 quality criteria for an agent, write 20 test cases (10 happy path, 5 edge cases, 5 safety), and script a run that applies the automated checks, uses a judge for the subjective parts and prints a report. Then capture the full trajectory for 5 cases and check the tools, the parameters and the path."
       ]
     }
   ]

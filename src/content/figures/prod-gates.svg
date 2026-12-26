@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Evaluation-gated deployment: every change passes gates before it reaches everyone</title>
+  <desc id="d">A change goes through gates in order. Pre-merge, on every pull request, in under 5 minutes: lint prompts and tool schemas, unit tests, and 50 to 100 eval cases. Post-merge, on every merge to main, in under 30 minutes: deploy to staging, 500 to 1,000 or more evals including safety, latency and cost, and integration tests. Production gate: the full suite with edge cases and attacks, safety evals at 100 percent, human review of big prompt changes, then automatic or manual approval. Canary: 5 percent of real traffic, then 25, 50 and 100 percent if healthy. Any failed gate sends the change back to be fixed, and a canary that gets worse is rolled back. Safety is a hard gate: one failure blocks the release.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">No version ships without passing its evals</text>
+  <text x="40" y="78" class="muted" font-size="15" font-weight="600">Each gate can only stop a bad version, so a problem must slip past all four to reach everyone</text>
+
+  <rect class="hit" x="40" y="110" width="250" height="250" rx="14"/>
+  <text x="62" y="142" class="accink head mono">1 · PRE-MERGE</text>
+  <text x="62" y="166" class="muted" font-size="14" font-weight="600">every pull request · &lt; 5 min</text>
+  <text x="62" y="204" class="ink" font-size="15" font-weight="600">Lint prompts, tool schemas</text>
+  <text x="62" y="232" class="ink" font-size="15" font-weight="600">Unit tests: tools,</text>
+  <text x="62" y="252" class="ink" font-size="15" font-weight="600">guardrails, parsers</text>
+  <text x="62" y="280" class="ink" font-size="15" font-weight="600">50–100 eval cases</text>
+
+  <rect class="possoft" x="330" y="110" width="250" height="250" rx="14"/>
+  <text x="352" y="142" class="posink head mono">2 · POST-MERGE</text>
+  <text x="352" y="166" class="muted" font-size="14" font-weight="600">every merge · &lt; 30 min</text>
+  <text x="352" y="204" class="ink" font-size="15" font-weight="600">Deploy to staging</text>
+  <text x="352" y="232" class="ink" font-size="15" font-weight="600">500–1,000+ evals:</text>
+  <text x="352" y="252" class="ink" font-size="15" font-weight="600">safety, latency, cost</text>
+  <text x="352" y="280" class="ink" font-size="15" font-weight="600">Integration tests</text>
+
+  <rect class="heat" x="620" y="110" width="250" height="250" rx="14"/>
+  <text x="642" y="142" class="heatink head mono">3 · PRODUCTION GATE</text>
+  <text x="642" y="166" class="muted" font-size="14" font-weight="600">before users see it</text>
+  <text x="642" y="204" class="ink" font-size="15" font-weight="600">Full suite: edge cases,</text>
+  <text x="642" y="224" class="ink" font-size="15" font-weight="600">attacks</text>
+  <text x="642" y="252" class="ink" font-size="15" font-weight="600">Safety evals at 100%</text>
+  <text x="642" y="280" class="ink" font-size="15" font-weight="600">Auto or manual approval</text>
+
+  <rect class="card" x="910" y="110" width="250" height="250" rx="14"/>
+  <text x="932" y="142" class="ink head mono">4 · CANARY</text>
+  <text x="932" y="166" class="muted" font-size="14" font-weight="600">real users, a few at a time</text>
+  <rect class="heat" x="932" y="190" width="40" height="30" rx="8"/><text x="952" y="210" class="heatink" font-size="13" font-weight="700" text-anchor="middle">5%</text>
+  <rect class="heat" x="982" y="190" width="44" height="30" rx="8"/><text x="1004" y="210" class="heatink" font-size="13" font-weight="700" text-anchor="middle">25%</text>
+  <rect class="heat" x="1036" y="190" width="44" height="30" rx="8"/><text x="1058" y="210" class="heatink" font-size="13" font-weight="700" text-anchor="middle">50%</text>
+  <rect class="possoft" x="1090" y="190" width="52" height="30" rx="8"/><text x="1116" y="210" class="posink" font-size="13" font-weight="700" text-anchor="middle">100%</text>
+  <text x="932" y="252" class="ink" font-size="15" font-weight="600">Watch errors, latency,</text>
+  <text x="932" y="272" class="ink" font-size="15" font-weight="600">satisfaction, safety</text>
+
+  <path d="M290 235 L326 235" class="line" marker-end="url(#ah)"/>
+  <path d="M580 235 L616 235" class="line" marker-end="url(#ah)"/>
+  <path d="M870 235 L906 235" class="line" marker-end="url(#ah)"/>
+
+  <path d="M165 360 L165 400 L1035 400 L1035 360" class="sneg" stroke-dasharray="6 5"/>
+  <rect class="negsoft" x="430" y="384" width="340" height="32" rx="10"/>
+  <text x="600" y="405" class="negink" font-size="15" font-weight="700" text-anchor="middle">✕ any gate fails → fix it, or roll back</text>
+
+  <rect class="negsoft" x="40" y="440" width="560" height="52" rx="12"/>
+  <text x="62" y="472" class="negink" font-size="16" font-weight="700">Safety is a hard gate: one failed case blocks the release</text>
+  <rect class="card" x="620" y="440" width="540" height="52" rx="12"/>
+  <text x="642" y="472" class="muted" font-size="15" font-weight="600">Other checks can accept a small dip if overall quality rises</text>
+</svg>

@@ -125,7 +125,8 @@ export const SECTIONS: readonly SectionContent[] = [
     },
     {
       // The stages of training a model: pre-training builds the base model; post-training turns it
-      // into an assistant (fine-tuning, reasoning); alignment makes it answer the way people want (RLHF).
+      // into an assistant (fine-tuning, reasoning); reinforcement learning makes it answer the way
+      // people want (RLHF).
       name: 'Pre-training',
       parent: 'LLM training',
       chapters: [
@@ -163,7 +164,7 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
     {
-      name: 'Alignment',
+      name: 'Reinforcement learning',
       parent: 'LLM training',
       chapters: [
         {
@@ -344,13 +345,12 @@ export const SECTIONS: readonly SectionContent[] = [
       ],
     },
     {
-      name: 'Observability',
+      name: 'Agents in production',
       chapters: [
         {
           id: 'observability',
-          name: 'Observability: watching agents in production',
+          name: 'Agents in production: shipping and observability',
           load: () => json(import('./chapters/51-observability.json')),
-          soon: true,
         },
       ],
     },

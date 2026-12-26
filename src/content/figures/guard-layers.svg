@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Defence in depth: three layers around an agent</title>
+  <desc id="d">Three nested layers around the agent. Layer 1, policy: system instructions that say what the agent is for, what it must never do and when to hand over; it relies on the model's judgement, so clever text can talk it round. Layer 2, guardrails in code: checks on input, on tool calls and on output; it can't be persuaded, but it only catches what you thought to check. Layer 3, continuous testing: red teaming, safety evals and monitoring after launch; it finds what the other two missed. A person approves high-stakes actions.</desc>
+  <!--theme-->
+  <rect class="bg" x="0" y="0" width="1200" height="520" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Defence in depth: three layers around the agent</text>
+  <text x="40" y="78" class="muted" font-size="15" font-weight="600">Each layer fails differently, so what slips past one is caught by the next</text>
+
+  <rect class="heat" x="40" y="104" width="600" height="380" rx="26"/>
+  <text x="66" y="136" class="heatink head mono">LAYER 3 · CONTINUOUS TESTING</text>
+  <text x="66" y="160" class="ink" font-size="15" font-weight="600">red teaming · safety evals · monitoring</text>
+
+  <rect class="hit" x="80" y="180" width="520" height="270" rx="22"/>
+  <text x="104" y="210" class="accink head mono">LAYER 2 · GUARDRAILS IN CODE</text>
+  <text x="104" y="234" class="ink" font-size="15" font-weight="600">checks on input · tool calls · output</text>
+
+  <rect class="possoft" x="120" y="254" width="440" height="164" rx="18"/>
+  <text x="144" y="284" class="posink head mono">LAYER 1 · POLICY</text>
+  <text x="144" y="308" class="ink" font-size="15" font-weight="600">system instructions: what it's for,</text>
+  <text x="144" y="328" class="ink" font-size="15" font-weight="600">what it must never do, when to hand over</text>
+  <rect class="card" x="260" y="350" width="160" height="44" rx="12"/>
+  <text x="340" y="378" class="ink" font-size="17" font-weight="800" text-anchor="middle">the agent</text>
+
+  <rect class="card" x="680" y="104" width="480" height="112" rx="14"/>
+  <text x="704" y="136" class="posink head mono">LAYER 1 · POLICY</text>
+  <text x="704" y="166" class="ink" font-size="16" font-weight="700">Relies on the model's judgement</text>
+  <text x="704" y="192" class="negink" font-size="15" font-weight="600">✕ clever text can talk a model round</text>
+
+  <rect class="card" x="680" y="230" width="480" height="112" rx="14"/>
+  <text x="704" y="262" class="accink head mono">LAYER 2 · CODE CHECKS</text>
+  <text x="704" y="292" class="ink" font-size="16" font-weight="700">Can't be persuaded: it just tests</text>
+  <text x="704" y="318" class="negink" font-size="15" font-weight="600">✕ only catches what you thought to check</text>
+
+  <rect class="card" x="680" y="356" width="480" height="128" rx="14"/>
+  <text x="704" y="388" class="heatink head mono">LAYER 3 · TESTING</text>
+  <text x="704" y="418" class="ink" font-size="16" font-weight="700">Keeps running after launch</text>
+  <text x="704" y="444" class="posink" font-size="15" font-weight="600">✓ finds what the other two missed</text>
+  <text x="704" y="468" class="muted" font-size="14" font-weight="600">plus: a person approves high-stakes actions</text>
+</svg>

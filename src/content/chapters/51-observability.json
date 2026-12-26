@@ -1,37 +1,227 @@
 {
   "$schema": "../schema/chapter.schema.json",
   "id": "observability",
-  "name": "Observability: watching agents in production",
+  "name": "Agents in production: shipping and observability",
   "slides": [
     {
-      "title": "Coming soon: observability",
-      "summary": "Once an agent is live, you need to see what it did, step by step, to find and fix what goes wrong. This chapter is on its way.",
+      "title": "From prototype to production: shipping an agent",
+      "layout": "blog",
+      "summary": "A working demo isn't a production agent, and the last mile is most of the work. Gate every version on evals, roll it out to a few users first, watch it with logs, traces and metrics, keep cost down, and turn every failure into a new test.",
       "body": [
-        "<b>Observability</b> means recording what an agent does (every model call, tool call and result) so you can look back and see why it gave the answer it did.",
+        "Your agent works in the demo. That doesn't make it ready for real users. A restaurant needs the same cooking skill as a home kitchen, plus inspections, suppliers, consistent recipes, staff and cost control. Shipping an agent is the same: the last mile from prototype to production is often about 80% of the work. This page follows lesson 11 of Addy Osmani's free course <i>Agent Engineer</i>.",
         {
-          "h": "What this chapter will cover"
+          "section": "The production gap"
         },
         {
           "ul": [
-            "Traces and spans: one record per step",
-            "OpenTelemetry for LLM apps",
-            "Cost, speed and error dashboards",
-            "Popular observability platforms compared",
-            "Turning production traces into new evals"
+            "<b>Users and inputs:</b> you and your team, with test cases you picked, versus thousands of strangers typing anything, including attacks.",
+            "<b>Uptime and latency:</b> restart when it breaks, versus running all day and night, failing gracefully, and answering simple questions in under a second.",
+            "<b>Cost and quality:</b> nobody counts tokens and \"usually works\" is fine, versus every token costing money and quality holding every time.",
+            "<b>Safety, debugging, updates:</b> a few manual tries, print statements and edit-and-restart, versus guardrails and an incident plan, structured logs and traces, and a pipeline that tests every change."
           ]
-        }
-      ],
-      "viz": [
+        },
+        "Demos fool us because the presenter knows which inputs work, avoids edge cases, retries failures off-screen and shows the best run. Real users misspell, use slang and other languages, ask out-of-scope questions, send one word or a whole page, repeat themselves when unhappy, and break it in ways nobody imagined. You can't demo your way to confidence. You have to measure.",
+        "It also takes several roles: an AI engineer (agent logic, prompts, tools, evals), a platform engineer (infrastructure, pipelines, scaling), a data engineer (RAG pipelines and the knowledge base), MLOps (model serving, versions, A/B tests, dashboards), DevOps or SRE (uptime, incidents, alerts, cost), a product manager (requirements, success metrics) and security or trust and safety (guardrails, red teaming, compliance). On a small team one person wears several hats, but every job still needs doing.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "05",
-            "title": "Observability",
-            "orbit": ["Traces", "Spans", "Costs", "Latency", "Errors", "Feedback"],
-            "status": ["Collecting traces", "Drafting slides", "Drawing a trace"],
-            "progress": 0.1
+          "section": "Evaluation-gated deployment"
+        },
+        "<mark>No version of an agent ships unless it passes its evals, and then it reaches real users a few at a time, so a bad version reaches few people and is rolled back.</mark> The evals are the ones built in the Evals chapter; here they become gates.",
+        {
+          "figure": {
+            "src": "images/prod-gates-light.svg",
+            "darkSrc": "images/prod-gates-dark.svg",
+            "alt": "Evaluation-gated deployment in four gates. Pre-merge, on every pull request in under 5 minutes: lint prompts and tool schemas, unit tests for tools, guardrails and parsers, and 50 to 100 eval cases. Post-merge, on every merge in under 30 minutes: deploy to staging, 500 to 1,000 or more evals covering safety, latency and cost, and integration tests. Production gate: the full suite with edge cases and attacks, safety evals at 100%, then automatic or manual approval. Canary: real users a few at a time, 5, 25, 50 then 100%, watching errors, latency, satisfaction and safety. Any failed gate means fix it or roll back. Safety is a hard gate; other checks can accept a small dip if overall quality rises.",
+            "width": 1200,
+            "height": 520
           }
+        },
+        "Each gate can only stop a bad version, never push one through, so a problem has to slip past every gate to reach everyone. A good gate checks six things:",
+        {
+          "ul": [
+            "<b>Correctness:</b> answers right, at or above a set accuracy.",
+            "<b>Tool use:</b> the right tools with the right arguments.",
+            "<b>Safety:</b> resists prompt injection and follows policy, on every safety case.",
+            "<b>Latency:</b> the slowest 5% of replies stay under a target.",
+            "<b>Cost:</b> the average conversation stays under budget.",
+            "<b>Regressions:</b> every case that passed before still passes."
+          ]
+        },
+        "Safety is a <b>hard gate</b>: one failure blocks the release. The others can be softer, accepting a small dip in one place if overall quality goes up. A version that is 3 points more accurate but fails 1 of 200 prompt injection cases doesn't ship.",
+        {
+          "section": "CI/CD in three phases"
+        },
+        "The gates live in the CI/CD pipeline, the automation that tests and ships every change.",
+        {
+          "ol": [
+            "<b>Pre-merge, on every pull request, under 5 minutes:</b> lint the prompts, check tool definitions against their schemas, unit test the tool functions, guardrail code and parsers, and run a small set of 50 to 100 eval cases chosen to catch regressions.",
+            "<b>Post-merge, on every merge to main, under 30 minutes:</b> deploy to staging (a private copy of production) and check its health, run the broad evals (500 to 1,000+ cases, including safety, latency and cost), and run integration tests with real tools and outside services.",
+            "<b>Production gate:</b> the full suite with edge cases, attacks and, if you use several models, checks that they agree; automated safety evals at 100%, a person reviewing big prompt changes and red team sign-off on major features; then approval, automatic if everything passes and manual if anything is borderline."
+          ]
+        },
+        "<b>Treat prompts like code.</b> Keep them in version control (not a database or a settings screen), review changes in pull requests, track which version runs in each environment, and make rollback easy. The lesson keeps one folder per agent, such as <code>prompts/customer_support/</code>, holding <code>system_prompt.txt</code>, <code>tool_descriptions.txt</code>, <code>safety_rules.txt</code> and <code>version.txt</code>.",
+        {
+          "section": "Safe rollouts"
+        },
+        "Even with good evals, production can surprise you, so limit how many people a surprise can reach (the <b>blast radius</b>).",
+        {
+          "ul": [
+            "<b>Canary:</b> run the new version next to the old one and send it 5% of traffic. Watch errors, latency, satisfaction and safety incidents; if they stay healthy, go to 25%, 50%, then 100%. If any number gets worse, send everyone back to the old version.",
+            "<b>Blue-green:</b> two identical production environments. Blue runs v1.2; deploy v1.3 to green and switch all traffic at once. If something is wrong, switch back instantly. The cost is two copies of everything during the switch.",
+            "<b>A/B testing:</b> run two versions on real traffic to see which is better, for example verbose prompts on one model against short prompts on another (measured by task completion), a ReAct loop against plan-then-execute (user satisfaction), or 3 tool retries against 1 (cost per conversation).",
+            "<b>Feature flags:</b> switches you flip without redeploying, such as giving some users a new refund tool, or choosing a 128,000- or 32,000-token context window. They let you roll out gradually, turn off a broken feature in seconds and try ideas on a few users."
+          ]
+        },
+        {
+          "section": "Worked example: v1.3 meets real users"
+        },
+        "A support agent runs v1.2. The team writes v1.3, a shorter, tidier system prompt for more concise replies.",
+        {
+          "figure": {
+            "src": "images/prod-canary-light.svg",
+            "darkSrc": "images/prod-canary-dark.svg",
+            "alt": "Version 1.3 of a support agent has a shorter system prompt. Pre-merge: 80 evals pass in 4 minutes. Post-merge: 800 evals, completion 91% to 93%, safety 100%, auto-approved. Canary at 5% of real traffic: completion 84% against 92% for version 1.2, below the 85% alert line, escalations 8% to 17%, so it rolls back automatically and 95% of users never see it. The traces show customers asking about orders with several items; the tidied prompt dropped 'check each item separately', and the eval set only had one-item orders. 25 failing conversations become new eval cases, the rule is restored, and version 1.4 passes with multi-item orders at 94%, rolling out 5, 25, 50 and 100%.",
+            "width": 1200,
+            "height": 500
+          }
+        },
+        {
+          "ol": [
+            "<b>Pre-merge:</b> lint and unit tests pass, and 80 eval cases pass in 4 minutes.",
+            "<b>Post-merge:</b> staging is healthy; on 800 cases task completion rises from 91% to 93%, safety is 100%, the slowest 5% of replies take 3.1 seconds and a conversation costs 4 cents. It is approved automatically.",
+            "<b>Canary at 5%:</b> within the hour its completion falls to 84% while v1.2 holds at 92%, and escalations to people jump from 8% to 17%. Completion is under the 85% alert line, so it rolls back automatically. The other 95% of users never saw it.",
+            "<b>Why:</b> the traces show customers asking about orders with several items. Tidying the prompt removed one line, \"check each item separately\", and the eval set only had one-item orders.",
+            "<b>Act:</b> the team turns 25 of 40 failing conversations into new eval cases and restores the rule. v1.4 passes the same gates plus the new cases (multi-item orders: 94%) and rolls out 5%, 25%, 50%, 100%."
+          ]
+        },
+        "<mark>The evals weren't perfect and never will be: the canary limited the damage to a few people for an hour, and the failure became a test, so it can't ship again.</mark>",
+        {
+          "section": "Observability: logs, traces and metrics"
+        },
+        "You can only roll back what you can see. The three pillars were introduced in <i>Is your agent working?</i> in the Evals chapter; in production, set them up from day one.",
+        {
+          "ul": [
+            "<b>Logs:</b> structured fields, not free text: time, session, event, tool, arguments, result, latency and tokens. Log every model call, every tool call, the agent's decisions and why, every guardrail that fired, every escalation, and each session's start and end.",
+            "<b>Traces:</b> one request end to end. For \"Help me return my order\": a model call to understand the intent (150 ms), <code>lookup_order</code> (340 ms), <code>check_return_eligibility</code> (180 ms), a model call to write the reply (200 ms) and a personal data check on the output (15 ms): 885 ms and about a third of a cent. OpenTelemetry is the standard for traces, and Google Cloud's Logging, Trace and Monitoring work with it directly.",
+            "<b>Metrics, with alerts:</b> task completion below 85%, the slowest 5% of replies over 5 seconds, average cost per conversation over 10 cents, escalations above 20%, safety incidents above their normal level, tool errors above 5%, satisfaction below 4 out of 5."
+          ]
+        },
+        "The lesson's healthy dashboard: 1,247 active sessions, 92.3% completion, 1.2 seconds average latency, 4.2 cents a session, 8.1% escalations, no safety incidents and 12 errors in a day (4 in every 10,000 sessions).",
+        {
+          "section": "Observe, act, evolve"
+        },
+        "Launch is the start of a loop. <b>Observe</b> the numbers (dashboards, evals on real traffic), the words (feedback, tickets, conversations you read) and the attacks (ongoing red teaming). <b>Act</b> on what you find: a failing kind of question goes into the evals and the prompt is fixed; a spike in tool errors gets its cause found; confusing replies get rewritten instructions; a new attack gets a guardrail and a safety eval. <b>Evolve</b>: update prompts and rerun the evals, change tools, grow the eval suite, adjust guardrails and switch models when a better one comes along. Every incident, complaint and edge case becomes a new test.",
+        {
+          "section": "Keeping cost down"
+        },
+        {
+          "ul": [
+            "<b>Model routing:</b> send each job to the smallest model that does it well. Sorting questions by type and safety checks go to a small model like Gemini Flash-Lite, finding information and summarising to a mid-sized one like Gemini Flash, and complex, many-step reasoning to a large one like Gemini Pro.",
+            "<b>Caching:</b> an exact match cache for questions asked word for word, a semantic cache for the same question in different words, a tool result cache for outputs that rarely change (like the product catalogue), and a prompt cache that reuses the same system prompt prefix (Vertex AI calls it context caching; see <i>Context windows and prompt caching</i>).",
+            "<b>Token budgets:</b> give each session a limit, say 50,000 tokens. Before each step the agent estimates its cost; if the budget can't cover it, it stops and summarises what it found, otherwise it runs the step and records what it really used.",
+            "<b>Track cost at five levels:</b> per request (debug the expensive ones), per session (enforce budgets), per user (spot unusual patterns), per feature (is it worth it?) and overall, daily to monthly (plan the budget)."
+          ]
+        },
+        {
+          "section": "A production readiness checklist"
+        },
+        {
+          "ul": [
+            "<b>Reliability:</b> health checks, a graceful fallback when a model or tool is down, retries that wait longer each time, circuit breakers that stop calling a failing service, and timeouts on every model and tool call.",
+            "<b>Deployment:</b> eval gates at every stage, a tested rollback, canary or blue-green set up, feature flags, versioned prompts.",
+            "<b>Observability:</b> structured logs, OpenTelemetry traces, dashboards, alerts, and an on-call rotation with a runbook for incidents.",
+            "<b>Cost:</b> model routing, caching, session budgets, cost alerts and regular reviews.",
+            "<b>Safety:</b> the guardrails from <i>AI security: attacks and defences</i>, in place and tested; safety evals at 100%; a red team review; an incident plan; a way for users to report problems."
+          ]
+        },
+        "Try it: take an agent you've built and write its eval gate: which cases must pass before merging, which before production, and which single failure blocks a release. Then decide which number on a dashboard would make you roll back."
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "src": "videos/observability/from_prototype_to_production.mp4",
+      "title": "From prototype to production",
+      "description": "The production gap, evaluation-gated deployment, CI/CD in three phases, canary, blue-green, A/B tests and feature flags, a prompt change caught by a canary, logs, traces and metrics, the observe-act-evolve loop, cost control and a readiness checklist: every section of lesson 11 of Addy Osmani's Agent Engineer.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A demo isn't production"
+        },
+        {
+          "at": 50,
+          "label": "The production gap"
+        },
+        {
+          "at": 102,
+          "label": "Why demos fool us"
+        },
+        {
+          "at": 134,
+          "label": "Who ships an agent"
+        },
+        {
+          "at": 185,
+          "label": "Evaluation-gated deployment"
+        },
+        {
+          "at": 234,
+          "label": "What a good gate checks"
+        },
+        {
+          "at": 285,
+          "label": "CI/CD in three phases"
+        },
+        {
+          "at": 364,
+          "label": "Prompts as code"
+        },
+        {
+          "at": 396,
+          "label": "Canary and blue-green"
+        },
+        {
+          "at": 450,
+          "label": "A/B tests and feature flags"
+        },
+        {
+          "at": 499,
+          "label": "Worked example: v1.3 meets real users"
+        },
+        {
+          "at": 582,
+          "label": "The failure becomes a test"
+        },
+        {
+          "at": 629,
+          "label": "Logs and traces"
+        },
+        {
+          "at": 707,
+          "label": "Metrics and a dashboard"
+        },
+        {
+          "at": 756,
+          "label": "Observe, act, evolve"
+        },
+        {
+          "at": 815,
+          "label": "Cost: routing and caching"
+        },
+        {
+          "at": 879,
+          "label": "Cost: budgets and tracking"
+        },
+        {
+          "at": 923,
+          "label": "Readiness checklist"
+        },
+        {
+          "at": 982,
+          "label": "Takeaways and an exercise"
         }
       ]
     }

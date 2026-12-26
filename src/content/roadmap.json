@@ -1786,6 +1786,46 @@
           ]
         },
         {
+          "title": "Evaluating agents: four pillars, tested outside in",
+          "topics": [
+            {
+              "name": "Four pillars of agent quality: effectiveness, efficiency, robustness, safety",
+              "goto": {
+                "chapter": "evals",
+                "slide": 5
+              }
+            },
+            {
+              "name": "System metrics vs quality metrics",
+              "goto": {
+                "chapter": "evals",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Outside-in testing: black box first, then the trajectory",
+              "goto": {
+                "chapter": "evals",
+                "slide": 5
+              }
+            },
+            {
+              "name": "The agent quality flywheel: define, instrument, evaluate, improve",
+              "goto": {
+                "chapter": "evals",
+                "slide": 5
+              }
+            },
+            {
+              "name": "Building an agent eval suite: golden set, checks, judges, CI",
+              "goto": {
+                "chapter": "evals",
+                "slide": 5
+              }
+            }
+          ]
+        },
+        {
           "title": "Observability, monitoring and popular platforms",
           "topics": [
             {
@@ -1863,6 +1903,60 @@
               }
             }
           ]
+        },
+        {
+          "title": "Shipping agents: from prototype to production",
+          "topics": [
+            {
+              "name": "The prototype-to-production gap",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Evaluation-gated deployment",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            },
+            {
+              "name": "CI/CD for agents: pre-merge, post-merge and production gates",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Safe rollouts: canary, blue-green and feature flags",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Prompts in version control",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Observe, act, evolve: improving agents after launch",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Production readiness checklist for agents",
+              "goto": {
+                "chapter": "observability",
+                "slide": 1
+              }
+            }
+          ]
         }
       ]
     },
@@ -1875,7 +1969,11 @@
           "title": "Understanding the AI threat surface",
           "topics": [
             {
-              "name": "The AI threat surface"
+              "name": "The AI threat surface",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
             },
             {
               "name": "OWASP Top 10 for LLMs"
@@ -1938,7 +2036,11 @@
               }
             },
             {
-              "name": "PII redaction"
+              "name": "PII redaction",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
             },
             {
               "name": "Secrets management"
@@ -1965,10 +2067,18 @@
           "title": "Guardrails, policy controls and runtime checks; red teaming and governance",
           "topics": [
             {
-              "name": "Policy controls"
+              "name": "Policy controls",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
             },
             {
-              "name": "Runtime checks"
+              "name": "Runtime checks",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
             },
             {
               "name": "Instruction hierarchy",
@@ -1985,7 +2095,11 @@
               }
             },
             {
-              "name": "Output validation"
+              "name": "Output validation",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
             },
             {
               "name": "Content moderation",
@@ -2033,7 +2147,58 @@
               }
             },
             {
-              "name": "Governance and production readiness"
+              "name": "Governance and production readiness",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
+            }
+          ]
+        },
+        {
+          "title": "Guardrails for agents: defence in depth",
+          "topics": [
+            {
+              "name": "Defence in depth: three layers of agent safety",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Four pillars of running agents: identity, security, governance, observability",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Agents as a new kind of principal",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Tool-level guardrails",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Agent attack types: tool misuse, data leaks, privilege escalation, denial of service",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Escalating to a human: approval gates and handoffs",
+              "goto": {
+                "chapter": "security",
+                "slide": 2
+              }
             }
           ]
         }

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Version 1.3: every eval passes, the canary catches the gap, and the failure becomes a test</title>
+  <desc id="d">A support agent's version 1.3 has a shorter system prompt. Pre-merge: 80 evals pass in 4 minutes. Post-merge: 800 evals, task completion up from 91 to 93 percent, safety 100 percent, approved automatically. Canary at 5 percent of real traffic: completion drops to 84 percent while version 1.2 holds at 92, and escalations rise from 8 to 17 percent; completion is under the 85 percent alert line, so it rolls back automatically and 95 percent of users never see it. The traces show why: customers ask about orders with several items, the tidied prompt dropped the rule to check each item separately, and the eval set only had one-item orders. The team turns 25 failing conversations into new evals and restores the rule. Version 1.4 passes, with multi-item orders at 94 percent, and rolls out 5, 25, 50, 100 percent.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="500" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">v1.3: every eval passes, the canary catches the gap</text>
+  <text x="40" y="78" class="muted" font-size="15" font-weight="600">A support agent gets a shorter, tidier system prompt</text>
+
+  <rect class="possoft" x="40" y="104" width="250" height="150" rx="14"/>
+  <text x="62" y="136" class="posink head mono">PRE-MERGE ✓</text>
+  <text x="62" y="168" class="ink" font-size="15" font-weight="600">80 evals pass</text>
+  <text x="62" y="192" class="ink" font-size="15" font-weight="600">4 minutes</text>
+
+  <rect class="possoft" x="320" y="104" width="250" height="150" rx="14"/>
+  <text x="342" y="136" class="posink head mono">POST-MERGE ✓</text>
+  <text x="342" y="168" class="ink" font-size="15" font-weight="600">800 evals</text>
+  <text x="342" y="192" class="ink" font-size="15" font-weight="600">completion 91% → 93%</text>
+  <text x="342" y="216" class="ink" font-size="15" font-weight="600">safety 100% · auto-approved</text>
+
+  <rect class="negsoft" x="600" y="104" width="560" height="150" rx="14"/>
+  <text x="622" y="136" class="negink head mono">CANARY · 5% OF REAL TRAFFIC ✕</text>
+  <text x="622" y="168" class="ink" font-size="15" font-weight="600">completion 84% (v1.2: 92%) · below the 85% alert line</text>
+  <text x="622" y="192" class="ink" font-size="15" font-weight="600">escalations 8% → 17%</text>
+  <text x="622" y="224" class="negink" font-size="16" font-weight="700">↩ automatic rollback: 95% of users never saw it</text>
+
+  <path d="M290 179 L316 179" class="line" marker-end="url(#ah)"/>
+  <path d="M570 179 L596 179" class="line" marker-end="url(#ah)"/>
+
+  <rect class="heat" x="40" y="280" width="540" height="190" rx="14"/>
+  <text x="62" y="312" class="heatink head mono">WHY? THE TRACES SHOW IT</text>
+  <text x="62" y="344" class="ink" font-size="15" font-weight="600">Real customers ask about orders with several items</text>
+  <text x="62" y="372" class="ink" font-size="15" font-weight="600">The tidied prompt dropped one line:</text>
+  <text x="62" y="394" class="ink mono" font-size="14">"check each item separately"</text>
+  <text x="62" y="426" class="ink" font-size="15" font-weight="600">The eval set only had one-item orders,</text>
+  <text x="62" y="448" class="ink" font-size="15" font-weight="600">so every gate passed</text>
+
+  <rect class="possoft" x="620" y="280" width="540" height="190" rx="14"/>
+  <text x="642" y="312" class="posink head mono">THE FAILURE BECOMES A TEST</text>
+  <text x="642" y="344" class="ink" font-size="15" font-weight="600">25 failing conversations → new eval cases</text>
+  <text x="642" y="372" class="ink" font-size="15" font-weight="600">Rule restored → v1.4 · multi-item orders: 94%</text>
+  <rect class="heat" x="642" y="392" width="44" height="30" rx="8"/><text x="664" y="412" class="heatink" font-size="13" font-weight="700" text-anchor="middle">5%</text>
+  <rect class="heat" x="696" y="392" width="48" height="30" rx="8"/><text x="720" y="412" class="heatink" font-size="13" font-weight="700" text-anchor="middle">25%</text>
+  <rect class="heat" x="754" y="392" width="48" height="30" rx="8"/><text x="778" y="412" class="heatink" font-size="13" font-weight="700" text-anchor="middle">50%</text>
+  <rect class="possoft" x="812" y="392" width="56" height="30" rx="8"/><text x="840" y="412" class="posink" font-size="13" font-weight="700" text-anchor="middle">100%</text>
+  <text x="642" y="452" class="muted" font-size="14" font-weight="600">This mistake can never ship again</text>
+  <path d="M580 375 L616 375" class="line" marker-end="url(#ah)"/>
+</svg>
