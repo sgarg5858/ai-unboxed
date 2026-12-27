@@ -73,6 +73,85 @@
           "label": "Takeaways and an exercise"
         }
       ]
+    },
+    {
+      "src": "videos/multi-agent/orchestrators.mp4",
+      "title": "Orchestrators: who decides what runs next",
+      "description": "The orchestrator's four jobs, deterministic vs model-driven vs hybrid orchestration, one support ticket through a hybrid system, six patterns (sequential, parallel, loop, routing, hierarchical, group chat) and how to choose, nesting them in ADK, other frameworks, and seven practices and mistakes.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Who decides what runs next?"
+        },
+        {
+          "at": 49,
+          "label": "What an orchestrator does"
+        },
+        {
+          "at": 106,
+          "label": "Code decides, the model decides, or both"
+        },
+        {
+          "at": 176,
+          "label": "Worked example: one ticket, a hybrid system"
+        },
+        {
+          "at": 282,
+          "label": "Pattern 1: sequential"
+        },
+        {
+          "at": 318,
+          "label": "Pattern 2: parallel"
+        },
+        {
+          "at": 363,
+          "label": "Pattern 3: loop"
+        },
+        {
+          "at": 405,
+          "label": "Pattern 4: routing"
+        },
+        {
+          "at": 438,
+          "label": "Pattern 5: hierarchical"
+        },
+        {
+          "at": 475,
+          "label": "Pattern 6: group chat"
+        },
+        {
+          "at": 503,
+          "label": "Choosing a pattern"
+        },
+        {
+          "at": 557,
+          "label": "Patterns nest"
+        },
+        {
+          "at": 598,
+          "label": "Orchestration in Google's ADK"
+        },
+        {
+          "at": 638,
+          "label": "Other frameworks"
+        },
+        {
+          "at": 691,
+          "label": "Seven practices"
+        },
+        {
+          "at": 768,
+          "label": "Seven mistakes"
+        },
+        {
+          "at": 811,
+          "label": "Takeaways and an exercise"
+        }
+      ]
     }
   ],
   "slides": [
@@ -127,6 +206,7 @@
             "<b>Competitive (the best answer wins).</b> Three coding agents each write a solution; a judge agent runs the tests and picks one. Better answers, and if one agent fails the others still deliver, but three agents cost three times the compute, you need a good judge, and it's wasted when the answers come out alike."
           ]
         },
+        "<i>Orchestrators: who decides what runs next</i>, next in this chapter, maps these four shapes onto six orchestration patterns and shows how to pick one.",
         {
           "section": "How agents talk"
         },
@@ -198,6 +278,152 @@
           ]
         },
         "Try it: design a team for automated code review, a travel booking assistant or a content moderation pipeline. Name the agents and their roles, the shape, how they talk, and two failures you'd guard against. Coming next in this chapter: orchestrators, the control layer that decides which agent runs next."
+      ]
+    },
+    {
+      "title": "Orchestrators: who decides what runs next",
+      "layout": "blog",
+      "summary": "The orchestrator runs the agent loop: control flow, context, state and errors. Code decides predictably and cheaply; the model decides flexibly, at a price. Most real systems are hybrid, built from six patterns that nest.",
+      "body": [
+        "<i>When one agent isn't enough</i> split the work across a team. This post is about the layer that runs the team: the <b>orchestrator</b>. Like a film director, it doesn't act or hold the camera. It decides what runs next, what goes into each agent's context, and when to stop.",
+        {
+          "section": "What an orchestrator does"
+        },
+        {
+          "ol": [
+            "<b>Control flow:</b> after each step, call a tool, hand off to another agent, ask the user, or stop because the goal is met.",
+            "<b>Context:</b> choose what goes into the model's context window (instructions, memory, tool results, history) without overflowing it.",
+            "<b>State:</b> track what's done, waiting, worked and failed, including the state agents share.",
+            "<b>Errors:</b> retry, try another way, fall back to something simpler, or hand it to a person."
+          ]
+        },
+        "Together they make the agent loop: receive the goal, assemble the context, call the model, run the action, look at the result, and go round again until the goal is met. Each pass is one step.",
+        {
+          "section": "Code decides, the model decides, or both"
+        },
+        {
+          "ul": [
+            "<b>Deterministic (workflow-based):</b> a fixed plan in code, and no model chooses the next step. Extract text → classify → pull out names and dates → check → store. Predictable, fast, cheap, and you debug it like any code, but it can't handle a case nobody planned for, and changing it means changing code.",
+            "<b>Dynamic (model-driven):</b> at every step the model looks at the state and picks the next action (the ReAct loop). A research assistant decides whether to search the web, query a database, read a document or ask you. It handles open-ended tasks and adapts when a plan fails, but the same input can take different paths, and it costs more, is harder to debug, and can loop."
+          ]
+        },
+        "<mark>Most real systems are hybrid: a fixed outer flow in code, with the model's judgement inside each step.</mark>",
+        {
+          "section": "Worked example: one ticket, a hybrid system"
+        },
+        {
+          "figure": {
+            "src": "images/orc-hybrid-light.svg",
+            "darkSrc": "images/orc-hybrid-dark.svg",
+            "alt": "A ticket, \"I never received order #12345, and I want a refund\", goes through five fixed steps. 1 receive (code). 2 classify: one small-model call says refund, 94% confident; below 70% a person would sort it. 3 route (code) to the refund team, where the model decides: the resolution agent plans, the customer and compliance agents read, the payment agent refunds $89.99; a payment timeout is retried after 1, 2 and 4 seconds and the third try works. 4 verify: a loop of at most 3 rounds; draft 1 is missing the transaction ID, draft 2 passes. 5 close (code). A second ticket about invoice #8812 goes to billing by a rule, with no model call.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        {
+          "ol": [
+            "<b>Receive</b> (code): the ticket gets an ID and a log entry.",
+            "<b>Classify</b> (one small-model call): refund, 94% confident. A rule in code sends anything below 70% to a person.",
+            "<b>Route</b> (code) to the refund team from <i>When one agent isn't enough</i>. Inside, the model decides: check the order, check the policy, refund $89.99. When the payment API times out, the orchestrator retries after 1, 2 and 4 seconds; if all three failed, a circuit breaker would stop calling it, queue the refund and tell a person.",
+            "<b>Verify</b> (a loop, at most 3 rounds): a checker asks whether the reply has the transaction ID and the right amount. Draft 1 forgot the ID; draft 2 passes.",
+            "<b>Close</b> (code): send the reply and close the ticket."
+          ]
+        },
+        "A second ticket, \"Invoice #8812 shows the wrong VAT number\", goes straight to billing by a rule, with no model call at all. The model decides inside the steps, where judgement helps, not about the steps.",
+        {
+          "section": "Six patterns"
+        },
+        "The previous post's four team shapes map onto six orchestration patterns: <b>sequential</b> stays sequential, <b>hierarchical</b> stays hierarchical, a <b>collaborative</b> team is parallel work (or a group chat), and a <b>competitive</b> one is parallel work plus a judge that picks the best answer.",
+        {
+          "figure": {
+            "src": "images/orc-patterns-light.svg",
+            "darkSrc": "images/orc-patterns-dark.svg",
+            "alt": "Six small diagrams. Sequential: A, then B, then C. Parallel: one input to security, performance and style reviewers at once, then gathered. Loop: a generator and a critic, looping back until good enough, with a maximum number of rounds. Routing: a router sends each request to one of billing, technical support or general questions. Hierarchical: a coordinator assigns research, analysis and writing workers. Group chat: a chat manager and about three agents taking turns in one conversation.",
+            "width": 1200,
+            "height": 600
+          }
+        },
+        {
+          "ol": [
+            "<b>Sequential (a pipeline):</b> each agent's output is the next one's input. For stages (draft → review → edit) and data pipelines; not when steps are independent or you need to go back.",
+            "<b>Parallel (fan out, gather):</b> security, performance and style reviewers look at one pull request at once, and one review comes out. For independent tasks, speed and different views; not when one agent needs another's output, or you have no rule for disagreements.",
+            "<b>Loop:</b> a generator writes and a critic judges (maker and checker), or one agent refines its own work. For quality with clear acceptance criteria; skip it when the first try is usually fine. <b>Always set a maximum number of rounds.</b>",
+            "<b>Routing (handoff):</b> a router sends each request to exactly one agent (billing, technical support, general questions), by a rule or a model call. Not when requests don't fit neat categories.",
+            "<b>Hierarchical:</b> a coordinator breaks the goal down, assigns research, analysis and writing workers, watches progress and combines results. For several kinds of expertise and plans not known up front; not for simple tasks.",
+            "<b>Group chat:</b> a chat manager lets agents take turns in one conversation. For agreement and brainstorming. It's the most expensive (every agent reads everything), and more than about three agents gets chaotic."
+          ]
+        },
+        {
+          "section": "Choosing a pattern"
+        },
+        {
+          "ul": [
+            "<b>Sequential:</b> very predictable, not flexible, cheap. For clear step-by-step processes.",
+            "<b>Parallel:</b> very predictable, not flexible, medium cost (the agents run at once). For independent analysis.",
+            "<b>Loop:</b> medium on both, with a cost that depends on the rounds. For refining quality.",
+            "<b>Routing:</b> very predictable, fairly flexible, cheap. For sorting requests by domain.",
+            "<b>Hierarchical:</b> fairly predictable, very flexible, costlier. For complex multi-step research.",
+            "<b>Group chat:</b> least predictable, very flexible, the most expensive. For agreement and brainstorming."
+          ]
+        },
+        "Or ask, in order: a clear step-by-step process? Independent subtasks? Output that improves over rounds? A task type that decides the specialist? A complex goal needing a plan? Value in debate? The first yes picks sequential, parallel, loop, routing, hierarchical or group chat.",
+        {
+          "section": "Patterns nest, and how ADK builds them"
+        },
+        "A content system can be a pipeline whose first step is a parallel research step (web search, database and document agents), then a writer, then a loop where an editor and a fact-checker go round until both approve:",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "A pipeline holding a parallel step and a loop",
+              "source": [
+                "from google.adk.agents import LlmAgent, LoopAgent, ParallelAgent, SequentialAgent",
+                "",
+                "research = ParallelAgent(name=\"research\", sub_agents=[web_search_agent, database_agent, document_agent])",
+                "writer = LlmAgent(name=\"writer\", model=\"gemini-3.5-flash\", instruction=\"Draft the article from the research.\")",
+                "refinement = LoopAgent(name=\"refinement\", sub_agents=[editor_agent, fact_checker_agent], max_iterations=5)",
+                "",
+                "content_pipeline = SequentialAgent(name=\"content_pipeline\", sub_agents=[research, writer, refinement])"
+              ]
+            }
+          ]
+        },
+        {
+          "ul": [
+            "<b>Workflow agents</b> (<code>SequentialAgent</code>, <code>ParallelAgent</code>, <code>LoopAgent</code>) are deterministic: the model runs only inside their sub-agents. <i>Building agents in practice</i> introduced them. A sub-agent ends a loop early by escalating once the work passes.",
+            "<b>An <code>LlmAgent</code> with sub-agents</b> handles routing and hierarchy: the model picks who to hand off to.",
+            "<b>A custom agent</b> extends <code>BaseAgent</code> for any other flow.",
+            "<b><code>AgentTool</code></b> wraps an agent so a coordinator calls it like a function and gets a structured result back."
+          ]
+        },
+        {
+          "section": "Other frameworks"
+        },
+        {
+          "ul": [
+            "<b>Google ADK:</b> three deterministic building blocks plus model-driven coordination, and deployment to Vertex AI Agent Engine; a newer, smaller community than LangChain.",
+            "<b>LangGraph:</b> a graph of nodes and edges; the strongest for complex branching, with mature tracing, but a steeper learning curve.",
+            "<b>CrewAI:</b> agents defined like team members, set up in YAML; the fastest to start, but may be too simple for complex enterprise work.",
+            "<b>AutoGen</b> (Microsoft): agents that converse; good with a human in the loop, but a lot of setup for production.",
+            "<b>Claude Agent SDK:</b> an orchestrator whose workers each get their own context window and send back only what matters; specific to Anthropic's models."
+          ]
+        },
+        {
+          "section": "Seven practices and seven mistakes"
+        },
+        {
+          "ol": [
+            "<b>Start simple:</b> one agent with tools, then a pipeline, then parallel steps, then full multi-agent coordination, climbing only when you must.",
+            "<b>Match the model to the job:</b> a small fast model (like Gemini Flash-Lite) to route, a strong one (like Gemini Pro) for hard reasoning.",
+            "<b>Limit every loop:</b> 3 to 5 rounds is a good default.",
+            "<b>Check between steps,</b> so one bad result doesn't flow through the system.",
+            "<b>Manage context:</b> summarise outputs between agents, keep big shared data in an outside store, give each agent only what it needs, compact long histories.",
+            "<b>Trace it:</b> time and tokens per step and agent, success rate per step, completion rate, with tracing like OpenTelemetry.",
+            "<b>Design for failure:</b> retry with backoff, fall back to another tool or a simpler model, use circuit breakers, and hand critical tasks to a person as the last resort."
+          ]
+        },
+        "The mistakes mirror them: many agents for a one-agent job; agents with no speciality; two agents writing shared state at once (use messages that don't change, or locks); loops with no limit; the full history passed through every agent; a fixed pipeline for a task that must adapt; and model-driven routing for a sequence you already know, where a workflow agent is cheaper and more reliable.",
+        "Try it: take the team you designed after the previous post, mark which steps are fixed in code and which need the model, and pick a pattern for each. Next: putting it all together, in <i>Building agents in practice</i>."
       ]
     }
   ]

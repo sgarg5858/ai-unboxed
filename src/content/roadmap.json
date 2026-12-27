@@ -1470,6 +1470,48 @@
           "title": "Orchestration with agentic frameworks",
           "topics": [
             {
+              "name": "What an orchestrator does: control flow, context, state, errors",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Deterministic, model-driven and hybrid orchestration",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Six orchestration patterns: sequential, parallel, loop, routing, hierarchical, group chat",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Choosing and nesting orchestration patterns",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Orchestration frameworks compared: ADK, LangGraph, CrewAI, AutoGen, Claude Agent SDK",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Orchestration practices and mistakes",
+              "goto": {
+                "chapter": "multi-agent",
+                "slide": 2
+              }
+            },
+            {
               "name": "LangChain"
             },
             {
