@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">A first real agent: plan it, build it, ship it, grow it</title>
+  <desc id="d">A bug-triage agent for a team that gets 40 issues a day, in four stages. Plan: label each issue's area (frontend, backend, infra, docs) and priority (P0 to P3) with a small, fast model and three tools, read_issue, list_labels and set_labels; success means matching a person's labels on 90% of 50 past issues; start with 8 eval cases, including a duplicate, a spam post and a security report that must go to a person. Build: run 1 scores 41 of 50 (82%), mostly mixing up infra and backend; one instruction line with two examples lifts run 2 to 46 of 50 (92%), above the 90% target. Ship: every call logged, labels can be undone, and the token can label but not close, comment or delete. Grow: in week one people relabel 12 issues, and each becomes a new eval case; then a chat MCP server posts every P0 to the on-call channel, and later a second agent finds duplicates.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="540" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Your first real agent: small, measured, then grown</text>
+  <text x="40" y="84" class="muted" font-size="16" font-weight="600">A bug-triage agent for a team that gets 40 issues a day: one agent, three tools, one success metric.</text>
+
+  <g font-size="14" font-weight="600">
+  <rect class="hit" x="40" y="112" width="262" height="400" rx="14"/>
+  <text x="58" y="142" class="accink" font-size="15" font-weight="700">1 · PLAN</text>
+  <text x="58" y="172" class="ink">area: frontend · backend ·</text><text x="58" y="190" class="ink">infra · docs</text>
+  <text x="58" y="214" class="ink">priority: P0 to P3</text>
+  <text x="58" y="242" class="muted">a small, fast model</text>
+  <text x="58" y="272" class="ink mono" font-size="13">read_issue</text><text x="58" y="292" class="ink mono" font-size="13">list_labels</text><text x="58" y="312" class="ink mono" font-size="13">set_labels</text>
+  <rect class="card" x="56" y="334" width="230" height="58" rx="8"/>
+  <text x="70" y="358" class="ink" font-weight="700">success: 90% match</text><text x="70" y="378" class="muted" font-size="13">on 50 past issues</text>
+  <text x="58" y="420" class="ink">8 eval cases to start:</text>
+  <text x="58" y="442" class="muted" font-size="13">a duplicate · a spam post</text>
+  <text x="58" y="462" class="negink" font-size="13">a security report → a person,</text><text x="58" y="480" class="negink" font-size="13">never a public label</text>
+
+  <rect class="heat" x="326" y="112" width="262" height="400" rx="14"/>
+  <text x="344" y="142" class="heatink" font-size="15" font-weight="700">2 · BUILD AND MEASURE</text>
+  <text x="344" y="174" class="ink">run 1</text>
+  <rect class="sunk" x="344" y="184" width="226" height="26" rx="6"/><rect class="heatfill" x="344" y="184" width="185" height="26" rx="6"/>
+  <path class="dash" d="M547 178 V216"/>
+  <text x="344" y="232" class="ink" font-weight="700">41/50 · 82%</text>
+  <text x="344" y="256" class="muted" font-size="13">misses: infra vs backend</text>
+  <rect class="card" x="342" y="272" width="230" height="86" rx="8"/>
+  <text x="356" y="294" class="muted" font-size="12">+ one instruction line</text>
+  <text x="356" y="314" class="ink" font-size="13">build, deploy and cloud config</text><text x="356" y="332" class="ink" font-size="13">issues are infra, even when the</text><text x="356" y="350" class="ink" font-size="13">error mentions an API</text>
+  <text x="344" y="386" class="ink">run 2</text>
+  <rect class="sunk" x="344" y="396" width="226" height="26" rx="6"/><rect class="pos" x="344" y="396" width="208" height="26" rx="6"/>
+  <path class="dash" d="M547 390 V428"/>
+  <text x="344" y="446" class="posink" font-weight="700">46/50 · 92% ✓</text>
+  <text x="344" y="470" class="muted" font-size="13">dashed line: the 90% target</text>
+
+  <rect class="possoft" x="612" y="112" width="262" height="400" rx="14"/>
+  <text x="630" y="142" class="posink" font-size="15" font-weight="700">3 · SHIP</text>
+  <text x="630" y="176" class="ink">✓ the full eval suite passes</text>
+  <text x="630" y="204" class="ink">✓ every call is logged</text>
+  <text x="630" y="232" class="ink">✓ easy rollback:</text><text x="650" y="252" class="muted" font-size="13">labels can be undone</text>
+  <text x="630" y="282" class="ink">✓ least permission:</text><text x="650" y="302" class="muted" font-size="13">can label</text><text x="650" y="320" class="negink" font-size="13">can't close, comment or delete</text>
+  <text x="630" y="352" class="ink">✓ watch speed, success</text><text x="650" y="372" class="ink">rate and cost</text>
+
+  <rect class="card" x="898" y="112" width="262" height="400" rx="14"/>
+  <text x="916" y="142" class="ink" font-size="15" font-weight="700">4 · GROW</text>
+  <text x="916" y="176" class="ink">week one: people relabel</text><text x="916" y="194" class="ink">12 issues</text>
+  <text x="916" y="222" class="posink" font-weight="700">→ 12 new eval cases</text>
+  <text x="916" y="242" class="muted" font-size="13">the same mistake can't</text><text x="916" y="260" class="muted" font-size="13">come back unnoticed</text>
+  <rect class="hit" x="914" y="284" width="230" height="58" rx="8"/>
+  <text x="928" y="308" class="accink" font-weight="700">+ a chat MCP server</text><text x="928" y="328" class="muted" font-size="13">every P0 → the on-call channel</text>
+  <rect class="sunk" x="914" y="354" width="230" height="58" rx="8"/>
+  <text x="928" y="378" class="ink" font-weight="700">+ later: a second agent</text><text x="928" y="398" class="muted" font-size="13">finds duplicates</text>
+  </g>
+  <g><path class="line" d="M302 312 H322" marker-end="url(#ah)"/><path class="line" d="M588 312 H608" marker-end="url(#ah)"/><path class="line" d="M874 312 H894" marker-end="url(#ah)"/></g>
+</svg>

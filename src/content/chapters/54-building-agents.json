@@ -356,6 +356,116 @@
         },
         "Try it: build the shopping assistant with a vague instruction, ask for a discount and see which tool it reaches for. Write that as an eval case, add the look-up-first rule, and watch the eval pass. Next in the course: agent protocols, MCP and A2A, in the MCP chapter."
       ]
+    },
+    {
+      "title": "Your first real agent, and where to go next",
+      "layout": "blog",
+      "summary": "Learn by building: one small, real problem, one agent, two or three tools, a success metric and a few eval cases. A triage agent goes from 82% to 92%, ships with label-only permissions, and grows from its mistakes. Then four paths, resources and what to watch.",
+      "body": [
+        "This is the last post on agents in the course, and it's a road map rather than one route. <mark>Learn by building: pick one small, real problem, give it one agent, two or three tools and a clear success metric, write a few eval cases, then ship it and grow it.</mark>",
+        {
+          "section": "Where you've been"
+        },
+        {
+          "ul": [
+            "<i>AI agents: models that act</i>: a model, tools and a loop, and the design patterns from ReAct to planning.",
+            "<i>Tool calling</i>: clear names, typed parameters and good descriptions decide how reliable an agent is. <i>Context engineering</i>: what goes into the window, and memory across sessions.",
+            "<i>Retrieval-augmented generation</i>: the agent decides what to search and checks what it finds. <i>Multi-agent systems and orchestration</i>: teams, and who runs them.",
+            "<i>Evals</i> to measure quality, <i>AI security</i> for guardrails, <i>Agents in production</i> for shipping and watching.",
+            "<i>MCP</i> for tools and other agents, <i>Agent skills and the CLI</i> for know-how loaded on demand, and this chapter, with Google's ADK."
+          ]
+        },
+        {
+          "section": "Four paths"
+        },
+        {
+          "ol": [
+            "<b>Build your first agent:</b> follow the ADK quickstart end to end; change it (new instructions, a custom tool, break it and fix it); clone the Agent Starter Pack; build a small agent of your own. Revisit <i>Tool calling</i> and <i>Building your first agent with ADK</i>.",
+            "<b>Improve an agent you have:</b> build an eval suite first, since you can't improve what you can't measure; audit the instructions (vague ones are the most common cause of bad behaviour); check tool names, descriptions and errors; add guardrails.",
+            "<b>Deploy at scale:</b> monitoring, logs, error handling and rollback (<i>Agents in production</i>); a managed runtime like Vertex AI Agent Engine; CI/CD with prompts versioned and reviewed like code; tracing.",
+            "<b>Go deeper into theory:</b> research on planning, reasoning and coordination; experiments with multi-agent systems, agentic RAG and refinement loops; the MCP and A2A specs themselves."
+          ]
+        },
+        {
+          "section": "Your first real project"
+        },
+        "Keep it to one agent, two or three tools and a clear success metric. Four good starting points:",
+        {
+          "ul": [
+            "<b>Internal knowledge agent:</b> answers questions about your team's docs, runbooks or code, with document search and maybe web search as a fallback.",
+            "<b>Triage agent:</b> sorts bug reports, tickets or pull requests: it reads the tracker and sets labels or owners.",
+            "<b>Daily digest agent:</b> summarises email, chat, calendar and your project tool, through MCP servers or a tool per source.",
+            "<b>Code review helper:</b> flags missing tests, style problems and unclear names. Low-risk, because it only suggests."
+          ]
+        },
+        {
+          "section": "Worked example: a triage agent"
+        },
+        {
+          "figure": {
+            "src": "images/ng-triage-light.svg",
+            "darkSrc": "images/ng-triage-dark.svg",
+            "alt": "A bug-triage agent for a team with 40 issues a day, in four stages. Plan: area and priority labels, a small fast model, three tools (read_issue, list_labels, set_labels), a 90% match target on 50 past issues, and 8 eval cases including a security report that must go to a person. Build: run 1 scores 41 of 50 (82%), mostly mixing up infra and backend; one instruction line lifts run 2 to 46 of 50 (92%). Ship: evals pass, every call logged, labels can be undone, and the token can label but not close, comment or delete. Grow: 12 relabels in week one become 12 eval cases; then a chat MCP server posts each P0 to the on-call channel, and later a second agent finds duplicates.",
+            "width": 1200,
+            "height": 540
+          }
+        },
+        {
+          "ol": [
+            "<b>Plan.</b> A team gets 40 new issues a day, and someone spends an hour each morning labelling them. The agent sets an area (frontend, backend, infra, docs) and a priority (P0 to P3). An agent fits, because the wording varies too much for rules; it's classification, so a small, fast model will do. Three tools: <code>read_issue</code>, <code>list_labels</code>, <code>set_labels</code>. Success: matching a person's labels on 90% of 50 past issues. Eight eval cases to start, including a duplicate, a spam post and a security report, which must go to a person.",
+            "<b>Build and measure.</b> Write instructions with a role, scope, boundaries and examples; test each tool alone; try it in <code>adk web</code>; run the evals. Run 1: 41 of 50 (82%), mostly mixing up infra and backend. One instruction line with two examples (\"build, deploy and cloud configuration issues are infra, even when the error mentions an API\") lifts run 2 to 46 of 50 (92%).",
+            "<b>Ship.</b> Evals pass and every call is logged. Rollback is easy because labels can be undone, and the token can label but can't close, comment or delete.",
+            "<b>Grow.</b> In week one, people relabel 12 issues; each becomes an eval case, so that mistake can't return unnoticed. Then a chat MCP server posts every P0 to the on-call channel, and later a second agent might find duplicates."
+          ]
+        },
+        {
+          "section": "The checklist"
+        },
+        {
+          "ul": [
+            "<b>Before you start:</b> a clear goal; a check that an agent is the right tool; the tools and data it needs; a model sized to the task; access and credentials.",
+            "<b>During development:</b> detailed instructions; tools tested one by one; 5 to 10 eval cases early; local testing with <code>adk web</code>; guardrails.",
+            "<b>Before deployment:</b> a thorough eval suite; monitoring and logs; a rollback plan; graceful errors; a security review of sign-in, permissions and data.",
+            "<b>After deployment:</b> watch latency, success rate and cost; read the logs; turn feedback into eval cases; improve instructions and tools; keep models, tools and MCP servers updated."
+          ]
+        },
+        {
+          "section": "Where to learn more"
+        },
+        {
+          "ul": [
+            "<b>Docs:</b> the ADK docs and quickstart (adk.dev), the Gemini API docs, the Vertex AI docs, and Google Cloud's AI codelabs.",
+            "<b>Agent Starter Pack:</b> a production-ready template with CI/CD, monitoring, evaluation and deployment already set up.",
+            "<b>Six Google Cloud whitepapers</b>, useful beyond Google Cloud: Introduction to agents; Agent quality; Agent tools and interoperability with MCP; Context engineering: sessions and memory; From prototype to production; and an Agents companion that ties them together.",
+            "<b>Help:</b> the Google Cloud community forums, Stack Overflow (<code>google-adk</code>, <code>google-cloud-vertex-ai</code>), the ADK's GitHub issues and the Google Cloud Discord.",
+            "<b>Open source:</b> ADK (Python) and the Agent Starter Pack; beyond Google, LangChain (quick prototypes, many integrations), LangGraph (complex workflows with state) and CrewAI (teams of agents with roles). The MCP and A2A specs are open too."
+          ]
+        },
+        "Don't spend weeks choosing a framework: frameworks are vehicles, not destinations. The loop, tool design, memory, evals and safety carry over to all of them.",
+        {
+          "section": "Six areas to watch"
+        },
+        {
+          "ul": [
+            "<b>Computer use:</b> agents that see a screen and click, type and fill in forms, for apps with no API (<i>Agent skills and the CLI</i> shows browser agents today).",
+            "<b>Self-evolving agents</b> that tune their own prompts and tool use from their results, safely.",
+            "<b>Agentic commerce:</b> agents that find, buy and pay, which needs merchant standards, payment approval and consumer protection.",
+            "<b>Continuous learning in production:</b> updating what an agent knows from real use without a redeploy, while keeping its core skills stable.",
+            "<b>Multi-modal agents</b> that read an error screenshot, listen to a support call or process a PDF invoice.",
+            "<b>Observability:</b> tracing decisions and showing multi-step runs, because you can't fix what you can't see."
+          ]
+        },
+        {
+          "section": "Staying current"
+        },
+        {
+          "ul": [
+            "<b>Follow:</b> ADK release notes, the Vertex AI changelog, new Gemini models (test each against your eval suite before switching), and MCP and A2A updates.",
+            "<b>Ignore for now:</b> problems you don't have yet, rebuilding systems that work, announcements with nothing you can use, and benchmarks with no practical meaning."
+          ]
+        },
+        "The APIs and versions will change; the loop, tool design, memory, evals and safety won't. Your next step: pick one real problem today, like summarising your morning email or triaging bug reports, write its success metric and five eval cases before any code, and ship something."
+      ]
     }
   ],
   "videos": [
@@ -506,6 +616,69 @@
         {
           "at": 858,
           "label": "Takeaways and an exercise"
+        }
+      ]
+    },
+    {
+      "src": "videos/building-agents/first_real_agent.mp4",
+      "title": "Your first real agent, and where to go next",
+      "description": "A map of the agent chapters, four learning paths, four first projects, a triage agent planned, measured (82% → 92%), shipped and grown, the project checklist, resources and frameworks, six areas to watch, and how to stay current.",
+      "slides": [3, 3],
+      "at": {
+        "3": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Learn by building"
+        },
+        {
+          "at": 39,
+          "label": "Where you've been"
+        },
+        {
+          "at": 90,
+          "label": "Four paths"
+        },
+        {
+          "at": 159,
+          "label": "Your first real project"
+        },
+        {
+          "at": 206,
+          "label": "Worked example: plan a triage agent"
+        },
+        {
+          "at": 254,
+          "label": "Build it, measure it"
+        },
+        {
+          "at": 297,
+          "label": "Ship it, then grow it"
+        },
+        {
+          "at": 344,
+          "label": "The checklist"
+        },
+        {
+          "at": 390,
+          "label": "Where to learn more"
+        },
+        {
+          "at": 439,
+          "label": "Open source and frameworks"
+        },
+        {
+          "at": 476,
+          "label": "Six areas to watch"
+        },
+        {
+          "at": 528,
+          "label": "Staying current"
+        },
+        {
+          "at": 553,
+          "label": "Ship something"
         }
       ]
     }

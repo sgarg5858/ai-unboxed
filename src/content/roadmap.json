@@ -1594,6 +1594,27 @@
                 "chapter": "building-agents",
                 "slide": 2
               }
+            },
+            {
+              "name": "Your first real agent: scope, metric, eval cases, ship and grow",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Learning paths and resources for agent builders",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 3
+              }
+            },
+            {
+              "name": "Emerging agent areas: computer use, agentic commerce, continuous learning",
+              "goto": {
+                "chapter": "building-agents",
+                "slide": 3
+              }
             }
           ]
         }
