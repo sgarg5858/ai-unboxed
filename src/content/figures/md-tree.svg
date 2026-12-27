@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">MCP or a CLI: a decision per integration</title>
+  <desc id="d">A decision tree for one outside service. First: is there a well-known CLI, such as git, docker, gcloud or kubectl? If yes, ask whether you need sign-in for many users or an audit trail: no means use the CLI (example 1, a developer's coding agent runs gh pr list); yes means MCP with OAuth. If there is no CLI, ask whether a maintained, trusted MCP server exists: if yes, use it as long as it is focused (example 3, a community database server with 106 tools costs 54,600 tokens to start, so use psql or two read-only tools of your own); if not, build your own or call the CLI or API directly. If there is no server, ask whether there is a REST API: if yes, build an MCP server or use ADK OpenAPI tools (example 2, an internal orders API for a support agent serving 200 customers, with OAuth per customer); if no, write a custom function tool.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">MCP or a CLI? Decide per integration</text>
+  <text x="40" y="84" class="muted" font-size="16" font-weight="600">Start with the CLI. Add MCP when you need sign-in, many users, an audit trail or discovery.</text>
+
+  <g font-size="15" font-weight="600">
+  <rect class="heat" x="40" y="130" width="320" height="76" rx="12"/>
+  <text x="60" y="162" class="heatink" font-size="17" font-weight="700">A well-known CLI?</text>
+  <text x="60" y="188" class="muted mono" font-size="13">git · docker · gcloud · kubectl</text>
+  <rect class="heat" x="420" y="130" width="300" height="76" rx="12"/>
+  <text x="440" y="162" class="heatink" font-size="17" font-weight="700">Many users or an audit trail?</text>
+  <text x="440" y="188" class="muted" font-size="14">who the agent acts for</text>
+  <rect class="possoft" x="780" y="112" width="380" height="54" rx="10"/>
+  <text x="800" y="136" class="posink" font-size="16" font-weight="700">Use the CLI</text>
+  <text x="800" y="156" class="ink" font-size="13">① developer's agent: gh pr list</text>
+  <rect class="hit" x="780" y="176" width="380" height="48" rx="10"/>
+  <text x="800" y="206" class="accink" font-size="16" font-weight="700">MCP, with OAuth</text>
+
+  <rect class="heat" x="40" y="276" width="320" height="76" rx="12"/>
+  <text x="60" y="308" class="heatink" font-size="17" font-weight="700">A trusted MCP server exists?</text>
+  <text x="60" y="334" class="muted" font-size="14">maintained · reviewed</text>
+  <rect class="card" x="420" y="262" width="740" height="56" rx="10"/>
+  <text x="440" y="286" class="ink" font-size="16" font-weight="700">Use it, if it's focused</text>
+  <text x="440" y="306" class="ink" font-size="13">③ a database server with 106 tools costs 54,600 tokens to start → psql, or two read-only tools of your own</text>
+  <rect class="card" x="420" y="326" width="740" height="40" rx="10"/>
+  <text x="440" y="351" class="muted" font-size="14">Not trusted: build your own, or call the CLI or API directly</text>
+
+  <rect class="heat" x="40" y="420" width="320" height="76" rx="12"/>
+  <text x="60" y="452" class="heatink" font-size="17" font-weight="700">A REST API?</text>
+  <text x="60" y="478" class="muted" font-size="14">no CLI, no server</text>
+  <rect class="hit" x="420" y="404" width="740" height="56" rx="10"/>
+  <text x="440" y="428" class="accink" font-size="16" font-weight="700">Build an MCP server, or use ADK OpenAPI tools</text>
+  <text x="440" y="448" class="ink" font-size="13">② support agent, 200 customers, internal orders API: OAuth per customer, 5 small tools, every call logged</text>
+  <rect class="card" x="420" y="468" width="740" height="40" rx="10"/>
+  <text x="440" y="493" class="muted" font-size="14">No API: write a custom function tool</text>
+  </g>
+
+  <g class="mono" font-size="12">
+  <path class="line" d="M360 168 H416" marker-end="url(#ah)"/><text x="374" y="160" class="muted">yes</text>
+  <path class="line" d="M720 158 L776 142" marker-end="url(#ah)"/><text x="732" y="138" class="muted">no</text>
+  <path class="line" d="M720 180 L776 198" marker-end="url(#ah)"/><text x="732" y="206" class="muted">yes</text>
+  <path class="line" d="M200 206 V272" marker-end="url(#ah)"/><text x="210" y="244" class="muted">no</text>
+  <path class="line" d="M360 304 L416 292" marker-end="url(#ah)"/><text x="374" y="290" class="muted">yes</text>
+  <path class="line" d="M360 326 L416 344" marker-end="url(#ah)"/><text x="374" y="350" class="muted">no</text>
+  <path class="line" d="M200 352 V416" marker-end="url(#ah)"/><text x="210" y="388" class="muted">no server</text>
+  <path class="line" d="M360 448 L416 434" marker-end="url(#ah)"/><text x="374" y="432" class="muted">yes</text>
+  <path class="line" d="M360 470 L416 486" marker-end="url(#ah)"/><text x="374" y="494" class="muted">no</text>
+  </g>
+</svg>

@@ -58,7 +58,7 @@
             "<b>Production gate:</b> the full suite with edge cases, attacks and, if you use several models, checks that they agree; automated safety evals at 100%, a person reviewing big prompt changes and red team sign-off on major features; then approval, automatic if everything passes and manual if anything is borderline."
           ]
         },
-        "<b>Treat prompts like code.</b> Keep them in version control (not a database or a settings screen), review changes in pull requests, track which version runs in each environment, and make rollback easy. The lesson keeps one folder per agent, such as <code>prompts/customer_support/</code>, holding <code>system_prompt.txt</code>, <code>tool_descriptions.txt</code>, <code>safety_rules.txt</code> and <code>version.txt</code>.",
+        "<b>Treat prompts like code.</b> Keep them in version control (not a database or a settings screen), review changes in pull requests, track which version runs in each environment, and make rollback easy. A simple layout keeps one folder per agent, such as <code>prompts/customer_support/</code>, holding <code>system_prompt.txt</code>, <code>tool_descriptions.txt</code>, <code>safety_rules.txt</code> and <code>version.txt</code>.",
         {
           "section": "Safe rollouts"
         },

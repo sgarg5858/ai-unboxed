@@ -4,40 +4,470 @@
   "name": "MCP: connecting AI to tools and data",
   "slides": [
     {
-      "title": "Coming soon: MCP",
-      "summary": "The Model Context Protocol is an open standard for plugging tools and data into AI apps. This chapter is on its way.",
+      "title": "Agent protocols: MCP and A2A",
+      "layout": "blog",
+      "summary": "MCP connects an agent to tools (\"do this specific thing\", like a calculator); A2A connects it to other agents (\"achieve this goal\", like a consultant). Both turn N × M custom connections into N + M, and a real agent uses both.",
       "body": [
-        "<b>MCP</b> (the Model Context Protocol) is an open standard, introduced by Anthropic in November 2024, that lets any AI app connect to tools and data through one common plug, instead of a custom integration for each pair.",
+        "So far, every agent in the course used tools we wrote ourselves, inside one program. But what if your agent needs a tool someone else built, or has to work with an agent from another team, company or framework? Custom glue code for every pair doesn't scale. Two open protocols fix this: <b>MCP</b> (the Model Context Protocol) and <b>A2A</b> (the Agent-to-Agent protocol).",
         {
-          "h": "What this chapter will cover"
+          "section": "Why protocols: N × M becomes N + M"
+        },
+        "<i>Tool calling: how models use tools</i> counted this for three apps and four services. With bigger numbers: 5 agent frameworks and 10 tools need 5 × 10 = 50 custom integrations. Five more tools add 25 more; one more framework adds 15 more. With a shared protocol, each framework speaks it once and each tool offers it once: 5 + 10 = 15 pieces, and each new tool or framework adds just one. It's what USB did for printers, keyboards and cameras.",
+        "The same problem shows up twice: once for agents talking to <b>tools</b>, and once for agents talking to <b>other agents</b>. That's why there are two protocols.",
+        {
+          "section": "A calculator or a consultant: which protocol when"
+        },
+        {
+          "figure": {
+            "src": "images/proto-two-light.svg",
+            "darkSrc": "images/proto-two-dark.svg",
+            "alt": "Your agent connects two ways. Left, MCP, agent to tool: \"do this specific thing\". A flight search server takes fixed inputs (from LHR, to HND, May 12) and returns a list of flights, best $1,150: no reasoning on the other side, one call, like using a calculator. Right, A2A, agent to agent: \"achieve this goal\". The request \"somewhere quiet near Shibuya, under $200 a night\" goes to a hotel agent with its own model and tools. The task goes submitted, working, input-required (it asks: quiet street, or next to the station?), working, completed, and returns an artifact: a quiet hotel at $180 a night, like hiring a consultant. Both turn N × M custom connections into N + M, and one agent uses both.",
+            "width": 1200,
+            "height": 560
+          }
         },
         {
           "ul": [
-            "Why a standard: the many-apps × many-tools problem",
-            "Hosts, clients and servers",
-            "Tools, resources and prompts",
-            "Local and remote servers",
-            "Auth, permissions and security",
-            "Building a small server of your own"
+            "<b>Agent to tool (MCP):</b> a function call. It's specific, structured and usually quick: parameters in, a result out. \"Query this database.\" Like using a calculator.",
+            "<b>Agent to agent (A2A):</b> a goal to reach. It's open-ended and may take a while, and the other side thinks, plans and may ask you a question first. \"Research this topic and write a report.\" Like hiring a consultant."
           ]
-        }
-      ],
-      "viz": [
+        },
+        "<mark>The test: if the other side is a tool with no reasoning of its own, use MCP; if it's an agent with its own model, tools and judgement, use A2A.</mark> A flight search API takes a departure, an arrival and a date and returns flights, so it's a tool. \"Somewhere quiet near the conference venue\" needs judgement, so it's a job for a hotel agent.",
         {
-          "type": "widget",
-          "name": "coming-soon",
-          "props": {
-            "num": "05",
-            "title": "MCP",
-            "orbit": ["Hosts", "Clients", "Servers", "Tools", "Resources", "Prompts"],
-            "status": [
-              "Wiring up a test server",
-              "Drafting slides",
-              "Drawing the protocol diagram",
-              "Reading the spec, again"
-            ],
-            "progress": 0.15
+          "section": "MCP: host, client, server"
+        },
+        "MCP is an open standard for connecting models and agents to outside tools and data. Anthropic created it, and it's now widely used: a universal adapter, a USB port for AI tools. It has three parts:",
+        {
+          "ul": [
+            "<b>Host:</b> the app the user sees, such as an editor, a chatbot or an agent app. It holds one or more clients.",
+            "<b>Client:</b> manages one connection to a server: agrees on the protocol version, routes messages, and opens and closes the connection.",
+            "<b>Server:</b> wraps one tool or data source (a database, files, an API, a service like GitHub) and offers it over MCP. Anyone can build one."
+          ]
+        },
+        "Clients and servers talk in <b>JSON-RPC</b>, a simple format for requests and replies. How the messages travel, on your machine or over the network, is in <i>Advanced context engineering</i>.",
+        {
+          "section": "Tools, resources and prompts"
+        },
+        {
+          "ul": [
+            "<b>Tools:</b> functions the model can call. The model asks, the server runs them: <code>search_database(query)</code>, <code>send_email(to, body)</code>. The most common kind, and the same function tools as in <i>Tool calling: how models use tools</i>.",
+            "<b>Resources:</b> data the model can read, such as file contents, database records or API responses. Read-only context, without a function call.",
+            "<b>Prompts:</b> ready-made templates such as \"Summarise this document\" or \"Debug this error\". The server offers them and the user picks one, so people can see what a server can do."
+          ]
+        },
+        {
+          "section": "The universal adapter"
+        },
+        "Without MCP, every new data source takes six steps: read its API docs, write the login code, write request and response handling, write error handling, describe the tool in your framework's format, and test it all. With MCP it takes three: install the source's MCP server, connect your agent, done. The server already handles login, formatting, errors and tool descriptions. Four benefits follow:",
+        {
+          "ul": [
+            "<b>Write once, use everywhere:</b> one server works with any MCP agent, in ADK, Claude or Cursor.",
+            "<b>Discovered at runtime:</b> tools aren't hardcoded, so connecting a new server adds new abilities.",
+            "<b>An ecosystem to borrow:</b> hundreds of community servers already exist, for GitHub, Slack, Postgres and more.",
+            "<b>A clean split:</b> tool builders build tools; agent builders build agents."
+          ]
+        },
+        {
+          "section": "MCP tools in ADK"
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "agent.py",
+              "source": [
+                "from google.adk.agents import Agent",
+                "from google.adk.tools.mcp_tool import MCPToolset, SseConnectionParams",
+                "",
+                "mcp_tools = MCPToolset(",
+                "    connection_params=SseConnectionParams(url=\"http://localhost:3000/mcp\"),",
+                ")",
+                "",
+                "agent = Agent(",
+                "    name=\"mcp_agent\",",
+                "    model=\"gemini-3.5-flash\",",
+                "    instruction=\"You are a helpful assistant with access to external tools.\",",
+                "    tools=[mcp_tools],",
+                ")"
+              ]
+            }
+          ]
+        },
+        "You never list the tools. When the agent starts, it asks the server what it offers: if the server has <code>search_database</code> and <code>create_ticket</code>, the agent can use both with no extra code. Add a tool to the server and every connected agent gets it. This example uses <code>SseConnectionParams</code>, MCP's older remote transport; <i>MCP or a CLI? Deciding per integration</i>, the next post, explains why new remote servers use Streamable HTTP instead.",
+        {
+          "section": "Five limits of MCP"
+        },
+        {
+          "ul": [
+            "<b>Tool shadowing:</b> similar names or descriptions across servers (two search tools) make the model call the wrong one. Audit names and limit the servers you connect.",
+            "<b>Context bloat:</b> each tool description costs about 100 to 500 tokens, so 20 servers with 10 tools each is at least 20,000 tokens before the user says a word, and reasoning gets worse. Connect only what you need; <i>Advanced context engineering</i> shows how to load tools on demand.",
+            "<b>No scope limits:</b> MCP has no built-in fine-grained permissions, so a server that can read your database can read all of it. Check permissions on the server and add guardrails.",
+            "<b>Supply chain:</b> a community server is someone else's code running with your access. Read it, check the maintainer, and run it in a sandbox.",
+            "<b>Latency:</b> every call crosses a network. Prefer local servers and cache results."
+          ]
+        },
+        {
+          "section": "A2A: agents working with agents"
+        },
+        "A2A was created by Google and given to the Linux Foundation in 2025. It lets agents find each other, talk and hand off tasks, even across teams, frameworks and companies. In <i>Multi-agent systems and orchestration</i>, the agents lived inside one program and shared state; A2A is for when the other agent lives somewhere else, behind its own address, and you can't see inside it.",
+        "It works like hiring a lawyer. You <b>find</b> one and <b>check their skills</b> (A2A: read the agent's card), <b>engage</b> them with your case (send a task), they <b>send updates</b> (status updates), and they <b>deliver</b> (the result, as artifacts).",
+        {
+          "section": "Agent cards"
+        },
+        "An agent card is a small JSON file saying what an agent does, how to reach it and what login it needs. It lives at a well-known address on the agent's site, usually <code>/.well-known/agent-card.json</code>, so any agent can fetch it and decide whether this agent can help before sending anything.",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "agent-card.json",
+              "source": [
+                "{",
+                "  \"name\": \"Travel Booking Agent\",",
+                "  \"description\": \"Books flights and hotels based on travel requirements\",",
+                "  \"url\": \"https://travel-agent.example.com/a2a\",",
+                "  \"capabilities\": { \"streaming\": true, \"pushNotifications\": true },",
+                "  \"skills\": [",
+                "    { \"id\": \"book_flight\", \"name\": \"Book Flight\", \"description\": \"…\" },",
+                "    { \"id\": \"book_hotel\", \"name\": \"Book Hotel\", \"description\": \"…\" }",
+                "  ],",
+                "  \"authentication\": { \"schemes\": [\"oauth2\"] }",
+                "}"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Tasks, states and artifacts"
+        },
+        {
+          "ul": [
+            "<b>Task:</b> the unit of work. The calling agent creates one by sending a message. It moves through <code>submitted</code> → <code>working</code> → <code>completed</code> or <code>failed</code>, and <code>input-required</code> when the remote agent needs an answer from you before it can go on.",
+            "<b>Progress:</b> the remote agent streams updates with Server-Sent Events, so a long task doesn't leave you waiting in silence.",
+            "<b>Artifacts:</b> the results: text, files, structured data or anything else."
+          ]
+        },
+        "Why not call the other agent's API directly? Then you're back to N × M. A2A gives one way to find agents, one task lifecycle, streaming built in (no custom WebSocket code), one login model, and it works across frameworks: an ADK agent can work with a LangChain agent.",
+        {
+          "section": "Worked example: one trip, both protocols"
+        },
+        "The two protocols work at different layers. <b>MCP</b> is the tool layer (search a database, call an API, read a file). <b>A2A</b> is the agent layer (other agents, for judgement and many steps). On top, <b>your agent</b> orchestrates: it decides whether to call a tool or hand the job to an agent. One request: \"Plan a 3-day trip to Tokyo next month, within a $3,000 budget.\"",
+        {
+          "figure": {
+            "src": "images/proto-trip-light.svg",
+            "darkSrc": "images/proto-trip-dark.svg",
+            "alt": "The user asks for a 3-day Tokyo trip next month within $3,000. Your agent orchestrates. Through MCP, the tool layer: 1, the calendar, free May 12 to 15; 2, flight prices, best round trip $1,150; 5, the weather, rain on day 2. Through A2A, the agent layer: 3, a hotel agent near Shibuya under $200 a night asks back \"quiet, or by the station?\" and returns a quiet hotel at $180 × 3 nights = $540; 4, an activities agent returns a 3-day plan with $450 of tickets and tours and moves the museum to the rainy day 2. Step 6, the budget: $1,150 + $540 + $450 + $360 for food and trains = $2,500, under $3,000 with $500 to spare.",
+            "width": 1200,
+            "height": 560
           }
+        },
+        {
+          "ol": [
+            "<b>MCP, calendar:</b> the user is free May 12 to 15.",
+            "<b>MCP, flights:</b> the best round trip is $1,150.",
+            "<b>A2A, hotel agent:</b> \"near Shibuya, under $200 a night\". The task goes submitted, working, then <code>input-required</code>: \"a quiet street, or next to the station?\" Our agent answers \"quiet\", and the task completes with an artifact: $180 a night, $540 for three nights.",
+            "<b>A2A, activities agent:</b> a 3-day plan with $450 of tickets and tours.",
+            "<b>MCP, weather:</b> rain on day 2, so our agent sends one more message in the same task, and the activities agent moves the indoor museum to day 2.",
+            "<b>Our agent's own reasoning:</b> $1,150 + $540 + $450 + about $360 for food and trains = $2,500. Under budget, with $500 to spare."
+          ]
+        },
+        "MCP fetched facts with fixed inputs (dates, prices, weather); A2A handled the parts that needed judgement, and even asked a question back.",
+        {
+          "section": "Two pictures to remember"
+        },
+        {
+          "ul": [
+            "<b>MCP is a travel power adapter:</b> one universal socket instead of a plug shape per tool. The tool isn't smarter; more agents can reach it.",
+            "<b>A2A is calling a coworker:</b> \"We launch the new API on Tuesday: can you draft a blog post and a social plan?\" You give the goal; they use their own skills, send updates and deliver, and you never need to know how they work.",
+            "<b>You need both:</b> MCP is the tools on your desk, which you use directly; A2A is the coworkers you hand work to."
+          ]
+        },
+        {
+          "section": "Guarding both protocols"
+        },
+        {
+          "ul": [
+            "<b>MCP:</b> verify a server before connecting and use TLS (encrypted connections); connect only the servers you need; servers check every input and never trust the model to send well-formed data; log every tool call.",
+            "<b>A2A:</b> check a remote agent's identity (its card and login scheme) before handing it anything; share only what it needs (the hotel agent needs dates and a budget, not the whole calendar); check important results before acting; decide which agents may use which abilities."
+          ]
+        },
+        "Together that's defence in depth, in five layers: <b>transport security</b> (TLS everywhere), <b>authentication</b> (both sides prove who they are), <b>authorisation</b> (each connection gets only what it needs), <b>monitoring</b> (watch for unusual patterns) and <b>guardrails</b> (check inputs and outputs at every boundary, covered in <i>AI security: attacks and defences</i>).",
+        {
+          "section": "Where things stand, and how to start"
+        },
+        "MCP has hundreds of servers (databases, cloud, business apps, developer tools) and support in Claude, ADK, VS Code and more. A2A is younger: ADK can build A2A agents and call remote ones, there are reference implementations, and interest is growing. Expect more company MCP servers, more frameworks adding A2A, better tools to find, test and monitor agents, and standard security patterns.",
+        {
+          "ul": [
+            "<b>Starting with MCP:</b> use official servers first, test locally before going remote, watch your token use, and pin server versions so an update can't change your tools.",
+            "<b>Starting with A2A:</b> begin with two agents you control, define clear contracts (what a task looks like and what comes back), handle failures with retries and a fallback, and log everything."
+          ]
+        },
+        "Try it: take a task your agent does and list every outside thing it touches. For each one ask: a tool, or an agent? Tools get MCP; agents get A2A. Next in the course: AGENTS.md, the file that gives coding agents your project's context, in <i>Customising your agent and repository</i>."
+      ]
+    },
+    {
+      "title": "MCP or a CLI? Deciding per integration",
+      "layout": "blog",
+      "summary": "A well-known CLI is cheaper and often more reliable for one person on one machine; MCP earns its context cost when you need sign-in, many users, an audit trail or tools found at runtime. Decide per integration, and start with the CLI.",
+      "body": [
+        "<i>Agent protocols: MCP and A2A</i> covered what MCP is. This post asks the practical question: when is an MCP server worth it, and when should the agent just run a command-line tool? Think of a power strip: plugging fifty devices straight into the wall works until you need surge protection, switches and a view of what draws power. MCP is that managing layer, and like a power strip, it costs something.",
+        {
+          "section": "Under the hood"
+        },
+        {
+          "ul": [
+            "<b>Roles:</b> the host runs the agent and holds the clients; each client has a one-to-one connection with one server and routes its messages; each server offers tools, resources and prompts, usually for one service. They talk in JSON-RPC 2.0.",
+            "<b>Transports:</b> <b>stdio</b> runs the server as a local program (fast, no network). <b>Streamable HTTP</b> serves remote servers from one endpoint, with messages both ways, even on serverless platforms like Lambda or Cloud Functions.",
+            "<b>Primitives:</b> tools (the model decides when to call them) are by far the most used; resources (chosen by the app or user) and prompts (picked by the user) much less."
+          ]
+        },
+        "<mark class=\"info\">The ADK example in the previous post used <code>SseConnectionParams</code>, MCP's older SSE transport (two endpoints, messages one way), which the March 2025 spec replaced with Streamable HTTP; for a new remote server, use <code>StreamableHTTPConnectionParams</code>.</mark>",
+        {
+          "section": "The case for the CLI"
+        },
+        "Many MCP servers wrap a command-line tool that already exists: the GitHub server redoes <code>gh</code>, the Docker server wraps <code>docker</code>, the Kubernetes server wraps <code>kubectl</code>. Models have seen these commands countless times in training. Benchmarks cited for this comparison:",
+        {
+          "ul": [
+            "<b>A simple query:</b> about 1,400 tokens with the CLI against about 44,000 with MCP (32 times more).",
+            "<b>Starting up:</b> almost nothing for the CLI, 50,000+ tokens for MCP, because every tool description loads first. One database server with 106 tools used 54,600 tokens before a single question.",
+            "<b>Reliability, in one benchmark:</b> 100% for the CLI, 72% for MCP. <b>Setup:</b> none, against install and configure."
+          ]
+        },
+        "Those numbers were measured when every tool loaded up front. With tool search, tools load only when needed, and <i>Agent skills and the CLI</i> shows the gap narrowing to 45–48k tokens (CLI) against 48–50k (MCP) for one browser task in mid-2026. <b>mcp2cli</b> goes further: it turns an MCP server into a command the agent explores with <code>--list</code> and <code>--help</code> only when needed, with 96–99% fewer tokens in benchmarks. So tokens alone shouldn't decide.",
+        {
+          "section": "The case for MCP"
+        },
+        {
+          "ol": [
+            "<b>A permission boundary.</b> A CLI runs with your ambient permissions: whatever your shell can do, the agent can do. A server sits in between, and the spec requires OAuth 2.1 with PKCE for remote HTTP servers, so tokens expire, rotate and can be revoked.",
+            "<b>Many users.</b> An agent acting for many people needs a login, permissions and an audit trail per person.",
+            "<b>Discovery.</b> Tools are described by schemas at runtime, so new ones appear without changing the agent.",
+            "<b>Structured input and output.</b> Typed parameters and results, instead of parsing printed text."
+          ]
+        },
+        {
+          "section": "When to use which"
+        },
+        {
+          "ul": [
+            "<b>The CLI:</b> a local developer, well-known tools (git, docker, kubectl, jq), a single user, a broad set of tools used now and then.",
+            "<b>MCP:</b> many users or tenants, an enterprise audit trail, a narrow set of tools used very often, a custom internal API with no CLI, tools that change often."
+          ]
+        },
+        "<mark>Decide per integration, not once for the whole system: start with the CLI, and add MCP when you need sign-in, many users, an audit trail or discovery.</mark> Most real systems use both; Claude Code, for example, has a shell for commands and supports MCP servers.",
+        {
+          "section": "Worked example: three integrations, three answers"
+        },
+        {
+          "figure": {
+            "src": "images/md-tree-light.svg",
+            "darkSrc": "images/md-tree-dark.svg",
+            "alt": "A decision tree for one outside service. A well-known CLI (git, docker, gcloud, kubectl)? If yes: many users or an audit trail? No: use the CLI (example 1, a developer's agent runs gh pr list). Yes: MCP with OAuth. If there's no CLI: does a trusted MCP server exist? Yes: use it if it's focused (example 3, a database server with 106 tools costs 54,600 tokens to start, so use psql or two read-only tools of your own). Not trusted: build your own, or call the CLI or API directly. No server: a REST API? Yes: build an MCP server or use ADK OpenAPI tools (example 2, a support agent for 200 customers reads an internal orders API with OAuth per customer, 5 small tools, every call logged). No API: write a custom function tool.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        {
+          "ol": [
+            "<b>A developer's coding agent needs GitHub.</b> A well-known CLI exists (<code>gh</code>) and it acts for one person, so it runs <code>gh pr list</code>: no tool descriptions loaded at all.",
+            "<b>A support agent for 200 customers reads an internal orders API.</b> No CLI, no existing server, but a REST API, so we build an MCP server over Streamable HTTP. Each customer signs in with OAuth, so the agent's token for customer 42 reads only customer 42's orders; tokens expire and can be revoked, every call is logged, and the server offers five small tools. With a shell and one API key, the agent could read every customer's orders.",
+            "<b>Both want the analytics database.</b> A community server exists, but with 106 tools it costs 54,600 tokens to start: far too big. The developer uses <code>psql</code>; the support agent gets two read-only tools in our own server, <code>orders_by_customer</code> and <code>order_status</code>."
+          ]
+        },
+        {
+          "section": "Five security risks"
+        },
+        "The OWASP MCP Top 10 lists the risks; five matter most here. Three were in the previous post:",
+        {
+          "ul": [
+            "<b>Tool shadowing</b> (<code>query_database</code> next to <code>query_db</code>): allow only servers and names you've reviewed.",
+            "<b>Too many permissions:</b> expose only the operations you need, check access on the server, and add a gateway.",
+            "<b>Context bloat:</b> keep servers small and load tools lazily.",
+            "<b>Tool poisoning</b> (new): a tool's result carries hidden instructions or false data. Validate results, cross-check important facts against another source, and filter output.",
+            "<b>Secret exposure</b> (new): in one study of 5,200 open-source MCP servers, more than half used long-lived static API keys and about 8.5% used modern sign-in like OAuth. Use short-lived, scoped credentials in a secret manager, and rotate them."
+          ]
+        },
+        {
+          "section": "A ten-point checklist"
+        },
+        {
+          "ol": [
+            "Audit every server before connecting it.",
+            "Review each tool's schema for the permissions it really needs.",
+            "Use OAuth 2.1 for remote servers.",
+            "Keep secrets in a secret manager, not environment variables.",
+            "Validate and clean every tool's output.",
+            "Limit the number of tools per server.",
+            "Log every call.",
+            "Test with hostile inputs: poisoned results and prompt injection hidden in tool output.",
+            "Put an API gateway in front, for enterprise use.",
+            "Run servers in a sandbox."
+          ]
+        },
+        "On Google Cloud, <b>ADK</b> has MCP tools built in; <b>Apigee</b> works as an MCP gateway (rate limits and quotas, sign-in rules, analytics, a registry of approved tools, traffic control); and <b>Model Armor</b> screens MCP inputs and outputs for prompt injection and data leaks.",
+        {
+          "section": "Building a server: five decisions"
+        },
+        {
+          "ul": [
+            "<b>Transport:</b> stdio when the server runs next to the agent and latency matters most; Streamable HTTP when it must be reached remotely or run serverless.",
+            "<b>Granularity:</b> small tools, not a mega-tool: <code>get_user_by_id</code>, <code>list_users</code>, <code>create_user</code> and <code>update_user_email</code> beat one <code>manage_users</code> with a mode parameter. Aim for 5 to 20 tools per server.",
+            "<b>Naming:</b> name the action (<code>search_documents_by_topic</code>, not <code>search</code>). Descriptions say when to use the tool, what it returns and its limits, with types, ranges and an example for each parameter.",
+            "<b>Errors that help recovery:</b> not \"error\", but \"User not found. Try searching by email instead of ID.\"",
+            "<b>Output:</b> only what the next decision needs. Paginate, summarise instead of dumping, and return structured JSON."
+          ]
+        },
+        "Try it: list every outside service your agent touches and run each through the tree. You'll probably end up with some CLI tools and a couple of MCP servers. Next in the course: agent skills, in <i>Agent skills and the CLI</i>."
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "src": "videos/mcp/agent_protocols_mcp_a2a.mp4",
+      "title": "Agent protocols: MCP and A2A",
+      "description": "Why protocols, the test for MCP or A2A, MCP's host, client and server, tools, resources and prompts, MCP in ADK and its five limits, A2A agent cards, tasks and artifacts, a Tokyo trip that uses both, security and how to start.",
+      "slides": [1, 1],
+      "at": {
+        "1": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Two protocols, one idea"
+        },
+        {
+          "at": 47,
+          "label": "Why protocols: N × M becomes N + M"
+        },
+        {
+          "at": 109,
+          "label": "A calculator or a consultant"
+        },
+        {
+          "at": 177,
+          "label": "MCP: host, client, server"
+        },
+        {
+          "at": 241,
+          "label": "Tools, resources and prompts"
+        },
+        {
+          "at": 293,
+          "label": "The universal adapter"
+        },
+        {
+          "at": 353,
+          "label": "MCP tools in ADK"
+        },
+        {
+          "at": 396,
+          "label": "Five limits of MCP"
+        },
+        {
+          "at": 466,
+          "label": "A2A: agents working with agents"
+        },
+        {
+          "at": 526,
+          "label": "Agent cards"
+        },
+        {
+          "at": 577,
+          "label": "Tasks, states and artifacts"
+        },
+        {
+          "at": 638,
+          "label": "MCP or A2A, side by side"
+        },
+        {
+          "at": 675,
+          "label": "Worked example: one trip, both protocols"
+        },
+        {
+          "at": 811,
+          "label": "Two pictures to remember"
+        },
+        {
+          "at": 862,
+          "label": "Guarding both protocols"
+        },
+        {
+          "at": 932,
+          "label": "Where things stand, and how to start"
+        },
+        {
+          "at": 996,
+          "label": "Takeaways and an exercise"
+        }
+      ]
+    },
+    {
+      "src": "videos/mcp/mcp_or_a_cli.mp4",
+      "title": "MCP or a CLI? Deciding per integration",
+      "description": "MCP's roles, transports and primitives (and the retired SSE transport), the token and reliability case for the CLI and why tool search narrows it, the case for MCP, three integrations decided with one tree, five security risks and a checklist, MCP on Google Cloud, and five decisions for building a server.",
+      "slides": [2, 2],
+      "at": {
+        "2": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "MCP or a CLI, in one line"
+        },
+        {
+          "at": 50,
+          "label": "Under the hood: roles, transports, primitives"
+        },
+        {
+          "at": 137,
+          "label": "The case for the CLI"
+        },
+        {
+          "at": 201,
+          "label": "But tokens alone don't decide"
+        },
+        {
+          "at": 254,
+          "label": "The case for MCP"
+        },
+        {
+          "at": 306,
+          "label": "When to use which"
+        },
+        {
+          "at": 363,
+          "label": "Example 1: a developer's agent"
+        },
+        {
+          "at": 389,
+          "label": "Example 2: a support agent"
+        },
+        {
+          "at": 439,
+          "label": "Example 3: the analytics database"
+        },
+        {
+          "at": 476,
+          "label": "The decision tree"
+        },
+        {
+          "at": 523,
+          "label": "Five security risks"
+        },
+        {
+          "at": 576,
+          "label": "A ten-point checklist"
+        },
+        {
+          "at": 615,
+          "label": "MCP on Google Cloud"
+        },
+        {
+          "at": 643,
+          "label": "Building a server: five decisions"
+        },
+        {
+          "at": 705,
+          "label": "Takeaways and an exercise"
         }
       ]
     }

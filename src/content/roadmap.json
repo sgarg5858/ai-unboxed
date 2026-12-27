@@ -1388,7 +1388,74 @@
               }
             },
             {
-              "name": "A2A protocol"
+              "name": "A2A protocol",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "MCP or A2A: tool calls vs goals handed to another agent",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "MCP tools, resources and prompts",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "MCP limits: tool shadowing, context bloat, no scopes, latency",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "A2A agent cards, tasks, states and artifacts",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Using MCP and A2A together: one trip, both layers",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "Securing MCP and A2A connections",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 1
+              }
+            },
+            {
+              "name": "MCP or CLI: deciding per integration",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 2
+              }
+            },
+            {
+              "name": "MCP risks: tool poisoning and secret exposure",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 2
+              }
+            },
+            {
+              "name": "Designing an MCP server: transport, granularity, naming, errors, output",
+              "goto": {
+                "chapter": "mcp",
+                "slide": 2
+              }
             },
             {
               "name": "Skills vs MCP vs CLI tools",
@@ -2487,6 +2554,48 @@
               }
             },
             {
+              "name": "Why skills instead of one big system prompt",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Progressive disclosure: three levels of skill loading",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Five rules for writing a good skill",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Skills vs tools vs MCP: knowledge, action, connection",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Skills in ADK: SkillToolset, file-based and code-based",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 4
+              }
+            },
+            {
+              "name": "When to use a skill, AGENTS.md, RAG or a tool",
+              "goto": {
+                "chapter": "agent-skills-cli",
+                "slide": 4
+              }
+            },
+            {
               "name": "Web skills",
               "goto": {
                 "chapter": "agent-skills-cli",
@@ -2512,6 +2621,27 @@
               "goto": {
                 "chapter": "customising-agents",
                 "slide": 1
+              }
+            },
+            {
+              "name": "The six sections of an AGENTS.md: commands, testing, structure, style, git, boundaries",
+              "goto": {
+                "chapter": "customising-agents",
+                "slide": 4
+              }
+            },
+            {
+              "name": "Nested AGENTS.md files in monorepos",
+              "goto": {
+                "chapter": "customising-agents",
+                "slide": 4
+              }
+            },
+            {
+              "name": "AGENTS.md vs CLAUDE.md, Cursor rules, Copilot and Gemini files",
+              "goto": {
+                "chapter": "customising-agents",
+                "slide": 4
               }
             },
             {

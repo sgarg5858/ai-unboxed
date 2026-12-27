@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">MCP for a tool, A2A for another agent</title>
+  <desc id="d">Your agent connects two ways. Left, MCP, agent to tool: "do this specific thing". A flight search API takes fixed inputs, from, to and a date, and returns a list of flights, best round trip $1,150. It has no reasoning and answers in one call, like using a calculator. Right, A2A, agent to agent: "achieve this goal". The request "somewhere quiet near Shibuya, under $200 a night" goes to a hotel agent with its own model and tools. The task moves from submitted to working, then input-required when the agent asks "quiet street or next to the station?", then working and completed, returning an artifact: a quiet hotel at $180 a night. It's like hiring a consultant. Both protocols replace N times M custom connections with N plus M, and one agent uses both.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">A tool does a thing. An agent reaches a goal.</text>
+
+  <rect class="card" x="480" y="76" width="240" height="56" rx="12"/>
+  <text x="600" y="111" text-anchor="middle" class="ink" font-size="19" font-weight="700">your agent</text>
+  <path class="line" d="M520 132 L310 170" marker-end="url(#ah)"/>
+  <path class="line" d="M680 132 L890 170" marker-end="url(#ah)"/>
+
+  <g font-size="15" font-weight="600">
+  <rect class="hit" x="40" y="176" width="540" height="300" rx="14"/>
+  <text x="62" y="208" class="accink head mono">MCP · AGENT → TOOL</text>
+  <text x="62" y="238" class="ink" font-size="20" font-weight="700">"Do this specific thing."</text>
+  <rect class="card" x="62" y="260" width="150" height="74" rx="10"/>
+  <text x="80" y="286" class="muted mono" font-size="13">from · to · date</text>
+  <text x="80" y="312" class="ink">LHR · HND · May 12</text>
+  <rect class="card" x="240" y="260" width="150" height="74" rx="10"/>
+  <text x="258" y="290" class="accink" font-size="16" font-weight="700">flight search</text>
+  <text x="258" y="314" class="muted">MCP server</text>
+  <rect class="card" x="418" y="260" width="140" height="74" rx="10"/>
+  <text x="436" y="290" class="ink">list of flights</text>
+  <text x="436" y="314" class="muted">best: $1,150</text>
+  <text x="62" y="378" class="ink">Fixed inputs, the same kind of answer.</text>
+  <text x="62" y="404" class="ink">No reasoning on the other side. One call.</text>
+  <text x="62" y="450" class="accink" font-size="18" font-weight="700">Like using a calculator.</text>
+
+  <rect class="heat" x="620" y="176" width="540" height="300" rx="14"/>
+  <text x="642" y="208" class="heatink head mono">A2A · AGENT → AGENT</text>
+  <text x="642" y="238" class="ink" font-size="20" font-weight="700">"Achieve this goal."</text>
+  <rect class="card" x="642" y="260" width="250" height="74" rx="10"/>
+  <text x="660" y="286" class="ink">"Somewhere quiet near</text>
+  <text x="660" y="310" class="ink">Shibuya, under $200 a night"</text>
+  <rect class="card" x="920" y="260" width="218" height="74" rx="10"/>
+  <text x="938" y="290" class="heatink" font-size="16" font-weight="700">hotel agent</text>
+  <text x="938" y="314" class="muted">its own model and tools</text>
+  <g font-size="13" class="mono">
+  <text x="642" y="372" class="muted">submitted → working →</text>
+  <text x="826" y="372" class="heatink">input-required</text>
+  <text x="944" y="372" class="muted">→ working → completed</text>
+  </g>
+  <text x="642" y="400" class="ink">It asks back: "quiet street, or next to the station?"</text>
+  <text x="642" y="424" class="posink">Artifact: a quiet hotel, $180 a night.</text>
+  <text x="642" y="450" class="heatink" font-size="18" font-weight="700">Like hiring a consultant.</text>
+  </g>
+  <path class="line" d="M212 297 H236" marker-end="url(#ah)"/>
+  <path class="line" d="M390 297 H414" marker-end="url(#ah)"/>
+  <path class="line" d="M892 297 H916" marker-end="url(#ah)"/>
+
+  <rect class="possoft" x="40" y="494" width="1120" height="44" rx="10"/>
+  <text x="600" y="522" text-anchor="middle" class="posink" font-size="17" font-weight="700">Both turn N × M custom connections into N + M. One agent uses both.</text>
+</svg>

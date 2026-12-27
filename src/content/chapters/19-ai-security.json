@@ -304,7 +304,7 @@
           ]
         },
         "For a <b>personal agent</b>, the answers are simple. OpenClaw, an open-source personal agent, passed 100,000 GitHub stars in about a week in early 2026; people let it run their email and calendar, and one owner let it haggle with a car dealer. It acts as you, holds your passwords, does what you allow, and you can read what it did. If it goes wrong, the blast radius is just you.",
-        "At <b>company scale</b> each answer changes. The lesson cites Microsoft (around 80% of Fortune 500 companies running active agents by early 2026) and Gartner (40% of enterprise apps with task-specific agents by the end of 2026, up from under 5% a year before).",
+        "At <b>company scale</b> each answer changes. Microsoft reports around 80% of Fortune 500 companies running active agents by early 2026, and Gartner expects 40% of enterprise apps to have task-specific agents by the end of 2026, up from under 5% a year before.",
         {
           "ul": [
             "<b>Identity:</b> each agent gets its own managed identity, not a borrowed login.",
@@ -353,7 +353,7 @@
         {
           "section": "Tool-level guards"
         },
-        "Tools are where an agent's words become actions, so they are the riskiest surface and need their own guard. The lesson's example wraps database access in four checks:",
+        "Tools are where an agent's words become actions, so they are the riskiest surface and need their own guard. For example, wrap database access in four checks:",
         {
           "blocks": [
             {

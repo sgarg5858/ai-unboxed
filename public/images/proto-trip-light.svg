@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">One trip request, three MCP calls and two A2A tasks</title>
+  <desc id="d">The user asks: plan a 3-day trip to Tokyo next month, within a $3,000 budget. Your agent orchestrates. Through MCP, the tool layer, it makes three calls with fixed inputs: step 1, the calendar, free May 12 to 15; step 2, flight prices, best round trip $1,150; step 5, the weather, rain on day 2. Through A2A, the agent layer, it hands out two tasks that need judgement: step 3, a hotel agent near Shibuya under $200 a night, which asks back "quiet street or next to the station?" and returns a quiet hotel at $180 a night, $540 for three nights; step 4, an activities agent, which returns a 3-day plan with $450 of tickets and tours and moves the museum to the rainy day 2. Step 6, your agent adds it up: $1,150 plus $540 plus $450 plus about $360 for food and trains is $2,500, under the $3,000 budget with $500 to spare.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Facts through MCP, judgement through A2A</text>
+  <rect class="card" x="40" y="72" width="1120" height="46" rx="10"/>
+  <text x="64" y="101" class="muted mono" font-size="14">USER</text>
+  <text x="140" y="101" class="ink" font-size="17" font-weight="600">"Plan a 3-day trip to Tokyo next month, within a $3,000 budget."</text>
+
+  <g font-size="15" font-weight="600">
+  <text x="40" y="152" class="accink head mono">MCP · TOOL LAYER</text>
+  <rect class="hit" x="40" y="166" width="380" height="66" rx="12"/>
+  <text x="60" y="194" class="accink" font-size="16" font-weight="700">1 · calendar</text>
+  <text x="60" y="218" class="ink">free May 12 to 15</text>
+  <rect class="hit" x="40" y="244" width="380" height="66" rx="12"/>
+  <text x="60" y="272" class="accink" font-size="16" font-weight="700">2 · flight prices</text>
+  <text x="60" y="296" class="ink">best round trip: $1,150</text>
+  <rect class="hit" x="40" y="322" width="380" height="66" rx="12"/>
+  <text x="60" y="350" class="accink" font-size="16" font-weight="700">5 · weather</text>
+  <text x="60" y="374" class="ink">rain on day 2</text>
+
+  <rect class="card" x="480" y="200" width="240" height="150" rx="14"/>
+  <text x="600" y="246" text-anchor="middle" class="ink" font-size="20" font-weight="700">your agent</text>
+  <text x="600" y="274" text-anchor="middle" class="muted">orchestrates:</text>
+  <text x="600" y="298" text-anchor="middle" class="muted">a tool, or an agent?</text>
+  <text x="600" y="330" text-anchor="middle" class="posink">6 · adds it up</text>
+
+  <text x="780" y="152" class="heatink head mono">A2A · AGENT LAYER</text>
+  <rect class="heat" x="780" y="166" width="380" height="104" rx="12"/>
+  <text x="800" y="194" class="heatink" font-size="16" font-weight="700">3 · hotel agent</text>
+  <text x="800" y="218" class="ink">near Shibuya, under $200 a night</text>
+  <text x="800" y="240" class="muted">asks back: "quiet, or by the station?"</text>
+  <text x="800" y="260" class="posink">→ quiet hotel, $180 × 3 nights = $540</text>
+  <rect class="heat" x="780" y="284" width="380" height="104" rx="12"/>
+  <text x="800" y="312" class="heatink" font-size="16" font-weight="700">4 · activities agent</text>
+  <text x="800" y="336" class="ink">a 3-day plan</text>
+  <text x="800" y="358" class="muted">rain on day 2? museum moved to day 2</text>
+  <text x="800" y="378" class="posink">→ $450 of tickets and tours</text>
+  </g>
+  <path class="line" d="M480 250 L424 199" marker-end="url(#ah)"/>
+  <path class="line" d="M480 275 H424" marker-end="url(#ah)"/>
+  <path class="line" d="M480 300 L424 355" marker-end="url(#ah)"/>
+  <path class="line" d="M720 250 L776 218" marker-end="url(#ah)"/>
+  <path class="line" d="M720 300 L776 336" marker-end="url(#ah)"/>
+
+  <rect class="possoft" x="40" y="414" width="1120" height="118" rx="14"/>
+  <text x="64" y="446" class="posink head mono" font-size="15">STEP 6 · THE BUDGET</text>
+  <text x="64" y="484" class="ink mono" font-size="20" font-weight="700">$1,150 flights + $540 hotel + $450 activities + $360 food and trains = $2,500</text>
+  <text x="64" y="516" class="posink" font-size="18" font-weight="700">Under $3,000, with $500 to spare ✓</text>
+</svg>

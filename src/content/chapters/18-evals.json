@@ -621,7 +621,7 @@
           ]
         },
         "<i>From failures to checks</i> showed how to test a judge against human labels, and recommended pass or fail for automated judges. A 1-to-5 scale only works when every level is described, as in the rubric below.",
-        "People are still needed for subjective quality like tone and brand voice, new situations, costly actions, building the right answers for test sets, and calibrating judges. Keep them consistent with a scale where every level is described, examples of a 1, a 3 and a 5, and several raters per response (big disagreement means the guidelines need work). The lesson's correctness rubric: 1, wrong or off-topic; 2, big errors but some understanding; 3, mostly right with small errors or gaps; 4, correct and complete; 5, correct, complete and adds helpful context.",
+        "People are still needed for subjective quality like tone and brand voice, new situations, costly actions, building the right answers for test sets, and calibrating judges. Keep them consistent with a scale where every level is described, examples of a 1, a 3 and a 5, and several raters per response (big disagreement means the guidelines need work). A typical correctness rubric: 1, wrong or off-topic; 2, big errors but some understanding; 3, mostly right with small errors or gaps; 4, correct and complete; 5, correct, complete and adds helpful context.",
         {
           "section": "The quality flywheel"
         },

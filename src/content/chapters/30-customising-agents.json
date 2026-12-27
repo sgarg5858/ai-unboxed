@@ -115,6 +115,81 @@
           "label": "Plugins, and what's next"
         }
       ]
+    },
+    {
+      "src": "videos/customising-agents/agents_md_in_practice.mp4",
+      "title": "Customising your agent 4 · AGENTS.md in practice",
+      "description": "What AGENTS.md is and where it came from, an agent's six wrong guesses fixed by six lines, the six sections (commands, testing, structure, style, git, boundaries), monorepos, the other config files, six habits and a complete example.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "A welcome packet for agents"
+        },
+        {
+          "at": 46,
+          "label": "What it is, and how it works"
+        },
+        {
+          "at": 134,
+          "label": "Worked example: six wrong guesses"
+        },
+        {
+          "at": 201,
+          "label": "Section 1: commands"
+        },
+        {
+          "at": 249,
+          "label": "Section 2: testing"
+        },
+        {
+          "at": 294,
+          "label": "Section 3: project structure"
+        },
+        {
+          "at": 337,
+          "label": "Section 4: code style"
+        },
+        {
+          "at": 394,
+          "label": "Section 5: git workflow"
+        },
+        {
+          "at": 419,
+          "label": "Section 6: boundaries"
+        },
+        {
+          "at": 467,
+          "label": "The same task, with the file"
+        },
+        {
+          "at": 513,
+          "label": "Monorepos"
+        },
+        {
+          "at": 555,
+          "label": "The other config files"
+        },
+        {
+          "at": 604,
+          "label": "Six habits of a good file"
+        },
+        {
+          "at": 681,
+          "label": "A complete example"
+        },
+        {
+          "at": 748,
+          "label": "When AGENTS.md is not enough"
+        },
+        {
+          "at": 778,
+          "label": "Takeaways and an exercise"
+        }
+      ]
     }
   ],
   "slides": [
@@ -152,7 +227,7 @@
             "caption": "A short briefing, with pointers to the rest."
           }
         },
-        "Make every rule one you could check. \"Run <code>pnpm test path/to/file</code> for small changes\" changes what the agent does; \"be careful\" and \"make sure everything works\" don't. Avoid pasting code snippets: they go out of date. For a real example, see the <code>AGENTS.md</code> in the Next.js repository.",
+        "Make every rule one you could check. \"Run <code>pnpm test path/to/file</code> for small changes\" changes what the agent does; \"be careful\" and \"make sure everything works\" don't. Avoid pasting code snippets: they go out of date. (<i>AGENTS.md in practice: six sections</i>, later in this chapter, shows how to point at a real file instead, and writes a whole file section by section.) For a real example, see the <code>AGENTS.md</code> in the Next.js repository.",
         {
           "section": "Less is more"
         },
@@ -325,6 +400,162 @@
           ]
         },
         "More on this choice is in <i>Agent skills and the CLI</i>. Once a setup works, a <b>plugin</b> can bundle its skills, sub-agents and hooks so the whole team can install it in one step."
+      ]
+    },
+    {
+      "title": "AGENTS.md in practice: six sections",
+      "layout": "blog",
+      "summary": "AGENTS.md is a new hire's welcome packet for agents: commands, testing, structure, style, git and boundaries, each line specific enough to check. Keep it under 150 lines and grow it from the mistakes you actually see.",
+      "body": [
+        "A new engineer's first day comes with a welcome packet: how to run the build, where the tests live, how to name a branch, which folders never to touch. A coding agent starts every session like that new engineer, and <code>AGENTS.md</code> is its packet. <i>CLAUDE.md and AGENTS.md: what to put where</i> covered why the file exists and why shorter works better; this post writes one, section by section.",
+        {
+          "section": "What AGENTS.md is"
+        },
+        "A plain Markdown file in your repository: no schema, no settings block, no tooling. Write it as instructions for a person. Codex, Cursor, GitHub Copilot and Gemini read it automatically, and so does Claude Code when there's no <code>CLAUDE.md</code>. It replaces the things you'd otherwise type into every session (\"use pytest, not unittest\", \"run <code>make lint</code> before committing\", \"never touch <code>vendor/</code>\").",
+        {
+          "ul": [
+            "<b>How it works:</b> put it in the repository's root; the agent reads it when it starts, and it shapes how the agent writes code, runs tests and makes choices. Extra files in subfolders add area-specific rules. No config, no build step.",
+            "<b>Where it came from:</b> in August 2025, OpenAI's Codex, Amp, Google's Jules, Cursor and Factory agreed on it as one shared format. In December 2025 it moved to the Agentic AI Foundation, under the Linux Foundation, next to MCP and Block's Goose. By early 2026, over 60,000 open-source repositories had one."
+          ]
+        },
+        {
+          "section": "Worked example: six guesses, six lines"
+        },
+        "Our repository is an order management API (FastAPI, PostgreSQL, Python 3.12, Poetry). The task: \"add an endpoint that lists a customer's orders from the last 30 days.\" With no <code>AGENTS.md</code>, the agent makes six reasonable guesses, and every one is wrong for this repository.",
+        {
+          "figure": {
+            "src": "images/am-six-light.svg",
+            "darkSrc": "images/am-six-dark.svg",
+            "alt": "The task: list a customer's orders from the last 30 days, in a FastAPI and PostgreSQL project managed with Poetry. Without AGENTS.md the agent makes six guesses, one per section, and one line fixes each. Commands: pip install -r requirements.txt, fixed by \"Install: poetry install\". Testing: unittest with a mocked database, fixed by \"pytest, a real PostgreSQL, rollback per test\". Structure: the query in the route handler, fixed by \"src/core/ holds business logic; handlers only call it\". Style: datetime.now(), fixed by \"Use src/core/clock.py, so tests can control time\". Git: \"update orders\" straight to main, fixed by \"feat/ fix/ chore/ branches, conventional commits\". Boundaries: a hand-written migration, fixed by \"Never hand-edit alembic/versions/\" plus a permission rule. About 40 lines; six mistakes become zero.",
+            "width": 1200,
+            "height": 600
+          }
+        },
+        "<mark>Each of the six sections of an AGENTS.md prevents a different kind of wrong guess, as long as every line is specific enough to check.</mark> With about 40 lines, the same task comes back right: Poetry, the query in <code>src/core/</code>, the time from <code>clock.py</code>, pytest on the real test database, an Alembic-generated migration and a <code>feat/recent-orders</code> branch. No line was clever.",
+        {
+          "section": "Commands, testing and structure"
+        },
+        {
+          "ul": [
+            "<b>Commands</b> come first, with their flags, not just the tool's name: not \"we use npm\" but the lines below. With them, the agent checks its own work: it runs the tests and the linter, reads what failed and fixes it before you look.",
+            "<b>Testing:</b> the framework and the house rules. For example: pytest with pytest-asyncio; tests mirror <code>src/</code> (<code>src/api/users.py</code> → <code>tests/api/test_users.py</code>); files and functions start with <code>test_</code>; shared fixtures in <code>tests/conftest.py</code>; one test with <code>pytest tests/api/test_users.py::test_create_user -v</code>.",
+            "<b>Project structure:</b> a map of the folders, one line each (<code>src/api/</code> endpoints, <code>src/core/</code> business logic, <code>src/db/</code> models and migrations, <code>web/</code> the frontend…). It tells the agent where new code goes and where to find code to reuse."
+          ]
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "## Commands",
+              "source": [
+                "- Build: `npm run build`",
+                "- Lint: `npm run lint --fix`",
+                "- Test all: `npm test`",
+                "- One file: `npm test --testPathPattern=<file>`",
+                "- Dev server: `npm run dev` (port 3000)",
+                "- Type check: `npx tsc --noEmit`"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Style, git and boundaries"
+        },
+        {
+          "ul": [
+            "<b>Code style:</b> style sections usually list formatters (Black, isort, Prettier, ESLint), naming (snake_case in Python, camelCase in TypeScript) and patterns. As the first post in this chapter says, never send a model to do a linter's job: name the formatter in one line (\"format with <code>ruff format</code>\") and let a hook run it. Spend the section on what no tool checks: use our error classes, prefer async route handlers, inject dependencies with <code>Depends()</code>.",
+            "<b>Give the reason:</b> \"Don't call <code>datetime.now()</code> directly; use <code>src/core/clock.py</code>, so tests can control time.\" With the why, the agent can apply the rule to cases it never named.",
+            "<b>Git workflow:</b> branch from <code>main</code> with <code>feat/</code>, <code>fix/</code> or <code>chore/</code>; conventional commits like <code>feat: add user search endpoint</code>; squash-merge pull requests; every PR needs passing CI and one approval.",
+            "<b>Boundaries:</b> what the agent must never touch, one of the most important sections: <code>vendor/</code> (third-party), <code>.env</code> files (secrets), <code>infra/production/</code> (a person reviews changes), the migrations folder (generate with Alembic, never by hand), <code>package-lock.json</code> (only through <code>npm install</code>)."
+          ]
+        },
+        "A model follows a \"never\" rule most of the time, not every time (see <i>Hooks: rules that always run</i>). So write the boundary here, so the agent knows why, and also block it with a permission rule, such as denying edits to <code>alembic/versions/</code>, so it can't happen.",
+        {
+          "section": "Monorepos: one file per area"
+        },
+        "In a monorepo, the root <code>AGENTS.md</code> holds what everyone shares (the git workflow, CI), and each service adds its own: <code>services/api/</code> (Python, pytest, FastAPI patterns), <code>services/frontend/</code> (TypeScript, Vitest, React patterns), <code>services/ml-pipeline/</code> (notebooks, data rules, model testing). The agent reads the nearest file, in its folder or the ones above, so each file holds only what's different about its area.",
+        {
+          "section": "AGENTS.md and the other config files"
+        },
+        {
+          "ul": [
+            "<b><code>CLAUDE.md</code></b> (Claude Code): can import other files with <code>@path</code>.",
+            "<b><code>.cursor/rules/*.mdc</code></b> (Cursor): a settings block says when each rule applies (always, automatically, or when the agent asks). The older <code>.cursorrules</code> file is retired.",
+            "<b><code>.github/copilot-instructions.md</code></b> (GitHub Copilot), plus <code>.instructions.md</code> files that apply to matching paths.",
+            "<b><code>GEMINI.md</code></b> (Gemini)."
+          ]
+        },
+        "Put the shared rules in <code>AGENTS.md</code>, and use a tool's own file only for what only that tool can do. Don't copy the same rules into each one.",
+        {
+          "section": "Six habits of a good file"
+        },
+        {
+          "ol": [
+            "<b>Keep it short:</b> 150 lines or fewer. If it's longer than your README, it's too long.",
+            "<b>Be specific:</b> not \"a modern JavaScript stack\" but \"React 18, TypeScript 5.3, Vite 5, Tailwind 3.4\"; not \"follow standard testing practices\" but \"run <code>npm test -- --coverage</code> and keep new code above 80% line coverage\".",
+            "<b>Show, don't tell:</b> a pattern is clearer than a paragraph about it. Many files paste a short example, such as a FastAPI endpoint; the first post in this chapter warns that pasted code goes stale. Do both: point at one real file (\"copy the pattern in <code>src/api/users.py</code>\"), and if you paste, keep it tiny and update it with the code.",
+            "<b>Include the why</b>, like the clock rule.",
+            "<b>Iterate:</b> start small; when the agent repeats a mistake, add one line. First ask whether a test, a linter or a hook could catch it instead.",
+            "<b>Treat it as code:</b> when the build, the tests or the folders change, update the file in the same pull request. Stale instructions are worse than none."
+          ]
+        },
+        {
+          "section": "A complete example"
+        },
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "AGENTS.md",
+              "source": [
+                "# AGENTS.md",
+                "Order management API: FastAPI + PostgreSQL. Python 3.12, managed with Poetry.",
+                "",
+                "## Commands",
+                "- Install: `poetry install`",
+                "- Dev server: `poetry run uvicorn src.main:app --reload --port 8000`",
+                "- All tests: `poetry run pytest`",
+                "- One test: `poetry run pytest tests/path/to/test.py -v`",
+                "- Lint: `poetry run ruff check src tests`",
+                "- Format: `poetry run ruff format src tests`",
+                "- Type check: `poetry run mypy src`",
+                "- New migration: `poetry run alembic revision --autogenerate -m \"description\"`",
+                "- Apply migrations: `poetry run alembic upgrade head`",
+                "",
+                "## Project structure",
+                "- src/api/: route handlers",
+                "- src/core/: business logic and domain models",
+                "- src/db/: SQLAlchemy models and Alembic migrations",
+                "- src/services/: external service integrations",
+                "- tests/: mirrors src/",
+                "",
+                "## Code style",
+                "- Ruff for lint and format (config in pyproject.toml)",
+                "- Google-style docstrings on public functions",
+                "- Type hints on all signatures",
+                "- async def for route handlers; dependency injection via Depends()",
+                "",
+                "## Testing",
+                "- pytest with pytest-asyncio; factories in tests/factories.py",
+                "- Tests run against a real PostgreSQL database, not mocks",
+                "- Each test gets a fresh transaction that rolls back",
+                "",
+                "## Git",
+                "- Branches: feat/, fix/, chore/ · conventional commits · squash merge to main",
+                "",
+                "## Do not modify",
+                "- alembic/versions/: never hand-edit migrations",
+                "- .env, .env.local: secrets",
+                "- src/core/legacy_adapter.py: being removed, no new code"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "When AGENTS.md isn't enough"
+        },
+        "It's the first layer of context, not the only one. Live data (querying a database, calling an API) needs MCP servers, from <i>MCP: connecting AI to tools and data</i>. A multi-step process that repeats belongs in a skill, from <i>Agent skills and the CLI</i>. Several agents working together need an orchestration layer, from <i>Multi-agent systems and orchestration</i>.",
+        "Try it: create an <code>AGENTS.md</code> with only commands and structure, give an agent a real task, and watch whether it follows them. When it gets something wrong, add one specific line, or a check that catches it, and repeat until its work fits your project."
       ]
     }
   ]

@@ -320,7 +320,6 @@ export const SECTIONS: readonly SectionContent[] = [
           id: 'mcp',
           name: 'MCP: connecting AI to tools and data',
           load: () => json(import('./chapters/15-mcp.json')),
-          soon: true,
         },
       ],
     },

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Six sections of AGENTS.md, six mistakes prevented</title>
+  <desc id="d">The task: add an endpoint that lists a customer's orders from the last 30 days, in a FastAPI and PostgreSQL project managed with Poetry. Without AGENTS.md the agent makes six reasonable guesses, all wrong, and each section of the file prevents one. Commands: it runs pip install -r requirements.txt; the line "Install: poetry install" fixes it. Testing: it writes unittest tests with a mocked database; "pytest, real PostgreSQL, rollback per test" fixes it. Structure: it puts the query in the route handler; "src/core/ holds business logic, handlers only call it" fixes it. Style: it calls datetime.now(); "Use src/core/clock.py so tests can control time" fixes it. Git: it commits "update orders" to main; "feat/ fix/ chore/ branches, conventional commits" fixes it. Boundaries: it hand-writes a migration; "Never hand-edit alembic/versions/", backed by a permission rule, fixes it. About 40 lines in all, each specific enough to check.</desc>
+  <!--theme-->
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" class="ink" font-size="26" font-weight="700">Six sections, six mistakes prevented</text>
+  <rect class="card" x="40" y="72" width="1120" height="46" rx="10"/>
+  <text x="64" y="101" class="muted mono" font-size="14">TASK</text>
+  <text x="130" y="101" class="ink" font-size="17" font-weight="600">"List a customer's orders from the last 30 days." FastAPI · PostgreSQL · Poetry</text>
+
+  <g class="mono" font-size="13">
+  <text x="40" y="150" class="muted">SECTION</text>
+  <text x="210" y="150" class="negink">WITHOUT THE FILE</text>
+  <text x="620" y="150" class="accink">THE LINE IN AGENTS.MD</text>
+  </g>
+
+  <g font-size="15" font-weight="600">
+  <text x="40" y="190" class="ink" font-size="17" font-weight="700">1 · commands</text>
+  <rect class="negsoft" x="200" y="164" width="380" height="42" rx="9"/><text x="216" y="191" class="ink mono" font-size="14">pip install -r requirements.txt</text>
+  <rect class="hit" x="610" y="164" width="550" height="42" rx="9"/><text x="626" y="191" class="ink">"Install: poetry install"</text>
+
+  <text x="40" y="244" class="ink" font-size="17" font-weight="700">2 · testing</text>
+  <rect class="negsoft" x="200" y="218" width="380" height="42" rx="9"/><text x="216" y="245" class="ink">unittest, with a mocked database</text>
+  <rect class="hit" x="610" y="218" width="550" height="42" rx="9"/><text x="626" y="245" class="ink">"pytest · a real PostgreSQL · rollback per test"</text>
+
+  <text x="40" y="298" class="ink" font-size="17" font-weight="700">3 · structure</text>
+  <rect class="negsoft" x="200" y="272" width="380" height="42" rx="9"/><text x="216" y="299" class="ink">the query inside the route handler</text>
+  <rect class="hit" x="610" y="272" width="550" height="42" rx="9"/><text x="626" y="299" class="ink">"src/core/ holds business logic; handlers only call it"</text>
+
+  <text x="40" y="352" class="ink" font-size="17" font-weight="700">4 · style</text>
+  <rect class="negsoft" x="200" y="326" width="380" height="42" rx="9"/><text x="216" y="353" class="ink mono" font-size="14">datetime.now()</text>
+  <rect class="hit" x="610" y="326" width="550" height="42" rx="9"/><text x="626" y="353" class="ink">"Use src/core/clock.py, so tests can control time"</text>
+
+  <text x="40" y="406" class="ink" font-size="17" font-weight="700">5 · git</text>
+  <rect class="negsoft" x="200" y="380" width="380" height="42" rx="9"/><text x="216" y="407" class="ink">"update orders", straight to main</text>
+  <rect class="hit" x="610" y="380" width="550" height="42" rx="9"/><text x="626" y="407" class="ink">"feat/ fix/ chore/ branches · conventional commits"</text>
+
+  <text x="40" y="460" class="ink" font-size="17" font-weight="700">6 · boundaries</text>
+  <rect class="negsoft" x="200" y="434" width="380" height="42" rx="9"/><text x="216" y="461" class="ink">a hand-written migration</text>
+  <rect class="heat" x="610" y="434" width="550" height="42" rx="9"/><text x="626" y="461" class="ink">"Never hand-edit alembic/versions/" + a permission rule</text>
+  </g>
+  <g>
+  <path class="line" d="M580 185 H606" marker-end="url(#ah)"/><path class="line" d="M580 239 H606" marker-end="url(#ah)"/><path class="line" d="M580 293 H606" marker-end="url(#ah)"/>
+  <path class="line" d="M580 347 H606" marker-end="url(#ah)"/><path class="line" d="M580 401 H606" marker-end="url(#ah)"/><path class="line" d="M580 455 H606" marker-end="url(#ah)"/>
+  </g>
+
+  <rect class="possoft" x="40" y="500" width="1120" height="72" rx="12"/>
+  <text x="64" y="531" class="posink" font-size="18" font-weight="700">About 40 lines. Six mistakes become zero.</text>
+  <text x="64" y="558" class="ink" font-size="15" font-weight="600">No line is clever: each is specific enough to check. A rule that must always hold also gets a permission rule.</text>
+</svg>

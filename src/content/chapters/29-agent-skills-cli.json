@@ -123,6 +123,69 @@
           "label": "The whole series"
         }
       ]
+    },
+    {
+      "src": "videos/agent-skills-cli/writing_skills.mp4",
+      "title": "Agent skills and the CLI 4 · Writing skills",
+      "description": "Why skills beat one big system prompt, the three levels of loading (50,000 → 4,700 tokens), the full SKILL.md format, five rules for good skills, a code-review skill on a real PR, skills vs tools vs MCP, skills in ADK and across platforms, migration and incident skills, and when not to use one.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Tools act, skills know"
+        },
+        {
+          "at": 42,
+          "label": "Why not one big system prompt?"
+        },
+        {
+          "at": 101,
+          "label": "Three levels of loading"
+        },
+        {
+          "at": 147,
+          "label": "Worked example: 50,000 → 4,700 tokens"
+        },
+        {
+          "at": 195,
+          "label": "The SKILL.md format"
+        },
+        {
+          "at": 244,
+          "label": "Five rules for a good skill"
+        },
+        {
+          "at": 301,
+          "label": "Worked example: the skill reviews a PR"
+        },
+        {
+          "at": 366,
+          "label": "Skills, tools and MCP: three layers"
+        },
+        {
+          "at": 420,
+          "label": "Skills in Google's ADK"
+        },
+        {
+          "at": 469,
+          "label": "Skills across platforms"
+        },
+        {
+          "at": 497,
+          "label": "Two more skills: migrations, incidents"
+        },
+        {
+          "at": 564,
+          "label": "When a skill, and when not"
+        },
+        {
+          "at": 602,
+          "label": "Takeaways and an exercise"
+        }
+      ]
     }
   ],
   "slides": [
@@ -135,7 +198,7 @@
           "section": "What's inside a skill: one folder, one required file"
         },
         "<i>Skills: from idea to shipped code</i> showed what skills do. This chapter opens one up, then takes the agent beyond your repository and into the terminal.",
-        "A skill is a folder, and only one file in it is required: <b>SKILL.md</b>. It starts with a short header of two fields, then the instructions in plain text:",
+        "A skill is a folder, and only one file in it is required: <b>SKILL.md</b>. It starts with a short header of two required fields, then the instructions in plain text (<i>Writing skills: expertise, loaded on demand</i>, later in this chapter, adds the optional fields and how to write a good one):",
         {
           "ul": [
             "<b>name</b>: lowercase words joined by hyphens, up to 64 characters, matching the folder's name.",
@@ -491,6 +554,186 @@
             }
           ]
         }
+      ]
+    },
+    {
+      "title": "Writing skills: expertise, loaded on demand",
+      "layout": "blog",
+      "summary": "Tools let an agent act; skills tell it how and when. Instead of loading every guide into the system prompt, a skill loads in three levels, only when a task needs it: four jobs drop from 50,000 tokens to 4,700.",
+      "body": [
+        "Tools let an agent <b>act</b>; skills tell it <b>how and when</b>. Think of a kitchen: the knives and the oven are the tools, and the recipe card says which to use, in what order, and what the dish should look like. <i>Inside a skill</i>, earlier in this chapter, opened one up. This post asks why skills exist at all, and how to write good ones.",
+        {
+          "section": "Why not one big system prompt?"
+        },
+        "Say your team wants a coding agent that reviews pull requests your way (your checklist, your patterns, your feedback format), and also deploys, writes database migrations and helps in an incident. The obvious move is to paste all four guides into the system prompt.",
+        {
+          "figure": {
+            "src": "images/sk-levels-light.svg",
+            "darkSrc": "images/sk-levels-dark.svg",
+            "alt": "Four kinds of expertise for one coding agent. Pasted into the system prompt they cost 50,000 tokens on every task: a 12,000-token review checklist, an 8,000-token deploy guide, 15,000 tokens of migration rules and a 15,000-token incident runbook. As skills, asked to review a pull request: level 1 loads four descriptions (400 tokens), level 2 opens the code-review SKILL.md (2,500), and level 3 reads references/security-checklist.md because the pull request touches login code (1,800). Total 4,700, about a tenth; the other three skills stay on the shelf at 100 tokens each.",
+            "width": 1200,
+            "height": 560
+          }
+        },
+        "<mark>Everything in the system prompt loads on every task and competes for the model's attention, so an agent given every guide up front pays for all of them and gets mediocre at all of them.</mark> Skills fix this:",
+        {
+          "ul": [
+            "<b>One domain per folder</b>, each written and changed on its own, without touching the agent's own setup.",
+            "<b>Loaded on demand</b>, in three levels, so idle skills cost about 100 tokens each.",
+            "<b>Shared</b> across teams and agents."
+          ]
+        },
+        {
+          "section": "Three levels of loading"
+        },
+        {
+          "ol": [
+            "<b>Always:</b> the name and description of every installed skill, about 100 tokens each. Even 50 skills cost about 5,000 tokens at startup.",
+            "<b>When a task matches a description:</b> the full SKILL.md of that one skill. Keep it under 5,000 tokens and 500 lines.",
+            "<b>Only when the instructions point to it:</b> a file in <code>references/</code>, <code>assets/</code> or <code>scripts/</code>, such as a security checklist, an API schema, a response template or a linter script."
+          ]
+        },
+        "In the figure, the review task loads 400 + 2,500 + 1,800 = 4,700 tokens instead of 50,000. One published analysis took a workflow from 150,000 tokens to about 2,000 at startup the same way.",
+        {
+          "section": "The SKILL.md format"
+        },
+        "Skills follow an open standard, the Agent Skills specification at agentskills.io. <i>Inside a skill</i> covered the two required fields, <b>name</b> (lowercase, hyphens, matching the folder) and <b>description</b> (up to 1,024 characters: what it does and when to use it). The optional ones:",
+        {
+          "ul": [
+            "<b>license</b>: a license name, or a bundled license file.",
+            "<b>compatibility</b>: what the skill needs to run, such as \"Requires Python 3.10+\".",
+            "<b>metadata</b>: any key-value pairs, such as author, version and tags.",
+            "<b>allowed-tools</b> (experimental): tools the skill may use without asking."
+          ]
+        },
+        "Here's a whole code-review skill, used in the rest of this post:",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "skills/code-review/SKILL.md",
+              "source": [
+                "---",
+                "name: code-review",
+                "description: Reviews pull requests against our team checklist. Use when asked",
+                "  to review a PR, a diff or a change before it merges.",
+                "metadata:",
+                "  author: platform-team",
+                "  version: \"1.2\"",
+                "---",
+                "",
+                "# Code review",
+                "",
+                "## Steps",
+                "1. Security: secrets, injection, auth checks. If the change touches",
+                "   sign-in, read references/security-checklist.md first.",
+                "2. Tests: every new branch of logic has a test.",
+                "3. Naming and structure: clear names, functions under 50 lines.",
+                "4. Docs: public functions and changed behaviour are documented.",
+                "",
+                "## Large changes",
+                "If more than 500 lines changed: review only the critical files,",
+                "skip cosmetic issues, and suggest splitting the PR.",
+                "",
+                "## Output",
+                "Group findings under Security, Tests, Style and Docs. For each:",
+                "file:line, severity (high/medium/low), the problem, a suggested fix.",
+                "",
+                "Example:",
+                "- Security · auth/login.py:42 · high · The password hash is compared",
+                "  with ==, which leaks timing. Use hmac.compare_digest()."
+              ]
+            }
+          ]
+        },
+        {
+          "section": "Five rules for a good skill"
+        },
+        {
+          "ol": [
+            "<b>One domain per skill.</b> Code review, deployment, docs and testing are four skills, not one.",
+            "<b>Write for the model, not a person.</b> Say when to use it, the steps in order, how to handle odd cases, and what good output looks like.",
+            "<b>Include decision points</b>, like the \"Large changes\" section above.",
+            "<b>Show the expected output:</b> one real finding, written exactly as you want every finding written.",
+            "<b>Keep the body under 5,000 tokens.</b> Move detail into <code>references/</code> and point to it with one line."
+          ]
+        },
+        {
+          "section": "Worked example: the skill reviews a PR"
+        },
+        {
+          "ol": [
+            "<b>Match:</b> you ask \"review this PR\"; the description matches, so SKILL.md loads.",
+            "<b>Decision point:</b> the PR changes 120 lines, not more than 500, so every file gets a full review.",
+            "<b>Level 3:</b> one file is <code>auth/login.py</code>, so the agent reads the security checklist.",
+            "<b>Findings, in the skill's format:</b> Security · <code>auth/login.py:42</code> · high: the password hash is compared with <code>==</code>, which leaks timing, so use <code>hmac.compare_digest()</code>. Tests · medium: no test for a wrong password. Style · low: a 64-line function, over the 50-line limit."
+          ]
+        },
+        "The format matches every time because the skill showed one example.",
+        {
+          "section": "Skills, tools and MCP: three layers"
+        },
+        {
+          "ul": [
+            "<b>A skill is knowledge:</b> instructions the model reads. It's local text, so no latency, and loading in levels keeps its context cost low.",
+            "<b>A tool is an action:</b> code that runs when called, like an API call or a file operation. Each one costs a schema in the context.",
+            "<b>MCP is the connection:</b> a standard protocol (JSON-RPC) to tools on other servers, with sign-in and discovery. It costs a network round-trip and the most context up front."
+          ]
+        },
+        "<mark>A skill holds the order and the judgement; tools and MCP servers do the work.</mark> A <code>deploy-to-staging</code> skill, for example, says: run the tests with the <code>run_tests</code> tool, check staging through a Kubernetes MCP server, deploy with the <code>deploy</code> tool, then check the health endpoints. <i>Beyond the repo</i> compares skills, MCP and CLI tools from the other side.",
+        {
+          "section": "Skills in Google's ADK and other platforms"
+        },
+        "ADK loads skills through <code>SkillToolset</code>. The recommended way is <b>file-based</b>: skill folders in a <code>skills/</code> folder next to <code>agent.py</code>, of which only level 1 loads at the start.",
+        {
+          "blocks": [
+            {
+              "type": "code",
+              "title": "agent.py",
+              "source": [
+                "import pathlib",
+                "from google.adk.agents import Agent",
+                "from google.adk.skills import load_skill_from_dir",
+                "from google.adk.tools import skill_toolset",
+                "",
+                "HERE = pathlib.Path(__file__).parent",
+                "skills = [load_skill_from_dir(HERE / \"skills\" / name)",
+                "          for name in (\"code-review\", \"deploy\")]",
+                "",
+                "agent = Agent(",
+                "    model=\"gemini-3.5-flash\",",
+                "    name=\"dev_helper\",",
+                "    instruction=\"Help the team review, ship and fix code.\",",
+                "    tools=[skill_toolset.SkillToolset(skills=skills)],",
+                ")"
+              ]
+            }
+          ]
+        },
+        "For content known only at runtime, build a <b>code-based</b> skill with <code>models.Skill</code> (a frontmatter, instructions and reference files). ADK checks the same rules: a name of up to 64 characters that matches its folder, and a description of up to 1,024.",
+        "Because a skill is just Markdown files in a folder, it travels: Claude Code (started as <code>/slash-commands</code>), ADK, GitHub Copilot (VS Code, its CLI and its coding agent), OpenAI's Agents SDK and Spring AI for Java all support them. As <i>Inside a skill</i> notes, each looks for skills in its own folder.",
+        {
+          "section": "Two more skills worth writing"
+        },
+        {
+          "ul": [
+            "<b>database-migration:</b> check the state with <code>alembic heads</code>; create with <code>alembic revision --autogenerate</code>; review the up and down steps (no data loss, the right indexes, new columns nullable); test with <code>alembic upgrade head</code> then <code>alembic downgrade -1</code>. Its pitfalls are what make it a skill: a NOT NULL column without a default fails on existing rows, renames need two steps because autogenerate can't see them, and tables over a million rows change in batches in production.",
+            "<b>incident-response:</b> check severity on the monitoring dashboard; list recent deploys with <code>gcloud run revisions list --service=api --limit=5</code>; read the last hour of errors with <code>gcloud logging read</code>; roll back with <code>gcloud run services update-traffic</code> to the previous revision. Then write a post-mortem from <code>assets/postmortem-template.md</code>: timeline, root cause, impact, what went well, and action items with owners and dates."
+          ]
+        },
+        {
+          "section": "When a skill, and when not"
+        },
+        {
+          "ul": [
+            "<b>Use a skill</b> for your team's own review criteria, a workflow with many steps, or domain knowledge that rarely changes.",
+            "<b>Use a tool or MCP</b> when the agent must call an API.",
+            "<b>Use AGENTS.md</b> for the project's build commands and layout (see <i>Customising your agent and repository</i>).",
+            "<b>Use the prompt</b> for a simple, one-off task.",
+            "<b>Use RAG or a tool</b> for knowledge that changes often or needs live data."
+          ]
+        },
+        "Try it: find the instructions you paste into your agent again and again, pick one domain, and write it as a SKILL.md with a sharp description. Then ask for that task and watch it load. Next: orchestrators, in <i>Multi-agent systems and orchestration</i>."
       ]
     }
   ]

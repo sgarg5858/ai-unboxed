@@ -34,7 +34,7 @@
             "<b>Flash-Lite:</b> simple, high-volume jobs like sorting questions, routing and pulling out fields. The fastest and cheapest. Like a bicycle, for short trips."
           ]
         },
-        "Most production agents mix them with the model routing from <i>Agents in production</i>: Flash-Lite for simple steps, Flash for the core, Pro only when needed. Model names change fast: as of mid-2026 the lesson lists <code>gemini-3.1-pro</code>, <code>gemini-3.5-flash</code> and <code>gemini-3.1-flash-lite</code>, so check the docs or use a rolling alias like <code>gemini-flash-latest</code>. Gemini is also multimodal: an agent can read a screenshot, a product photo, a voice note, a video or a PDF directly.",
+        "Most production agents mix them with the model routing from <i>Agents in production</i>: Flash-Lite for simple steps, Flash for the core, Pro only when needed. Model names change fast: as of mid-2026 the lineup is <code>gemini-3.1-pro</code>, <code>gemini-3.5-flash</code> and <code>gemini-3.1-flash-lite</code>, so check the docs or use a rolling alias like <code>gemini-flash-latest</code>. Gemini is also multimodal: an agent can read a screenshot, a product photo, a voice note, a video or a PDF directly.",
         {
           "section": "The Vertex AI platform"
         },
@@ -110,10 +110,10 @@
             "<b>Function tools:</b> plain Python or JavaScript functions, like one that queries your database.",
             "<b>MCP tools:</b> from any server that speaks the Model Context Protocol (see the MCP chapter).",
             "<b>OpenAPI tools:</b> generated automatically from an OpenAPI spec, so any REST API becomes agent tools.",
-            "<b>Built-in tools:</b> ready made, like Google Search, code execution and RAG. The lesson counts more than 60 integrations: web search and browsing, sandboxed code, files, databases, API calls and Google Workspace (Gmail, Calendar, Drive)."
+            "<b>Built-in tools:</b> ready made, like Google Search, code execution and RAG. There are more than 60 integrations: web search and browsing, sandboxed code, files, databases, API calls and Google Workspace (Gmail, Calendar, Drive)."
           ]
         },
-        "The docstring is how the model learns to call your tool. The lesson's <code>search_products(query, max_results=5)</code> explains each argument and says it returns a list of products, each with a name, price and description; ADK turns that into the schema, so a clear docstring means better calls.",
+        "The docstring is how the model learns to call your tool. For example, <code>search_products(query, max_results=5)</code> explains each argument and says it returns a list of products, each with a name, price and description; ADK turns that into the schema, so a clear docstring means better calls.",
         "<b>Skills</b> are newer: reusable, self-contained bundles of ability, like plugins for agents, in three levels. <b>Metadata</b> (name, description, tags, such as \"handles flight booking\") lets the agent decide when to use it; <b>instructions</b> give the step-by-step guide; <b>resources</b> are the tools, data and sub-agents it needs, like a flight search tool and an airline database. The agent loads only what it needs, when it needs it, the idea <i>Agent skills and the CLI</i> explains.",
         {
           "section": "Running it: Agent Engine and other options"
@@ -291,7 +291,7 @@
         {
           "section": "An agent team"
         },
-        "Some jobs need specialists. A <b>root agent</b> delegates to sub-agents. The lesson's <code>content_team</code> runs on <code>gemini-3.1-pro</code> (deciding who does what needs more reasoning) and has three sub-agents on <code>gemini-3.5-flash</code>: a <b>researcher</b> (searches and returns facts), a <b>writer</b> (no tools; drafts from the research) and a <b>fact_checker</b> (searches for evidence behind each claim). Its instruction: ask the researcher first, then the writer, then the fact checker, and put the result together.",
+        "Some jobs need specialists. A <b>root agent</b> delegates to sub-agents. For example, a <code>content_team</code> runs on <code>gemini-3.1-pro</code> (deciding who does what needs more reasoning) and has three sub-agents on <code>gemini-3.5-flash</code>: a <b>researcher</b> (searches and returns facts), a <b>writer</b> (no tools; drafts from the research) and a <b>fact_checker</b> (searches for evidence behind each claim). Its instruction: ask the researcher first, then the writer, then the fact checker, and put the result together.",
         {
           "ul": [
             "<b>One agent, many tools:</b> one chain of reasoning, simpler, but it can get confused with too many tools.",
