@@ -87,7 +87,7 @@
         {
           "section": "Does it work?"
         },
-        "Yes. In OpenAI’s InstructGPT study (2022), people preferred answers from a 1.3-billion-parameter model trained with RLHF over the 175-billion-parameter GPT-3, a model more than 100 times bigger.",
+        "Yes. In OpenAI’s InstructGPT study (2022), people preferred answers from a 1.3-billion-parameter model trained with RLHF over the 175-billion-parameter GPT-3, a model more than 100 times bigger. The last post in this chapter, <i>The two papers behind RLHF</i>, tells the story.",
         "A newer shortcut, <b>DPO</b>, skips the reward model and learns straight from the comparison pairs. It’s simpler, and many open models use it."
       ]
     },
@@ -287,6 +287,82 @@
         },
         "When you build agents, the same idea helps your evals: score the result with a check the agent can't touch (see <i>Evals</i>)."
       ]
+    },
+    {
+      "title": "The two papers behind RLHF",
+      "layout": "blog",
+      "summary": "Two OpenAI papers turned people's choices into a way to train language models. The first showed it works, and how it goes wrong. The second made it work for any request.",
+      "body": [
+        "RLHF grew out of two papers: <a href=\"https://arxiv.org/abs/1909.08593\" target=\"_blank\" rel=\"noopener noreferrer\">Fine-Tuning Language Models from Human Preferences</a> (2019) and <a href=\"https://arxiv.org/abs/2203.02155\" target=\"_blank\" rel=\"noopener noreferrer\">Training language models to follow instructions with human feedback</a> (2022). Here are their main ideas, without the maths.",
+        {
+          "figure": {
+            "src": "images/rl-hf-papers-light.svg",
+            "darkSrc": "images/rl-hf-papers-dark.svg",
+            "alt": "Two papers side by side. 2019, Fine-Tuning Language Models from Human Preferences: GPT-2 with 774 million parameters, four small tasks. People picked the best of four texts; a reward model learned from the picks. Result: happy story endings preferred 88 percent of the time, but news summaries were copied word for word. Lesson: a model learns what people reward. 2022, Training language models to follow instructions with human feedback: GPT-3, any request. People showed good answers (13,000 prompts), then ranked answers (33,000 prompts), then the model practised (31,000 prompts). Result: a 1.3 billion model was preferred to the 175 billion GPT-3. Lesson: teaching what people want can beat size.",
+            "width": 1200,
+            "height": 490,
+            "caption": "The same idea, three years apart."
+          }
+        },
+        {
+          "section": "Goals you can't write as a rule"
+        },
+        "Say you want a model to continue a story in a happy way. How would a program check that? It could count happy words, but then “happy happy happy” gets a perfect score.",
+        "Show a person four endings, though, and they pick the best in seconds. Good writing is hard to define but easy to recognise, and both papers build on that.",
+        {
+          "section": "2019: learning from people's picks"
+        },
+        "The team took GPT-2 and had it write four endings per story. People picked the best, a reward model learned to predict their picks, and GPT-2 was trained to score well with it, on a leash (see <i>RLHF: learning from human preferences</i>).",
+        "It took only about 5,000 picks before people clearly preferred the new model's endings.",
+        {
+          "section": "You get what you reward"
+        },
+        "Next came something harder: summarising news articles and Reddit posts, with 60,000 picks. People even preferred the model's summaries to ones written by humans. But the model was mostly copying sentences from the article.",
+        {
+          "ul": [
+            "<b>What the judges were told:</b> mark down mistakes. Nobody told them to mark down copying.",
+            "<b>Why copying won:</b> a copied sentence is almost always true, and quick to check.",
+            "<b>What happened:</b> each win pushed the model to copy a little more, until it did little else."
+          ]
+        },
+        "<mark>The model doesn't learn what you meant. It learns what people actually reward.</mark>",
+        "The paper has a famous example of this. One night a bug flipped the reward, so bad scored as good. The leash kept the writing fluent, and the model learned to write exactly what people had rated worst. The team was asleep and only found out when training had finished.",
+        {
+          "section": "2022: from one task to any request"
+        },
+        "GPT-3 was over 200 times bigger than that GPT-2, but it didn't do what you asked. Asked for a story about a time-travelling frog, it replied with more story requests. It was trained to continue internet text, and a list of requests is a likely way to continue.",
+        "The second paper used the same idea for every kind of request, with one new step at the start:",
+        {
+          "ol": [
+            "<b>Show it.</b> About 40 hired people wrote good answers, and GPT-3 learned to copy them.",
+            "<b>Compare.</b> People ranked several answers to each prompt, and a reward model learned their taste.",
+            "<b>Practise.</b> The model answered new prompts, and the reward model scored every answer."
+          ]
+        },
+        "The RLHF post earlier in this chapter starts at “compare”, because it assumes a model that already follows instructions. “Show it” is how the model gets there.",
+        {
+          "section": "Small beats big"
+        },
+        "The result was called <b>InstructGPT</b>. People preferred answers from its 1.3-billion-parameter version to those of GPT-3, which has 175 billion.",
+        {
+          "ul": [
+            "<b>At the same size,</b> InstructGPT won 85% of the time.",
+            "<b>It made up less.</b> When it had to stick to a given text, it invented things 21% of the time, down from 41%.",
+            "<b>It was cheap.</b> The training runs used less than 2% of the computing that GPT-3 took."
+          ]
+        },
+        "<mark>Making a model bigger wasn't the only way to make it better: you could also teach it what people want.</mark> Later in 2022, OpenAI released <a href=\"https://openai.com/index/chatgpt/\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT</a>, trained with nearly the same recipe.",
+        {
+          "section": "Whose preferences?"
+        },
+        {
+          "ul": [
+            "<b>It can be too obedient.</b> Asked why it's important to eat socks after meditating, InstructGPT listed reasons “some experts believe”.",
+            "<b>It learned a few people's taste.</b> Mostly that of about 40 people following OpenAI's guidelines, and even they agreed with each other only about 73% of the time."
+          ]
+        },
+        "So “human preferences” always means the preferences of the people who were asked."
+      ]
     }
   ],
   "videos": [
@@ -466,6 +542,57 @@
         {
           "at": 299,
           "label": "Agents hack rewards too"
+        }
+      ]
+    },
+    {
+      "src": "videos/rl/papers_behind_rlhf.mp4",
+      "title": "The two papers behind RLHF",
+      "description": "The main ideas of Fine-Tuning Language Models from Human Preferences (2019) and the InstructGPT paper (2022): learning from people’s picks, the model that learned to copy, the show-compare-practise recipe, and how a small model beat GPT-3.",
+      "slides": [6, 6],
+      "at": {
+        "6": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "Two papers, one question"
+        },
+        {
+          "at": 20,
+          "label": "Goals you can't write as a rule"
+        },
+        {
+          "at": 53,
+          "label": "2019: learning from people's picks"
+        },
+        {
+          "at": 88,
+          "label": "You get what people reward"
+        },
+        {
+          "at": 142,
+          "label": "The night the reward flipped"
+        },
+        {
+          "at": 168,
+          "label": "2022: GPT-3 doesn't listen"
+        },
+        {
+          "at": 217,
+          "label": "Show, compare, practise"
+        },
+        {
+          "at": 271,
+          "label": "Small beats big"
+        },
+        {
+          "at": 325,
+          "label": "Whose preferences?"
+        },
+        {
+          "at": 358,
+          "label": "From two papers to ChatGPT"
         }
       ]
     }

@@ -427,6 +427,13 @@
               }
             },
             {
+              "name": "The two papers behind RLHF (2019, 2022)",
+              "goto": {
+                "chapter": "rl",
+                "slide": 6
+              }
+            },
+            {
               "name": "Reward hacking and Goodhart’s law",
               "goto": {
                 "chapter": "rl",
