@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Show the working, and the model shows its working</title>
+  <desc id="d">The same model gets the same new question: a cafeteria had 23 apples, used 20 for lunch and bought 6 more; how many now? On the left, the example in the prompt gives only an answer, 11, and the model replies 27, which is wrong. On the right, the example shows its working: Roger started with 5 balls, 2 cans of 3 is 6, 5 plus 6 is 11. The model copies the style: 23 minus 20 is 3, 3 plus 6 is 9, and answers 9, which is right. On a set of school maths problems, PaLM 540B went from 18 percent to 57 percent.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="600" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Show the working, and the model shows its working</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15" font-weight="400">Same model, same question. Only the worked example in the prompt changes.</text>
+  <rect class="sunk" x="40" y="98" width="1120" height="58" rx="12"/>
+  <text x="60" y="133" text-anchor="start" class="muted head" font-size="13" font-weight="700">NEW QUESTION</text>
+  <text x="190" y="133" text-anchor="start" class="ink" font-size="17" font-weight="700">The cafeteria had 23 apples. They used 20 to make lunch and bought 6 more. How many now?</text>
+  <rect class="card" x="40" y="176" width="550" height="400" rx="12"/>
+  <text x="60" y="208" text-anchor="start" class="muted head" font-size="13" font-weight="700">EXAMPLE GIVES ONLY THE ANSWER</text>
+  <text x="60" y="238" text-anchor="start" class="ink" font-size="16" font-weight="400">Q: Roger has 5 tennis balls. He buys 2 cans of 3.</text>
+  <text x="60" y="260" text-anchor="start" class="ink" font-size="16" font-weight="400">How many does he have now?</text>
+  <rect class="sunk" x="60" y="276" width="510" height="66" rx="10"/>
+  <text x="74" y="314" text-anchor="start" class="ink" font-size="16" font-weight="600">A: The answer is 11.</text>
+  <text x="60" y="376" text-anchor="start" class="muted head" font-size="13" font-weight="700">THE MODEL REPLIES</text>
+  <rect class="negsoft" x="60" y="390" width="510" height="76" rx="10"/>
+  <text x="74" y="434" text-anchor="start" class="negink" font-size="17" font-weight="700">The answer is 27. ✗</text>
+  <text x="60" y="500" text-anchor="start" class="muted" font-size="14" font-weight="600">School maths problems solved (PaLM, 540 billion parameters)</text>
+  <rect class="sunk" x="60" y="514" width="420" height="38" rx="8"/>
+  <rect class="neg" x="60" y="514" width="75" height="38" rx="8"/>
+  <text x="496" y="542" text-anchor="start" class="negink" font-size="26" font-weight="800">18%</text>
+  <rect class="card" x="610" y="176" width="550" height="400" rx="12"/>
+  <text x="630" y="208" text-anchor="start" class="accink head" font-size="13" font-weight="700">EXAMPLE SHOWS ITS WORKING</text>
+  <text x="630" y="238" text-anchor="start" class="ink" font-size="16" font-weight="400">Q: Roger has 5 tennis balls. He buys 2 cans of 3.</text>
+  <text x="630" y="260" text-anchor="start" class="ink" font-size="16" font-weight="400">How many does he have now?</text>
+  <rect class="hit" x="630" y="276" width="510" height="66" rx="10"/>
+  <text x="644" y="302" text-anchor="start" class="accink" font-size="16" font-weight="600">A: Roger started with 5 balls. 2 cans of 3 is 6 balls.</text>
+  <text x="644" y="326" text-anchor="start" class="accink" font-size="16" font-weight="600">5 + 6 = 11. The answer is 11.</text>
+  <text x="630" y="376" text-anchor="start" class="muted head" font-size="13" font-weight="700">THE MODEL REPLIES</text>
+  <rect class="possoft" x="630" y="390" width="510" height="76" rx="10"/>
+  <text x="644" y="421" text-anchor="start" class="posink" font-size="17" font-weight="600">They had 23 − 20 = 3. They bought 6 more,</text>
+  <text x="644" y="447" text-anchor="start" class="posink" font-size="17" font-weight="700">so 3 + 6 = 9. The answer is 9. ✓</text>
+  <text x="630" y="500" text-anchor="start" class="muted" font-size="14" font-weight="600">School maths problems solved (PaLM, 540 billion parameters)</text>
+  <rect class="sunk" x="630" y="514" width="420" height="38" rx="8"/>
+  <rect class="acc" x="630" y="514" width="239" height="38" rx="8"/>
+  <text x="1066" y="542" text-anchor="start" class="accink" font-size="26" font-weight="800">57%</text>
+</svg>

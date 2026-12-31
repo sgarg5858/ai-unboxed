@@ -65,7 +65,7 @@
               "name": "Chain of thought",
               "goto": {
                 "chapter": "reasoning",
-                "slide": 1
+                "slide": 4
               }
             },
             {

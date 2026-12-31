@@ -143,6 +143,57 @@
           "label": "Summary"
         }
       ]
+    },
+    {
+      "src": "videos/reasoning/chain_of_thought.mp4",
+      "title": "Reasoning models 4 · Chain of thought",
+      "description": "The 2022 Google Brain paper behind reasoning models: show the working in the prompt, 18% to 57% on school maths, why the steps must come before the answer, why it needed big models, and how it led to reasoning models.",
+      "slides": [4, 4],
+      "at": {
+        "4": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "One simple idea"
+        },
+        {
+          "at": 21,
+          "label": "Bigger models, same problem"
+        },
+        {
+          "at": 53,
+          "label": "Show the working"
+        },
+        {
+          "at": 99,
+          "label": "18% to 57%"
+        },
+        {
+          "at": 122,
+          "label": "Why it works"
+        },
+        {
+          "at": 154,
+          "label": "Is it really the steps?"
+        },
+        {
+          "at": 209,
+          "label": "Only big models"
+        },
+        {
+          "at": 235,
+          "label": "From a prompt to a reasoning model"
+        },
+        {
+          "at": 275,
+          "label": "Two warnings"
+        },
+        {
+          "at": 298,
+          "label": "The main idea"
+        }
+      ]
     }
   ],
   "slides": [
@@ -213,12 +264,12 @@
         "Each token comes from one run through the model: a fixed amount of work. A hard problem may need more steps than one run can do. Thinking tokens give the model more runs to spend on it.",
         {
           "ul": [
-            "<b>More computing per question.</b> 2,000 thinking tokens means 2,000 extra runs spent on the problem. This is called <b>test-time compute</b>: spending more effort when answering, not only when training.",
+            "<b>More computing per question.</b> 2,000 thinking tokens means 2,000 extra runs spent on the problem. This is called <b>test-time compute</b>: spending more effort when answering, not only when training. The extra runs have to go on useful steps, though: writing filler doesn't help.",
             "<b>A scratchpad.</b> <mark>Everything the model writes becomes text it can read on the next step, like the spelled-out letters in the strawberry example.</mark> It doesn't have to hold half-finished results \"in its head\".",
             "<b>A chance to check.</b> It can try an approach, notice a mistake, and go back."
           ]
         },
-        "The idea started as a prompting trick. <b>Chain-of-thought</b> prompting (Wei et al., 2022), and simply adding \"Let's think step by step\" (Kojima et al., 2022), made models much better at maths and logic. Reasoning models are trained to do this by themselves, for much longer.",
+        "The idea started as a prompting trick. <b>Chain-of-thought</b> prompting (Wei et al., 2022), and simply adding \"Let's think step by step\" (Kojima et al., 2022), made models much better at maths and logic. Reasoning models are trained to do this by themselves, for much longer. The last post in this chapter, <i>Chain of thought: the paper behind reasoning models</i>, tells that story.",
         {
           "note": "Like doing long division on paper instead of in your head. You're no smarter, but writing each step down means you don't have to hold it all at once.",
           "kind": "analogy"
@@ -444,6 +495,89 @@
               "type": "caption",
               "html": "Many apps now decide for you, thinking longer only when a question looks hard."
             }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chain of thought: the paper behind reasoning models",
+      "layout": "blog",
+      "summary": "In 2022, Google Brain showed that a model solves far more problems if it writes its steps before the answer. No new training was needed, only a different prompt.",
+      "body": [
+        "Before reasoning models, there was a prompting trick. It comes from <a href=\"https://arxiv.org/abs/2201.11903\" target=\"_blank\" rel=\"noopener noreferrer\">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a> (Wei et al., Google Brain, January 2022). Here are its main ideas, without the maths.",
+        {
+          "section": "Bigger models still failed at simple maths"
+        },
+        "By 2022, making models bigger had made them better at almost everything. Problems with several steps were the exception. Google's largest model, PaLM, had 540 billion parameters, yet it solved only about 18% of a set of school maths problems called <b>GSM8K</b>.",
+        "These problems need nothing harder than adding, subtracting, multiplying and dividing. What makes them hard is doing several steps in the right order, and the model was asked to jump straight to the final number.",
+        {
+          "section": "The trick: show the working"
+        },
+        "The usual way to prompt a model then was to give it a few solved examples first (see <i>Few-shot prompting</i> in <i>Context engineering</i>). Each example was a question and its answer. The team changed one thing: their examples also showed the steps in between. They called those steps a <b>chain of thought</b>.",
+        {
+          "figure": {
+            "src": "images/cot-prompting-light.svg",
+            "darkSrc": "images/cot-prompting-dark.svg",
+            "alt": "The same model gets the same new question: a cafeteria had 23 apples, used 20 for lunch and bought 6 more; how many now? On the left, the example in the prompt gives only an answer, 11, and the model replies 27, which is wrong. On the right, the example shows its working: Roger started with 5 balls, 2 cans of 3 is 6, 5 plus 6 is 11. The model copies the style: 23 minus 20 is 3, 3 plus 6 is 9, and answers 9, which is right. On a set of school maths problems, PaLM 540B went from 18 percent to 57 percent.",
+            "width": 1200,
+            "height": 600,
+            "caption": "An example from the paper, slightly shortened. The model copies the style of the example it's shown."
+          }
+        },
+        "Eight worked examples, written by hand, were enough to triple PaLM's score. That beat the previous best, 55%, from a GPT-3 that had been specially trained on these problems, with a second model to check its answers.",
+        "It wasn't only maths. The same trick helped with working out dates, judging whether a sentence about sport makes sense, and tracking whether a coin is still heads up after several flips.",
+        {
+          "section": "Why it works: the steps come before the answer"
+        },
+        "Maybe the model just needed more computing time. Or maybe the steps only reminded it of things it knew. The team tested both ideas by changing the examples:",
+        {
+          "ul": [
+            "<b>Dots instead of steps.</b> The model writes a row of dots, then the answer. It gets extra runs, but writes nothing useful.",
+            "<b>Steps after the answer.</b> The model writes the same kind of steps, but only once it has already answered."
+          ]
+        },
+        {
+          "figure": {
+            "src": "images/cot-why-light.svg",
+            "darkSrc": "images/cot-why-dark.svg",
+            "alt": "Four versions of the prompt, tested on the same model, LaMDA with 137 billion parameters, on school maths problems. Answer only: 6.5 percent solved. Dots, then the answer: 6.4 percent. The answer first, then the steps: 6.1 percent. The steps, then the answer: 14.3 percent. Only useful steps written before the answer helped.",
+            "width": 1200,
+            "height": 430,
+            "caption": "Extra tokens alone didn't help, and neither did steps written too late."
+          }
+        },
+        "Remember that a model writes one token at a time, and each new token is chosen by reading everything before it. When it writes “23 − 20 = 3” first, the next step only has to add 6 to 3. When it answers first, there's nothing to read back, and steps written afterwards can't change the answer.",
+        "<mark>A chain of thought helps because the answer is built on the steps already written down.</mark>",
+        "This adds something to the first post in this chapter, which said thinking gives the model more computing. That's true, but the extra runs have to be spent on useful steps.",
+        {
+          "section": "It only worked on big models"
+        },
+        "Small models got slightly worse. An 8-billion-parameter PaLM went from 4.9% to 4.1%: its steps read well but didn't make sense, and they led it to wrong answers. At 62 billion, the score tripled, from about 10% to 30%.",
+        "That was true for prompting alone. Small models can reason today because they are <i>trained</i> to, often on thinking written by a bigger model (see <i>Distillation</i> in <i>Preference tuning, RL and distillation</i>).",
+        {
+          "section": "From a prompt to a reasoning model"
+        },
+        "Each step after this paper needed less help from people:",
+        {
+          "ol": [
+            "<b>Show examples</b> (January 2022). People write the worked examples.",
+            "<b>Try many times</b> (March 2022). The model solves the problem up to 40 times, and the most common answer wins. Different correct routes agree, while mistakes tend to scatter. PaLM went from 57% to 74% (<a href=\"https://arxiv.org/abs/2203.11171\" target=\"_blank\" rel=\"noopener noreferrer\">self-consistency</a>).",
+            "<b>Just ask</b> (May 2022). No examples, only the words “Let's think step by step”. A version of GPT-3 went from 10% to 41% on the same problems (<a href=\"https://arxiv.org/abs/2205.11916\" target=\"_blank\" rel=\"noopener noreferrer\">Kojima et al.</a>).",
+            "<b>Train it in</b> (from 2024). Reasoning models such as o1 and DeepSeek-R1 are rewarded for right answers, so they learn to think at length without being asked (see <i>How they learn to think</i> in this chapter)."
+          ]
+        },
+        {
+          "note": "<b>Do you still need the trick?</b> Not with a reasoning model: it already thinks first. With a standard model, asking for the steps <i>before</i> the answer still helps. If you ask for “the answer, then explain why”, the explanation comes too late.",
+          "kind": "key"
+        },
+        {
+          "section": "What the paper didn't prove"
+        },
+        {
+          "ul": [
+            "<b>Good-looking steps can be wrong.</b> The team read 50 wrong solutions. About half were nearly right, with one small slip. The rest had misunderstood the problem or stopped making sense.",
+            "<b>It may not be real reasoning.</b> The authors left open whether the model is “actually reasoning” or only writing text that looks like it.",
+            "<b>The steps may not be the real cause.</b> Later tests found models often leave out what really shaped their answer (see the limits in the previous post)."
           ]
         }
       ]
