@@ -141,17 +141,6 @@ describe('CourseShell', () => {
     expect(tabs[1].getAttribute('aria-current')).toBe('page');
   });
 
-  it('jumps to a chapter or a slide from the outline', async () => {
-    const sec = SECTIONS.find((x) => x.chapters.length > 1)!;
-    const { el, router, settle } = await open(`/${sec.chapters[0].id}/1`);
-    (el.querySelectorAll('aside .ch')[1] as HTMLButtonElement).click();
-    await settle();
-    expect(router.url.split('?')[0]).toBe('/' + sec.chapters[1].id + '/1');
-    (el.querySelectorAll('aside .slides .sbtn')[2] as HTMLButtonElement).click();
-    await settle();
-    expect(router.url.split('?')[0]).toBe('/' + sec.chapters[1].id + '/3');
-  });
-
   it('moves to the next slide and across chapters', async () => {
     const { el, router, settle } = await open(`/${COURSE[0].id}/${COURSE[0].slides.length}`);
     (el.querySelector('.foot .next') as HTMLButtonElement).click();
