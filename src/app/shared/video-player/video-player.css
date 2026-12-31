@@ -39,14 +39,14 @@ svg {
   stroke-linejoin: round;
 }
 svg.solid,
-svg .fill {
+svg .fill,
+svg text,
+.big svg {
   fill: currentColor;
   stroke: none;
 }
 svg text {
   font: 700 7.5px var(--f-mono);
-  fill: currentColor;
-  stroke: none;
   text-anchor: middle;
 }
 button {
@@ -56,9 +56,19 @@ button {
   border: 0;
   background: none;
 }
-button:focus-visible {
+button:focus-visible,
+.dl:focus-visible {
   outline: 2px solid var(--player-accent);
   outline-offset: 2px;
+}
+
+/* Glass surfaces over the picture */
+.big,
+.toast,
+.dl {
+  background: var(--player-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Big play button, with the length before the first play */
@@ -71,9 +81,6 @@ button:focus-visible {
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: var(--player-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 0 0 1px var(--player-track);
   transition: scale 0.18s;
 }
@@ -83,8 +90,6 @@ button:focus-visible {
 .big svg {
   width: 38px;
   height: 38px;
-  fill: currentColor;
-  stroke: none;
   margin-left: 4px;
 }
 .big.intro {
@@ -203,9 +208,6 @@ button:focus-visible {
   gap: 10px;
   padding: 6px 6px 6px 14px;
   border-radius: 999px;
-  background: var(--player-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   font-size: 13.5px;
 }
 .tip {
@@ -216,15 +218,26 @@ button:focus-visible {
   font-size: 13px;
 }
 
+/* Download, in the corner so it's there before, during and after playing */
+.dl {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: inherit;
+}
+
 /* Control bar */
 .ctl {
   position: absolute;
   inset: auto 0 0;
   padding: 36px 14px 8px;
   background: linear-gradient(transparent, var(--player-scrim));
+}
+.ctl,
+.dl {
   transition: opacity 0.25s;
 }
-.idle .ctl:not(:focus-within),
+.idle :is(.ctl, .dl):not(:focus-within),
 .ctl.hide {
   opacity: 0;
   pointer-events: none;

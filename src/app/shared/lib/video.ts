@@ -55,3 +55,13 @@ export function bufferedAhead(ranges: TimeRanges | null | undefined, t: number, 
   }
   return 0;
 }
+
+/** The name a downloaded video is saved under: its title, without characters file systems reject. */
+export function downloadName(title: string, src: string): string {
+  const ext = /\.(\w+)(?:[?#].*)?$/.exec(src)?.[1] ?? 'mp4';
+  const name = title
+    .replace(/[\\/:*?"<>|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return `${name || 'video'}.${ext}`;
+}

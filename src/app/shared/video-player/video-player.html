@@ -88,6 +88,18 @@
     </div>
   }
 
+  <a
+    class="ib dl"
+    [href]="src()"
+    [attr.download]="fileName()"
+    [attr.aria-label]="'Download video: ' + label()"
+    title="Download video"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" />
+    </svg>
+  </a>
+
   <div class="ctl" [class.hide]="ended() || failed() || !started()">
     <app-video-range
       class="scrub"

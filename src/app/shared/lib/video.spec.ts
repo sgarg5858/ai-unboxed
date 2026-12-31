@@ -3,6 +3,7 @@ import {
   clampTime,
   clock,
   cycleRate,
+  downloadName,
   resumeAt,
   spokenClock,
   stepRate,
@@ -15,6 +16,14 @@ describe('video helpers', () => {
     expect(clock(3725)).toBe('1:02:05');
     expect(clock(NaN)).toBe('0:00');
     expect(clock(-3)).toBe('0:00');
+  });
+
+  it('names a download after the title', () => {
+    expect(downloadName('Why GPUs? Speed / memory', 'videos/a/b.mp4')).toBe(
+      'Why GPUs Speed memory.mp4',
+    );
+    expect(downloadName('Intro', 'https://cdn.test/a.webm?v=2')).toBe('Intro.webm');
+    expect(downloadName('???', 'x')).toBe('video.mp4');
   });
 
   it('formats a spoken clock', () => {

@@ -16,6 +16,7 @@ import {
   clampTime,
   clock,
   cycleRate,
+  downloadName,
   resumeAt,
   spokenClock,
   stepRate,
@@ -86,6 +87,7 @@ export class VideoPlayer {
   readonly isPlaying = this.playing.asReadonly();
 
   protected readonly clock = clock;
+  protected readonly fileName = computed(() => downloadName(this.label(), this.src()));
   protected readonly idle = computed(() => this.playing() && !this.active());
   protected readonly progress = computed(() =>
     this.duration() ? (this.current() / this.duration()) * 100 : 0,
