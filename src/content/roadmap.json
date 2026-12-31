@@ -1947,6 +1947,10 @@
               }
             },
             {
+              "name": "Choosing between code checks, people and LLM judges",
+              "goto": { "chapter": "evals", "slide": 2 }
+            },
+            {
               "name": "LLM as a judge",
               "goto": {
                 "chapter": "evals",

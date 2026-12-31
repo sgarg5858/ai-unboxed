@@ -45,7 +45,7 @@
     {
       "src": "videos/evals/failures_to_checks.mp4",
       "title": "From failures to checks",
-      "description": "Turn each failure type into a check: code first, then one LLM judge per failure, pairwise or rubric, and test the judge against your own labels.",
+      "description": "Choose between code, people and an LLM judge, then turn each failure type into a check: code first, then one judge per failure, pairwise or rubric, and test the judge against your own labels.",
       "slides": [2, 2],
       "at": {
         "2": 0
@@ -57,22 +57,26 @@
         },
         {
           "at": 13,
+          "label": "Three ways to check an answer"
+        },
+        {
+          "at": 73,
           "label": "Code checks first"
         },
         {
-          "at": 41,
+          "at": 101,
           "label": "One LLM judge per failure"
         },
         {
-          "at": 81,
+          "at": 141,
           "label": "Pairwise or rubric?"
         },
         {
-          "at": 111,
+          "at": 171,
           "label": "Test the judge against people"
         },
         {
-          "at": 172,
+          "at": 231,
           "label": "Next: RAG and agents"
         }
       ]
@@ -301,6 +305,24 @@
       "summary": "Turn each failure type into an automatic check, and test the judge before you trust it.",
       "body": [
         "Error analysis gave you a list of failure types. Now you turn each one into a check that runs by itself, so you can rerun them all after every change.",
+        {
+          "section": "Three ways to check an answer"
+        },
+        "Someone or something has to decide whether an answer is good. It can be a program, a person or another model.",
+        {
+          "figure": {
+            "src": "images/evals-three-ways-light.svg",
+            "darkSrc": "images/evals-three-ways-dark.svg",
+            "alt": "How to choose between three ways to check an answer. First: can code check it? If yes, use a code check, such as valid JSON or code that passes its tests: fast and nearly free, but it only checks what you wrote down. If no: is it high stakes, or does it need an expert? If yes, use people, for example for health advice or a contract clause: real judgement and expertise, but slow, costly, and they can disagree. If no, use an LLM judge, for example to check that a recipe fits a diet: it can score thousands of answers, but is biased, for example towards longer ones. People also label examples to test the judge.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Code if you can, people when it really matters, and a judge for the rest."
+          }
+        },
+        "Code checks are often called <b>deterministic</b> checks: the same answer always gets the same result. People and LLM judges can change their minds.",
+        "<mark>Start with code, and use a judge or a person only for what code can't decide.</mark>",
+        "Most apps mix all three. For a coding agent, the tests check that the code works, a judge checks that it's easy to read, and a person approves a change to the payment system.",
+        "The rest of this page covers code checks and judges. <b>Is your agent working?</b> covers how to get steady scores from people.",
         {
           "section": "Code checks first"
         },
