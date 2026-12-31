@@ -142,6 +142,9 @@ h2 {
 .playlist .t {
   font-weight: 700;
 }
+.all {
+  margin-top: 12px;
+}
 .sub {
   margin: 20px 0 8px;
   font: 600 12.5px var(--f-mono);

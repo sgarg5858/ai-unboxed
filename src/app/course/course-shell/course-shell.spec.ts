@@ -203,6 +203,7 @@ describe('CourseShell', () => {
       const { el } = await open(`/${withVideo.id}/1?mode=watch`);
       const items = el.querySelectorAll('.playlist li');
       expect(items.length).toBe(withVideo.videos!.length > 1 ? withVideo.videos!.length : 0);
+      expect(!!el.querySelector('app-download-all button')).toBe(withVideo.videos!.length > 1);
     });
 
     it('skips 5 seconds with the arrow keys instead of changing slide', async () => {

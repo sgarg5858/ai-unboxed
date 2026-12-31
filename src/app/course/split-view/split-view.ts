@@ -14,6 +14,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { VideoPlayer } from '../../shared/video-player/video-player';
 import { clock } from '../../shared/lib/video';
 import { slideAtTime, startFor, videoCovering } from '../chapter-videos';
+import { DownloadAll } from '../chapter-download/download-all';
 import { CourseNav } from '../course-nav';
 import { SlideView } from '../slide-view/slide-view';
 
@@ -58,7 +59,7 @@ function readLayout(): Layout {
 @Component({
   selector: 'app-split-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, SlideView, VideoPlayer],
+  imports: [DownloadAll, NgTemplateOutlet, SlideView, VideoPlayer],
   styleUrl: './split-view.css',
   template: `
     <ng-template #bar>
@@ -155,6 +156,7 @@ function readLayout(): Layout {
                 }
               </ol>
             </details>
+            <div class="stamps"><app-download-all [chapter]="nav.chapter()" /></div>
           }
         </section>
       }

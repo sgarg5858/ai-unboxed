@@ -4,6 +4,7 @@ import { clock } from '../../shared/lib/video';
 import { slidesLabel, startFor, videoCovering } from '../chapter-videos';
 import { ChapterVideo } from '../content.model';
 import { ChapterStore } from '../chapter-store';
+import { DownloadAll } from '../chapter-download/download-all';
 import { CourseNav } from '../course-nav';
 import { ViewModeState } from '../view-mode';
 
@@ -14,7 +15,7 @@ import { ViewModeState } from '../view-mode';
 @Component({
   selector: 'app-watch-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VideoPlayer],
+  imports: [DownloadAll, VideoPlayer],
   styleUrl: './watch-view.css',
   template: `
     @let chapter = nav.chapter();
@@ -95,6 +96,7 @@ import { ViewModeState } from '../view-mode';
               </li>
             }
           </ol>
+          <app-download-all class="all" [chapter]="chapter" />
         }
         <p class="alt">
           Prefer the slides?
