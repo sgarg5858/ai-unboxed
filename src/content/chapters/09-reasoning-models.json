@@ -194,6 +194,57 @@
           "label": "The main idea"
         }
       ]
+    },
+    {
+      "src": "videos/reasoning/what_happens_while_it_thinks.mp4",
+      "title": "Reasoning models 5 · What happens while it thinks",
+      "description": "One question followed through the server: start and end markers, thinking as ordinary writing, what you get to see, cutting it short, switching it off or making it longer, the effort setting, and what thinking costs in time and memory.",
+      "slides": [5, 5],
+      "at": {
+        "5": 0
+      },
+      "marks": [
+        {
+          "at": 0,
+          "label": "The silent minute"
+        },
+        {
+          "at": 21,
+          "label": "The question goes in"
+        },
+        {
+          "at": 52,
+          "label": "One token at a time"
+        },
+        {
+          "at": 88,
+          "label": "What you get to see"
+        },
+        {
+          "at": 114,
+          "label": "Shorter, off, or longer"
+        },
+        {
+          "at": 168,
+          "label": "The effort setting"
+        },
+        {
+          "at": 186,
+          "label": "Cost: time"
+        },
+        {
+          "at": 205,
+          "label": "Cost: memory"
+        },
+        {
+          "at": 238,
+          "label": "After the answer"
+        },
+        {
+          "at": 267,
+          "label": "Summary"
+        }
+      ]
     }
   ],
   "slides": [
@@ -269,7 +320,7 @@
             "<b>A chance to check.</b> It can try an approach, notice a mistake, and go back."
           ]
         },
-        "The idea started as a prompting trick. <b>Chain-of-thought</b> prompting (Wei et al., 2022), and simply adding \"Let's think step by step\" (Kojima et al., 2022), made models much better at maths and logic. Reasoning models are trained to do this by themselves, for much longer. The last post in this chapter, <i>Chain of thought: the paper behind reasoning models</i>, tells that story.",
+        "The idea started as a prompting trick. <b>Chain-of-thought</b> prompting (Wei et al., 2022), and simply adding \"Let's think step by step\" (Kojima et al., 2022), made models much better at maths and logic. Reasoning models are trained to do this by themselves, for much longer. <i>Chain of thought: the paper behind reasoning models</i>, later in this chapter, tells that story.",
         {
           "note": "Like doing long division on paper instead of in your head. You're no smarter, but writing each step down means you don't have to hold it all at once.",
           "kind": "analogy"
@@ -380,7 +431,43 @@
               ]
             }
           ]
-        }
+        },
+        {
+          "section": "How DeepSeek-R1 was trained"
+        },
+        "Most companies keep their recipe private. In January 2025, the Chinese lab DeepSeek <a href=\"https://arxiv.org/abs/2501.12948\" target=\"_blank\" rel=\"noopener noreferrer\">published theirs</a>. It trained two models: first an experiment, then one people could use.",
+        {
+          "figure": {
+            "src": "images/r1-training-light.svg",
+            "darkSrc": "images/r1-training-dark.svg",
+            "alt": "Two models, both starting from the same base model, DeepSeek-V3. The experiment, R1-Zero: only practice with rewards for right answers. On a hard maths contest it went from 16 to 78 percent, but its thinking was hard to read and mixed languages. The finished model, R1, took four steps: one, show it thousands of examples of clear thinking; two, practise with rewards for right answers and for staying in one language; three, start again from the base model and learn from about 800,000 good answers, including everyday tasks; four, practise again, now also rewarded for being helpful and safe. R1 scored 80 percent on the same contest, and followed instructions 83 percent of the time, up from 47 percent for R1-Zero.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Scores are from the DeepSeek-R1 paper, rounded."
+          }
+        },
+        {
+          "h": "The experiment: R1-Zero"
+        },
+        "Usually, a model first learns from example answers written by people. DeepSeek skipped that. It took a <b>base model</b>, which can only continue text, and went straight to the practice loop above. For each question, the model wrote 16 attempts, and a program checked the final answers.",
+        "Nobody told it how to think. Yet its answers grew from hundreds of tokens to thousands, and late in training it began using the word “wait” far more often, to stop and check its own work. The researchers called this the <b>“aha moment”</b>.",
+        "<mark>R1-Zero showed that a model can learn to reason from one simple signal: was the final answer right?</mark>",
+        {
+          "h": "The finished model: R1"
+        },
+        "R1-Zero was good at maths, but unpleasant to use. So for R1, DeepSeek switched between showing and practising, as in the figure:",
+        {
+          "ul": [
+            "<b>Showing</b> gives the model good manners: clear thinking in one language, and everyday skills such as writing.",
+            "<b>Practising</b> gives it the skill. After the first examples, its maths score actually fell below R1-Zero's, and practice brought it back up."
+          ]
+        },
+        "So the extra steps barely changed the maths. What they changed was how well it does what you ask.",
+        {
+          "h": "Passing it on to small models"
+        },
+        "DeepSeek then had R1 write out 800,000 worked answers, and trained small models to copy them. This is <b>distillation</b>. The smallest, with only 1.5 billion parameters, solved 29% of that maths contest. GPT-4o, one of the best models of its time but one that doesn't think first, solved 9%.",
+        "For the training method itself, see <i>Reinforcement fine-tuning with GRPO</i> in <i>Preference tuning, RL and distillation</i>."
       ]
     },
     {
@@ -578,6 +665,79 @@
             "<b>Good-looking steps can be wrong.</b> The team read 50 wrong solutions. About half were nearly right, with one small slip. The rest had misunderstood the problem or stopped making sense.",
             "<b>It may not be real reasoning.</b> The authors left open whether the model is “actually reasoning” or only writing text that looks like it.",
             "<b>The steps may not be the real cause.</b> Later tests found models often leave out what really shaped their answer (see the limits in the previous post)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What happens while it thinks",
+      "layout": "blog",
+      "summary": "Thinking isn't a special mode inside the model. It's ordinary writing between a start marker and an end marker, and every token of it costs time and memory.",
+      "body": [
+        "Ask a reasoning model a hard question and the screen can stay empty for a minute. The model isn't stuck: it's writing, and you just don't see it. This post follows one question through the server.",
+        {
+          "section": "The question goes in"
+        },
+        "The server wraps your question in the model's <b>chat template</b>, a set of markers that show who is speaking (see <i>From base model to assistant</i>). Some reasoning models, such as DeepSeek-R1, get one more marker at the end: “start thinking”.",
+        "The model reads all of it in one go. That step is called <b>prefill</b>, and it's the same for any model.",
+        {
+          "section": "It thinks one token at a time"
+        },
+        {
+          "figure": {
+            "src": "images/thinking-inference-light.svg",
+            "darkSrc": "images/thinking-inference-dark.svg",
+            "alt": "One request to a reasoning model, in order. First, the prompt goes in all at once: your question plus a start-thinking marker. Then the model writes about 190 thinking tokens, one run of the model for each, until it predicts an end-thinking marker. Then it writes the answer, about 10 tokens. The server cuts the text at the end marker: the thinking may be shown, summarised or hidden, and the answer is what you see. All 200 tokens are billed. Below, three ways the server can step in: write the end marker early to cut thinking short, open and close thinking at the start to switch it off, or replace the end marker with the word Wait to make it think longer.",
+            "width": 1200,
+            "height": 560,
+            "caption": "Token counts are rounded. The markers are written the way DeepSeek and Qwen write them; other models use different ones."
+          }
+        },
+        "Then the model starts writing: “Let the ball be x…”. Each token is one full run through the model, and the next run reads everything so far.",
+        "<mark>This is the same loop that writes any answer. There's no separate thinking part inside the model.</mark>",
+        "It stops by itself. Once the working is done and checked, the most likely next token is the “end of thinking” marker. Training taught it when to write that. Then it writes the answer.",
+        {
+          "section": "What you get to see"
+        },
+        "The server cuts the text at the end marker. The part before it is the thinking, and each company treats that differently:",
+        {
+          "ul": [
+            "<b>DeepSeek</b> returns all of it, in a separate field.",
+            "<b>Claude, Gemini and OpenAI</b> hide it by default, and return a short summary if you ask."
+          ]
+        },
+        "Either way, you pay for every token the model wrote, not for the summary.",
+        {
+          "section": "Shorter, off, or longer"
+        },
+        "The server sees each token as it's written, so it can step in. If you run an open model yourself, you can use three tricks:",
+        {
+          "ul": [
+            "<b>Cut it short.</b> At a limit, say 2,000 tokens, the server writes the end marker itself. The model answers with whatever it has so far, so too small a limit hurts on hard questions.",
+            "<b>Switch it off.</b> The reply starts with thinking already opened and closed, so the model goes straight to the answer. Qwen3 works this way.",
+            "<b>Think longer.</b> When the model tries to stop, the server swaps the end marker for the word “Wait”. The model goes back over its work, and sometimes finds a mistake. In <a href=\"https://arxiv.org/abs/2501.19393\" target=\"_blank\" rel=\"noopener noreferrer\">one study</a>, this lifted a model from 50% to 57% on a hard maths contest."
+          ]
+        },
+        "The <b>effort</b> setting from <i>Thinking budgets</i> works differently. In OpenAI's open model, gpt-oss, it's just a line in the prompt, such as “Reasoning: high”. The model learned in training how long to think for each level.",
+        {
+          "section": "What thinking costs"
+        },
+        "Say a hard problem needs 8,000 thinking tokens:",
+        {
+          "ul": [
+            "<b>Time.</b> At 100 tokens a second, that's 80 seconds before the first word of the answer. That's the empty screen.",
+            "<b>Memory.</b> The model keeps notes on every token, called the <b>KV cache</b> (see <i>Attention</i>). On a small model, Llama 3 8B, 8,000 tokens take about 1 GB. With 64 people thinking at once, that's 64 GB, four times the size of the model itself.",
+            "<b>Slower steps.</b> Each new token looks back at all the earlier ones, so the longer it thinks, the slower each token gets."
+          ]
+        },
+        "<mark>Every thinking token costs as much as an answer token, so save long thinking for hard problems.</mark>",
+        {
+          "section": "After the answer"
+        },
+        {
+          "ul": [
+            "<b>In a plain chat,</b> many models drop the old thinking. Your next question comes with the earlier answers, but not the working behind them, which saves space. Many of the newest Claude and OpenAI models keep it.",
+            "<b>With tools,</b> the thinking has to stay. The model thinks, calls a tool, and needs its own plan when the result comes back. Without it, it has to work everything out again."
           ]
         }
       ]

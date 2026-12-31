@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d" font-family="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif">
+  <title id="t">Thinking is ordinary writing between two markers</title>
+  <desc id="d">One request to a reasoning model, in order. First, the prompt goes in all at once: your question plus a start-thinking marker. Then the model writes about 190 thinking tokens, one run of the model for each, until it predicts an end-thinking marker. Then it writes the answer, about 10 tokens. The server cuts the text at the end marker: the thinking may be shown, summarised or hidden, and the answer is what you see. All 200 tokens are billed. Below, three ways the server can step in: write the end marker early to cut thinking short, open and close thinking at the start to switch it off, or replace the end marker with the word Wait to make it think longer.</desc>
+  <style>
+    .bg{fill:#f6f4ef}.card{fill:#fffdf9;stroke:#e5e0d5}.sunk{fill:#f3f0e9}
+    .ink{fill:#1c1b22}.muted{fill:#5b5866}.onacc{fill:#ffffff}
+    .acc{fill:#2b5fd9}.accink{fill:#1d47ad}.accsoft{fill:#e6edfc}
+    .pos{fill:#168a64}.posink{fill:#0d6a4b}.possoft{fill:#dcf2e8;stroke:#168a64}
+    .neg{fill:#d24a2b}.negink{fill:#ad3417}.negsoft{fill:#fbe3da;stroke:#d24a2b}
+    .heat{fill:#fcefd2;stroke:#d08a0c}.heatink{fill:#875700}.heatfill{fill:#d08a0c}
+    .line{stroke:#5b5866;fill:none;stroke-width:2}.thin{stroke:#e5e0d5;fill:none;stroke-width:1.5}
+    .dash{stroke:#2b5fd9;fill:none;stroke-width:2;stroke-dasharray:6 5}
+    .sacc{stroke:#2b5fd9;fill:none;stroke-width:2.5}.sheat{stroke:#d08a0c;fill:none;stroke-width:2.5}
+    .spos{stroke:#168a64;fill:none;stroke-width:2.5}.sneg{stroke:#d24a2b;fill:none;stroke-width:2.5}
+    .edge{stroke:#2b5fd9;fill:none;stroke-width:1;opacity:.45}
+    .stream{stroke:#2b5fd9;fill:none;stroke-width:14;stroke-linecap:round;opacity:.35}
+    .row{fill:#f3f0e9}.hit{fill:#e6edfc;stroke:#2b5fd9}
+    .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+    .head{font-size:13px;font-weight:700;letter-spacing:.08em}
+    .arrowhead{fill:#5b5866}.arrowacc{fill:#2b5fd9}
+  </style>
+  <rect class="bg" width="1200" height="560" rx="18"/>
+  <text x="40" y="52" text-anchor="start" class="ink" font-size="26" font-weight="700">Thinking is ordinary writing, between two markers</text>
+  <text x="40" y="78" text-anchor="start" class="muted" font-size="15" font-weight="400">One request, from left to right. The bat-and-ball question from the first post.</text>
+  <text x="40" y="120" text-anchor="start" class="muted head" font-size="13" font-weight="700">READ ALL AT ONCE</text>
+  <text x="330" y="120" text-anchor="start" class="muted head" font-size="13" font-weight="700">WRITTEN ONE TOKEN AT A TIME</text>
+  <rect class="hit" x="40" y="134" width="270" height="110" rx="12"/>
+  <text x="60" y="166" text-anchor="start" class="accink" font-size="17" font-weight="700">your question</text>
+  <rect class="heat" x="60" y="188" width="93.39999999999999" height="34" rx="8"/>
+  <text x="106.69999999999999" y="211" text-anchor="middle" class="heatink mono" font-size="16" font-weight="700">&lt;think&gt;</text>
+  <text x="178" y="210" text-anchor="start" class="muted" font-size="14" font-weight="600">start thinking</text>
+  <rect class="heat" x="330" y="134" width="500" height="110" rx="12"/>
+  <text x="350" y="166" text-anchor="start" class="heatink" font-size="17" font-weight="700">thinking · about 190 tokens</text>
+  <text x="350" y="192" text-anchor="start" class="ink mono" font-size="14" font-weight="400">ball = x, bat = x + 1, so 2x = 0.10, x = 0.05</text>
+  <text x="350" y="216" text-anchor="start" class="ink mono" font-size="14" font-weight="400">check: 0.05 + 1.05 = 1.10 ✓</text>
+  <rect class="heat" x="846" y="172" width="103.6" height="34" rx="8"/>
+  <text x="897.8" y="195" text-anchor="middle" class="heatink mono" font-size="16" font-weight="700">&lt;/think&gt;</text>
+  <rect class="possoft" x="976" y="134" width="184" height="110" rx="12"/>
+  <text x="996" y="166" text-anchor="start" class="posink" font-size="17" font-weight="700">answer · about 10</text>
+  <text x="996" y="198" text-anchor="start" class="posink" font-size="22" font-weight="800">5 cents</text>
+  <text x="580" y="274" text-anchor="middle" class="muted" font-size="15" font-weight="600">all, a summary, or nothing is shown to you</text>
+  <text x="1068" y="274" text-anchor="middle" class="muted" font-size="15" font-weight="600">what you see</text>
+  <rect class="neg" x="330" y="290" width="830" height="6" rx="3"/>
+  <text x="745" y="322" text-anchor="middle" class="negink" font-size="16" font-weight="700">you pay for every token, shown or not</text>
+  <text x="40" y="366" text-anchor="start" class="muted head" font-size="13" font-weight="700">HOW THE SERVER CAN STEP IN</text>
+  <rect class="card" x="40" y="382" width="360" height="148" rx="12"/>
+  <text x="60" y="414" text-anchor="start" class="ink" font-size="18" font-weight="700">Cut it short</text>
+  <text x="60" y="438" text-anchor="start" class="muted" font-size="14.5" font-weight="400">It writes the end marker at the limit.</text>
+  <rect class="heat" x="60" y="466" width="150" height="34" rx="8"/>
+  <text x="135" y="489" text-anchor="middle" class="heatink" font-size="15" font-weight="700">thinking…</text>
+  <rect class="heat" x="220" y="466" width="103.6" height="34" rx="8"/>
+  <text x="271.8" y="489" text-anchor="middle" class="heatink mono" font-size="16" font-weight="700">&lt;/think&gt;</text>
+  <rect class="card" x="420" y="382" width="360" height="148" rx="12"/>
+  <text x="440" y="414" text-anchor="start" class="ink" font-size="18" font-weight="700">Switch it off</text>
+  <text x="440" y="438" text-anchor="start" class="muted" font-size="14.5" font-weight="400">Thinking is opened and closed at once.</text>
+  <rect class="heat" x="440" y="466" width="93.39999999999999" height="34" rx="8"/>
+  <text x="486.7" y="489" text-anchor="middle" class="heatink mono" font-size="16" font-weight="700">&lt;think&gt;</text>
+  <rect class="heat" x="541.4" y="466" width="103.6" height="34" rx="8"/>
+  <text x="593.1999999999999" y="489" text-anchor="middle" class="heatink mono" font-size="16" font-weight="700">&lt;/think&gt;</text>
+  <rect class="possoft" x="653.0" y="466" width="80" height="34" rx="8"/>
+  <text x="693.0" y="489" text-anchor="middle" class="posink" font-size="15" font-weight="700">answer</text>
+  <rect class="card" x="800" y="382" width="360" height="148" rx="12"/>
+  <text x="820" y="414" text-anchor="start" class="ink" font-size="18" font-weight="700">Think longer</text>
+  <text x="820" y="438" text-anchor="start" class="muted" font-size="14.5" font-weight="400">“Wait” replaces the end marker.</text>
+  <rect class="heat" x="820" y="466" width="100" height="34" rx="8"/>
+  <text x="870" y="489" text-anchor="middle" class="heatink" font-size="15" font-weight="700">thinking</text>
+  <rect class="hit" x="928" y="466" width="62.8" height="34" rx="8"/>
+  <text x="959.4" y="489" text-anchor="middle" class="accink mono" font-size="16" font-weight="700">Wait</text>
+  <rect class="heat" x="998.8" y="466" width="124" height="34" rx="8"/>
+  <text x="1060.8" y="489" text-anchor="middle" class="heatink" font-size="15" font-weight="700">more thinking</text>
+</svg>

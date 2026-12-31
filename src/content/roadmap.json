@@ -488,6 +488,13 @@
               }
             },
             {
+              "name": "How DeepSeek-R1 was trained",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 2
+              }
+            },
+            {
               "name": "Thinking budgets",
               "goto": {
                 "chapter": "reasoning",
@@ -499,6 +506,13 @@
               "goto": {
                 "chapter": "reasoning",
                 "slide": 1
+              }
+            },
+            {
+              "name": "How thinking runs at inference (markers, limits, cost)",
+              "goto": {
+                "chapter": "reasoning",
+                "slide": 5
               }
             },
             {
